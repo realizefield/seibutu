@@ -1,0 +1,246 @@
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第1編 生命現象と物質 ／ 第2章 代謝とエネルギー</div>
+  <h1>4. 光合成</h1>
+  <p>植物は、光のエネルギーを使って、二酸化炭素と水から有機物をつくります。場所は<b>葉緑体</b>。前半の「光を使う反応」と、後半の「CO₂を取りこむ反応」に分けて考えよう。</p>
+  <div class="hero" aria-label="葉緑体の中の光合成の流れ">
+   <svg viewBox="0 0 760 250" role="img">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs>
+    <ellipse cx="400" cy="238" rx="330" ry="9" fill="#000" opacity=".08"/>
+    <rect x="70" y="40" width="660" height="190" rx="95" fill="#c9f2da" stroke="#1fb070" stroke-width="5"/>
+    <g fill="#1fb070"><rect x="130" y="90" width="210" height="26" rx="13"/><rect x="130" y="124" width="210" height="26" rx="13"/><rect x="130" y="158" width="210" height="26" rx="13"/></g>
+    <text x="235" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#0d6b43">チラコイド</text>
+    <text x="235" y="210" text-anchor="middle" font-size="14" fill="#0d6b43">光を使う反応</text>
+    <g transform="translate(40,10)"><circle cx="20" cy="20" r="18" fill="#ffd93d"/><g stroke="#ffb800" stroke-width="4"><path d="M44 30 L80 70"/><path d="M50 14 L96 40"/></g></g>
+    <text x="30" y="64" font-size="14" style="fill:var(--ink)">光</text>
+    <text x="120" y="232" font-size="14" style="fill:var(--ink)">H₂O → O₂ が出る</text>
+    <path d="M345 135 h70" stroke="#7d8f87" stroke-width="5" marker-end="url(#ar)"/>
+    <text class="key" x="380" y="122" text-anchor="middle" font-size="16" font-weight="700" style="fill:#ff3b4e">ATP・NADPH</text>
+    <circle cx="560" cy="135" r="64" fill="none" stroke="#a074f5" stroke-width="7" stroke-dasharray="16 8"/>
+    <text x="560" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#5b3aa8">カルビン・</text>
+    <text x="560" y="150" text-anchor="middle" font-size="15" font-weight="700" fill="#5b3aa8">ベンソン回路</text>
+    <text x="560" y="62" text-anchor="middle" font-size="14" fill="#0d6b43">ストロマ</text>
+    <text x="680" y="30" text-anchor="middle" font-size="15" style="fill:var(--ink)">CO₂</text>
+    <path d="M680 36 L630 90" stroke="#7d8f87" stroke-width="4" marker-end="url(#ar)"/>
+    <rect class="keybox" x="600" y="196" width="130" height="34" rx="10" fill="#ff9b3d"/><text x="665" y="219" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">有機物</text>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 光合成とは</a>
+ <a class="tab" href="#s2">2 葉緑体と色素</a>
+ <a class="tab" href="#s3">3 光化学系</a>
+ <a class="tab" href="#s4">4 ATPの生成</a>
+ <a class="tab" href="#s5">5 カルビン・ベンソン回路</a>
+ <a class="tab" href="#s6">6 C₄・CAM植物</a>
+ <a class="tab" href="#s7">7 細菌の光合成</a>
+ <a class="tab" href="#s8">8 色素の分離実験</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+<style>
+.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}
+</style>
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>光合成とは</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>光のエネルギーを使って、<button class="bl" data-a="二酸化炭素"></button> と <button class="bl" data-a="水"></button> から有機物（グルコースなど）をつくるはたらきを <button class="bl" data-a="光合成"></button> といいます。代謝の「同化」の代表です。</p>
+ <p>緑色の植物のほか、<span class="mk">シアノバクテリア</span>や<span class="mk">光合成細菌</span>も光合成をします。</p>
+ <div class="point"><b class="lbl">光合成全体の反応式</b>6CO<sub>2</sub> ＋ 12H<sub>2</sub>O ＋ 光エネルギー → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> ＋ 6H<sub>2</sub>O ＋ 6O<sub>2</sub></div>
+ <h3>研究の歴史（だれが何を見つけたか）</h3>
+ <div style="overflow-x:auto"><table class="tb">
+  <thead><tr><th>人物</th><th>わかったこと</th></tr></thead>
+  <tbody>
+   <tr><td>プリーストリー</td><td>植物は酸素を出す（ネズミの実験）</td></tr>
+   <tr><td>インゲンホウス</td><td>植物が酸素を出すのは光が当たっているときだけ</td></tr>
+   <tr><td>ザックス</td><td>光合成の場所は葉緑体（でんぷんができる）</td></tr>
+   <tr><td>ヒル</td><td>葉緑体の液に光を当てると、CO₂がなくても酸素が出る（ヒル反応）</td></tr>
+   <tr><td>ルーベン</td><td>同位体の酸素を使い、出てくる酸素は <b>水</b> から来ることを証明</td></tr>
+   <tr><td>カルビン、ベンソン</td><td>CO₂を有機物に変える回路（カルビン・ベンソン回路）を発見</td></tr>
+  </tbody>
+ </table></div>
+ <p>特に大事なのは、光合成で出る酸素は <button class="bl" data-a="水"></button> に由来する（二酸化炭素からではない）ということです。</p>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>葉緑体と光合成色素</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>光合成の場所は <button class="bl" data-a="葉緑体"></button> です。葉の柵状組織・海綿状組織や、気孔の孔辺細胞にあります。二重の膜で包まれ、自分専用のDNAをもっています（ミトコンドリアと同じ特ちょう）。</p>
+ <ul>
+  <li>中にある平たいふくろ状の膜を <button class="bl" data-a="チラコイド"></button> という。光を吸収する色素はこの膜にある。</li>
+  <li>チラコイドのまわりの液体部分を <button class="bl" data-a="ストロマ"></button> という。</li>
+ </ul>
+ <h3>光を吸収する色素</h3>
+ <p>チラコイドの膜には、<button class="bl" data-a="クロロフィル"></button> a・クロロフィル b・カロテン・キサントフィルなどの <span class="mk">光合成色素</span> があります。中心になるのはクロロフィルaです。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 230" role="img" aria-label="光の色とクロロフィルの吸収">
+   <defs><linearGradient id="sp" x1="0" x2="1"><stop offset="0" stop-color="#7b3cff"/><stop offset=".2" stop-color="#2f6bff"/><stop offset=".4" stop-color="#1fc46b"/><stop offset=".55" stop-color="#f5e83a"/><stop offset=".72" stop-color="#ff9b3d"/><stop offset="1" stop-color="#ff2d3d"/></linearGradient></defs>
+   <rect x="60" y="170" width="600" height="26" rx="6" fill="url(#sp)"/>
+   <path d="M60 165 C90 60 130 40 160 70 C200 120 260 155 330 160 C400 162 470 150 520 110 C545 70 565 60 590 120 C610 160 640 165 660 165" fill="none" stroke="#118a55" stroke-width="5"/>
+   <circle class="key" cx="140" cy="50" r="10" fill="#ffd93d"/><circle class="key" cx="565" cy="66" r="10" fill="#ffd93d"/>
+   <text x="140" y="34" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--ink)">青紫をよく吸収</text>
+   <text x="565" y="48" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--ink)">赤をよく吸収</text>
+   <text x="340" y="146" text-anchor="middle" font-size="14" style="fill:var(--sub)">緑はほとんど吸収しない（はね返す）</text>
+   <g font-size="13" style="fill:var(--sub)"><text x="70" y="216">紫・青</text><text x="320" y="216">緑</text><text x="420" y="216">黄</text><text x="600" y="216">赤</text></g>
+  </svg>
+  <div class="cap">クロロフィルの吸収のようす（イメージ）。葉が緑に見えるのは、緑の光をあまり吸収せずはね返すから。</div>
+ </div>
+ <ul>
+  <li>光の色（波長）ごとに、色素がどれだけ光を吸収するかを表したグラフ＝ <button class="bl" data-a="吸収スペクトル"></button></li>
+  <li>光の色ごとに、光合成がどれだけ進むかを表したグラフ＝ <button class="bl" data-a="作用スペクトル"></button></li>
+ </ul>
+ <p>2つのグラフはほぼ同じ形なので、光合成に主に使われるのは <span class="mk">青紫色の光と赤色の光</span> です。</p>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>光化学系（光を受けとる反応）</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>光合成は4つの段階で進みます。①〜③はチラコイド、④はストロマで起こります。</p>
+ <div class="point"><b class="lbl">光合成の4段階</b>① 光エネルギーの吸収（光化学系）<br>② 水の分解と NADPH の生成<br>③ ATPの生成（光リン酸化）<br>④ CO₂の取りこみ（カルビン・ベンソン回路）</div>
+ <p>チラコイドの膜には、光を集める2つのしくみ、<button class="bl" data-a="光化学系Ⅱ"></button> と <button class="bl" data-a="光化学系Ⅰ"></button> があります。どちらも、色素が集めた光エネルギーを中心のクロロフィル（反応中心）に集めます。</p>
+ <ol>
+  <li><b>光化学系Ⅱ</b>：光を受けたクロロフィルから電子（e⁻）が飛び出す。足りなくなった電子は、<span class="mk">水を分解して</span>おぎなう。<br>2H₂O → O₂ ＋ 4H⁺ ＋ 4e⁻　このとき出た <button class="bl" data-a="酸素"></button> は気孔から外へ出る。</li>
+  <li>飛び出した電子は、電子伝達系を通って光化学系Ⅰへ渡される。</li>
+  <li><b>光化学系Ⅰ</b>：光を受けたクロロフィルから電子が飛び出し、<button class="bl" data-a="NADP⁺"></button> に渡されて、H⁺といっしょに <button class="bl" data-a="NADPH"></button> ができる。</li>
+ </ol>
+ <p class="note">NADPH は光合成専用の「水素の運び屋」。呼吸の NADH とよく似た役目で、④の反応で CO₂ に水素を渡すのに使われる。</p>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>ATPの生成（光リン酸化）</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>光化学系Ⅱから光化学系Ⅰへ電子が渡される通り道を <button class="bl" data-a="電子伝達系"></button> といいます。呼吸の電子伝達系とよく似たしくみです。</p>
+ <ol>
+  <li>電子が受け渡されるときのエネルギーで、H⁺が <span class="mk">ストロマ側からチラコイドの内側へ</span> 運ばれる。</li>
+  <li>チラコイドの内側のH⁺がこくなり、H⁺が <button class="bl" data-a="ATP合成酵素"></button> を通ってストロマ側へもどるとき、ATPができる。</li>
+ </ol>
+ <p>光のエネルギーを使ったこのATPのつくり方を <button class="bl" data-a="光リン酸化"></button> といいます。</p>
+ <div style="overflow-x:auto"><table class="tb">
+  <thead><tr><th></th><th>呼吸（ミトコンドリア）</th><th>光合成（葉緑体）</th></tr></thead>
+  <tbody>
+   <tr><td>ATPのつくり方</td><td>酸化的リン酸化</td><td>光リン酸化</td></tr>
+   <tr><td>H⁺がたまる場所</td><td>膜間（内膜と外膜のあいだ）</td><td>チラコイドの内側</td></tr>
+   <tr><td>共通点</td><td colspan="2">電子伝達系でH⁺をくみ出し、ATP合成酵素を通ってもどるときにATPができる</td></tr>
+  </tbody>
+ </table></div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s5" data-sec="s5">
+ <div class="sec-head"><h2><span class="no">5</span>カルビン・ベンソン回路</h2><div class="abc" data-k="s5">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>最後の段階。<button class="bl" data-a="ストロマ"></button> で、チラコイドでつくった <span class="mk">ATP と NADPH</span> を使って、CO₂から有機物をつくります。この回路状の反応を <button class="bl" data-a="カルビン・ベンソン回路"></button> といいます。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 300" role="img" aria-label="カルビン・ベンソン回路">
+   <defs><marker id="c5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#a074f5"/></marker></defs>
+   <circle cx="350" cy="160" r="100" fill="none" stroke="#a074f5" stroke-width="7" stroke-dasharray="16 8"/>
+   <path d="M430 100 a100 100 0 0 1 20 50" fill="none" stroke="#a074f5" stroke-width="7" marker-end="url(#c5)"/>
+   <rect class="keybox" x="160" y="40" width="130" height="40" rx="10" fill="#ff9b3d"/><text x="225" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">CO₂ ×6</text>
+   <rect x="400" y="40" width="200" height="40" rx="10" fill="#4d8dff"/><text x="500" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">ホスホグリセリン酸 C3 ×12</text>
+   <rect x="440" y="230" width="230" height="40" rx="10" fill="#4d8dff"/><text x="555" y="256" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">グリセルアルデヒドリン酸 C3 ×12</text>
+   <rect x="40" y="150" width="170" height="40" rx="10" fill="#1fb070"/><text x="125" y="176" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">リブロースビスリン酸 C5 ×6</text>
+   <text x="350" y="155" text-anchor="middle" font-size="16" font-weight="700" fill="#5b3aa8">カルビン・</text>
+   <text x="350" y="176" text-anchor="middle" font-size="16" font-weight="700" fill="#5b3aa8">ベンソン回路</text>
+   <text x="300" y="104" font-size="13" style="fill:var(--ink)">酵素ルビスコ</text>
+   <text class="key" x="600" y="150" text-anchor="middle" font-size="15" font-weight="700" style="fill:#ff3b4e">ATP・NADPH を使う</text>
+   <rect class="keybox" x="260" y="270" width="160" height="28" rx="8" fill="#ff9b3d"/><text x="340" y="290" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">有機物 C6H12O6</text>
+  </svg>
+  <div class="cap">C5（6分子）＋CO₂（6分子）→ C3（12分子）。一部が有機物になり、残りはC5にもどってまた使われる。</div>
+ </div>
+ <ol>
+  <li>CO₂ が <button class="bl" data-a="リブロースビスリン酸"></button>（RuBP、C₅）と結びつき、<button class="bl" data-a="ホスホグリセリン酸"></button>（PGA、C₃）になる。この反応を助ける酵素が <button class="bl" data-a="ルビスコ"></button>。</li>
+  <li>PGA は ATP と NADPH を使って <span class="mk">グリセルアルデヒドリン酸</span>（GAP、C₃）になる。</li>
+  <li>GAP の一部からグルコースなどの有機物ができ、残りは ATP を使って RuBP にもどる。</li>
+ </ol>
+ <h3>転流</h3>
+ <p>葉でできた有機物は、<span class="mk">スクロース</span>（しょ糖）に変えられ、<button class="bl" data-a="師管"></button> を通って体のあちこちへ運ばれます。これを <button class="bl" data-a="転流"></button> といいます。運ばれたスクロースは、根や茎ででんぷんとしてたくわえられます。</p>
+ <div class="tool"><button class="btn" data-all="s5">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s6" data-sec="s6">
+ <div class="sec-head"><h2><span class="no">6</span>暑さ・かんそうに強い植物（C₄植物・CAM植物）</h2><div class="abc" data-k="s6">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>多くの植物は、CO₂を最初にC₃化合物（PGA）として取りこむので <button class="bl" data-a="C₃植物"></button> といいます（イネ・コムギなど）。</p>
+ <div class="two">
+  <div class="card"><h3><button class="bl" data-a="C₄植物"></button></h3>
+   <p>例：トウモロコシ、サトウキビ</p>
+   <p>葉肉細胞で、CO₂をいったん <span class="mk">C₄化合物（リンゴ酸など）</span> として取りこみ、それを維管束しょう細胞に運んで、そこでカルビン・ベンソン回路を回す。</p>
+   <p class="note">CO₂をこく集められるので、気温が高く、強い光の場所で光合成の能率がよい。</p></div>
+  <div class="card"><h3><button class="bl" data-a="CAM植物"></button></h3>
+   <p>例：サボテン、ベンケイソウ、パイナップル</p>
+   <p>昼に気孔を開くと水が逃げてしまうので、<span class="mk">夜に気孔を開いて</span> CO₂を取りこみ、リンゴ酸などとしてたくわえる。昼は気孔を閉じたまま、たくわえたCO₂で光合成をする。</p>
+   <p class="note">さばくのような、かんそうした場所に適応している。</p></div>
+ </div>
+ <div class="tool"><button class="btn" data-all="s6">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s7" data-sec="s7">
+ <div class="sec-head"><h2><span class="no">7</span>細菌の光合成</h2><div class="abc" data-k="s7">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <div class="two">
+  <div class="card"><h3><button class="bl" data-a="シアノバクテリア"></button></h3>
+   <p>例：ネンジュモ、ユレモ</p>
+   <p>クロロフィルaをもち、光化学系ⅠとⅡを使って、植物と同じように <span class="mk">水を分解して酸素を出す</span> 光合成をする。</p></div>
+  <div class="card"><h3><button class="bl" data-a="光合成細菌"></button></h3>
+   <p>例：紅色硫黄細菌、緑色硫黄細菌</p>
+   <p>色素は <button class="bl" data-a="バクテリオクロロフィル"></button>。水のかわりに <span class="mk">硫化水素（H₂S）</span> を使うので、酸素ではなく <button class="bl" data-a="硫黄"></button> ができる。</p>
+   <p class="note">6CO₂ ＋ 12H₂S ＋ 光エネルギー → C₆H₁₂O₆ ＋ 6H₂O ＋ 12S</p></div>
+ </div>
+ <div class="tool"><button class="btn" data-all="s7">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s8" data-sec="s8">
+ <div class="sec-head"><h2><span class="no">8</span>実験：光合成色素の分離</h2><div class="abc" data-k="s8">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <div class="fig">
+  <svg viewBox="0 0 700 260" role="img" aria-label="薄層クロマトグラフィーの結果">
+   <rect x="80" y="20" width="110" height="220" rx="6" fill="#ffffff" stroke="#7d8f87" stroke-width="3"/>
+   <path d="M80 44 h110" stroke="#4d8dff" stroke-width="2" stroke-dasharray="6 4"/>
+   <path d="M80 210 h110" stroke="#7d8f87" stroke-width="2"/>
+   <ellipse cx="135" cy="54" rx="26" ry="7" fill="#ffb000"/>
+   <ellipse cx="135" cy="90" rx="26" ry="7" fill="#f2e04a"/>
+   <ellipse class="key" cx="135" cy="120" rx="26" ry="8" fill="#139e7a"/>
+   <ellipse cx="135" cy="146" rx="26" ry="8" fill="#9ccf3e"/>
+   <circle cx="135" cy="210" r="5" fill="#2d6b3b"/>
+   <path d="M200 44 h40" stroke="#4d8dff" stroke-width="2"/><text x="246" y="49" font-size="14" style="fill:var(--ink)">溶媒の先（溶媒前線）</text>
+   <g font-size="15" style="fill:var(--ink)">
+    <text x="246" y="60">カロテン（だいだい色）</text>
+    <text x="246" y="95">キサントフィル（黄色）</text>
+    <text x="246" y="125" font-weight="700">クロロフィルa（青緑色）</text>
+    <text x="246" y="151">クロロフィルb（黄緑色）</text>
+    <text x="246" y="215">原点（抽出液をつけた所）</text>
+   </g>
+   <text x="470" y="110" font-size="15" font-weight="700" style="fill:var(--ink)">Rf値 ＝</text>
+   <text x="560" y="98" text-anchor="middle" font-size="14" style="fill:var(--ink)">原点から色素まで</text>
+   <path d="M480 106 h0" /><path d="M500 106 h120" stroke="var(--ink)" stroke-width="2"/>
+   <text x="560" y="126" text-anchor="middle" font-size="14" style="fill:var(--ink)">原点から溶媒前線まで</text>
+  </svg>
+  <div class="cap">薄層クロマトグラフィー（TLC）の結果の例。溶媒によって順番が変わることもある。</div>
+ </div>
+ <ol>
+  <li>葉をすりつぶし、ジエチルエーテルなどで色素を溶かし出す（抽出液）。</li>
+  <li>TLCシートの下の方（原点）に抽出液を何度も細くつけ、かわかす。</li>
+  <li>展開液に下はしをひたすと、展開液がしみ上がり、色素がそれぞれちがう高さまで運ばれて分かれる。</li>
+ </ol>
+ <p>色素ごとに上がる高さがちがうのは、色素によって <span class="mk">展開液への溶けやすさや、シートへのくっつきやすさ</span> がちがうからです。原点から色素までの距離を、原点から溶媒前線までの距離で割った値を <button class="bl" data-a="Rf値"></button> といい、色素ごとにほぼ決まっています。</p>
+ <div class="tool"><button class="btn" data-all="s8">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第2章 代謝とエネルギー ／ 4. 光合成</footer>

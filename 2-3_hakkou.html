@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>発酵</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第1編 生命現象と物質 ／ 第2章 代謝とエネルギー</div>
+  <h1>3. 発酵</h1>
+  <p>酸素がなくても、生き物はATPをつくれます。そのしくみが<b>発酵</b>です。ヨーグルトやパン、お酒づくりにも使われています。</p>
+  <div class="hero" aria-label="発酵の全体図：解糖系のあと乳酸発酵とアルコール発酵に分かれる">
+   <svg viewBox="0 0 760 250" role="img">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs>
+    <rect x="280" y="14" width="200" height="54" rx="16" fill="#1fb070"/><text x="340" y="48" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">グルコース</text>
+    <path d="M380 70 v40" stroke="#7d8f87" stroke-width="5" marker-end="url(#ar)"/>
+    <text x="400" y="96" font-size="15" style="fill:var(--ink)">解糖系（呼吸と同じ）</text>
+    <text class="key" x="600" y="96" font-size="16" font-weight="700" style="fill:#ff3b4e">2ATP できる</text>
+    <rect x="280" y="114" width="200" height="50" rx="16" fill="#ff9b3d"/><text x="340" y="146" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">ピルビン酸 ×2</text>
+    <path d="M300 166 L150 196" stroke="#7d8f87" stroke-width="5" marker-end="url(#ar)"/>
+    <path d="M460 166 L610 196" stroke="#7d8f87" stroke-width="5" marker-end="url(#ar)"/>
+    <rect class="keybox" x="40" y="196" width="230" height="48" rx="14" fill="#4d8dff"/><text x="155" y="227" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">乳酸（乳酸菌・筋肉）</text>
+    <rect class="keybox" x="490" y="196" width="250" height="48" rx="14" fill="#a074f5"/><text x="615" y="227" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">エタノール＋CO₂（酵母）</text>
+    <text x="80" y="176" font-size="14" style="fill:var(--sub)">乳酸発酵</text>
+    <text x="600" y="176" font-size="14" style="fill:var(--sub)">アルコール発酵</text>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 発酵とは</a>
+ <a class="tab" href="#s2">2 乳酸発酵</a>
+ <a class="tab" href="#s3">3 解糖</a>
+ <a class="tab" href="#s4">4 アルコール発酵</a>
+ <a class="tab" href="#s5">5 比較と実験</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+<style>
+.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}
+</style>
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>発酵とは</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>酸素を使わずに、グルコースなどの有機物を分解してATPをつくるはたらきを <button class="bl" data-a="発酵"></button> といいます。主に微生物（乳酸菌・酵母など）が行います。</p>
+ <ul>
+  <li>場所はすべて <button class="bl" data-a="細胞質基質"></button>。ミトコンドリアは使わない。</li>
+  <li>前半は呼吸の <button class="bl" data-a="解糖系"></button> とまったく同じ。グルコース1分子からピルビン酸2分子と、差し引き <span class="mk">2ATP</span> ができる。</li>
+ </ul>
+ <h3>なぜ後半の反応が必要なの？</h3>
+ <p>解糖系では、水素の運び屋 NAD⁺ が水素を受けとって NADH になります。酸素がないと、呼吸のように電子伝達系で NADH を NAD⁺ にもどせません。運び屋がすべて「満車」になると、解糖系が止まってしまいます。</p>
+ <p>そこで発酵では、NADH の水素を <span class="mk">ピルビン酸（やそこからできた物質）に渡して</span>、NADH を <button class="bl" data-a="NAD⁺"></button> にもどします。こうして運び屋が空になるので、解糖系をくり返し回せます。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>発酵：酸素なし／細胞質基質／解糖系＋「NADHをNAD⁺にもどす反応」／グルコース1分子で <span class="mk">2ATP</span> だけ</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>乳酸発酵</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p><button class="bl" data-a="乳酸菌"></button> が、酸素を使わずにグルコースを <button class="bl" data-a="乳酸"></button> に分解するはたらきを <button class="bl" data-a="乳酸発酵"></button> といいます。</p>
+ <ol>
+  <li>解糖系：グルコース → ピルビン酸2分子（差し引き2ATP、2NADH）</li>
+  <li>ピルビン酸が NADH から水素を受けとり、<span class="mk">乳酸</span>になる。NADH は NAD⁺ にもどる。</li>
+ </ol>
+ <p>できた乳酸は細胞の外に出されます。これを利用して、<span class="mk">ヨーグルトやつけ物</span>がつくられます。</p>
+ <div class="point"><b class="lbl">反応式</b>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>（グルコース） → 2C<sub>3</sub>H<sub>6</sub>O<sub>3</sub>（乳酸） ＋ <span class="mk">2ATP</span><br><span class="note">CO₂は出ない。ここがアルコール発酵とのちがい。</span></div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>解糖（筋肉で起こる）</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>全力で走ったときなど、筋肉では呼吸に必要な酸素が足りなくなります。すると筋肉は、乳酸発酵と同じ反応で、グルコースや <button class="bl" data-a="グリコーゲン"></button>（グルコースがたくさんつながった物質）を分解してATPをつくります。これを <button class="bl" data-a="解糖"></button> といいます。</p>
+ <p>解糖の結果、筋肉には <button class="bl" data-a="乳酸"></button> がたまります。</p>
+ <p class="note">注意：「解糖」（筋肉の反応の名前）と「解糖系」（呼吸・発酵の最初の段階の名前）は別の言葉です。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>解糖：筋肉で、酸素が足りないとき／グリコーゲン・グルコース → 乳酸 ＋ 2ATP</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>アルコール発酵</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p><button class="bl" data-a="酵母"></button>（酵母菌）が、酸素のない条件でグルコースを <button class="bl" data-a="エタノール"></button> と二酸化炭素に分解するはたらきを <button class="bl" data-a="アルコール発酵"></button> といいます。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 200" role="img" aria-label="アルコール発酵の流れ">
+   <defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs>
+   <rect x="10" y="70" width="150" height="56" rx="14" fill="#ff9b3d"/><text x="85" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">ピルビン酸</text>
+   <path d="M164 98 h96" stroke="#7d8f87" stroke-width="5" marker-end="url(#a4)"/>
+   <text x="212" y="84" text-anchor="middle" font-size="13" style="fill:var(--ink)">脱炭酸酵素</text>
+   <circle class="key" cx="212" cy="150" r="24" fill="#a9bdb4"/><text x="212" y="156" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">CO₂</text>
+   <path d="M212 104 v20" stroke="#7d8f87" stroke-width="3" marker-end="url(#a4)"/>
+   <rect x="266" y="70" width="190" height="56" rx="14" fill="#4d8dff"/><text x="361" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">アセトアルデヒド</text>
+   <path d="M460 98 h70" stroke="#7d8f87" stroke-width="5" marker-end="url(#a4)"/>
+   <text x="495" y="84" text-anchor="middle" font-size="13" style="fill:var(--ink)">NADHの水素</text>
+   <rect class="keybox" x="536" y="70" width="150" height="56" rx="14" fill="#a074f5"/><text x="611" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">エタノール</text>
+   <text x="361" y="170" text-anchor="middle" font-size="14" style="fill:var(--sub)">NADH → NAD⁺ にもどり、解糖系がまた回る</text>
+  </svg>
+  <div class="cap">CO₂を外してから、水素を渡してエタノールにする。</div>
+ </div>
+ <ol>
+  <li>解糖系：グルコース → ピルビン酸2分子（差し引き2ATP、2NADH）</li>
+  <li>ピルビン酸から <button class="bl" data-a="二酸化炭素"></button> がはずれて（脱炭酸酵素のはたらき）、<button class="bl" data-a="アセトアルデヒド"></button> になる。</li>
+  <li>アセトアルデヒドが NADH から水素を受けとり、<span class="mk">エタノール</span>になる。NADH は NAD⁺ にもどる。</li>
+ </ol>
+ <p>生活の中では、<span class="mk">パン</span>（CO₂で生地がふくらむ）、<span class="mk">ワイン・日本酒・ビール</span>（エタノールをつくる）に利用されています。</p>
+ <div class="point"><b class="lbl">反応式</b>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> → 2C<sub>2</sub>H<sub>5</sub>OH（エタノール） ＋ 2CO<sub>2</sub> ＋ <span class="mk">2ATP</span></div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s5" data-sec="s5">
+ <div class="sec-head"><h2><span class="no">5</span>呼吸と発酵のくらべっこ・実験</h2><div class="abc" data-k="s5">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <div style="overflow-x:auto"><table class="tb">
+  <thead><tr><th></th><th>呼吸</th><th>乳酸発酵</th><th>アルコール発酵</th></tr></thead>
+  <tbody>
+   <tr><td>酸素</td><td>使う</td><td>使わない</td><td>使わない</td></tr>
+   <tr><td>場所</td><td>細胞質基質＋ミトコンドリア</td><td>細胞質基質</td><td>細胞質基質</td></tr>
+   <tr><td>できる物</td><td>CO₂ と 水</td><td>乳酸</td><td>エタノール と CO₂</td></tr>
+   <tr><td>ATP（グルコース1分子）</td><td>最大38</td><td>2</td><td>2</td></tr>
+   <tr><td>行う生き物</td><td>多くの生き物</td><td>乳酸菌（筋肉では解糖）</td><td>酵母</td></tr>
+  </tbody>
+ </table></div>
+ <p class="note">発酵はグルコースを最後まで分解しない（乳酸やエタノールにまだエネルギーが残る）ので、ATPが少ない。</p>
+ <h3>実験：酵母のアルコール発酵を確かめる</h3>
+ <div class="fig">
+  <svg viewBox="0 0 700 230" role="img" aria-label="キューネ発酵管の実験">
+   <path d="M130 40 V170 A35 35 0 0 0 200 170 V96" fill="none" stroke="#7d8f87" stroke-width="28" stroke-linecap="round"/>
+   <circle cx="200" cy="66" r="34" fill="#7d8f87"/><circle cx="200" cy="66" r="30" fill="#c9ecff"/>
+   <path d="M130 40 V170 A35 35 0 0 0 200 170 V96" fill="none" stroke="#c9ecff" stroke-width="22" stroke-linecap="round"/>
+   <rect class="keybox" x="119" y="30" width="22" height="46" rx="10" fill="#ffffff"/>
+   <text x="24" y="24" font-size="14" style="fill:var(--ink)">盲管の上に気体がたまる</text>
+   <text x="240" y="200" font-size="14" style="fill:var(--ink)">酵母＋グルコース液</text>
+   <g font-size="15" style="fill:var(--ink)">
+    <text x="340" y="60">① 酵母とグルコース液を入れ、あたためる</text>
+    <text x="340" y="90">② 盲管（閉じた管）の上に気体がたまる</text>
+    <text x="340" y="120">③ 水酸化ナトリウム水溶液を入れると</text>
+    <text x="360" y="145">気体が減る → 気体は CO₂</text>
+    <text x="340" y="175">④ 液からアルコールのにおい → エタノール</text>
+   </g>
+  </svg>
+  <div class="cap">キューネ発酵管。水酸化ナトリウムは二酸化炭素を吸収する。</div>
+ </div>
+ <p>発酵管にたまった気体は、水酸化ナトリウム水溶液を加えると吸収されて減るので <button class="bl" data-a="二酸化炭素"></button> とわかります。グルコースのかわりに水だけを入れると、気体はほとんどたまりません。これは、酵母が <span class="mk">グルコースを分解して</span> CO₂を出していることを確かめる対照実験です。</p>
+ <div class="tool"><button class="btn" data-all="s5">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第2章 代謝とエネルギー ／ 3. 発酵</footer>
+
+<script>
+{
+const Q=[
+ {q:"酸素を使わずに有機物を分解してATPをつくるはたらきは？",c:["呼吸","発酵","光合成"],a:1,s:"s1"},
+ {q:"発酵が行われる場所は？",c:["ミトコンドリア","細胞質基質","葉緑体"],a:1,s:"s1"},
+ {q:"発酵で、グルコース1分子からできるATPは？",c:["2","4","38"],a:0,s:"s1"},
+ {q:"発酵の後半の反応（乳酸やエタノールをつくる反応）の役目は？",c:["ATPをたくさんつくる","NADHをNAD⁺にもどして解糖系を続けさせる","酸素をつくる"],a:1,s:"s1",e:"NAD⁺がなくなると解糖系が止まるので、NADHの水素をピルビン酸などに渡してNAD⁺にもどします。"},
+ {q:"乳酸発酵を行う生き物は？",c:["酵母","乳酸菌","シイタケ"],a:1,s:"s2"},
+ {q:"乳酸発酵で出ないものは？",c:["乳酸","ATP","二酸化炭素"],a:2,s:"s2",e:"乳酸発酵ではCO₂は出ません。CO₂が出るのはアルコール発酵です。"},
+ {q:"激しい運動をした筋肉で、乳酸発酵と同じ反応が起こることを何という？",c:["解糖","解糖系","β酸化"],a:0,s:"s3"},
+ {q:"解糖のあと、筋肉にたまる物質は？",c:["エタノール","乳酸","尿素"],a:1,s:"s3"},
+ {q:"アルコール発酵を行う生き物は？",c:["酵母","乳酸菌","大腸菌"],a:0,s:"s4"},
+ {q:"アルコール発酵で、ピルビン酸からCO₂がはずれてできる物質は？",c:["アセトアルデヒド","乳酸","クエン酸"],a:0,s:"s4"},
+ {q:"アルコール発酵でできるものの組み合わせは？",c:["乳酸とATP","エタノールと二酸化炭素","水と二酸化炭素"],a:1,s:"s4"},
+ {q:"パンがふくらむのは、アルコール発酵でできる何のため？",c:["エタノール","二酸化炭素","酸素"],a:1,s:"s4"},
+ {q:"キューネ発酵管にたまった気体が、水酸化ナトリウム水溶液で減った。気体は？",c:["酸素","二酸化炭素","水素"],a:1,s:"s5"},
+ {q:"呼吸にくらべて発酵のATPが少ない理由は？",c:["グルコースを最後まで分解しないから","酵素を使わないから","細胞が小さいから"],a:0,s:"s5"}
+];
+const S=[
+ ["s1","酸素を使わずに有機物を分解してATPをつくる＝{発酵}"],
+ ["s1","発酵の場所＝{細胞質基質}。前半は呼吸の{解糖系}と同じ"],
+ ["s1","グルコース1分子で{2}ATP。後半の反応でNADHを{NAD⁺}にもどす"],
+ ["s2","{乳酸菌}がグルコースを{乳酸}に分解＝{乳酸発酵}（CO₂は出ない）"],
+ ["s2","乳酸発酵の利用：{ヨーグルト}・つけ物"],
+ ["s3","筋肉で酸素不足のとき、グリコーゲンを乳酸に分解＝{解糖}"],
+ ["s4","{酵母}がグルコースを{エタノール}とCO₂に分解＝{アルコール発酵}"],
+ ["s4","ピルビン酸 →（CO₂がはずれる）→ {アセトアルデヒド} → エタノール"],
+ ["s4","C₆H₁₂O₆ → 2C₂H₅OH ＋ 2{CO₂} ＋ 2ATP"],
+ ["s4","利用：パン（{CO₂}でふくらむ）、ワイン・日本酒・ビール"],
+ ["s5","ATP：呼吸 最大{38}、発酵 {2}"],
+ ["s5","発酵管の気体が水酸化ナトリウムで減る → 気体は{二酸化炭素}"]
+];
+const names={s1:"1 発酵とは",s2:"2 乳酸発酵",s3:"3 解糖",s4:"4 アルコール発酵",s5:"5 比較と実験"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.setAttribute("aria-label","答えを見る");b.addEventListener("click",()=>{b.classList.toggle("open")})});
+$$("[data-all]").forEach(btn=>btn.addEventListener("click",()=>{const bs=$$("#"+btn.dataset.all+" .bl");const show=bs.some(b=>!b.classList.contains("open"));bs.forEach(b=>b.classList.toggle("open",show));btn.textContent=show?"答えを隠す":"この節の答えをぜんぶ見る"}));
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-2-3-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>
