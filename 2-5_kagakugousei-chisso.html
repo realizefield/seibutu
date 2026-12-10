@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>化学合成と窒素同化</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第1編 生命現象と物質 ／ 第2章 代謝とエネルギー</div>
+  <h1>5. 化学合成と窒素同化</h1>
+  <p>光を使わずに有機物をつくる細菌がいます（<b>化学合成</b>）。また、生き物はタンパク質をつくるのに<b>窒素</b>が必要です。窒素がどこから来てどう使われるかを、流れで追ってみよう。</p>
+  <div class="hero" aria-label="土の中から植物、動物へと窒素が移る流れ">
+   <svg viewBox="0 0 760 250" role="img">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs>
+    <rect x="0" y="170" width="760" height="80" fill="#e8c9a0" opacity=".6"/>
+    <text x="16" y="240" font-size="14" fill="#6b4a1f">土の中</text>
+    <circle cx="80" cy="40" r="26" fill="#cfe3ff"/><text x="80" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#2a5bb8">N₂</text>
+    <text x="80" y="84" text-anchor="middle" font-size="13" style="fill:var(--ink)">空気中の窒素</text>
+    <path d="M90 70 C110 120 120 160 140 186" stroke="#7d8f87" stroke-width="4" fill="none" marker-end="url(#ar)"/>
+    <text x="128" y="132" font-size="13" style="fill:var(--ink)">窒素固定</text>
+    <rect x="110" y="190" width="100" height="36" rx="10" fill="#4d8dff"/><text x="160" y="214" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">NH₄⁺</text>
+    <path d="M214 208 h70" stroke="#7d8f87" stroke-width="4" marker-end="url(#ar)"/>
+    <text x="250" y="198" text-anchor="middle" font-size="13" style="fill:var(--ink)">硝化菌</text>
+    <rect x="290" y="190" width="100" height="36" rx="10" fill="#a074f5"/><text x="340" y="214" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">NO₃⁻</text>
+    <path d="M440 190 v-60" stroke="#118a55" stroke-width="10" stroke-linecap="round"/>
+    <g fill="#1fb070"><ellipse cx="410" cy="110" rx="40" ry="18" transform="rotate(-25 410 110)"/><ellipse cx="472" cy="96" rx="40" ry="18" transform="rotate(25 472 96)"/><ellipse cx="440" cy="70" rx="22" ry="34"/></g>
+    <path d="M392 208 h40" stroke="#7d8f87" stroke-width="4" marker-end="url(#ar)"/>
+    <rect class="keybox" x="490" y="40" width="150" height="40" rx="10" fill="#ff9b3d"/><text x="565" y="66" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">アミノ酸・タンパク質</text>
+    <text class="key" x="565" y="104" text-anchor="middle" font-size="15" font-weight="700" style="fill:#ff3b4e">窒素同化</text>
+    <path d="M640 60 h40 v60" stroke="#7d8f87" stroke-width="4" fill="none" marker-end="url(#ar)"/>
+    <g transform="translate(660,128)"><ellipse cx="26" cy="22" rx="30" ry="18" fill="#ffb9c8"/><circle cx="54" cy="10" r="12" fill="#ffb9c8"/><circle cx="58" cy="8" r="2" fill="#333"/></g>
+    <text x="690" y="186" text-anchor="middle" font-size="13" style="fill:var(--ink)">動物は食べて得る</text>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 化学合成</a>
+ <a class="tab" href="#s2">2 植物の窒素同化</a>
+ <a class="tab" href="#s3">3 窒素固定</a>
+ <a class="tab" href="#s4">4 動物の窒素同化</a>
+ <a class="tab" href="#s5">5 脱水素酵素の実験</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>化学合成（光を使わない炭酸同化）</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>CO₂から有機物をつくることを <button class="bl" data-a="炭酸同化"></button> といいます。光合成はその一つです。</p>
+ <p>一部の細菌は、光のかわりに、<span class="mk">無機物を酸化するときに出るエネルギー（化学エネルギー）</span>を使ってCO₂から有機物をつくります。これを <button class="bl" data-a="化学合成"></button>、行う細菌を <button class="bl" data-a="化学合成細菌"></button> といいます。</p>
+ <div class="point"><b class="lbl">反応式</b>6CO₂ ＋ 12H₂O ＋ 化学エネルギー → C₆H₁₂O₆ ＋ 6H₂O ＋ 6O₂</div>
+ <div class="two">
+  <div class="card"><h3><button class="bl" data-a="亜硝酸菌"></button></h3><p>アンモニウムイオン（NH₄⁺）を酸化して、亜硝酸イオン（NO₂⁻）にする。</p><p class="note">2NH₄⁺ ＋ 3O₂ → 2NO₂⁻ ＋ 2H₂O ＋ 4H⁺ ＋ 化学エネルギー</p></div>
+  <div class="card"><h3><button class="bl" data-a="硝酸菌"></button></h3><p>亜硝酸イオン（NO₂⁻）を酸化して、硝酸イオン（NO₃⁻）にする。</p><p class="note">2NO₂⁻ ＋ O₂ → 2NO₃⁻ ＋ 化学エネルギー</p></div>
+ </div>
+ <p>亜硝酸菌と硝酸菌はいっしょにはたらいて NH₄⁺ から NO₃⁻ をつくるので、まとめて <button class="bl" data-a="硝化菌"></button> とよばれます。ほかに、<span class="mk">硫黄細菌</span>（硫化水素などを酸化。深海の熱水がふき出す所にもいる）や <span class="mk">鉄細菌</span> も化学合成細菌です。</p>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>植物の窒素同化</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>タンパク質・核酸（DNA・RNA）・ATP・クロロフィルには、どれも窒素（N）がふくまれています。こうした物質を <button class="bl" data-a="有機窒素化合物"></button> といいます。</p>
+ <p>植物は、土から吸収した <span class="mk">NO₃⁻ や NH₄⁺（無機窒素化合物）</span> を材料に、有機窒素化合物をつくります。これを <button class="bl" data-a="窒素同化"></button> といいます。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 220" role="img" aria-label="植物の窒素同化の流れ">
+   <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs>
+   <rect x="10" y="30" width="90" height="40" rx="10" fill="#a074f5"/><text x="55" y="56" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">NO₃⁻</text>
+   <path d="M104 50 h50" stroke="#7d8f87" stroke-width="4" marker-end="url(#a2)"/><text x="128" y="40" text-anchor="middle" font-size="12" style="fill:var(--ink)">還元</text>
+   <rect x="160" y="30" width="90" height="40" rx="10" fill="#4d8dff"/><text x="205" y="56" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">NH₄⁺</text>
+   <path d="M254 50 h50" stroke="#7d8f87" stroke-width="4" marker-end="url(#a2)"/>
+   <rect x="310" y="22" width="130" height="56" rx="10" fill="#1fb070"/><text x="375" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">グルタミン酸</text><text x="375" y="66" text-anchor="middle" font-size="13" fill="#fff">＋NH₄⁺</text>
+   <path d="M444 50 h50" stroke="#7d8f87" stroke-width="4" marker-end="url(#a2)"/>
+   <rect class="keybox" x="500" y="30" width="130" height="40" rx="10" fill="#ff9b3d"/><text x="565" y="56" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">グルタミン</text>
+   <path d="M565 74 v50" stroke="#7d8f87" stroke-width="4" marker-end="url(#a2)"/>
+   <text class="key" x="440" y="110" text-anchor="middle" font-size="14" font-weight="700" style="fill:#ff3b4e">アミノ基（−NH₂）をほかの有機酸へ渡す</text>
+   <text x="440" y="130" text-anchor="middle" font-size="13" style="fill:var(--ink)">（アミノ基転移酵素）</text>
+   <rect x="440" y="134" width="250" height="40" rx="10" fill="#ff9b3d"/><text x="565" y="160" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">いろいろなアミノ酸（20種類）</text>
+   <path d="M565 178 v20" stroke="#7d8f87" stroke-width="4" marker-end="url(#a2)"/>
+   <text x="565" y="214" text-anchor="middle" font-size="14" style="fill:var(--ink)">タンパク質・核酸・ATP・クロロフィルなど</text>
+   <text x="60" y="130" font-size="13" style="fill:var(--sub)">有機酸のもとは、光合成でできた糖</text>
+  </svg>
+  <div class="cap">NH₄⁺ がグルタミン酸にくっついてグルタミンになり、そのアミノ基がいろいろな物質に配られる。</div>
+ </div>
+ <ol>
+  <li>根から吸収した NO₃⁻ は葉に運ばれ、還元されて <button class="bl" data-a="NH₄⁺"></button> になる。</li>
+  <li>NH₄⁺ が <span class="mk">グルタミン酸</span> と結びつき、<button class="bl" data-a="グルタミン"></button> ができる。</li>
+  <li>グルタミンのアミノ基（−NH₂）が、<button class="bl" data-a="アミノ基転移酵素"></button> のはたらきで、光合成でできた糖からつくられた有機酸に渡され、いろいろなアミノ酸ができる。</li>
+  <li>アミノ酸がペプチド結合でつながり、タンパク質になる。核酸・ATP・クロロフィルの材料にもなる。</li>
+ </ol>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>窒素固定</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>空気の約8割は窒素（N₂）ですが、ほとんどの生き物は N₂ をそのまま使えません。一部の細菌だけが、空気中の N₂ を取りこんで <span class="mk">NH₄⁺ に変える</span> ことができます。これを <button class="bl" data-a="窒素固定"></button>、行う細菌を <button class="bl" data-a="窒素固定細菌"></button> といいます。</p>
+ <p>窒素固定細菌は、<button class="bl" data-a="ニトロゲナーゼ"></button> という酵素をもっていて、これで N₂ から NH₄⁺ をつくります。</p>
+ <div style="overflow-x:auto"><table class="tb" style="width:100%;border-collapse:collapse;margin:12px 0;font-size:15px">
+  <thead><tr><th style="border:1px solid var(--line);padding:8px;background:var(--paper)">くらし方</th><th style="border:1px solid var(--line);padding:8px;background:var(--paper)">例</th></tr></thead>
+  <tbody>
+   <tr><td style="border:1px solid var(--line);padding:8px">ひとりで生活</td><td style="border:1px solid var(--line);padding:8px">アゾトバクター、クロストリジウム、シアノバクテリア（ネンジュモなど）</td></tr>
+   <tr><td style="border:1px solid var(--line);padding:8px">植物と共生</td><td style="border:1px solid var(--line);padding:8px"><b>根粒菌</b>（マメ科植物）、放線菌（ハンノキ・グミなど）</td></tr>
+  </tbody>
+ </table></div>
+ <h3>根粒菌とマメ科植物の助け合い</h3>
+ <p><button class="bl" data-a="根粒菌"></button> は、マメ科植物の根に <span class="mk">根粒</span>（小さなこぶ）をつくってすみつきます。</p>
+ <div class="two">
+  <div class="card"><h3>根粒菌 → 植物</h3><p>窒素固定でつくった <b>NH₄⁺</b> をわたす</p></div>
+  <div class="card"><h3>植物 → 根粒菌</h3><p>光合成でつくった <b>有機物</b> をわたす</p></div>
+ </div>
+ <p>このようにおたがいに利益を得て暮らすことを <button class="bl" data-a="共生"></button> といいます。根粒菌と共生するマメ科植物は、窒素の少ないやせた土地でも育ちます。レンゲ（ゲンゲ）を田畑にすきこんで肥料にする（緑肥）のは、このしくみを利用したものです。</p>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>動物の窒素同化</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>動物は、NO₃⁻ や NH₄⁺ から有機窒素化合物をつくることはできません。そこで、<span class="mk">食べ物のタンパク質</span> を消化してアミノ酸にして吸収し、それを材料に自分の体のタンパク質・核酸・ATPなどをつくります。これを <button class="bl" data-a="動物の窒素同化"></button> といいます。</p>
+ <p>アミノ酸のうち、動物が体内でつくれないものを <button class="bl" data-a="必須アミノ酸"></button> といいます。必須アミノ酸は食べ物からとるしかありません。どのアミノ酸が必須かは、動物の種類によってちがいます（ヒトの成人では9種類）。</p>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s5" data-sec="s5">
+ <div class="sec-head"><h2><span class="no">5</span>重要実験：脱水素酵素のはたらき</h2><div class="abc" data-k="s5">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>呼吸のクエン酸回路では、脱水素酵素が物質から水素をうばいます。このはたらきを、色の変化で確かめる実験です。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 220" role="img" aria-label="ツンベルク管とメチレンブルーの色の変化">
+   <path d="M120 70 V170 a40 40 0 0 0 80 0 V70" fill="#ffffff" stroke="#7d8f87" stroke-width="5"/>
+   <path d="M126 120 V170 a34 34 0 0 0 68 0 V120 z" fill="#4d8dff"/>
+   <path d="M110 60 h100 a14 14 0 0 1 0 28 h-100 a14 14 0 0 1 0 -28z" fill="#e7eeea" stroke="#7d8f87" stroke-width="4"/>
+   <path d="M200 74 C250 74 260 40 300 40" fill="none" stroke="#7d8f87" stroke-width="10" stroke-linecap="round"/>
+   <text x="160" y="40" text-anchor="middle" font-size="14" style="fill:var(--ink)">副室（基質＋指示薬）</text>
+   <text x="230" y="150" font-size="14" style="fill:var(--ink)">主室（酵素液）</text>
+   <rect x="400" y="40" width="120" height="44" rx="12" fill="#4d8dff"/><text x="460" y="68" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">青色</text>
+   <path d="M524 62 h50" stroke="#7d8f87" stroke-width="5"/><path d="M574 62 l-12 -8 v16z" fill="#7d8f87"/>
+   <rect class="keybox" x="580" y="40" width="110" height="44" rx="12" fill="#ffffff" stroke="#7d8f87" stroke-width="2"/><text x="635" y="68" text-anchor="middle" font-size="15" font-weight="700" fill="#555">無色</text>
+   <text class="key" x="545" y="116" text-anchor="middle" font-size="14" font-weight="700" style="fill:#ff3b4e">水素を受けとると無色になる</text>
+   <text x="545" y="150" text-anchor="middle" font-size="14" style="fill:var(--ink)">空気（酸素）にふれると水素を渡して青にもどる</text>
+  </svg>
+  <div class="cap">メチレンブルーは「水素を受けとったかどうか」を色で教えてくれる指示薬。</div>
+ </div>
+ <h3>方法</h3>
+ <ol>
+  <li>ニワトリのささみ（胸の筋肉）をリン酸緩衝液といっしょにすりつぶし、ガーゼでこして <span class="mk">脱水素酵素液</span> をつくる。</li>
+  <li><button class="bl" data-a="ツンベルク管"></button> の主室に酵素液、副室に <button class="bl" data-a="コハク酸ナトリウム"></button>（基質）と <button class="bl" data-a="メチレンブルー"></button>（指示薬）を入れる。</li>
+  <li>アスピレーターで管の中の空気をぬき、副室を回して密閉する。副室の液と主室の液をまぜ、35〜40℃に保つ。</li>
+ </ol>
+ <h3>結果と考え方</h3>
+ <ul>
+  <li>液は <span class="mk">青色 → 無色</span> に変わる。<br>→ コハク酸脱水素酵素がコハク酸から水素をうばい、その水素でメチレンブルーが還元されて無色になったから。</li>
+  <li>副室を回して空気を入れると、液の上の方から青色にもどる。よくふると全体が青くなる。<br>→ 空気中の <span class="mk">酸素</span> がメチレンブルーから水素をうばい、もとの青色にもどったから。</li>
+  <li>ふたたび空気を入れないようにして温めると、また無色になる。<br>→ 酵素はくり返しはたらくから。</li>
+ </ul>
+ <p>ツンベルク管を使って空気をぬくのは、<span class="mk">酸素がない条件</span>で実験するためです（酸素があると、メチレンブルーがすぐ青にもどってしまい、変化が見えない）。</p>
+ <div class="tool"><button class="btn" data-all="s5">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第2章 代謝とエネルギー ／ 5. 化学合成と窒素同化</footer>
+
+<script>
+{
+const Q=[
+ {q:"無機物を酸化するときのエネルギーでCO₂から有機物をつくるはたらきは？",c:["光合成","化学合成","窒素固定"],a:1,s:"s1"},
+ {q:"NH₄⁺を酸化してNO₂⁻にする細菌は？",c:["亜硝酸菌","硝酸菌","根粒菌"],a:0,s:"s1"},
+ {q:"亜硝酸菌と硝酸菌をまとめて何という？",c:["硝化菌","光合成細菌","窒素固定細菌"],a:0,s:"s1"},
+ {q:"次のうち化学合成細菌でないものは？",c:["硫黄細菌","鉄細菌","紅色硫黄細菌"],a:2,s:"s1",e:"紅色硫黄細菌は光を使う光合成細菌です。名前が似ているので注意。"},
+ {q:"無機窒素化合物から有機窒素化合物をつくるはたらきは？",c:["窒素固定","窒素同化","硝化"],a:1,s:"s2"},
+ {q:"植物の窒素同化で、NH₄⁺がグルタミン酸と結びついてできる物質は？",c:["グルタミン","アラニン","尿素"],a:0,s:"s2"},
+ {q:"アミノ基をほかの有機酸に渡す酵素は？",c:["ニトロゲナーゼ","アミノ基転移酵素","ルビスコ"],a:1,s:"s2"},
+ {q:"次のうち、窒素をふくまないものは？",c:["タンパク質","ATP","グルコース"],a:2,s:"s2"},
+ {q:"空気中のN₂をNH₄⁺に変えるはたらきは？",c:["窒素固定","窒素同化","脱窒"],a:0,s:"s3"},
+ {q:"窒素固定に使われる酵素は？",c:["ニトロゲナーゼ","カタラーゼ","アミラーゼ"],a:0,s:"s3"},
+ {q:"マメ科植物の根に共生して窒素固定をする細菌は？",c:["根粒菌","アゾトバクター","亜硝酸菌"],a:0,s:"s3"},
+ {q:"根粒菌がマメ科植物からもらうものは？",c:["NH₄⁺","光合成でできた有機物","酸素"],a:1,s:"s3"},
+ {q:"動物が体内でつくれず、食べ物からとる必要があるアミノ酸は？",c:["必須アミノ酸","非必須アミノ酸","グルタミン酸"],a:0,s:"s4"},
+ {q:"脱水素酵素の実験で、メチレンブルーが無色になったのはなぜ？",c:["酸素と結びついたから","水素を受けとったから","酵素がこわれたから"],a:1,s:"s5"},
+ {q:"ツンベルク管で空気をぬいてから実験する理由は？",c:["酸素がない条件にするため","温度を上げるため","液をまぜやすくするため"],a:0,s:"s5"}
+];
+const S=[
+ ["s1","無機物を酸化するエネルギーでCO₂から有機物をつくる＝{化学合成}"],
+ ["s1","{亜硝酸菌}：NH₄⁺ → NO₂⁻　　{硝酸菌}：NO₂⁻ → NO₃⁻"],
+ ["s1","亜硝酸菌＋硝酸菌＝{硝化菌}。ほかに{硫黄細菌}・鉄細菌"],
+ ["s2","NO₃⁻やNH₄⁺から有機窒素化合物をつくる＝{窒素同化}"],
+ ["s2","NO₃⁻ →（還元）→ NH₄⁺ ＋ グルタミン酸 → {グルタミン}"],
+ ["s2","アミノ基を有機酸に渡す酵素＝{アミノ基転移酵素}"],
+ ["s2","有機窒素化合物：タンパク質・{核酸}・ATP・クロロフィル"],
+ ["s3","空気中のN₂をNH₄⁺にする＝{窒素固定}。酵素は{ニトロゲナーゼ}"],
+ ["s3","単独生活：{アゾトバクター}・クロストリジウム・シアノバクテリア"],
+ ["s3","マメ科植物と{共生}＝{根粒菌}（NH₄⁺を渡し、有機物をもらう）"],
+ ["s4","動物は食べたタンパク質のアミノ酸から合成＝動物の窒素同化"],
+ ["s4","体内でつくれないアミノ酸＝{必須アミノ酸}"],
+ ["s5","基質{コハク酸}、指示薬{メチレンブルー}（水素を受けとると{無色}）"],
+ ["s5","{ツンベルク管}で空気をぬく → 酸素がない条件にする"]
+];
+const names={s1:"1 化学合成",s2:"2 植物の窒素同化",s3:"3 窒素固定",s4:"4 動物の窒素同化",s5:"5 脱水素酵素の実験"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.setAttribute("aria-label","答えを見る");b.addEventListener("click",()=>{b.classList.toggle("open")})});
+$$("[data-all]").forEach(btn=>btn.addEventListener("click",()=>{const bs=$$("#"+btn.dataset.all+" .bl");const show=bs.some(b=>!b.classList.contains("open"));bs.forEach(b=>b.classList.toggle("open",show));btn.textContent=show?"答えを隠す":"この節の答えをぜんぶ見る"}));
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-2-5-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>
