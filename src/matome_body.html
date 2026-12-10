@@ -1,0 +1,65 @@
+<header class="top">
+ <div class="wrap">
+  <div class="crumb"><a href="index.html" style="color:inherit">目次</a> ／ 第1編 生命現象と物質 ／ 第2章 代謝とエネルギー</div>
+  <h1>第2章 赤シートまとめ</h1>
+  <p>入試・定期テスト前の確認用です。赤シートをかけて言えるか試し、言えなかった所は「解説へ」で元の単元にもどろう。覚えた行には ✓ をつけておくと、次は覚えていない行だけ見られます。</p>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="単元"><div class="wrap" id="chips"></div></nav>
+
+<main class="wrap">
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 6px}
+.prog{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:18px;margin-left:auto}
+.tab[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.grp{margin:22px 0}
+.grp h2{font-size:clamp(20px,3.6vw,26px);margin-bottom:6px}
+.chk{flex:none;width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--green);font:900 20px "Zen Maru Gothic";cursor:pointer}
+.chk[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.sheet li{align-items:center}
+.sheet li .tx{flex:1}
+.sheet li .sub{display:block;font-size:13px;color:var(--sub)}
+.sheet li.got .tx{opacity:.6}
+.hideGot li.got{display:none}
+.empty{color:var(--sub);padding:10px 0}
+</style>
+<div class="bar">
+ <button class="btn redb fill" id="sheetBtn">赤シートをかける</button>
+ <button class="btn" id="onlyBtn" aria-pressed="false">覚えていない行だけ</button>
+ <button class="btn" id="resetBtn">✓を全部はずす</button>
+ <span class="prog" id="prog"></span>
+</div>
+<div id="list"></div>
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第2章 代謝とエネルギー ／ 赤シートまとめ</footer>
+
+<script>
+{
+const D=/*DATA*/;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const KEY="matome2-got";
+let got={};try{got=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){got={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(got))}catch(e){}};
+let unit=-1,sheetOn=false,only=false;
+
+$("#chips").innerHTML=`<button class="tab" data-u="-1" aria-pressed="true">すべて</button>`+D.map((g,i)=>`<button class="tab" data-u="${i}" aria-pressed="false">${esc(g.t.split(" ")[0])} ${esc(g.t.split(" ").slice(1).join(" ").replace(/（.*）/,""))}</button>`).join("");
+$$("#chips .tab").forEach(b=>{b.style.cursor="pointer";b.style.background="var(--bg)";b.addEventListener("click",()=>{unit=+b.dataset.u;$$("#chips .tab").forEach(x=>{const on=x===b;x.setAttribute("aria-pressed",on);x.style.background=on?"var(--green)":"var(--bg)";x.style.color=on?"var(--bg)":""});draw()})});
+
+const draw=()=>{
+ const gs=D.map((g,i)=>[g,i]).filter(([g,i])=>unit<0||unit===i);
+ $("#list").innerHTML=gs.map(([g,i])=>`<div class="grp"><h2>${esc(g.t)}</h2><div class="sheet${sheetOn?" on":""}${only?" hideGot":""}"><ul>${g.rows.map((r,j)=>{const id=i+"-"+j;return `<li class="${got[id]?"got":""}" data-id="${id}"><button class="chk" aria-pressed="${!!got[id]}" aria-label="覚えた">✓</button><span class="tx">${esc(r[2]).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}<span class="sub">${esc(r[1])}</span></span><a class="go" href="${esc(r[0])}">解説へ →</a></li>`}).join("")}</ul>${only&&g.rows.every((r,j)=>got[i+"-"+j])?'<div class="empty">この単元は全部覚えました！</div>':""}</div></div>`).join("");
+ $$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+ $$(".chk").forEach(c=>c.addEventListener("click",()=>{const li=c.closest("li"),id=li.dataset.id;got[id]=!got[id];if(!got[id])delete got[id];save();c.setAttribute("aria-pressed",!!got[id]);li.classList.toggle("got",!!got[id]);prog()}));
+ prog();
+};
+const prog=()=>{const all=D.reduce((n,g)=>n+g.rows.length,0),n=Object.keys(got).length;$("#prog").textContent=`覚えた ${n} / ${all}`};
+$("#sheetBtn").addEventListener("click",()=>{sheetOn=!sheetOn;$("#sheetBtn").textContent=sheetOn?"赤シートをはずす":"赤シートをかける";$("#sheetBtn").classList.toggle("fill",!sheetOn);draw()});
+$("#onlyBtn").addEventListener("click",()=>{only=!only;$("#onlyBtn").setAttribute("aria-pressed",only);$("#onlyBtn").classList.toggle("fill",only);draw()});
+$("#resetBtn").addEventListener("click",()=>{got={};save();draw()});
+draw();
+}
+</script>
+</body>
+</html>
