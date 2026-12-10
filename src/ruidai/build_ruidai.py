@@ -9,12 +9,6 @@ def fmt(t):
     t=re.sub(r'_\(\(([^)]*)\)\)',r'<span class="ul">(\1)</span>',t)
     t=re.sub(r'_\(([^)]*)\)',r'<span class="ul">\1</span>',t)
     return t
-T36='''<div style="overflow-x:auto"><table class="tb"><thead><tr><th></th><th></th><th>実験1</th><th>実験2</th><th>実験3</th><th>実験4</th></tr></thead><tbody>
-<tr><td>主室</td><td>ハト胸筋を破砕した懸濁液（mL）</td><td colspan="4" style="text-align:center">5</td></tr>
-<tr><td rowspan="4">副室</td><td>0.02％メチレンブルー溶液（mL）</td><td colspan="4" style="text-align:center">0.5</td></tr>
-<tr><td>10％コハク酸ナトリウム溶液（mL）</td><td>1</td><td>0.5</td><td>2</td><td>1</td></tr>
-<tr><td>10％マロン酸ナトリウム溶液（mL）</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
-<tr><td>リン酸緩衝液（mL）</td><td>1</td><td>1.5</td><td>0</td><td>0</td></tr></tbody></table></div>'''
 units=["呼吸","発酵","光合成","化学合成・窒素同化","代謝全般"]
 cards=[]
 for a in R:
