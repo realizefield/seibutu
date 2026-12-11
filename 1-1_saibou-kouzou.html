@@ -138,6 +138,7 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
  <a class="tab" href="#s2">2 原核細胞</a>
  <a class="tab" href="#s3">3 真核細胞</a>
  <a class="tab" href="#s4">4 細胞小器官</a>
+ <a class="tab" href="#s5">5 オートファジー</a>
  <a class="tab" href="#renshu">練習問題</a>
  <a class="tab red" href="#akasheet">赤シートまとめ</a>
 </div></nav>
@@ -268,6 +269,45 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
  <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
 </section>
 
+<section id="s5" data-sec="s5">
+ <div class="sec-head"><h2><span class="no">5</span>細胞の中のリサイクル（オートファジー）</h2><div class="abc" data-k="s5">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>細胞は、古くなった細胞小器官や、いらなくなったタンパク質を、自分で分解して作り直しています。細胞が自分の一部を包みこんで分解するしくみを <button class="bl" data-a="オートファジー"></button>（<ruby>自食作用<rt>じしょくさよう</rt></ruby>）といいます。</p>
+ <div class="fig">
+  <svg viewBox="0 0 720 200" role="img" aria-label="オートファジーの流れ">
+   <g transform="translate(20,20)">
+    <ellipse cx="70" cy="80" rx="42" ry="20" fill="#ffd3dc" stroke="#ff3b4e" stroke-width="3"/>
+    <text x="70" y="122" text-anchor="middle" font-size="12" fill="#c0283a">古いミトコンドリア</text>
+    <path d="M10 40 A70 70 0 0 1 130 40" stroke="#a074f5" stroke-width="5" fill="none"/>
+    <text x="70" y="150" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--ink)">① 膜で包みはじめる</text>
+   </g>
+   <path d="M175 100 h40" stroke="#4d8dff" stroke-width="4" marker-end="url(#arA)"/>
+   <g transform="translate(230,20)">
+    <circle class="keybox" cx="80" cy="80" r="58" fill="#f3ecff" stroke="#a074f5" stroke-width="5"/>
+    <ellipse cx="80" cy="80" rx="36" ry="17" fill="#ffd3dc" stroke="#ff3b4e" stroke-width="3"/>
+    <text x="80" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#6b3fc4">② オートファゴソーム</text>
+   </g>
+   <path d="M375 100 h40" stroke="#4d8dff" stroke-width="4" marker-end="url(#arA)"/>
+   <g transform="translate(430,20)">
+    <circle cx="80" cy="80" r="58" fill="#fff2c2" stroke="#ff9b3d" stroke-width="5"/>
+    <g fill="#ff3b4e"><circle cx="62" cy="70" r="5"/><circle cx="90" cy="64" r="5"/><circle cx="78" cy="92" r="5"/><circle cx="102" cy="88" r="5"/></g>
+    <text x="80" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#d9701a">③ リソソームと合体して分解</text>
+   </g>
+   <text x="680" y="90" text-anchor="end" font-size="13" font-weight="700" fill="#118a55">→ 材料を</text>
+   <text x="680" y="110" text-anchor="end" font-size="13" font-weight="700" fill="#118a55">再利用</text>
+   <defs><marker id="arA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#4d8dff"/></marker></defs>
+  </svg>
+  <div class="cap">包む → 合体する → 分解してアミノ酸などにもどす</div>
+ </div>
+ <ol>
+  <li>分解したいものを、二重の膜が包みこむ。できた袋を <button class="bl" data-a="オートファゴソーム"></button> という。</li>
+  <li>オートファゴソームが <button class="bl" data-a="リソソーム"></button> と合体し、中の分解酵素で分解される。</li>
+  <li>分解してできたアミノ酸などは、新しいタンパク質の材料やエネルギー源として使われる。</li>
+ </ol>
+ <p>オートファジーは、<span class="mk">栄養が足りないとき</span>にさかんになり、自分の成分を分解して生きのびるのに役立ちます。ふだんも、こわれた細胞小器官や異常なタンパク質をかたづけて、細胞の中をきれいに保っています。このしくみの研究で、<button class="bl" data-a="大隅良典"></button> が2016年にノーベル生理学・医学賞を受賞しました。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>オートファジー＝細胞が自分の一部を<span class="mk">膜で包み</span>、<span class="mk">リソソーム</span>で分解して再利用。栄養不足のときにさかん</div>
+ <div class="tool"><button class="btn" data-all="s5">この節の答えをぜんぶ見る</button></div>
+</section>
+
 <section id="renshu">
  <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
  <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
@@ -303,7 +343,10 @@ const Q=[
  {q:"二重の膜をもたないものはどれ？",c:["核","ミトコンドリア","ゴルジ体"],a:2,s:"s4",e:"二重の膜をもつのは核・ミトコンドリア・葉緑体。ゴルジ体は一重の膜です。"},
  {q:"分解酵素をふくみ、不要な物質を分解する袋は？",c:["リソソーム","リボソーム","中心体"],a:0,s:"s4"},
  {q:"植物の細胞壁のおもな成分は？",c:["セルロース","デンプン","タンパク質"],a:0,s:"s4"},
- {q:"つくられたタンパク質が運ばれる順は？",c:["ゴルジ体→小胞体→細胞外","小胞体→ゴルジ体→細胞外","核→リソソーム→細胞外"],a:1,s:"s4"}
+ {q:"つくられたタンパク質が運ばれる順は？",c:["ゴルジ体→小胞体→細胞外","小胞体→ゴルジ体→細胞外","核→リソソーム→細胞外"],a:1,s:"s4"},
+ {q:"細胞が自分の一部を膜で包み、分解して再利用するしくみは？",c:["オートファジー","エキソサイトーシス","アポトーシス"],a:0,s:"s5"},
+ {q:"オートファゴソームが合体して、中身を分解する細胞小器官は？",c:["ゴルジ体","リソソーム","中心体"],a:1,s:"s5"},
+ {q:"オートファジーがさかんになるのはどんなとき？",c:["栄養が足りないとき","栄養が多すぎるとき","細胞分裂のときだけ"],a:0,s:"s5"}
 ];
 const S=[
  ["s1","すべての細胞の共通点：{細胞膜}で囲まれる・{DNA}をもつ・代謝（{ATP}）・分裂してふえる"],
@@ -320,9 +363,11 @@ const S=[
  ["s4","{ミトコンドリア}：呼吸　{葉緑体}：光合成（どちらも二重膜・独自のDNA）"],
  ["s4","{中心体}：紡錘体・べん毛のもと（おもに動物細胞）"],
  ["s4","{液胞}：物質をたくわえる（植物で発達）　細胞壁：{セルロース}"],
- ["s4","タンパク質の流れ：リボソーム → {小胞体} → {ゴルジ体} → 細胞外"]
+ ["s4","タンパク質の流れ：リボソーム → {小胞体} → {ゴルジ体} → 細胞外"],
+ ["s5","自分の一部を分解して再利用＝{オートファジー}（自食作用）"],
+ ["s5","包んだ袋＝{オートファゴソーム} → {リソソーム}と合体して分解"]
 ];
-const names={s1:"1 細胞の共通性",s2:"2 原核細胞",s3:"3 真核細胞",s4:"4 細胞小器官"};
+const names={s1:"1 細胞の共通性",s2:"2 原核細胞",s3:"3 真核細胞",s4:"4 細胞小器官",s5:"5 オートファジー"};
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
