@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5. タンパク質</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第1編 生命現象と物質 ／ 第1章 細胞と分子</div>
+  <h1>5. タンパク質</h1>
+  <p>タンパク質は、からだをつくり、酵素や抗体としてはたらく、生き物にとっていちばん大切な物質の一つです。タンパク質は<b>アミノ酸</b>がつながってでき、その<b>立体構造（形）</b>がはたらきを決めています。</p>
+  <div class="hero" aria-label="アミノ酸がつながって折りたたまれ、タンパク質の形になるようす">
+   <svg viewBox="0 0 760 220" role="img">
+    <defs><marker id="h5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs>
+    <g><circle cx="40" cy="110" r="14" fill="#ff9b3d"/><circle cx="72" cy="110" r="14" fill="#4d8dff"/><circle cx="104" cy="110" r="14" fill="#1fb070"/><circle cx="136" cy="110" r="14" fill="#a074f5"/><circle cx="168" cy="110" r="14" fill="#ff3b4e"/><circle cx="200" cy="110" r="14" fill="#ff9b3d"/></g>
+    <text x="120" y="155" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--ink)">アミノ酸がつながる</text>
+    <path d="M225 110 h50" stroke="#7d8f87" stroke-width="4" marker-end="url(#h5)"/>
+    <path d="M300 150 c0 -40 30 -40 30 -80 s30 -40 30 0 s30 40 30 0 s30 -40 30 0 c0 40 30 40 30 80" stroke="#1fb070" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <text x="375" y="190" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--ink)">折れ曲がる</text>
+    <path d="M465 110 h50" stroke="#7d8f87" stroke-width="4" marker-end="url(#h5)"/>
+    <g class="keybox"><path d="M560 70 c40 -40 120 -30 130 20 s-30 90 -80 80 s-90 -30 -70 -60 s70 -20 80 10 s-40 40 -50 10" stroke="#a074f5" stroke-width="10" fill="#f1eaff" stroke-linecap="round"/></g>
+    <text x="625" y="200" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--ink)">決まった立体構造に</text>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 からだをつくるタンパク質</a>
+ <a class="tab" href="#s2">2 アミノ酸とペプチド結合</a>
+ <a class="tab" href="#s3">3 立体構造</a>
+ <a class="tab" href="#s4">4 変性と失活</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>からだをつくるタンパク質</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>細胞の成分は、水をのぞくと半分以上がタンパク質です。タンパク質はいろいろな仕事をしています。</p>
+ <div style="overflow-x:auto"><table class="tb">
+  <thead><tr><th>はたらき</th><th>タンパク質の例</th></tr></thead>
+  <tbody>
+   <tr><td>からだの構造をつくる</td><td><button class="bl" data-a="コラーゲン"></button>（皮ふ・骨・軟骨）、<button class="bl" data-a="ケラチン"></button>（毛・つめ）</td></tr>
+   <tr><td>細胞の形を保つ</td><td>アクチン・チューブリン（細胞骨格）</td></tr>
+   <tr><td>運動にはたらく</td><td>アクチン・ミオシン（筋肉）</td></tr>
+   <tr><td>化学反応をすすめる</td><td><button class="bl" data-a="酵素"></button>（アミラーゼ・ペプシンなど）</td></tr>
+   <tr><td>情報を伝える</td><td>ホルモン（インスリンなど）、受容体</td></tr>
+   <tr><td>からだを守る</td><td><button class="bl" data-a="抗体"></button>（免疫グロブリン）</td></tr>
+   <tr><td>物質を運ぶ</td><td><button class="bl" data-a="ヘモグロビン"></button>（酸素を運ぶ）、ポンプ・チャネル・担体</td></tr>
+   <tr><td>細胞どうしをつなぐ</td><td>カドヘリン</td></tr>
+  </tbody>
+ </table></div>
+ <div class="point"><b class="lbl">必須ポイント</b>タンパク質は構造・<span class="mk">酵素</span>・<span class="mk">抗体</span>・運搬・ホルモンなど、生命活動のほとんどにかかわる</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>タンパク質はアミノ酸からなる</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>タンパク質の材料は <button class="bl" data-a="アミノ酸"></button> で、生き物のタンパク質に使われるアミノ酸は <button class="bl" data-a="20"></button> 種類です。</p>
+ <p>アミノ酸は、1つの炭素（C）に、<button class="bl" data-a="アミノ基"></button>（−NH₂）、<button class="bl" data-a="カルボキシ基"></button>（−COOH）、水素（H）、そして <button class="bl" data-a="側鎖"></button>（R）がついたつくりをしています。20種類のアミノ酸のちがいは、側鎖のちがいです。アミノ酸はおもにC・H・O・Nからなり、Sをふくむものもあります。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 200" role="img" aria-label="アミノ酸のつくりとペプチド結合">
+   <g transform="translate(40,30)" font-size="18" font-weight="700">
+    <text x="60" y="20" text-anchor="middle" fill="#a074f5">R</text><line x1="60" y1="26" x2="60" y2="50" stroke="#555" stroke-width="2"/>
+    <rect x="0" y="54" width="40" height="30" rx="6" fill="#d6e6ff"/><text x="20" y="76" text-anchor="middle" fill="#2a5bb8">H₂N</text>
+    <line x1="40" y1="70" x2="50" y2="70" stroke="#555" stroke-width="2"/><text x="60" y="76" text-anchor="middle" style="fill:var(--ink)">C</text><line x1="70" y1="70" x2="80" y2="70" stroke="#555" stroke-width="2"/>
+    <rect x="80" y="54" width="62" height="30" rx="6" fill="#ffe3c2"/><text x="111" y="76" text-anchor="middle" fill="#d9731a">COOH</text>
+    <line x1="60" y1="84" x2="60" y2="104" stroke="#555" stroke-width="2"/><text x="60" y="124" text-anchor="middle" style="fill:var(--ink)">H</text>
+    <text x="70" y="160" text-anchor="middle" font-size="13" style="fill:var(--ink)">アミノ酸（Rが側鎖）</text>
+   </g>
+   <g transform="translate(270,30)" font-size="17" font-weight="700">
+    <text x="0" y="76" fill="#2a5bb8">H₂N−C−</text><rect class="keybox" x="72" y="50" width="96" height="34" rx="6" fill="#fff3a8"/><text x="120" y="76" text-anchor="middle" fill="#ff3b4e">CO−NH</text><text x="172" y="76" fill="#d9731a">−C−COOH</text>
+    <text x="38" y="30" text-anchor="middle" fill="#a074f5">R₁</text><text x="206" y="30" text-anchor="middle" fill="#a074f5">R₂</text>
+    <text x="120" y="120" text-anchor="middle" font-size="14" fill="#ff3b4e">ペプチド結合</text>
+    <text x="300" y="76" font-size="15" style="fill:var(--ink)">＋ H₂O</text>
+    <text x="150" y="160" text-anchor="middle" font-size="13" font-weight="400" style="fill:var(--ink)">−COOH と −NH₂ から水がとれてつながる</text>
+   </g>
+  </svg>
+ </div>
+ <p>となり合うアミノ酸のカルボキシ基とアミノ基の間で水（H₂O）が1分子とれてできる結合を <button class="bl" data-a="ペプチド結合"></button> といいます。アミノ酸がペプチド結合で鎖のように多数つながったものを <button class="bl" data-a="ポリペプチド"></button> といい、これがタンパク質になります。</p>
+ <p>タンパク質のちがいは、<span class="mk">アミノ酸の種類・数・並び方（配列）</span>によって決まります。この並び方は、DNAの遺伝情報によって決められています。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>アミノ酸<span class="mk">20種類</span>。アミノ基＋カルボキシ基から水がとれる＝<span class="mk">ペプチド結合</span></div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>タンパク質は複雑な立体構造をつくる</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>タンパク質の形は、4つの段階に分けて考えます。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 210" role="img" aria-label="タンパク質の一次構造から四次構造まで">
+   <g transform="translate(10,20)">
+    <g><circle cx="15" cy="70" r="10" fill="#ff9b3d"/><circle cx="37" cy="70" r="10" fill="#4d8dff"/><circle cx="59" cy="70" r="10" fill="#1fb070"/><circle cx="81" cy="70" r="10" fill="#a074f5"/><circle cx="103" cy="70" r="10" fill="#ff3b4e"/><circle cx="125" cy="70" r="10" fill="#ff9b3d"/></g>
+    <text x="70" y="150" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--ink)">一次構造</text><text x="70" y="170" text-anchor="middle" font-size="12" style="fill:var(--ink)">アミノ酸の並び方</text>
+   </g>
+   <g transform="translate(180,20)">
+    <path d="M10 20 c30 0 30 15 0 15 s-30 15 0 15 s30 15 0 15 s-30 15 0 15 s30 15 0 15" stroke="#1fb070" stroke-width="5" fill="none"/>
+    <path d="M70 30 h60 l-10 -8 M130 50 h-60 l10 8 M70 70 h60 l-10 -8 M130 90 h-60" stroke="#ff9b3d" stroke-width="5" fill="none"/>
+    <text x="70" y="150" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--ink)">二次構造</text><text x="70" y="170" text-anchor="middle" font-size="12" style="fill:var(--ink)">αヘリックス・βシート</text>
+   </g>
+   <g transform="translate(360,20)">
+    <path class="key" d="M20 40 c30 -30 90 -20 90 20 s-40 60 -70 40 s-20 -50 20 -40 s30 30 0 40" stroke="#a074f5" stroke-width="7" fill="#f1eaff"/>
+    <text x="70" y="150" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--ink)">三次構造</text><text x="70" y="170" text-anchor="middle" font-size="12" style="fill:var(--ink)">全体の立体的な形</text>
+   </g>
+   <g transform="translate(530,20)">
+    <circle cx="45" cy="45" r="30" fill="#ffd3dc" stroke="#ff3b4e" stroke-width="3"/><circle cx="105" cy="45" r="30" fill="#d6e6ff" stroke="#4d8dff" stroke-width="3"/>
+    <circle cx="45" cy="100" r="30" fill="#d6e6ff" stroke="#4d8dff" stroke-width="3"/><circle cx="105" cy="100" r="30" fill="#ffd3dc" stroke="#ff3b4e" stroke-width="3"/>
+    <text x="75" y="160" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--ink)">四次構造</text><text x="75" y="180" text-anchor="middle" font-size="12" style="fill:var(--ink)">複数の鎖が集まる</text>
+   </g>
+  </svg>
+ </div>
+ <div style="overflow-x:auto"><table class="tb">
+  <thead><tr><th>構造</th><th>内容</th></tr></thead>
+  <tbody>
+   <tr><td><button class="bl" data-a="一次構造"></button></td><td>ポリペプチドの <span class="mk">アミノ酸の配列</span>（並び順）。DNAの情報で決まる。</td></tr>
+   <tr><td><button class="bl" data-a="二次構造"></button></td><td>鎖の一部が水素結合によってつくる、くり返しの形。らせん状の <button class="bl" data-a="αヘリックス"></button> と、ジグザグに折れて平らに並ぶ <button class="bl" data-a="βシート"></button>。</td></tr>
+   <tr><td><button class="bl" data-a="三次構造"></button></td><td>ポリペプチド全体が折りたたまれてできる立体的な形。</td></tr>
+   <tr><td><button class="bl" data-a="四次構造"></button></td><td>三次構造をもつポリペプチド（サブユニット）が複数集まった形。例：<span class="mk">ヘモグロビン</span>（4本の鎖）</td></tr>
+  </tbody>
+ </table></div>
+ <p>システインというアミノ酸どうしは、側鎖の硫黄（S）で強く結びつきます。これを <button class="bl" data-a="S−S結合"></button>（ジスルフィド結合）といい、立体構造を保つのに役立っています。</p>
+ <p>タンパク質の形は一次構造（アミノ酸の並び方）によって決まり、形が決まるとはたらきも決まります。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>一次＝<span class="mk">アミノ酸配列</span>／二次＝<span class="mk">αヘリックス・βシート</span>／三次＝全体の形／四次＝複数の鎖。<span class="mk">S−S結合</span>が形を支える</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>熱で変形するタンパク質</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>タンパク質の立体構造は、<span class="mk">熱・強い酸やアルカリ・重金属</span>などで変わってしまいます。これをタンパク質の <button class="bl" data-a="変性"></button> といいます。生卵をゆでると白く固まるのも、卵白のタンパク質の変性です。</p>
+ <p>酵素などのタンパク質は形がくずれるとはたらきを失います。これを <button class="bl" data-a="失活"></button> といいます。変性した形は、多くの場合もとにもどりません。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 150" role="img" aria-label="熱で立体構造がほどけて失活するようす">
+   <defs><marker id="f5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ff3b4e"/></marker></defs>
+   <path d="M90 40 c40 -30 110 -10 100 30 s-60 50 -90 30 s0 -50 30 -30" stroke="#a074f5" stroke-width="8" fill="#f1eaff"/>
+   <text x="140" y="140" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--ink)">はたらくタンパク質</text>
+   <path d="M260 75 h130" stroke="#ff3b4e" stroke-width="5" marker-end="url(#f5)"/>
+   <text class="key" x="325" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#ff3b4e">熱・強い酸やアルカリ</text>
+   <path d="M430 80 c20 -30 40 30 60 0 s40 30 60 0 s40 30 60 0" stroke="#a074f5" stroke-width="8" fill="none" stroke-linecap="round"/>
+   <text x="530" y="140" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--ink)">形がくずれる＝変性 → 失活</text>
+  </svg>
+ </div>
+ <p>体内ではたらく酵素の多くが 60℃ 以上ではたらかなくなるのは、熱で変性するからです（→ 1-7 酵素）。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>立体構造が変わる＝<span class="mk">変性</span>、はたらきを失う＝<span class="mk">失活</span></div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第1章 細胞と分子 ／ 5. タンパク質</footer>
+
+<script>
+{
+const Q=[
+ {q:"皮ふや骨をつくるタンパク質は？",c:["コラーゲン","ヘモグロビン","アミラーゼ"],a:0,s:"s1"},
+ {q:"赤血球で酸素を運ぶタンパク質は？",c:["ケラチン","ヘモグロビン","インスリン"],a:1,s:"s1"},
+ {q:"からだを守る（免疫にはたらく）タンパク質は？",c:["抗体","ミオシン","コラーゲン"],a:0,s:"s1"},
+ {q:"タンパク質をつくるアミノ酸は何種類？",c:["4種類","20種類","64種類"],a:1,s:"s2"},
+ {q:"アミノ酸の種類のちがいを決める部分は？",c:["アミノ基","カルボキシ基","側鎖"],a:2,s:"s2"},
+ {q:"アミノ酸どうしをつなぐ結合は？",c:["ペプチド結合","水素結合","S−S結合"],a:0,s:"s2"},
+ {q:"ペプチド結合ができるとき、とれる物質は？",c:["CO₂","H₂O","NH₃"],a:1,s:"s2"},
+ {q:"アミノ酸がたくさんつながった鎖を何という？",c:["ポリペプチド","ヌクレオチド","グリコーゲン"],a:0,s:"s2"},
+ {q:"タンパク質のアミノ酸の並び方を何という？",c:["一次構造","二次構造","四次構造"],a:0,s:"s3"},
+ {q:"αヘリックスやβシートは何次構造？",c:["一次構造","二次構造","三次構造"],a:1,s:"s3"},
+ {q:"ヘモグロビンのように複数のポリペプチドが集まった構造は？",c:["二次構造","三次構造","四次構造"],a:2,s:"s3"},
+ {q:"システインどうしの硫黄による結合は？",c:["S−S結合","ペプチド結合","イオン結合"],a:0,s:"s3"},
+ {q:"熱などでタンパク質の立体構造が変わることを何という？",c:["変性","失活","合成"],a:0,s:"s4"},
+ {q:"変性によって酵素がはたらきを失うことを何という？",c:["失活","活性化","分裂"],a:0,s:"s4"}
+];
+const S=[
+ ["s1","構造：{コラーゲン}・ケラチン／運搬：{ヘモグロビン}／防御：{抗体}／反応：{酵素}"],
+ ["s2","タンパク質の材料＝{アミノ酸}（{20}種類）"],
+ ["s2","アミノ酸＝{アミノ基}（−NH₂）＋{カルボキシ基}（−COOH）＋H＋{側鎖}（R）"],
+ ["s2","水がとれてアミノ酸がつながる＝{ペプチド結合} → {ポリペプチド}"],
+ ["s3","{一次構造}：アミノ酸の配列"],
+ ["s3","{二次構造}：{αヘリックス}（らせん）・{βシート}（ジグザグ）"],
+ ["s3","{三次構造}：全体の立体的な形　{四次構造}：複数の鎖（ヘモグロビン）"],
+ ["s3","システインどうしの結合＝{S−S結合}（立体構造を保つ）"],
+ ["s4","熱・酸・アルカリで立体構造が変わる＝{変性}、はたらきを失う＝{失活}"]
+];
+const names={s1:"1 からだをつくるタンパク質",s2:"2 アミノ酸とペプチド結合",s3:"3 立体構造",s4:"4 変性と失活"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-1-5-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>
