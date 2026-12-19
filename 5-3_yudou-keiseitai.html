@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>誘導と形成体｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第2編 遺伝情報の発現と発生 ／ 第5章 発生</div>
+  <h1>3. 誘導と形成体</h1>
+  <p>胚の中では、ある部分が、となりの部分に「あなたは○○になりなさい」とはたらきかけて、分化の行き先を決めています。このはたらきを <b>誘導</b> といいます。</p>
+  <div class="hero" aria-label="原口背唇部を別の胚の腹側に移植すると、二次胚ができる">
+   <svg viewBox="0 0 760 210" role="img">
+    <defs><marker id="h53" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs>
+    <circle cx="100" cy="100" r="60" fill="#e9e2f5" stroke="#a074f5" stroke-width="3"/>
+    <path class="key" d="M60 120 q40 20 80 0" stroke="#ff3b4e" stroke-width="10" fill="none"/>
+    <text x="100" y="190" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--ink)">原口背唇部を切りとる</text>
+    <path d="M175 100 h80" stroke="#7d8f87" stroke-width="4" marker-end="url(#h53)"/><text x="215" y="88" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--ink)">移植</text>
+    <circle cx="340" cy="100" r="60" fill="#fff6d6" stroke="#ffb02e" stroke-width="3"/>
+    <path d="M300 80 q40 -20 80 0" stroke="#ffb02e" stroke-width="6" fill="none"/>
+    <path class="key" d="M310 150 q30 12 60 0" stroke="#ff3b4e" stroke-width="10" fill="none"/>
+    <text x="340" y="190" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--ink)">別の胚の腹側へ</text>
+    <path d="M415 100 h80" stroke="#7d8f87" stroke-width="4" marker-end="url(#h53)"/>
+    <g transform="translate(520,30)">
+     <path d="M10 70 C30 20 150 20 200 50 C230 70 200 100 160 95 C110 90 40 110 10 70z" fill="#fff6d6" stroke="#ffb02e" stroke-width="3"/>
+     <path d="M30 120 C60 170 160 160 200 130 C220 115 200 100 170 105 C120 112 60 100 30 120z" fill="#fff3a8" stroke="#e0b400" stroke-width="3" class="key"/>
+     <circle cx="185" cy="55" r="4" fill="#333"/><circle cx="190" cy="125" r="4" fill="#333"/>
+    </g>
+    <text x="630" y="200" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">2つめの胚（二次胚）ができる</text>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 予定運命と決定</a>
+ <a class="tab" href="#s2">2 形成体（シュペーマン）</a>
+ <a class="tab" href="#s3">3 中胚葉誘導と神経誘導</a>
+ <a class="tab" href="#s4">4 誘導の連鎖とアポトーシス</a>
+ <a class="tab" href="#s5">5 ES細胞とiPS細胞</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>予定運命と決定</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>胚のそれぞれの部分が、ふつうに発生したら将来何になるかを <button class="bl" data-a="予定運命"></button> といいます。<span class="mk">フォークト</span>は、イモリの胚の表面を害のない色素でそめて、色のついた部分が何になるかを追いかけ、胞胚の予定運命を地図にしました。これを <button class="bl" data-a="原基分布図"></button>（予定運命図）といいます。</p>
+ <p><span class="mk">シュペーマン</span>は、色のちがう2種類のイモリの胚を使い、予定表皮域と予定神経域を入れかえる移植実験を行いました。</p>
+ <div style="overflow-x:auto"><table class="tb">
+  <thead><tr><th>移植した時期</th><th>移植片はどうなった？</th><th>わかること</th></tr></thead>
+  <tbody>
+   <tr><td>初期原腸胚</td><td><span class="mk">移植された場所</span>の予定運命にしたがって分化</td><td>運命はまだ決まっていない</td></tr>
+   <tr><td>初期神経胚</td><td><span class="mk">切り出した場所</span>の予定運命どおりに分化</td><td>運命はもう決まっている</td></tr>
+  </tbody>
+ </table></div>
+ <p>予定運命が確定して、ほかのものに変われなくなることを <button class="bl" data-a="決定"></button> といいます。イモリの外胚葉の運命は、<span class="mk">初期原腸胚から初期神経胚の間</span>に決定します。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>将来何になるか＝<span class="mk">予定運命</span>（フォークトの<span class="mk">原基分布図</span>）。運命が確定する＝<span class="mk">決定</span>（原腸胚〜神経胚の間）</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>形成体（シュペーマンの実験）</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>シュペーマンは、イモリの初期原腸胚の <button class="bl" data-a="原口背唇部"></button>（原口の背側のふち）を切りとり、同じ時期の別の胚の腹側に移植しました。</p>
+ <ul>
+  <li>移植片は、自分は <span class="mk">脊索</span> などに分化した。</li>
+  <li>さらに、まわりの細胞（移植された胚の細胞）にはたらきかけて、神経管などをつくらせ、<span class="mk">2つめの胚（二次胚）</span> ができた。</li>
+ </ul>
+ <p>このように、まわりにはたらきかけて胚の構造をつくらせる部分を <button class="bl" data-a="形成体"></button>（オーガナイザー）といいます。また、ある部分がとなりの部分の分化の行き先を決めることを <button class="bl" data-a="誘導"></button> といいます。</p>
+ <div class="card"><h3>形成体のはたらき</h3><p>① 自分は脊索などの中胚葉になる。② 外胚葉から <span class="mk">神経</span> を誘導する（神経誘導）。③ からだの前後・背腹の軸をつくる。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b><span class="mk">原口背唇部</span>を腹側に移植→<span class="mk">二次胚</span>。まわりにはたらきかける部分＝<span class="mk">形成体</span>（オーガナイザー）、はたらきかけ＝<span class="mk">誘導</span></div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>中胚葉誘導と神経誘導</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <div class="card"><h3><button class="bl" data-a="中胚葉誘導"></button>（ニューコープの実験）</h3><p>カエルの胞胚を、動物極側（予定外胚葉）・赤道部・植物極側（予定内胚葉）に分けて調べました。<br>・動物極側だけを育てる → 外胚葉（表皮）にしかならない<br>・動物極側と植物極側を <span class="mk">くっつけて</span> 育てる → 動物極側の細胞から <span class="mk">中胚葉</span>（脊索・筋肉など）ができた<br>→ 予定内胚葉が、予定外胚葉を中胚葉に誘導する。このとき植物極側の細胞がつくる <button class="bl" data-a="ノーダル"></button> というタンパク質がはたらく。</p></div>
+ <p>胞胚の背側の内胚葉には、<button class="bl" data-a="βカテニン"></button> というタンパク質がたくさんあります（灰色三日月環の側）。この背側の内胚葉が、となりの中胚葉を <span class="mk">形成体</span> に誘導します。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 220" role="img" aria-label="BMPがはたらくと表皮、形成体から出るノギン・コーディンがBMPをじゃますると神経になる">
+   <g font-size="14" font-weight="700" text-anchor="middle">
+    <rect x="30" y="30" width="260" height="150" rx="14" fill="#eef6ff"/>
+    <text x="160" y="58" fill="#2a5bb8">ふつうの外胚葉</text>
+    <circle cx="110" cy="110" r="20" fill="#ff9b3d"/><text x="110" y="115" font-size="11" fill="#fff">BMP</text>
+    <path d="M132 110 h40" stroke="#ff9b3d" stroke-width="4"/><path d="M172 110 l-10 -7 v14z" fill="#ff9b3d"/>
+    <rect x="180" y="92" width="80" height="36" rx="8" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/><text x="220" y="116" fill="#2a5bb8">受容体</text>
+    <text x="160" y="160" fill="#c2410c">→ 表皮になる</text>
+    <rect x="370" y="30" width="300" height="150" rx="14" fill="#fff8d6"/>
+    <text x="520" y="58" fill="#8a6d00">形成体のそば</text>
+    <circle cx="420" cy="110" r="20" fill="#ff9b3d"/><text x="420" y="115" font-size="11" fill="#fff">BMP</text>
+    <path class="key" d="M440 95 l22 -10 l14 22 l-22 10z" fill="#a074f5"/><text x="470" y="80" font-size="11" fill="#5b3fc4">ノギン・コーディン</text>
+    <text x="470" y="140" font-size="22" fill="#ff3b4e">✕</text>
+    <rect x="510" y="92" width="80" height="36" rx="8" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/><text x="550" y="116" fill="#2a5bb8">受容体</text>
+    <rect class="keybox" x="440" y="148" width="170" height="26" rx="8" fill="#fff3a8"/><text x="525" y="166" fill="#c2410c">→ 神経になる</text>
+   </g>
+  </svg>
+ </div>
+ <p><b>神経誘導のしくみ</b>：胞胚の外胚葉の細胞は、<button class="bl" data-a="BMP"></button> というタンパク質を受けとると <span class="mk">表皮</span> になります。BMPを受けとらないと <span class="mk">神経</span> になります。形成体は <button class="bl" data-a="ノギン"></button> や <button class="bl" data-a="コーディン"></button> を出してBMPのはたらきを <span class="mk">じゃまする</span> ので、形成体の近くの外胚葉が神経になります。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>内胚葉が外胚葉を中胚葉に＝<span class="mk">中胚葉誘導</span>（ノーダル）。<span class="mk">BMP</span>あり→表皮、形成体の<span class="mk">ノギン・コーディン</span>がBMPをじゃま→神経</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>誘導の連鎖とアポトーシス</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>誘導されてできた部分が、次の部分を誘導し……と、誘導が順々に起こって複雑な器官ができます。これを <button class="bl" data-a="誘導の連鎖"></button> といいます。代表例が <span class="mk">目（眼）</span> のでき方です。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 200" role="img" aria-label="眼胞が表皮から水晶体を誘導し、水晶体が表皮から角膜を誘導する">
+   <defs><marker id="f54" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ff3b4e"/></marker></defs>
+   <g font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="20" y="70" width="120" height="50" rx="10" fill="#d6e6ff"/><text x="80" y="92" fill="#2a5bb8">脳（神経管）</text><text x="80" y="110" font-size="11" style="fill:#1b2622">から眼胞が出る</text>
+    <path d="M140 95 h40" stroke="#7d8f87" stroke-width="3"/>
+    <rect class="keybox" x="180" y="70" width="120" height="50" rx="10" fill="#fff3a8"/><text x="240" y="92" fill="#8a6d00">眼杯</text><text x="240" y="110" font-size="11" style="fill:#1b2622">→ 網膜になる</text>
+    <path d="M300 95 h50" stroke="#ff3b4e" stroke-width="4" marker-end="url(#f54)"/><text x="325" y="85" font-size="11" fill="#ff3b4e">誘導</text>
+    <rect x="355" y="70" width="140" height="50" rx="10" fill="#e3f6ec"/><text x="425" y="92" fill="#118a55">表皮→水晶体</text>
+    <path d="M495 95 h50" stroke="#ff3b4e" stroke-width="4" marker-end="url(#f54)"/><text x="520" y="85" font-size="11" fill="#ff3b4e">誘導</text>
+    <rect x="550" y="70" width="130" height="50" rx="10" fill="#e3f6ec"/><text x="615" y="92" fill="#118a55">表皮→角膜</text>
+   </g>
+  </svg>
+ </div>
+ <p>脳の一部がふくらんだ <span class="mk">眼胞</span> がくぼんで <button class="bl" data-a="眼杯"></button> になり、表皮から <button class="bl" data-a="水晶体"></button> を誘導します。水晶体は、さらに表皮から <button class="bl" data-a="角膜"></button> を誘導します。</p>
+ <div class="card"><h3>参考：プログラムされた細胞死</h3><p>発生では、決まった時期に決まった細胞が死ぬことで形がつくられます。たとえば、手の指の間の細胞が死んで指が分かれる、オタマジャクシの尾がなくなる、などです。まわりの細胞に影響を与えずに、細胞が自分から縮んで死ぬことを <button class="bl" data-a="アポトーシス"></button> といいます。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>眼杯→<span class="mk">水晶体</span>→<span class="mk">角膜</span>を順に誘導＝<span class="mk">誘導の連鎖</span>。予定された細胞死＝<span class="mk">アポトーシス</span>（指の形成など）</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s5" data-sec="s5">
+ <div class="sec-head"><h2><span class="no">5</span>ES細胞とiPS細胞</h2><div class="abc" data-k="s5">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>いろいろな細胞に分化できて、分裂してふえることもできる細胞を <span class="mk">幹細胞</span> といいます。</p>
+ <div class="two">
+  <div class="card"><h3><button class="bl" data-a="ES細胞"></button>（胚性幹細胞）</h3><p>哺乳類の受精後約1週間の胚（<span class="mk">胚盤胞</span>）の中にある <span class="mk">内部細胞塊</span> を取り出して培養したもの。さまざまな細胞に分化できるが、<span class="mk">胚をこわしてつくる</span> ことが倫理的な問題になる。</p></div>
+  <div class="card"><h3><button class="bl" data-a="iPS細胞"></button>（人工多能性幹細胞）</h3><p>皮ふなどの分化した体細胞に <span class="mk">数種類の遺伝子</span> を導入してつくる。ES細胞と同じように多くの細胞に分化できる。<span class="mk">山中伸弥</span>らが作成（2012年ノーベル賞）。本人の細胞からつくれるので、移植しても拒絶反応が起こりにくい。</p></div>
+ </div>
+ <div class="point"><b class="lbl">必須ポイント</b>胚盤胞の内部細胞塊から＝<span class="mk">ES細胞</span>。体細胞に遺伝子を入れてつくる＝<span class="mk">iPS細胞</span>（山中伸弥）</div>
+ <div class="tool"><button class="btn" data-all="s5">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第5章 発生 ／ 3. 誘導と形成体</footer>
+
+<script>
+{
+const Q=[
+ {q:"胚の各部分が将来何になるかを示した図を何という？",c:["原基分布図","染色体地図","系統樹"],a:0,s:"s1"},
+ {q:"原基分布図をつくった人は？",c:["シュペーマン","フォークト","ニューコープ"],a:1,s:"s1"},
+ {q:"初期原腸胚で予定表皮域と予定神経域を交換移植すると、移植片は？",c:["移植された場所の運命にしたがう","切り出した場所の運命どおりになる","死んでしまう"],a:0,s:"s1"},
+ {q:"予定運命が確定し、変えられなくなることを何という？",c:["決定","誘導","分化"],a:0,s:"s1"},
+ {q:"シュペーマンが移植して二次胚をつくった部分は？",c:["原口背唇部","動物極","植物極"],a:0,s:"s2"},
+ {q:"まわりにはたらきかけて胚の構造をつくらせる部分は？",c:["形成体","胞胚腔","極体"],a:0,s:"s2"},
+ {q:"形成体の移植片自身は何に分化する？",c:["脊索など","表皮","腸管"],a:0,s:"s2"},
+ {q:"予定内胚葉が予定外胚葉を中胚葉に変えるはたらきは？",c:["中胚葉誘導","神経誘導","誘導の連鎖"],a:0,s:"s3"},
+ {q:"中胚葉誘導にはたらくタンパク質は？",c:["ノーダル","BMP","ビコイド"],a:0,s:"s3"},
+ {q:"外胚葉の細胞がBMPを受けとると何になる？",c:["表皮","神経","脊索"],a:0,s:"s3"},
+ {q:"形成体が出してBMPをじゃまするタンパク質は？",c:["ノギン・コーディン","ノーダル","βカテニン"],a:0,s:"s3"},
+ {q:"眼杯が表皮から誘導するものは？",c:["水晶体","網膜","脳"],a:0,s:"s4"},
+ {q:"水晶体が表皮から誘導するものは？",c:["角膜","眼杯","神経管"],a:0,s:"s4"},
+ {q:"指の間の細胞が死んで指が分かれるような、予定された細胞死は？",c:["アポトーシス","変性","失活"],a:0,s:"s4"},
+ {q:"胚盤胞の内部細胞塊からつくる幹細胞は？",c:["ES細胞","iPS細胞","NK細胞"],a:0,s:"s5"},
+ {q:"体細胞に数種類の遺伝子を導入してつくる幹細胞は？",c:["ES細胞","iPS細胞","B細胞"],a:1,s:"s5"}
+];
+const S=[
+ ["s1","将来何になるか＝{予定運命}。{フォークト}が色素でそめて{原基分布図}を作成"],
+ ["s1","運命が確定する＝{決定}（イモリは初期原腸胚〜初期神経胚の間）"],
+ ["s2","{シュペーマン}：{原口背唇部}を腹側に移植→{二次胚}"],
+ ["s2","まわりにはたらきかける部分＝{形成体}（オーガナイザー）、はたらきかけ＝{誘導}"],
+ ["s3","予定内胚葉→予定外胚葉を中胚葉に＝{中胚葉誘導}（{ノーダル}）"],
+ ["s3","{BMP}を受けとる→表皮。形成体の{ノギン}・{コーディン}がBMPをじゃま→神経"],
+ ["s4","眼杯→{水晶体}→{角膜}を順に誘導＝{誘導の連鎖}"],
+ ["s4","予定された細胞死＝{アポトーシス}（指の形成・尾の消失）"],
+ ["s5","内部細胞塊から＝{ES細胞}、体細胞に遺伝子導入＝{iPS細胞}（山中伸弥）"]
+];
+const names={s1:"1 予定運命と決定",s2:"2 形成体（シュペーマン）",s3:"3 中胚葉誘導と神経誘導",s4:"4 誘導の連鎖とアポトーシス",s5:"5 ES細胞とiPS細胞"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-5-3-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>

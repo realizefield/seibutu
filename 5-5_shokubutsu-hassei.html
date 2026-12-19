@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>植物の配偶子形成と発生｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第2編 遺伝情報の発現と発生 ／ 第5章 発生</div>
+  <h1>5. 植物の配偶子形成と発生</h1>
+  <p>被子植物では、花の中で配偶子がつくられ、<b>2つの受精が同時に起こる</b>（重複受精）という、動物にはないしくみで種子ができます。</p>
+  <div class="hero" aria-label="花粉管がのびて胚のうに届き、精細胞の1つが卵細胞と、もう1つが中央細胞と合体する">
+   <svg viewBox="0 0 760 220" role="img">
+    <path d="M120 20 C120 60 125 100 140 130" stroke="#a074f5" stroke-width="5" fill="none"/>
+    <circle cx="120" cy="18" r="14" fill="#ffe08a" stroke="#e0b400" stroke-width="2"/>
+    <text x="60" y="22" font-size="12" font-weight="700" style="fill:var(--ink)">花粉</text>
+    <text x="40" y="80" font-size="12" font-weight="700" fill="#5b3fc4">花粉管</text>
+    <ellipse cx="330" cy="140" rx="200" ry="65" fill="#e3f6ec" stroke="#1fb070" stroke-width="3"/>
+    <g fill="#c9f2dd" stroke="#1fb070" stroke-width="2"><circle cx="170" cy="125" r="16"/><circle cx="170" cy="158" r="16"/></g>
+    <circle class="key" cx="205" cy="140" r="20" fill="#fff3a8" stroke="#e0b400" stroke-width="3"/>
+    <g class="key"><ellipse cx="330" cy="140" rx="40" ry="28" fill="#fff3a8" stroke="#e0b400" stroke-width="3"/><circle cx="320" cy="140" r="7" fill="#ffb02e"/><circle cx="340" cy="140" r="7" fill="#ffb02e"/></g>
+    <g fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"><circle cx="475" cy="115" r="12"/><circle cx="490" cy="140" r="12"/><circle cx="475" cy="165" r="12"/></g>
+    <g fill="#a074f5"><circle cx="150" cy="138" r="5"/><circle cx="160" cy="146" r="5"/></g>
+    <path d="M160 146 C180 150 190 145 200 142" stroke="#ff3b4e" stroke-width="2" stroke-dasharray="3 3" fill="none"/>
+    <path d="M150 138 C200 110 260 120 315 135" stroke="#ff3b4e" stroke-width="2" stroke-dasharray="3 3" fill="none"/>
+    <g font-size="12" font-weight="700">
+     <text x="205" y="95" text-anchor="middle" fill="#8a6d00">卵細胞</text>
+     <text x="330" y="95" text-anchor="middle" fill="#8a6d00">中央細胞（極核2個）</text>
+     <text x="165" y="200" text-anchor="middle" fill="#118a55">助細胞</text>
+     <text x="490" y="200" text-anchor="middle" fill="#2a5bb8">反足細胞</text>
+    </g>
+    <rect class="keybox" x="560" y="40" width="190" height="130" rx="12" fill="#fff3a8"/>
+    <g font-size="13" font-weight="700" fill="#8a6d00"><text x="575" y="70">精細胞1 ＋ 卵細胞</text><text x="595" y="92" fill="#c2410c">→ 受精卵 → 胚（2n）</text><text x="575" y="125">精細胞2 ＋ 中央細胞</text><text x="595" y="147" fill="#c2410c">→ 胚乳（3n）</text></g>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 花粉と胚のう</a>
+ <a class="tab" href="#s2">2 重複受精</a>
+ <a class="tab" href="#s3">3 種子のでき方</a>
+ <a class="tab" href="#s4">4 器官のでき方とABCモデル</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>花粉と胚のうのでき方</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>被子植物では、おしべの <span class="mk">やく</span> とめしべの <span class="mk">胚珠</span> の中で減数分裂が起こります。</p>
+ <div class="two">
+  <div class="card"><h3>花粉（おしべのやく）</h3><p>花粉母細胞（2n）が減数分裂 → <button class="bl" data-a="花粉四分子"></button>（n が4個）→ それぞれが不等分裂して、<span class="mk">雄原細胞</span> と <span class="mk">花粉管細胞</span> をもつ <span class="mk">花粉</span> になる。<br>雄原細胞はのちに分裂して <button class="bl" data-a="精細胞"></button> 2個になる。</p></div>
+  <div class="card"><h3>胚のう（めしべの胚珠）</h3><p>胚のう母細胞（2n）が減数分裂 → 4個のうち3個は退化し、1個が <span class="mk">胚のう細胞</span> になる → 核分裂を <span class="mk">3回</span> して8個の核をもつ <button class="bl" data-a="胚のう"></button> になる。</p></div>
+ </div>
+ <div style="overflow-x:auto"><table class="tb">
+  <thead><tr><th>胚のうの細胞</th><th>数</th><th>核</th></tr></thead>
+  <tbody>
+   <tr><td><button class="bl" data-a="卵細胞"></button></td><td>1</td><td>n</td></tr>
+   <tr><td>助細胞（卵細胞のとなり）</td><td>2</td><td>n</td></tr>
+   <tr><td><button class="bl" data-a="中央細胞"></button></td><td>1</td><td><span class="mk">極核を2個</span>（n＋n）</td></tr>
+   <tr><td>反足細胞</td><td>3</td><td>n</td></tr>
+  </tbody>
+ </table></div>
+ <div class="point"><b class="lbl">必須ポイント</b>やく→<span class="mk">花粉四分子</span>→花粉（雄原細胞→精細胞2個）。胚珠→胚のう細胞→核分裂3回→<span class="mk">胚のう</span>（卵細胞1・助細胞2・中央細胞1（極核2）・反足細胞3）</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>重複受精</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <ol>
+  <li>花粉がめしべの柱頭につく（受粉）と、花粉から <span class="mk">花粉管</span> がのびる。</li>
+  <li>花粉管は、<span class="mk">助細胞</span> が出す物質に引き寄せられて胚のうへ向かう。</li>
+  <li>花粉管の中の2個の精細胞のうち、<span class="mk">1個は卵細胞と</span> 受精して <span class="mk">受精卵（2n）</span> になる。</li>
+  <li>もう1個は <span class="mk">中央細胞と</span> 合体し、<span class="mk">3n</span> の細胞になる（のちに胚乳になる）。</li>
+ </ol>
+ <p>このように、2か所で同時に受精が起こることを <button class="bl" data-a="重複受精"></button> といいます。重複受精は <span class="mk">被子植物だけ</span> に見られます。</p>
+ <div class="card"><h3>入試の計算：胚乳の核相</h3><p>中央細胞の極核2個（n＋n）＋ 精細胞（n）＝ <button class="bl" data-a="3n"></button>。胚は 2n、胚乳は 3n、種皮は母親のからだの一部（珠皮）なので 2n です。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b><span class="mk">重複受精</span>：精細胞＋卵細胞→受精卵（<span class="mk">2n</span>）、精細胞＋中央細胞→胚乳（<span class="mk">3n</span>）。被子植物だけ</div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>種子のでき方</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>受精卵は分裂して、胚球と胚柄になります。胚球はさらに分裂して、<span class="mk">幼芽・子葉・胚軸・幼根</span> からなる <button class="bl" data-a="胚"></button> になります。胚珠をつつんでいた珠皮は <button class="bl" data-a="種皮"></button> になり、全体が <span class="mk">種子</span> になります。</p>
+ <div class="two">
+  <div class="card"><h3><button class="bl" data-a="有胚乳種子"></button></h3><p>胚乳が発達して、そこに栄養をたくわえる。<br>例：<span class="mk">イネ・ムギ・トウモロコシ・カキ</span></p></div>
+  <div class="card"><h3><button class="bl" data-a="無胚乳種子"></button></h3><p>胚乳は発達せず、栄養は <span class="mk">子葉</span> にたくわえる。<br>例：<span class="mk">マメ類・ナズナ・ダイコン・クリ</span></p></div>
+ </div>
+ <div class="point"><b class="lbl">必須ポイント</b>胚＝幼芽・子葉・胚軸・幼根。珠皮→<span class="mk">種皮</span>。胚乳に栄養＝<span class="mk">有胚乳種子</span>（イネ）、子葉に栄養＝<span class="mk">無胚乳種子</span>（マメ）</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>器官のでき方とABCモデル</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>植物は、からだの先にある分裂のさかんな部分で、一生器官をつくりつづけます。根の先を <button class="bl" data-a="根端分裂組織"></button>、茎の先を <button class="bl" data-a="茎頂分裂組織"></button> といい、あわせて <span class="mk">頂端分裂組織</span> といいます。茎頂分裂組織から、茎・葉、そして花がつくられます。</p>
+ <p>花は外側から <span class="mk">がく・花弁・おしべ・めしべ</span> の4つの部分（領域1〜4）でできています。どの部分になるかは、<span class="mk">A・B・C</span> の3種類のホメオティック遺伝子の組み合わせで決まります。これを <button class="bl" data-a="ABCモデル"></button> といいます。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 220" role="img" aria-label="ABCモデル。Aだけでがく、AとBで花弁、BとCでおしべ、Cだけでめしべ">
+   <g font-size="14" font-weight="700" text-anchor="middle">
+    <g style="fill:var(--ink)"><text x="150" y="30">領域1</text><text x="280" y="30">領域2</text><text x="410" y="30">領域3</text><text x="540" y="30">領域4</text></g>
+    <rect x="90" y="45" width="250" height="34" rx="8" fill="#4d8dff" opacity=".85"/><text x="215" y="68" fill="#fff">A</text>
+    <rect x="220" y="85" width="250" height="34" rx="8" fill="#ff9b3d" opacity=".85"/><text x="345" y="108" fill="#fff">B</text>
+    <rect x="350" y="125" width="250" height="34" rx="8" fill="#a074f5" opacity=".85"/><text x="475" y="148" fill="#fff">C</text>
+    <g class="key"><rect x="100" y="172" width="100" height="34" rx="8" fill="#c9f2dd"/><rect x="230" y="172" width="100" height="34" rx="8" fill="#ffd3dc"/><rect x="360" y="172" width="100" height="34" rx="8" fill="#fff3a8"/><rect x="490" y="172" width="100" height="34" rx="8" fill="#e4deff"/></g>
+    <text x="150" y="195" fill="#118a55">がく</text><text x="280" y="195" fill="#c8102e">花弁</text><text x="410" y="195" fill="#8a6d00">おしべ</text><text x="540" y="195" fill="#5b3fc4">めしべ</text>
+   </g>
+   <text x="650" y="70" font-size="11" style="fill:var(--ink)">AとCは</text><text x="650" y="86" font-size="11" style="fill:var(--ink)">おさえあう</text>
+  </svg>
+ </div>
+ <div style="overflow-x:auto"><table class="tb">
+  <thead><tr><th>はたらく遺伝子</th><th>A</th><th>A＋B</th><th>B＋C</th><th>C</th></tr></thead>
+  <tbody>
+   <tr><td>できる部分</td><td><button class="bl" data-a="がく"></button></td><td><button class="bl" data-a="花弁"></button></td><td><button class="bl" data-a="おしべ"></button></td><td><button class="bl" data-a="めしべ"></button></td></tr>
+  </tbody>
+ </table></div>
+ <div class="card"><h3>入試のポイント：遺伝子がはたらかないとき</h3><p>A と C はおたがいのはたらきをおさえています。<br>・<b>Aがない</b> → 全体でCがはたらく → めしべ・おしべ・おしべ・めしべ<br>・<b>Bがない</b> → がく・がく・めしべ・めしべ<br>・<b>Cがない</b> → 全体でAがはたらく → がく・花弁・花弁・がく（八重咲きのようになる）</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>根端・茎頂の<span class="mk">分裂組織</span>で器官ができる。<span class="mk">ABCモデル</span>：A＝がく、A＋B＝花弁、B＋C＝おしべ、C＝めしべ</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第5章 発生 ／ 5. 植物の配偶子形成と発生</footer>
+
+<script>
+{
+const Q=[
+ {q:"おしべのやくで減数分裂によってできる4個の細胞のまとまりは？",c:["花粉四分子","胚のう","極体"],a:0,s:"s1"},
+ {q:"花粉の中で分裂して精細胞2個になる細胞は？",c:["雄原細胞","花粉管細胞","助細胞"],a:0,s:"s1"},
+ {q:"胚のう細胞は何回核分裂して胚のうになる？",c:["1回","2回","3回"],a:2,s:"s1"},
+ {q:"胚のうで極核を2個もつ細胞は？",c:["卵細胞","中央細胞","反足細胞"],a:1,s:"s1"},
+ {q:"花粉管を胚のうへ引き寄せる物質を出す細胞は？",c:["助細胞","反足細胞","卵細胞"],a:0,s:"s2"},
+ {q:"精細胞が卵細胞と、もう1つが中央細胞と同時に合体することを何という？",c:["重複受精","自家受精","多精拒否"],a:0,s:"s2"},
+ {q:"胚乳の核相は？",c:["n","2n","3n"],a:2,s:"s2"},
+ {q:"珠皮は何になる？",c:["種皮","胚乳","子葉"],a:0,s:"s3"},
+ {q:"イネのように胚乳に栄養をたくわえる種子は？",c:["有胚乳種子","無胚乳種子","胞子"],a:0,s:"s3"},
+ {q:"マメ類が栄養をたくわえている部分は？",c:["胚乳","子葉","種皮"],a:1,s:"s3"},
+ {q:"茎や葉や花をつくる、茎の先の組織は？",c:["茎頂分裂組織","根端分裂組織","形成層"],a:0,s:"s4"},
+ {q:"ABCモデルで、AとBがはたらく領域にできるのは？",c:["がく","花弁","おしべ"],a:1,s:"s4"},
+ {q:"ABCモデルで、Cだけがはたらく領域にできるのは？",c:["めしべ","おしべ","がく"],a:0,s:"s4"},
+ {q:"B遺伝子がはたらかないとき、外側から順にできるのは？",c:["がく・がく・めしべ・めしべ","がく・花弁・花弁・がく","めしべ・おしべ・おしべ・めしべ"],a:0,s:"s4"}
+];
+const S=[
+ ["s1","やく：花粉母細胞→{花粉四分子}→花粉（雄原細胞→{精細胞}2個）"],
+ ["s1","胚珠：胚のう細胞→核分裂{3}回→{胚のう}"],
+ ["s1","胚のう：{卵細胞}1・助細胞2・{中央細胞}1（極核2個）・反足細胞3"],
+ ["s2","{重複受精}：精細胞＋卵細胞→受精卵（{2n}）、精細胞＋中央細胞→胚乳（{3n}）"],
+ ["s2","花粉管は{助細胞}が出す物質に引き寄せられる"],
+ ["s3","胚＝幼芽・{子葉}・胚軸・幼根。珠皮→{種皮}"],
+ ["s3","{有胚乳種子}（イネ・ムギ）／{無胚乳種子}（マメ・ナズナ）は子葉に栄養"],
+ ["s4","根端・茎頂の{分裂組織}で器官ができる"],
+ ["s4","{ABCモデル}：A＝{がく}、A＋B＝{花弁}、B＋C＝{おしべ}、C＝{めしべ}"]
+];
+const names={s1:"1 花粉と胚のう",s2:"2 重複受精",s3:"3 種子のでき方",s4:"4 器官のでき方とABCモデル"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-5-5-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>

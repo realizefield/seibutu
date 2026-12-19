@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>初期発生｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第2編 遺伝情報の発現と発生 ／ 第5章 発生</div>
+  <h1>2. 初期発生</h1>
+  <p>受精卵は分裂をくり返して細胞の数をふやし、やがて内側に細胞がもぐりこんで、<b>外胚葉・中胚葉・内胚葉</b> という3つの層をつくります。この3つの層から、からだのすべての器官ができていきます。</p>
+  <div class="hero" aria-label="受精卵から桑実胚、胞胚、原腸胚へと進む">
+   <svg viewBox="0 0 760 200" role="img">
+    <defs><marker id="h52" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs>
+    <circle cx="70" cy="90" r="45" fill="#fff1e6" stroke="#ff9b3d" stroke-width="3"/><circle cx="70" cy="90" r="10" fill="#ffd3dc"/>
+    <path d="M125 90 h40" stroke="#7d8f87" stroke-width="3" marker-end="url(#h52)"/>
+    <g fill="#fff1e6" stroke="#ff9b3d" stroke-width="2"><circle cx="205" cy="70" r="17"/><circle cx="235" cy="70" r="17"/><circle cx="205" cy="100" r="17"/><circle cx="235" cy="100" r="17"/><circle cx="220" cy="85" r="17"/><circle cx="190" cy="85" r="15"/><circle cx="250" cy="85" r="15"/></g>
+    <path d="M280 90 h40" stroke="#7d8f87" stroke-width="3" marker-end="url(#h52)"/>
+    <circle cx="380" cy="90" r="46" fill="#fff1e6" stroke="#ff9b3d" stroke-width="12" stroke-dasharray="10 2"/><circle cx="380" cy="90" r="34" fill="#eef6ff"/>
+    <path d="M440 90 h40" stroke="#7d8f87" stroke-width="3" marker-end="url(#h52)"/>
+    <g class="key">
+     <circle cx="570" cy="90" r="50" fill="#d6e6ff"/>
+     <path d="M570 40 A50 50 0 1 1 569 40" fill="none" stroke="#4d8dff" stroke-width="10"/>
+     <path d="M570 140 C560 120 560 95 570 70 C580 95 580 120 570 140" fill="#ffe3a8" stroke="#ffb02e" stroke-width="8"/>
+     <path d="M548 130 C535 110 540 85 552 70 M592 130 C605 110 600 85 588 70" stroke="#ff3b4e" stroke-width="7" fill="none"/>
+    </g>
+    <g font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--ink)"><text x="70" y="165">受精卵</text><text x="220" y="165">桑実胚</text><text x="380" y="165">胞胚</text><text x="570" y="165">原腸胚</text></g>
+    <g font-size="12" font-weight="700"><text x="630" y="60" fill="#2a5bb8">外胚葉</text><text x="630" y="105" fill="#c8102e">中胚葉</text><text x="630" y="150" fill="#d99000">内胚葉</text></g>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 卵割と卵の種類</a>
+ <a class="tab" href="#s2">2 ウニの発生</a>
+ <a class="tab" href="#s3">3 カエルの発生</a>
+ <a class="tab" href="#s4">4 胚葉からできる器官</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>卵割と卵の種類</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>受精卵が個体になるまでの過程を <button class="bl" data-a="発生"></button> といいます。発生のはじめの細胞分裂を <button class="bl" data-a="卵割"></button>、卵割でできた細胞を <button class="bl" data-a="割球"></button> といいます。</p>
+ <div class="card"><h3>卵割のとくちょう（ふつうの体細胞分裂とのちがい）</h3><p>① 分裂の速さが <span class="mk">速い</span>。② 割球は <span class="mk">成長せずに</span> 次の分裂をするので、分裂のたびに <span class="mk">小さくなる</span>。③ はじめのうちは、全部の割球がそろって分裂する。</p></div>
+ <p>卵黄は卵割のじゃまをします。そのため、卵黄の量と分布によって卵割のしかたがちがいます。</p>
+ <div style="overflow-x:auto"><table class="tb">
+  <thead><tr><th>卵の種類</th><th>卵黄のようす</th><th>卵割</th><th>例</th></tr></thead>
+  <tbody>
+   <tr><td><button class="bl" data-a="等黄卵"></button></td><td>少なく、全体に均一</td><td>等割（全割）</td><td>ウニ・哺乳類</td></tr>
+   <tr><td rowspan="2"><button class="bl" data-a="端黄卵"></button></td><td>多く、植物極側にかたよる</td><td>不等割（全割）</td><td>両生類（カエル）</td></tr>
+   <tr><td>とても多く、かたよる</td><td><button class="bl" data-a="盤割"></button>（部分割）</td><td>魚類・は虫類・鳥類</td></tr>
+   <tr><td><button class="bl" data-a="心黄卵"></button></td><td>中心に多い</td><td>表割（部分割）</td><td>昆虫・甲殻類</td></tr>
+  </tbody>
+ </table></div>
+ <p>卵の、極体が出る側を <span class="mk">動物極</span>、その反対側を <span class="mk">植物極</span> といいます。端黄卵では卵黄が植物極側に多いので、植物極側の割球が大きくなります。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>発生初期の分裂＝<span class="mk">卵割</span>（速い・割球は小さくなる）。ウニ＝<span class="mk">等黄卵</span>、カエル＝<span class="mk">端黄卵</span>（不等割）、鳥・魚＝<span class="mk">盤割</span>、昆虫＝<span class="mk">表割</span></div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>ウニの発生</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <ol>
+  <li>受精卵 → 2細胞期 → 4細胞期 → 8細胞期（ここまでは割球の大きさが同じ）</li>
+  <li>16細胞期 → <button class="bl" data-a="桑実胚"></button>（クワの実のような形）</li>
+  <li><button class="bl" data-a="胞胚"></button>：内部に大きなすき間（<span class="mk">胞胚腔</span>）ができる。この時期に受精膜をやぶって <span class="mk">ふ化</span> する。</li>
+  <li><button class="bl" data-a="原腸胚"></button>：植物極側の細胞が内側にもぐりこむ（<span class="mk">陥入</span>）。もぐりこんでできた空間を <button class="bl" data-a="原腸"></button>、その入口を <button class="bl" data-a="原口"></button> という。ここで <span class="mk">外胚葉・中胚葉・内胚葉</span> の3つの胚葉ができる。</li>
+  <li>プリズム幼生 → <span class="mk">プルテウス幼生</span>。原口は肛門になり、反対側に口ができる。</li>
+ </ol>
+ <div class="point"><b class="lbl">必須ポイント</b>桑実胚→<span class="mk">胞胚</span>（胞胚腔・ふ化）→<span class="mk">原腸胚</span>（陥入・原腸・原口・3胚葉）→プルテウス幼生</div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>カエルの発生</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>カエルも、<span class="mk">桑実胚 → 胞胚 → 原腸胚</span> と進みます。カエルの胞胚腔は動物極側にかたよってできます。そのあと、次のように進みます。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 260" role="img" aria-label="カエルの神経胚の断面。外胚葉から神経管、中胚葉から脊索・体節・側板、内胚葉から腸管">
+   <g transform="translate(350,130)">
+    <ellipse rx="190" ry="110" fill="#d6e6ff" stroke="#4d8dff" stroke-width="6"/>
+    <ellipse rx="170" ry="92" fill="#ffd3dc" stroke="#ff3b4e" stroke-width="2"/>
+    <ellipse cx="0" cy="30" rx="120" ry="50" fill="#ffe3a8" stroke="#ffb02e" stroke-width="2"/>
+    <ellipse cx="0" cy="30" rx="70" ry="22" fill="#fff"/>
+    <circle class="key" cx="0" cy="-78" r="18" fill="#a9c6f5" stroke="#4d8dff" stroke-width="4"/>
+    <circle cx="0" cy="-48" r="13" fill="#ff8a8a"/>
+    <ellipse cx="-50" cy="-50" rx="26" ry="20" fill="#ff9fb0"/><ellipse cx="50" cy="-50" rx="26" ry="20" fill="#ff9fb0"/>
+   </g>
+   <g font-size="13" font-weight="700">
+    <text x="20" y="30" fill="#2a5bb8">神経管（外胚葉）</text><path d="M130 26 L334 50" stroke="#2a5bb8" stroke-width="1.5"/>
+    <text x="560" y="20" fill="#2a5bb8">表皮（外胚葉）</text>
+    <text x="20" y="62" fill="#c8102e">脊索（中胚葉）</text><path d="M120 58 L338 82" stroke="#c8102e" stroke-width="1.5"/>
+    <text x="20" y="98" fill="#c8102e">体節（中胚葉）</text><path d="M120 94 L276 82" stroke="#c8102e" stroke-width="1.5"/>
+    <text x="575" y="150" fill="#c8102e">側板（中胚葉）</text>
+    <text x="300" y="168" fill="#d99000">腸管（内胚葉）</text>
+   </g>
+  </svg>
+  <div class="cap">神経胚の横断面（背側が上）</div>
+ </div>
+ <ol>
+  <li><button class="bl" data-a="神経胚"></button>：背中側の外胚葉が厚い板（神経板）になり、両がわが盛り上がって閉じ、管になる。これが <button class="bl" data-a="神経管"></button> で、のちに <span class="mk">脳とせきずい</span> になる。</li>
+  <li><button class="bl" data-a="尾芽胚"></button>：前後にのび、尾のもとができる。</li>
+  <li>ふ化して幼生（オタマジャクシ）になる。</li>
+ </ol>
+ <div class="card"><h3>参考：灰色三日月環と背腹の決まり方</h3><p>カエルの卵では、精子が入ってから最初の卵割までの間に、卵の表面の層が約30°回転します（表層回転）。すると、精子が入った位置の <span class="mk">反対側</span> に、色のちがう帯（<button class="bl" data-a="灰色三日月環"></button>）が現れます。灰色三日月環の側が将来の <span class="mk">背側</span>、精子が入った側が <span class="mk">腹側</span> になります。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>原腸胚→<span class="mk">神経胚</span>（<span class="mk">神経管</span>＝脳・せきずい）→<span class="mk">尾芽胚</span>→幼生。<span class="mk">灰色三日月環</span>の側が背側</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>胚葉からできる器官</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>原腸胚でできた3つの胚葉は、神経胚以降、それぞれ決まった組織や器官になります。この表は入試の定番です。</p>
+ <div style="overflow-x:auto"><table class="tb">
+  <thead><tr><th>胚葉</th><th>神経胚のころの部分</th><th>できる器官</th></tr></thead>
+  <tbody>
+   <tr><td rowspan="2"><b style="color:#2a5bb8">外胚葉</b></td><td>表皮</td><td>皮ふの表皮・目の <button class="bl" data-a="水晶体"></button>・角膜</td></tr>
+   <tr><td>神経管</td><td><button class="bl" data-a="脳"></button>・せきずい・目の網膜</td></tr>
+   <tr><td rowspan="4"><b style="color:#c8102e">中胚葉</b></td><td><button class="bl" data-a="脊索"></button></td><td>のちに退化する（からだの軸の役）</td></tr>
+   <tr><td><button class="bl" data-a="体節"></button></td><td>骨格（せきつい骨）・<span class="mk">骨格筋</span>・皮ふの真皮</td></tr>
+   <tr><td>腎節</td><td>腎臓</td></tr>
+   <tr><td><button class="bl" data-a="側板"></button></td><td><span class="mk">心臓・血管・血球</span>・内臓の筋肉</td></tr>
+   <tr><td><b style="color:#d99000">内胚葉</b></td><td>腸管</td><td>消化管の内側・<button class="bl" data-a="肝臓"></button>・すい臓・肺・甲状腺</td></tr>
+  </tbody>
+ </table></div>
+ <div class="card"><h3>覚え方</h3><p>外胚葉＝「外側（皮ふの表面）と神経」。内胚葉＝「食べ物と空気の通り道（消化管・肺）とその仲間（肝臓・すい臓）」。中胚葉＝「その間をうめるもの（骨・筋肉・心臓・血液・腎臓）」。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>外胚葉→<span class="mk">表皮・神経</span>（脳・網膜・水晶体）。中胚葉→<span class="mk">骨・筋肉・心臓・血管・腎臓</span>。内胚葉→<span class="mk">消化管・肝臓・すい臓・肺</span></div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第5章 発生 ／ 2. 初期発生</footer>
+
+<script>
+{
+const Q=[
+ {q:"受精卵の発生初期の細胞分裂を何という？",c:["卵割","減数分裂","出芽"],a:0,s:"s1"},
+ {q:"卵割の特徴として正しいものは？",c:["割球は成長せずに分裂し、小さくなる","割球は成長してから分裂する","分裂がとてもおそい"],a:0,s:"s1"},
+ {q:"ウニの卵の種類は？",c:["等黄卵","端黄卵","心黄卵"],a:0,s:"s1"},
+ {q:"カエルの卵の卵割のしかたは？",c:["等割","不等割","表割"],a:1,s:"s1"},
+ {q:"ニワトリの卵の卵割のしかたは？",c:["盤割","表割","等割"],a:0,s:"s1"},
+ {q:"昆虫の卵の卵割のしかたは？",c:["盤割","表割","不等割"],a:1,s:"s1"},
+ {q:"ウニがふ化するのはどの時期？",c:["桑実胚","胞胚","原腸胚"],a:1,s:"s2"},
+ {q:"原腸胚で、陥入によってできた空間を何という？",c:["胞胚腔","原腸","神経管"],a:1,s:"s2"},
+ {q:"3つの胚葉ができるのはどの時期？",c:["桑実胚","胞胚","原腸胚"],a:2,s:"s2"},
+ {q:"ウニの原口は将来何になる？",c:["口","肛門","脳"],a:1,s:"s2"},
+ {q:"神経管ができる時期は？",c:["原腸胚","神経胚","尾芽胚"],a:1,s:"s3"},
+ {q:"神経管は将来何になる？",c:["脳とせきずい","心臓","消化管"],a:0,s:"s3"},
+ {q:"カエルで灰色三日月環ができた側は将来どこになる？",c:["背側","腹側","頭部"],a:0,s:"s3"},
+ {q:"目の水晶体ができる胚葉は？",c:["外胚葉","中胚葉","内胚葉"],a:0,s:"s4"},
+ {q:"心臓・血管ができるのは中胚葉のどの部分？",c:["体節","側板","脊索"],a:1,s:"s4"},
+ {q:"骨格筋ができる部分は？",c:["体節","側板","腸管"],a:0,s:"s4"},
+ {q:"肝臓・すい臓ができる胚葉は？",c:["外胚葉","中胚葉","内胚葉"],a:2,s:"s4"}
+];
+const S=[
+ ["s1","発生初期の分裂＝{卵割}、できた細胞＝{割球}（成長せず小さくなる）"],
+ ["s1","{等黄卵}（ウニ・哺乳類）：等割、{端黄卵}（カエル）：不等割"],
+ ["s1","鳥・魚：{盤割}、昆虫：{表割}（どちらも部分割）"],
+ ["s2","桑実胚→{胞胚}（胞胚腔・ふ化）→{原腸胚}（陥入）"],
+ ["s2","陥入でできた空間＝{原腸}、入口＝{原口}。3つの{胚葉}ができる"],
+ ["s3","原腸胚→{神経胚}→{尾芽胚}→幼生"],
+ ["s3","{神経管}→脳・せきずい。{灰色三日月環}の側が背側"],
+ ["s4","外胚葉：表皮→表皮・{水晶体}、神経管→{脳}・せきずい・網膜"],
+ ["s4","中胚葉：{脊索}（退化）、{体節}→骨格・骨格筋、腎節→腎臓、{側板}→心臓・血管"],
+ ["s4","内胚葉：消化管・{肝臓}・すい臓・肺"]
+];
+const names={s1:"1 卵割と卵の種類",s2:"2 ウニの発生",s3:"3 カエルの発生",s4:"4 胚葉からできる器官"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-5-2-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>

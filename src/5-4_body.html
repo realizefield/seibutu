@@ -1,0 +1,100 @@
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第2編 遺伝情報の発現と発生 ／ 第5章 発生</div>
+  <h1>4. 形態形成を調節する遺伝子</h1>
+  <p>からだの「頭はどっち？」「ここは何番目の節？」といった設計図は、遺伝子が順番にはたらくことで決まっていきます。ショウジョウバエの研究から、そのしくみがわかってきました。</p>
+  <div class="hero" aria-label="ビコイドが前に、ナノスが後ろに濃い。その情報から体節ができ、ホメオティック遺伝子が体節の性質を決める">
+   <svg viewBox="0 0 760 210" role="img">
+    <defs><linearGradient id="bic" x1="0" x2="1"><stop offset="0" stop-color="#4d8dff"/><stop offset=".6" stop-color="#4d8dff" stop-opacity="0"/></linearGradient><linearGradient id="nan" x1="1" x2="0"><stop offset="0" stop-color="#ff3b4e"/><stop offset=".6" stop-color="#ff3b4e" stop-opacity="0"/></linearGradient></defs>
+    <ellipse cx="160" cy="70" rx="130" ry="45" fill="#fff8ec" stroke="#d9a35b" stroke-width="2"/>
+    <ellipse cx="160" cy="70" rx="128" ry="43" fill="url(#bic)" opacity=".7"/><ellipse cx="160" cy="70" rx="128" ry="43" fill="url(#nan)" opacity=".7"/>
+    <text x="60" y="140" font-size="13" font-weight="700" fill="#2a5bb8">前（ビコイド）</text><text x="200" y="140" font-size="13" font-weight="700" fill="#c8102e">後（ナノス）</text>
+    <path d="M300 70 h40" stroke="#7d8f87" stroke-width="3"/><path d="M340 70 l-10 -7 v14z" fill="#7d8f87"/>
+    <g transform="translate(360,25)">
+     <rect x="0" y="20" width="380" height="50" rx="25" fill="#fff8ec" stroke="#d9a35b" stroke-width="2"/>
+     <g fill="#ffb02e" opacity=".75" class="key"><rect x="30" y="20" width="14" height="50"/><rect x="74" y="20" width="14" height="50"/><rect x="118" y="20" width="14" height="50"/><rect x="162" y="20" width="14" height="50"/><rect x="206" y="20" width="14" height="50"/><rect x="250" y="20" width="14" height="50"/><rect x="294" y="20" width="14" height="50"/><rect x="338" y="20" width="14" height="50"/></g>
+     <text x="190" y="100" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--ink)">しま模様に遺伝子がはたらき、体節ができる</text>
+    </g>
+    <rect class="keybox" x="380" y="150" width="340" height="40" rx="10" fill="#fff3a8"/>
+    <text x="550" y="176" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">母性効果遺伝子 → 分節遺伝子 → ホメオティック遺伝子</text>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 ショウジョウバエの発生</a>
+ <a class="tab" href="#s2">2 母性効果遺伝子</a>
+ <a class="tab" href="#s3">3 分節遺伝子</a>
+ <a class="tab" href="#s4">4 ホメオティック遺伝子</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>ショウジョウバエの発生</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>ショウジョウバエの卵は <button class="bl" data-a="心黄卵"></button> です（→ 5-2）。受精卵ではまず <span class="mk">核だけが分裂</span> をくり返し（13回）、核が卵の表面に並んだあと、核のまわりに細胞膜ができて細胞に分かれます。</p>
+ <p>その後、原腸陥入が起こり、<button class="bl" data-a="14"></button> の体節からなる幼虫になります。幼虫は <span class="mk">さなぎ</span> をへて成虫になります（完全変態）。</p>
+ <p>はじめは核だけがふえて細胞の仕切りがないので、卵の中のタンパク質が <span class="mk">広がって濃さの差（濃度勾配）</span> をつくりやすいのがポイントです。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>ショウジョウバエは、はじめ<span class="mk">核だけが分裂</span>→あとで細胞に。<span class="mk">14体節</span>の幼虫→さなぎ→成虫</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>母性効果遺伝子と前後の軸</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>卵の前後（頭と尾の方向）は、<span class="mk">母親</span>の遺伝子で決まります。母親のからだの中で卵がつくられるとき、母親の遺伝子からできた <span class="mk">mRNA</span> が、卵の決まった場所に置かれるからです。このように、母親の遺伝子が子の発生に影響する遺伝子を <button class="bl" data-a="母性効果遺伝子"></button> といいます。</p>
+ <div class="two">
+  <div class="card"><h3><button class="bl" data-a="ビコイド"></button></h3><p>mRNAが卵の <span class="mk">前端</span> にある。受精後に翻訳され、できたタンパク質が広がって、<span class="mk">前が濃く後ろがうすい</span> 濃度勾配ができる。濃いところが頭になる。</p></div>
+  <div class="card"><h3><button class="bl" data-a="ナノス"></button></h3><p>mRNAが卵の <span class="mk">後端</span> にある。タンパク質は <span class="mk">後ろが濃い</span> 濃度勾配をつくり、腹部（後方）をつくるのにはたらく。</p></div>
+ </div>
+ <p>ビコイドやナノスのタンパク質は、濃さに応じて、次に説明する遺伝子の転写を調節する <span class="mk">調節タンパク質</span> としてはたらきます（→ 3-4 発現調節）。</p>
+ <div class="card"><h3>入試のポイント</h3><p>ビコイド遺伝子がはたらかない母親から生まれた卵は、頭ができず、前にも後ろの構造ができた幼虫になります。父親の遺伝子型ではなく、<span class="mk">母親の遺伝子型</span> で決まるのが「母性効果」です。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>前後の軸は<span class="mk">母性効果遺伝子</span>：前端に<span class="mk">ビコイド</span>、後端に<span class="mk">ナノス</span>のmRNA→タンパク質の<span class="mk">濃度勾配</span></div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>分節遺伝子</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>母性効果遺伝子の情報をもとに、胚を14の体節に区切っていく遺伝子を <button class="bl" data-a="分節遺伝子"></button> といいます。3つのグループが <span class="mk">大まかな区切り → 細かい区切り</span> の順にはたらきます。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 230" role="img" aria-label="ギャップ遺伝子は大きな区画、ペアルール遺伝子は7本、セグメントポラリティ遺伝子は14本のしま">
+   <g font-size="13" font-weight="700">
+    <text x="20" y="45" fill="#2a5bb8">① ギャップ遺伝子</text>
+    <rect x="200" y="25" width="460" height="34" rx="17" fill="#fff8ec" stroke="#d9a35b"/>
+    <g opacity=".8"><rect x="215" y="25" width="90" height="34" fill="#4d8dff"/><rect x="320" y="25" width="110" height="34" fill="#1fb070"/><rect x="450" y="25" width="90" height="34" fill="#a074f5"/><rect x="555" y="25" width="80" height="34" fill="#ff9b3d"/></g>
+    <text x="20" y="115" fill="#c8102e">② ペア・ルール遺伝子</text>
+    <rect x="200" y="95" width="460" height="34" rx="17" fill="#fff8ec" stroke="#d9a35b"/>
+    <g fill="#ff3b4e" opacity=".75"><rect x="225" y="95" width="26" height="34"/><rect x="285" y="95" width="26" height="34"/><rect x="345" y="95" width="26" height="34"/><rect x="405" y="95" width="26" height="34"/><rect x="465" y="95" width="26" height="34"/><rect x="525" y="95" width="26" height="34"/><rect x="585" y="95" width="26" height="34"/></g>
+    <text x="20" y="185" fill="#d99000">③ セグメント・</text><text x="20" y="203" fill="#d99000">ポラリティ遺伝子</text>
+    <rect x="200" y="170" width="460" height="34" rx="17" fill="#fff8ec" stroke="#d9a35b"/>
+    <g class="key" fill="#ffb02e"><rect x="214" y="170" width="10" height="34"/><rect x="246" y="170" width="10" height="34"/><rect x="278" y="170" width="10" height="34"/><rect x="310" y="170" width="10" height="34"/><rect x="342" y="170" width="10" height="34"/><rect x="374" y="170" width="10" height="34"/><rect x="406" y="170" width="10" height="34"/><rect x="438" y="170" width="10" height="34"/><rect x="470" y="170" width="10" height="34"/><rect x="502" y="170" width="10" height="34"/><rect x="534" y="170" width="10" height="34"/><rect x="566" y="170" width="10" height="34"/><rect x="598" y="170" width="10" height="34"/><rect x="630" y="170" width="10" height="34"/></g>
+   </g>
+   <g font-size="12" style="fill:var(--ink)"><text x="200" y="78">大まかな区画</text><text x="200" y="148">7本のしま</text><text x="200" y="222">14本のしま（体節の中の前後を決める）</text></g>
+  </svg>
+ </div>
+ <ol>
+  <li><button class="bl" data-a="ギャップ遺伝子"></button>：前後の軸にそって、胚を <span class="mk">大まかな区画</span> に分ける。</li>
+  <li><button class="bl" data-a="ペア・ルール遺伝子"></button>：<span class="mk">7本</span> のしま模様にはたらく（2体節に1本）。</li>
+  <li><button class="bl" data-a="セグメント・ポラリティ遺伝子"></button>：<span class="mk">14本</span> のしま模様にはたらき、各体節の中の前と後ろを決める。</li>
+ </ol>
+ <div class="point"><b class="lbl">必須ポイント</b>分節遺伝子は <span class="mk">ギャップ</span>（大区画）→<span class="mk">ペア・ルール</span>（7本）→<span class="mk">セグメント・ポラリティ</span>（14本）の順</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>ホメオティック遺伝子</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>体節ができると、それぞれの体節が「触角をもつ頭」「あしやはねをもつ胸」などの、どんな体節になるかが決まります。これを決める遺伝子を <button class="bl" data-a="ホメオティック遺伝子"></button> といいます。体節ごとに、はたらくホメオティック遺伝子の組み合わせがちがいます。</p>
+ <div class="two">
+  <div class="card"><h3><button class="bl" data-a="ホメオティック突然変異"></button></h3><p>ホメオティック遺伝子に突然変異が起こると、からだのある部分が、別の部分に置きかわります。<br>例：<span class="mk">アンテナペディア</span>（触角のところにあしが生える）、<span class="mk">ウルトラバイソラックス</span>（はねが4枚になる）</p></div>
+  <div class="card"><h3>ヒトにもある<button class="bl" data-a="Hox遺伝子"></button></h3><p>ショウジョウバエのホメオティック遺伝子とよく似た遺伝子が、マウスやヒトなどの脊椎動物にもあり、<span class="mk">Hox遺伝子</span> とよばれます。染色体上の並び順と、からだの前から後ろではたらく順番が <span class="mk">同じ</span> という共通点があります。</p></div>
+ </div>
+ <p>ホメオティック遺伝子には、<span class="mk">ホメオボックス</span> とよばれる共通の塩基配列がふくまれています。ここからできる部分がDNAに結合して、ほかの遺伝子の転写を調節します。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>体節の性質を決める＝<span class="mk">ホメオティック遺伝子</span>。変異で部分が置きかわる（<span class="mk">アンテナペディア</span>など）。脊椎動物では<span class="mk">Hox遺伝子</span></div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+@@TAIL@@
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第5章 発生 ／ 4. 形態形成を調節する遺伝子</footer>
