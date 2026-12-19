@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DNAの構造と複製｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第2編 遺伝情報の発現と発生 ／ 第3章 遺伝情報の発現</div>
+  <h1>1. DNAの構造と複製</h1>
+  <p>親から子へ、細胞から細胞へ受けつがれる遺伝情報の正体は <b>DNA</b> です。DNAは2本の鎖がらせん状にからみあった形をしていて、細胞が分裂する前に<b>まったく同じものがコピー（複製）</b>されます。</p>
+  <div class="hero" aria-label="DNAの二重らせんがほどけ、それぞれの鎖をもとに新しい鎖がつくられて2つのDNAになるようす">
+   <svg viewBox="0 0 760 220" role="img">
+    <defs><marker id="h31" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs>
+    <g stroke-width="6" fill="none" stroke-linecap="round">
+     <path d="M40 40 C80 80 80 140 40 180" stroke="#4d8dff"/><path d="M110 40 C70 80 70 140 110 180" stroke="#4d8dff"/>
+     <path d="M48 60 h54 M60 85 h30 M60 135 h30 M48 160 h54" stroke="#ffb02e" stroke-width="4"/>
+    </g>
+    <text x="75" y="205" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--ink)">もとのDNA</text>
+    <path d="M140 110 h60" stroke="#7d8f87" stroke-width="4" marker-end="url(#h31)"/>
+    <g stroke-width="6" fill="none" stroke-linecap="round">
+     <path d="M300 40 C300 80 260 100 230 120 M300 40 C300 80 340 100 370 120" stroke="#4d8dff"/>
+     <path d="M230 120 C220 140 222 170 230 190" stroke="#4d8dff"/>
+     <path d="M370 120 C380 140 378 170 370 190" stroke="#4d8dff"/>
+     <g class="key"><path d="M250 125 C242 145 244 170 250 190" stroke="#ff3b4e"/><path d="M350 125 C358 145 356 170 350 190" stroke="#ff3b4e"/></g>
+    </g>
+    <text x="300" y="215" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--ink)">ほどけて、それぞれが型になる</text>
+    <path d="M410 110 h60" stroke="#7d8f87" stroke-width="4" marker-end="url(#h31)"/>
+    <g stroke-width="6" fill="none" stroke-linecap="round">
+     <path d="M510 40 C550 80 550 140 510 180" stroke="#4d8dff"/><path d="M580 40 C540 80 540 140 580 180" stroke="#ff3b4e"/>
+     <path d="M640 40 C680 80 680 140 640 180" stroke="#ff3b4e"/><path d="M710 40 C670 80 670 140 710 180" stroke="#4d8dff"/>
+    </g>
+    <rect class="keybox" x="490" y="196" width="240" height="22" rx="8" fill="#fff3a8"/>
+    <text x="610" y="212" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">古い鎖1本＋新しい鎖1本＝半保存的複製</text>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 核酸とヌクレオチド</a>
+ <a class="tab" href="#s2">2 二重らせん構造</a>
+ <a class="tab" href="#s3">3 半保存的複製</a>
+ <a class="tab" href="#s4">4 リーディング鎖とラギング鎖</a>
+ <a class="tab" href="#s5">5 メセルソンとスタールの実験</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>核酸とヌクレオチド</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>DNAとRNAをまとめて <button class="bl" data-a="核酸"></button> といいます。核酸は、小さな部品がくさりのように長くつながった物質です。この部品を <button class="bl" data-a="ヌクレオチド"></button> といいます。</p>
+ <p>ヌクレオチドは、<span class="mk">リン酸・糖・塩基</span>の3つが結びついたものです。ヌクレオチドどうしは、<span class="mk">糖とリン酸の部分</span>でつながって長い鎖（ヌクレオチド鎖）になります。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 220" role="img" aria-label="ヌクレオチドのつくりと、ヌクレオチド鎖の5′末端と3′末端">
+   <g transform="translate(30,40)">
+    <circle cx="30" cy="60" r="24" fill="#ffd8a8" stroke="#ff9b3d" stroke-width="3"/><text x="30" y="66" text-anchor="middle" font-size="15" font-weight="700" fill="#c2410c">P</text>
+    <line x1="54" y1="60" x2="80" y2="60" stroke="#7d8f87" stroke-width="3"/>
+    <path d="M80 60 l25 -22 l30 10 l0 26 l-30 10z" fill="#d6e6ff" stroke="#4d8dff" stroke-width="3"/><text x="108" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="#2a5bb8">糖</text>
+    <line x1="120" y1="40" x2="120" y2="14" stroke="#7d8f87" stroke-width="3"/>
+    <rect class="keybox" x="92" y="-22" width="58" height="36" rx="8" fill="#fff3a8" stroke="#e0b400" stroke-width="2"/><text x="121" y="2" text-anchor="middle" font-size="14" font-weight="700" fill="#8a6d00">塩基</text>
+    <text x="85" y="130" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--ink)">ヌクレオチド</text>
+    <text x="85" y="150" text-anchor="middle" font-size="12" style="fill:var(--ink)">リン酸＋糖＋塩基</text>
+   </g>
+   <g transform="translate(290,20)">
+    <g font-size="13" font-weight="700">
+     <circle cx="30" cy="20" r="14" fill="#ffd8a8" stroke="#ff9b3d" stroke-width="2"/><text x="30" y="25" text-anchor="middle" fill="#c2410c">P</text>
+     <path d="M30 34 v12" stroke="#7d8f87" stroke-width="3"/><path d="M14 46 h32 l6 18 h-44z" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/>
+     <path d="M52 55 h30" stroke="#7d8f87" stroke-width="3"/><rect x="82" y="44" width="36" height="22" rx="5" fill="#fff3a8"/><text x="100" y="60" text-anchor="middle" fill="#8a6d00">A</text>
+     <path d="M30 64 v12" stroke="#7d8f87" stroke-width="3"/>
+     <circle cx="30" cy="90" r="14" fill="#ffd8a8" stroke="#ff9b3d" stroke-width="2"/><text x="30" y="95" text-anchor="middle" fill="#c2410c">P</text>
+     <path d="M30 104 v12" stroke="#7d8f87" stroke-width="3"/><path d="M14 116 h32 l6 18 h-44z" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/>
+     <path d="M52 125 h30" stroke="#7d8f87" stroke-width="3"/><rect x="82" y="114" width="36" height="22" rx="5" fill="#fff3a8"/><text x="100" y="130" text-anchor="middle" fill="#8a6d00">G</text>
+     <path d="M30 134 v12" stroke="#7d8f87" stroke-width="3"/>
+     <circle cx="30" cy="160" r="14" fill="#ffd8a8" stroke="#ff9b3d" stroke-width="2"/><text x="30" y="165" text-anchor="middle" fill="#c2410c">P</text>
+     <path d="M30 174 v8" stroke="#7d8f87" stroke-width="3"/><path d="M14 182 h32 l6 14 h-44z" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/>
+     <path d="M52 189 h30" stroke="#7d8f87" stroke-width="3"/><rect x="82" y="178" width="36" height="22" rx="5" fill="#fff3a8"/><text x="100" y="194" text-anchor="middle" fill="#8a6d00">T</text>
+    </g>
+    <text x="-30" y="25" text-anchor="end" font-size="15" font-weight="700" fill="#ff3b4e">5′末端</text><text x="-30" y="42" text-anchor="end" font-size="12" style="fill:var(--ink)">（リン酸側）</text>
+    <text x="-30" y="195" text-anchor="end" font-size="15" font-weight="700" fill="#ff3b4e">3′末端</text><text x="-30" y="212" text-anchor="end" font-size="12" style="fill:var(--ink)">（糖側）</text>
+    <text x="200" y="100" font-size="13" style="fill:var(--ink)">糖とリン酸が交互に</text><text x="200" y="120" font-size="13" style="fill:var(--ink)">つながって鎖になる</text>
+   </g>
+  </svg>
+  <div class="cap">ヌクレオチド鎖には向きがある（5′末端 → 3′末端）</div>
+ </div>
+ <p>ヌクレオチド鎖には向きがあります。リン酸側の端を <button class="bl" data-a="5′末端"></button>、糖側の端を <button class="bl" data-a="3′末端"></button> とよびます（5′は「ファイブプライム」と読みます）。この向きは、あとで出てくる複製・転写・翻訳でとても大切です。</p>
+ <div style="overflow-x:auto"><table class="tb">
+  <thead><tr><th></th><th>DNA</th><th>RNA</th></tr></thead>
+  <tbody>
+   <tr><td>糖</td><td><button class="bl" data-a="デオキシリボース"></button></td><td><button class="bl" data-a="リボース"></button></td></tr>
+   <tr><td>塩基</td><td>A（アデニン）・G（グアニン）・C（シトシン）・<span class="mk">T（チミン）</span></td><td>A・G・C・<span class="mk">U（ウラシル）</span></td></tr>
+   <tr><td>鎖の数</td><td>ふつう2本鎖</td><td>ふつう1本鎖</td></tr>
+   <tr><td>はたらき</td><td>遺伝情報をたくわえる</td><td>遺伝情報をもとにタンパク質をつくるのにはたらく</td></tr>
+  </tbody>
+ </table></div>
+ <p>真核生物では、DNAはヒストンというタンパク質に巻きついて <button class="bl" data-a="クロマチン"></button> という繊維をつくり、核の中に広がっています（→ 1-1 細胞の構造）。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>ヌクレオチド＝<span class="mk">リン酸＋糖＋塩基</span>。DNAの糖は<span class="mk">デオキシリボース</span>、塩基はA・T・G・C。RNAは<span class="mk">リボース</span>、TのかわりにU</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>DNAの二重らせん構造</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>DNAは、2本のヌクレオチド鎖が向かいあい、塩基どうしが手をつないだ「はしご」の形をしています。そのはしご全体がねじれているので、<button class="bl" data-a="二重らせん構造"></button> といいます（ワトソンとクリックが1953年に提案）。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 245" role="img" aria-label="DNAのはしご構造。AとT、GとCが水素結合で対になり、2本の鎖は逆向き">
+   <g transform="translate(60,20)" font-weight="700">
+    <text x="20" y="10" text-anchor="middle" font-size="13" fill="#ff3b4e">5′</text><text x="20" y="200" text-anchor="middle" font-size="13" fill="#ff3b4e">3′</text>
+    <text x="300" y="10" text-anchor="middle" font-size="13" fill="#ff3b4e">3′</text><text x="300" y="200" text-anchor="middle" font-size="13" fill="#ff3b4e">5′</text>
+    <rect x="10" y="18" width="20" height="168" rx="6" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/>
+    <rect x="290" y="18" width="20" height="168" rx="6" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/>
+    <g font-size="15">
+     <rect x="34" y="28" width="100" height="26" rx="6" fill="#ffd3dc"/><text x="84" y="47" text-anchor="middle" fill="#c8102e">A</text>
+     <rect x="186" y="28" width="100" height="26" rx="6" fill="#c9f2dd"/><text x="236" y="47" text-anchor="middle" fill="#0b7a47">T</text>
+     <rect x="34" y="68" width="100" height="26" rx="6" fill="#fff3a8"/><text x="84" y="87" text-anchor="middle" fill="#8a6d00">G</text>
+     <rect x="186" y="68" width="100" height="26" rx="6" fill="#e4deff"/><text x="236" y="87" text-anchor="middle" fill="#5b3fc4">C</text>
+     <rect x="34" y="108" width="100" height="26" rx="6" fill="#c9f2dd"/><text x="84" y="127" text-anchor="middle" fill="#0b7a47">T</text>
+     <rect x="186" y="108" width="100" height="26" rx="6" fill="#ffd3dc"/><text x="236" y="127" text-anchor="middle" fill="#c8102e">A</text>
+     <rect x="34" y="148" width="100" height="26" rx="6" fill="#e4deff"/><text x="84" y="167" text-anchor="middle" fill="#5b3fc4">C</text>
+     <rect x="186" y="148" width="100" height="26" rx="6" fill="#fff3a8"/><text x="236" y="167" text-anchor="middle" fill="#8a6d00">G</text>
+    </g>
+    <g class="key" stroke="#ff3b4e" stroke-width="3" stroke-dasharray="4 4"><path d="M136 41 h48 M136 81 h48 M136 121 h48 M136 161 h48"/></g>
+    <text x="160" y="214" text-anchor="middle" font-size="13" fill="#ff3b4e">点線＝水素結合</text>
+   </g>
+   <g transform="translate(420,30)" font-size="14" style="fill:var(--ink)">
+    <text x="0" y="20" font-weight="700">相補的な塩基の対</text>
+    <rect class="keybox" x="-6" y="34" width="210" height="64" rx="10" fill="#fff3a8"/>
+    <text x="10" y="60" font-size="20" font-weight="700" fill="#c8102e">A ― T</text>
+    <text x="10" y="88" font-size="20" font-weight="700" fill="#8a6d00">G ― C</text>
+    <text x="0" y="130">2本の鎖は <tspan font-weight="700" fill="#ff3b4e">逆向き</tspan></text>
+    <text x="0" y="152">（片方が5′→3′なら</text><text x="0" y="172">　もう片方は3′→5′）</text>
+   </g>
+  </svg>
+ </div>
+ <p>塩基は、決まった相手としか対をつくりません。<span class="mk">AはTと、GはCと</span> <button class="bl" data-a="水素結合"></button> で結びつきます。このように、ぴったり組になる性質を <button class="bl" data-a="相補性"></button>（相補的な塩基対）といいます。</p>
+ <p>また、2本の鎖は <button class="bl" data-a="逆向き"></button> に並んでいます。片方の鎖が上から5′→3′なら、もう片方は上から3′→5′です。</p>
+ <div class="card"><h3>計算のコツ：シャルガフの規則</h3><p>2本鎖DNAでは、AとTの数は等しく、GとCの数も等しくなります（A＝T、G＝C）。たとえば、ある2本鎖DNAで A が 30％なら、T も 30％、残り 40％ を G と C で半分ずつ分けて G＝C＝20％ です。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>DNAは<span class="mk">二重らせん</span>。塩基は<span class="mk">A−T、G−C</span>が水素結合で対になる。2本の鎖は<span class="mk">逆向き</span></div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>DNAの複製は半保存的</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>細胞が分裂する前、間期の <button class="bl" data-a="S期"></button>（DNA合成期）に、DNAはまったく同じものが2つにふやされます。これを <button class="bl" data-a="複製"></button> といいます。同じものがつくれるのは、塩基の相補性のおかげです。</p>
+ <ol class="steps">
+  <li><b>ほどく</b>：<button class="bl" data-a="複製起点"></button> とよばれる場所から、<button class="bl" data-a="DNAヘリカーゼ"></button> という酵素が塩基どうしの水素結合を切り、二重らせんをほどいて1本ずつにします。</li>
+  <li><b>足場をつくる</b>：ほどけたそれぞれの鎖を <span class="mk">鋳型</span>（いがた＝型）にして、まず <button class="bl" data-a="プライマー"></button> という短いRNAがつくられます。</li>
+  <li><b>新しい鎖をのばす</b>：鋳型の塩基と相補的な塩基をもつヌクレオチドが運ばれ、<button class="bl" data-a="DNAポリメラーゼ"></button>（DNA合成酵素）がプライマーの先につぎつぎとつないでいきます。材料はリン酸を3つもつヌクレオチドで、2つのリン酸がはずれるときのエネルギーが使われます。</li>
+ </ol>
+ <p>こうしてできた2つのDNAは、どちらも「<span class="mk">もとの鎖1本 ＋ 新しくつくった鎖1本</span>」の組み合わせです。もとの半分を保存しているので、このしくみを <button class="bl" data-a="半保存的複製"></button> といいます。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>ほどく＝<span class="mk">DNAヘリカーゼ</span>、つなぐ＝<span class="mk">DNAポリメラーゼ</span>。でき上がりは古い鎖＋新しい鎖＝<span class="mk">半保存的複製</span></div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>リーディング鎖とラギング鎖</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>DNAポリメラーゼには大事なくせがあります。新しい鎖を <span class="mk">5′→3′の方向にしかのばせない</span> のです。ところが鋳型の2本は逆向きなので、2本の新しい鎖でのび方がちがってきます。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 250" role="img" aria-label="複製フォークで、リーディング鎖は連続的に、ラギング鎖は岡崎フラグメントとして不連続にのびる">
+   <defs><marker id="f34" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ff3b4e"/></marker><marker id="g34" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs>
+   <g stroke-width="7" fill="none" stroke-linecap="round">
+    <path d="M620 110 h-120" stroke="#4d8dff"/><path d="M620 130 h-120" stroke="#4d8dff"/>
+    <path d="M500 110 C440 100 380 60 330 40 L60 40" stroke="#4d8dff"/>
+    <path d="M500 130 C440 140 380 180 330 200 L60 200" stroke="#4d8dff"/>
+   </g>
+   <text x="590" y="160" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--ink)">もとのDNA</text>
+   <path d="M560 85 h-60" stroke="#7d8f87" stroke-width="3" marker-end="url(#g34)"/><text x="530" y="75" text-anchor="middle" font-size="12" style="fill:var(--ink)">ほどける向き</text>
+   <text x="40" y="45" text-anchor="end" font-size="13" font-weight="700" fill="#2a5bb8">3′</text>
+   <text x="40" y="205" text-anchor="end" font-size="13" font-weight="700" fill="#2a5bb8">5′</text>
+   <g class="key"><path d="M80 60 L420 60" stroke="#ff3b4e" stroke-width="7" stroke-linecap="round" marker-end="url(#f34)"/></g>
+   <text x="250" y="88" text-anchor="middle" font-size="14" font-weight="700" fill="#ff3b4e">リーディング鎖（連続してのびる）</text>
+   <g stroke="#ff9b3d" stroke-width="7" stroke-linecap="round">
+    <path d="M400 180 L320 180" marker-end="url(#g34)"/><path d="M300 180 L200 180" marker-end="url(#g34)"/><path d="M180 180 L80 180" marker-end="url(#g34)"/>
+   </g>
+   <text x="250" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="#d9731a">ラギング鎖（短い断片をつなぐ）</text>
+   <text x="250" y="235" text-anchor="middle" font-size="13" style="fill:var(--ink)">1つ1つの断片＝岡崎フラグメント → DNAリガーゼでつなぐ</text>
+  </svg>
+  <div class="cap">新しい鎖はいつも 5′→3′ の向きにのびる</div>
+ </div>
+ <div class="two">
+  <div class="card"><h3><button class="bl" data-a="リーディング鎖"></button></h3><p>ほどける向きと同じ向きにのばせる鎖。ほどけるそばから<span class="mk">連続して</span>のびていく。</p></div>
+  <div class="card"><h3><button class="bl" data-a="ラギング鎖"></button></h3><p>ほどける向きと逆向きにしかのばせない鎖。少しほどけるごとに短い断片をつくり、あとでつなぐので<span class="mk">不連続に</span>のびる。この短い断片を <button class="bl" data-a="岡崎フラグメント"></button> といい、<button class="bl" data-a="DNAリガーゼ"></button> がつなぎ合わせる。</p></div>
+ </div>
+ <div class="card"><h3>発展：テロメア</h3><p>プライマーはあとで分解されてDNAに置きかえられます。しかし真核生物のDNAは線状なので、いちばん端のプライマーの分だけは置きかえられず、複製のたびにDNAが少しずつ短くなります。DNAの端には <span class="mk">テロメア</span> という同じ配列のくり返しがあり、大切な遺伝子を守っています。テロメアが一定より短くなると、細胞は分裂できなくなります。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>新しい鎖は<span class="mk">5′→3′</span>にだけのびる。連続＝<span class="mk">リーディング鎖</span>、不連続＝<span class="mk">ラギング鎖</span>（<span class="mk">岡崎フラグメント</span>をDNAリガーゼでつなぐ）</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s5" data-sec="s5">
+ <div class="sec-head"><h2><span class="no">5</span>メセルソンとスタールの実験</h2><div class="abc" data-k="s5">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>半保存的複製は、1958年に <button class="bl" data-a="メセルソン"></button> と <button class="bl" data-a="スタール"></button> が大腸菌を使った実験で確かめました。入試によく出る実験です。</p>
+ <ol class="steps">
+  <li>ふつうの窒素（¹⁴N）より重い <button class="bl" data-a="¹⁵N"></button> だけをふくむ培地で大腸菌を何代も育て、DNAの窒素をすべて¹⁵Nにした（重いDNA）。</li>
+  <li>この大腸菌を ¹⁴N の培地に移して分裂させ、1代目・2代目のDNAを取り出す。</li>
+  <li>DNAを遠心分離して、重さ（密度）で分ける。</li>
+ </ol>
+ <div class="fig">
+  <svg viewBox="0 0 700 270" role="img" aria-label="遠心分離の結果。0代目は重いDNAだけ、1代目は中間だけ、2代目は中間と軽いが1対1">
+   <g font-size="13" font-weight="700">
+    <text x="40" y="70" text-anchor="end" style="fill:var(--ink)">軽い</text><text x="40" y="115" text-anchor="end" style="fill:var(--ink)">中間</text><text x="40" y="160" text-anchor="end" style="fill:var(--ink)">重い</text>
+    <g transform="translate(70,30)">
+     <rect x="0" y="0" width="70" height="160" rx="30" fill="#eef6ff" stroke="#9db8d9" stroke-width="2"/><rect x="8" y="124" width="54" height="10" rx="4" fill="#2a5bb8"/>
+     <text x="35" y="190" text-anchor="middle" style="fill:var(--ink)">0代目</text>
+     <path d="M20 215 h30" stroke="#2a5bb8" stroke-width="6"/><path d="M20 225 h30" stroke="#2a5bb8" stroke-width="6"/>
+    </g>
+    <g transform="translate(230,30)">
+     <rect x="0" y="0" width="70" height="160" rx="30" fill="#eef6ff" stroke="#9db8d9" stroke-width="2"/><rect class="key" x="8" y="80" width="54" height="10" rx="4" fill="#a074f5"/>
+     <text x="35" y="190" text-anchor="middle" style="fill:var(--ink)">1代目</text>
+     <path d="M20 215 h30" stroke="#2a5bb8" stroke-width="6"/><path d="M20 225 h30" stroke="#ff3b4e" stroke-width="6"/>
+    </g>
+    <g transform="translate(390,30)">
+     <rect x="0" y="0" width="70" height="160" rx="30" fill="#eef6ff" stroke="#9db8d9" stroke-width="2"/><rect x="8" y="80" width="54" height="10" rx="4" fill="#a074f5"/><rect x="8" y="35" width="54" height="10" rx="4" fill="#ff3b4e"/>
+     <text x="35" y="190" text-anchor="middle" style="fill:var(--ink)">2代目</text>
+     <path d="M-10 215 h24" stroke="#2a5bb8" stroke-width="6"/><path d="M-10 225 h24" stroke="#ff3b4e" stroke-width="6"/>
+     <path d="M56 215 h24" stroke="#ff3b4e" stroke-width="6"/><path d="M56 225 h24" stroke="#ff3b4e" stroke-width="6"/>
+    </g>
+    <rect class="keybox" x="490" y="60" width="200" height="90" rx="10" fill="#fff3a8"/>
+    <text x="590" y="88" text-anchor="middle" font-size="14" fill="#8a6d00">2代目は</text>
+    <text x="590" y="112" text-anchor="middle" font-size="16" fill="#c2410c">中間：軽い＝1：1</text>
+    <text x="590" y="136" text-anchor="middle" font-size="12" style="fill:var(--ink)" font-weight="400">（3代目なら 1：3）</text>
+   </g>
+   <text x="590" y="250" text-anchor="middle" font-size="12" style="fill:var(--ink)">下の線：青＝¹⁵Nの鎖　赤＝¹⁴Nの鎖</text>
+  </svg>
+ </div>
+ <p>1代目は、¹⁵Nの鎖1本と¹⁴Nの鎖1本の組み合わせになるので、すべて <button class="bl" data-a="中間"></button> の重さになります。2代目では、中間の重さのDNAと軽いDNAが <button class="bl" data-a="1：1"></button> になります。この結果は半保存的複製でしか説明できません。</p>
+ <div class="card"><h3>計算のコツ</h3><p>¹⁵Nの鎖は最初の2本だけで、何代たっても2本のまま。n代目のDNAは全部で 2ⁿ 本（2本鎖として）なので、中間が2本、残り（2ⁿ − 2）本が軽いDNAになります。3代目なら 8本中 中間2：軽い6 ＝ <span class="mk">1：3</span>。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>¹⁵N → ¹⁴N培地。1代目＝<span class="mk">中間のみ</span>、2代目＝<span class="mk">中間：軽い＝1：1</span> → 半保存的複製の証明</div>
+ <div class="tool"><button class="btn" data-all="s5">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第3章 遺伝情報の発現 ／ 1. DNAの構造と複製</footer>
+
+<script>
+{
+const Q=[
+ {q:"核酸をつくる部品（構成単位）を何という？",c:["アミノ酸","ヌクレオチド","グルコース"],a:1,s:"s1"},
+ {q:"ヌクレオチドをつくる3つのものは？",c:["リン酸・糖・塩基","アミノ基・カルボキシ基・側鎖","グリセリン・脂肪酸・リン酸"],a:0,s:"s1"},
+ {q:"DNAにふくまれる糖は？",c:["リボース","デオキシリボース","グルコース"],a:1,s:"s1"},
+ {q:"RNAにあってDNAにない塩基は？",c:["チミン（T）","ウラシル（U）","グアニン（G）"],a:1,s:"s1"},
+ {q:"ヌクレオチド鎖のリン酸側の端を何という？",c:["5′末端","3′末端","N末端"],a:0,s:"s1"},
+ {q:"DNAで、アデニン（A）と対をつくる塩基は？",c:["グアニン（G）","シトシン（C）","チミン（T）"],a:2,s:"s2"},
+ {q:"相補的な塩基どうしを結びつけている結合は？",c:["ペプチド結合","水素結合","S−S結合"],a:1,s:"s2"},
+ {q:"2本鎖DNAでAが30％のとき、Gは何％？",c:["20％","30％","40％"],a:0,s:"s2"},
+ {q:"DNAの2本の鎖の向きの関係は？",c:["同じ向き","逆向き","決まっていない"],a:1,s:"s2"},
+ {q:"DNAが複製されるのは細胞周期のどの時期？",c:["G1期","S期","M期（分裂期）"],a:1,s:"s3"},
+ {q:"DNAの二重らせんをほどく酵素は？",c:["DNAヘリカーゼ","DNAポリメラーゼ","DNAリガーゼ"],a:0,s:"s3"},
+ {q:"ヌクレオチドをつないで新しい鎖をのばす酵素は？",c:["RNAポリメラーゼ","DNAポリメラーゼ","制限酵素"],a:1,s:"s3"},
+ {q:"複製されたDNAが「もとの鎖1本＋新しい鎖1本」になるしくみを何という？",c:["保存的複製","半保存的複製","分散的複製"],a:1,s:"s3"},
+ {q:"DNAポリメラーゼが新しい鎖をのばせる向きは？",c:["5′→3′","3′→5′","どちらでもよい"],a:0,s:"s4"},
+ {q:"ラギング鎖でつくられる短い断片を何という？",c:["プライマー","岡崎フラグメント","テロメア"],a:1,s:"s4"},
+ {q:"岡崎フラグメントどうしをつなぐ酵素は？",c:["DNAリガーゼ","DNAヘリカーゼ","制限酵素"],a:0,s:"s4"},
+ {q:"メセルソンとスタールの実験で、¹⁴N培地に移して1代目のDNAは？",c:["重いDNAのみ","中間の重さのみ","中間：軽い＝1：1"],a:1,s:"s5"},
+ {q:"同じ実験で、2代目の中間：軽いDNAの比は？",c:["1：1","1：3","3：1"],a:0,s:"s5"},
+ {q:"同じ実験で、3代目の中間：軽いDNAの比は？",c:["1：1","1：3","1：7"],a:1,s:"s5"}
+];
+const S=[
+ ["s1","DNAとRNA＝{核酸}。構成単位は{ヌクレオチド}＝{リン酸}＋{糖}＋{塩基}"],
+ ["s1","鎖の向き：リン酸側＝{5′末端}、糖側＝{3′末端}"],
+ ["s1","DNAの糖＝{デオキシリボース}、塩基A・T・G・C／RNAの糖＝{リボース}、塩基A・{U}・G・C"],
+ ["s2","DNAは{二重らせん構造}（ワトソンとクリック）"],
+ ["s2","塩基対：{A}−{T}、{G}−{C}が{水素結合}で結ぶ＝{相補性}"],
+ ["s2","2本の鎖は{逆向き}。2本鎖ではA＝T、G＝C（シャルガフの規則）"],
+ ["s3","複製は間期の{S期}。{DNAヘリカーゼ}がほどき、{DNAポリメラーゼ}がつなぐ"],
+ ["s3","新しい鎖は{プライマー}（短いRNA）からのびる"],
+ ["s3","古い鎖1本＋新しい鎖1本＝{半保存的複製}"],
+ ["s4","新しい鎖は{5′→3′}方向にだけのびる"],
+ ["s4","連続してのびる＝{リーディング鎖}、不連続＝{ラギング鎖}"],
+ ["s4","ラギング鎖の断片＝{岡崎フラグメント}、つなぐ酵素＝{DNAリガーゼ}"],
+ ["s4","DNAの端のくり返し配列＝{テロメア}（分裂のたびに短くなる）"],
+ ["s5","{メセルソン}と{スタール}：{¹⁵N}→¹⁴N培地で大腸菌を培養"],
+ ["s5","1代目＝{中間}のみ、2代目＝中間：軽い＝{1：1}、3代目＝{1：3}"]
+];
+const names={s1:"1 核酸とヌクレオチド",s2:"2 二重らせん構造",s3:"3 半保存的複製",s4:"4 リーディング鎖とラギング鎖",s5:"5 メセルソンとスタールの実験"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-3-1-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>バイオテクノロジー｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第2編 遺伝情報の発現と発生 ／ 第3章 遺伝情報の発現</div>
+  <h1>5. バイオテクノロジー</h1>
+  <p>DNAを切ったりつないだり、ふやしたり、塩基配列を読んだりする技術を <b>バイオテクノロジー</b>（遺伝子を扱う技術）といいます。薬の生産・病気の診断・犯罪捜査など、くらしのいろいろな場面で使われています。</p>
+  <div class="hero" aria-label="制限酵素で切ったヒトの遺伝子とプラスミドをDNAリガーゼでつなぎ、大腸菌に入れる">
+   <svg viewBox="0 0 760 200" role="img">
+    <defs><marker id="h35" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs>
+    <path d="M30 60 h70" stroke="#4d8dff" stroke-width="8"/><path class="key" d="M100 60 h60" stroke="#ff3b4e" stroke-width="10"/><path d="M160 60 h70" stroke="#4d8dff" stroke-width="8"/>
+    <text x="130" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#c8102e">目的の遺伝子</text>
+    <text x="130" y="95" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--ink)">ヒトのDNA</text>
+    <circle cx="130" cy="150" r="30" fill="none" stroke="#1fb070" stroke-width="7" stroke-dasharray="170 18"/><text x="210" y="155" text-anchor="middle" font-size="13" font-weight="700" fill="#118a55">プラスミド</text>
+    <path d="M260 110 h60" stroke="#7d8f87" stroke-width="4" marker-end="url(#h35)"/>
+    <text x="290" y="95" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--ink)">切ってつなぐ</text>
+    <circle cx="400" cy="110" r="45" fill="none" stroke="#1fb070" stroke-width="7"/><path class="key" d="M370 77 A45 45 0 0 1 430 77" stroke="#ff3b4e" stroke-width="9" fill="none"/>
+    <text x="400" y="180" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--ink)">組換えプラスミド</text>
+    <path d="M465 110 h60" stroke="#7d8f87" stroke-width="4" marker-end="url(#h35)"/>
+    <rect x="545" y="70" width="170" height="80" rx="40" fill="#e3f6ec" stroke="#1fb070" stroke-width="3"/>
+    <circle cx="600" cy="110" r="16" fill="none" stroke="#1fb070" stroke-width="4"/><path d="M590 97 A16 16 0 0 1 610 97" stroke="#ff3b4e" stroke-width="5" fill="none"/>
+    <g fill="#ff9b3d"><circle cx="650" cy="95" r="6"/><circle cx="668" cy="110" r="6"/><circle cx="652" cy="125" r="6"/><circle cx="684" cy="96" r="6"/><circle cx="688" cy="124" r="6"/></g>
+    <rect class="keybox" x="560" y="160" width="160" height="26" rx="8" fill="#fff3a8"/><text x="640" y="179" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">大腸菌がインスリンをつくる</text>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 遺伝子組換え</a>
+ <a class="tab" href="#s2">2 遺伝子を導入した生物</a>
+ <a class="tab" href="#s3">3 PCR法</a>
+ <a class="tab" href="#s4">4 電気泳動</a>
+ <a class="tab" href="#s5">5 塩基配列を読む</a>
+ <a class="tab" href="#s6">6 発現の解析とくらし</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>遺伝子組換え</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>ある生物の遺伝子を、別の生物の細胞に組みこむ技術を <button class="bl" data-a="遺伝子組換え"></button> といいます。たとえば、ヒトのインスリン（血糖値を下げるホルモン）の遺伝子を大腸菌に入れると、大腸菌がインスリンを大量につくってくれます。</p>
+ <p>ヒトのDNAをそのまま大腸菌に入れてもはたらきません。そこで、遺伝子の「運び屋」になる <button class="bl" data-a="ベクター"></button> に組みこんで入れます。大腸菌の場合は、細菌がもつ小さな環状DNAである <button class="bl" data-a="プラスミド"></button> がベクターとして使われます。</p>
+ <ol>
+  <li>ヒトのDNAから、インスリンの遺伝子の部分を <button class="bl" data-a="制限酵素"></button> で切り出す。</li>
+  <li><span class="mk">同じ制限酵素</span>で大腸菌のプラスミドを切る。切り口の塩基配列は①と相補的になる。</li>
+  <li>①と②を混ぜ、<button class="bl" data-a="DNAリガーゼ"></button>（DNAをつなぐ酵素）でつなぐ。</li>
+  <li>できた組換えプラスミドを大腸菌に入れると、大腸菌がインスリンを合成する。</li>
+ </ol>
+ <div class="fig">
+  <svg viewBox="0 0 700 170" role="img" aria-label="制限酵素はGAATTCのような特定の配列を認識して切り、同じ切り口どうしがつながる">
+   <g font-size="18" font-weight="700" text-anchor="middle" fill="#2a5bb8">
+    <text x="80" y="50" text-anchor="end" font-size="14">5′−</text><text x="100" y="50">G</text><text x="124" y="50">A</text><text x="148" y="50">A</text><text x="172" y="50">T</text><text x="196" y="50">T</text><text x="220" y="50">C</text><text x="236" y="50" text-anchor="start" font-size="14">−3′</text>
+    <text x="80" y="90" text-anchor="end" font-size="14">3′−</text><text x="100" y="90">C</text><text x="124" y="90">T</text><text x="148" y="90">T</text><text x="172" y="90">A</text><text x="196" y="90">A</text><text x="220" y="90">G</text><text x="236" y="90" text-anchor="start" font-size="14">−5′</text>
+    <path d="M112 30 v28 h96 v40" stroke="#ff3b4e" stroke-width="3" fill="none" stroke-dasharray="5 3"/>
+   </g>
+   <text x="160" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#c8102e">点線のところで切れる</text>
+   <rect class="keybox" x="300" y="40" width="370" height="80" rx="10" fill="#fff3a8"/>
+   <text x="485" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#8a6d00">制限酵素は決まった塩基配列（例：GAATTC）を</text>
+   <text x="485" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#8a6d00">見分けて切る。同じ酵素で切った切り口どうしは</text>
+   <text x="485" y="114" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">相補的なのでぴったりつながる</text>
+  </svg>
+ </div>
+ <div class="card"><h3>制限酵素はもともと細菌の武器</h3><p>制限酵素は、細菌が自分に感染しようとするウイルス（ファージ）のDNAを切ってふせぐための酵素です。見分ける塩基配列のちがう、たくさんの種類があります。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>切る＝<span class="mk">制限酵素</span>、つなぐ＝<span class="mk">DNAリガーゼ</span>、運び屋＝<span class="mk">ベクター</span>（大腸菌では<span class="mk">プラスミド</span>）</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>遺伝子を導入した生物</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>外から遺伝子を導入して、その遺伝子がはたらくようにした生物を <button class="bl" data-a="トランスジェニック生物"></button>（遺伝子組換え生物）といいます。</p>
+ <div class="two">
+  <div class="card"><h3>トランスジェニック動物</h3><p>受精卵に目的の遺伝子を入れて育てた動物。<br>・はたらきのわからない遺伝子をマウスに入れ、何をしているか調べる。<br>・ヒツジなどにヒトの役に立つタンパク質をつくらせ、乳から取り出して薬にする。</p></div>
+  <div class="card"><h3>トランスジェニック植物</h3><p>植物に感染する細菌 <button class="bl" data-a="アグロバクテリウム"></button> のプラスミドに目的の遺伝子を組みこみ、植物細胞に感染させて導入する。除草剤に強い作物、栄養をふやした作物などがつくられている。</p></div>
+ </div>
+ <div class="two">
+  <div class="card"><h3><button class="bl" data-a="GFP"></button>（緑色蛍光タンパク質）</h3><p>オワンクラゲがもつ、光を当てると<span class="mk">緑色に光る</span>タンパク質。調べたい遺伝子にGFPの遺伝子をつないで入れると、その遺伝子が<span class="mk">いつ・どこで</span>はたらいているかが光で見える。下村脩がオワンクラゲから発見した。</p></div>
+  <div class="card"><h3><button class="bl" data-a="ノックアウトマウス"></button></h3><p>遺伝子を入れるのではなく、特定の遺伝子を<span class="mk">こわして</span>はたらかなくしたマウス。どんな異常が出るかを見て、その遺伝子のはたらきを調べる。</p></div>
+ </div>
+ <p>遺伝子導入は、ふつうのかけ合わせとちがい、<span class="mk">短い時間で、まったく別の種の遺伝子でも</span>入れられるのが長所です。一方で、生態系への影響を心配する声もあります。</p>
+ <div class="card"><h3>発展：ゲノム編集</h3><p>最近は、ねらった場所のDNAを切って遺伝子をこわしたり書きかえたりする <span class="mk">ゲノム編集</span>（CRISPR/Cas9など）という技術も使われています。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>遺伝子を導入した生物＝<span class="mk">トランスジェニック生物</span>。植物には<span class="mk">アグロバクテリウム</span>。発現の場所を光で見る＝<span class="mk">GFP</span>。遺伝子をこわす＝<span class="mk">ノックアウト</span></div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>PCR法：DNAをふやす</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>ごく少量のDNAから、ねらった部分だけを短時間で大量にふやす方法を <button class="bl" data-a="PCR法"></button>（ポリメラーゼ連鎖反応法）といいます。DNA複製のしくみ（→ 3-1）を試験管の中で利用します。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 230" role="img" aria-label="PCR法の3段階。95℃で1本鎖に、55℃でプライマーが結合、72℃でDNAポリメラーゼが鎖をのばす">
+   <g font-size="13" font-weight="700" text-anchor="middle">
+    <g transform="translate(20,20)">
+     <rect width="200" height="150" rx="14" fill="#ffe3e3"/><text x="100" y="26" font-size="16" fill="#c8102e">① 約95℃</text>
+     <path d="M30 70 h140" stroke="#4d8dff" stroke-width="6"/><path d="M30 110 h140" stroke="#4d8dff" stroke-width="6"/>
+     <path d="M100 78 v24" stroke="#ff3b4e" stroke-width="2" stroke-dasharray="3 3"/>
+     <text x="100" y="140" style="fill:var(--ink)">2本鎖が1本ずつに分かれる</text>
+    </g>
+    <g transform="translate(250,20)">
+     <rect width="200" height="150" rx="14" fill="#e0efff"/><text x="100" y="26" font-size="16" fill="#2a5bb8">② 約55℃</text>
+     <path d="M30 70 h140" stroke="#4d8dff" stroke-width="6"/><path d="M30 110 h140" stroke="#4d8dff" stroke-width="6"/>
+     <rect class="keybox" x="134" y="76" width="36" height="12" rx="3" fill="#fff3a8" stroke="#e0b400" stroke-width="2"/>
+     <rect class="keybox" x="30" y="92" width="36" height="12" rx="3" fill="#fff3a8" stroke="#e0b400" stroke-width="2"/>
+     <text x="100" y="140" style="fill:var(--ink)">プライマーが結合する</text>
+    </g>
+    <g transform="translate(480,20)">
+     <rect width="200" height="150" rx="14" fill="#e3f6ec"/><text x="100" y="26" font-size="16" fill="#118a55">③ 約72℃</text>
+     <path d="M30 70 h140" stroke="#4d8dff" stroke-width="6"/><path d="M30 110 h140" stroke="#4d8dff" stroke-width="6"/>
+     <path d="M170 82 h-140" stroke="#ff3b4e" stroke-width="6"/><path d="M30 98 h140" stroke="#ff3b4e" stroke-width="6"/>
+     <text x="100" y="140" style="fill:var(--ink)">DNAポリメラーゼがのばす</text>
+    </g>
+    <rect class="keybox" x="160" y="185" width="380" height="34" rx="10" fill="#fff3a8"/>
+    <text x="350" y="208" font-size="15" fill="#c2410c">①〜③を1回くり返すごとに2倍 → n回で 2ⁿ 倍</text>
+   </g>
+  </svg>
+ </div>
+ <ol>
+  <li><b>約95℃</b>：熱で塩基どうしの水素結合が切れ、2本鎖DNAが <button class="bl" data-a="1本鎖"></button> に分かれる。</li>
+  <li><b>約55℃</b>：ふやしたい部分の両はしに相補的な短い1本鎖DNA（<button class="bl" data-a="プライマー"></button>）が結合する。</li>
+  <li><b>約72℃</b>：<span class="mk">熱に強いDNAポリメラーゼ</span>が、プライマーの3′末端の先に新しい鎖をのばす。</li>
+ </ol>
+ <p>この3段階を1サイクルとして、1回ごとにDNAが2倍になります。<span class="mk">20回くり返すと 2²⁰ 倍（約100万倍）</span>になります。高温でもこわれない、温泉などにすむ細菌のDNAポリメラーゼを使うので、くり返し反応させることができます。</p>
+ <div class="card"><h3>計算のコツ：プライマーの配列</h3><p>鋳型鎖が 3′−CTACG…−5′ なら、そこに結合するプライマーは相補的で向きが逆の 5′−GATGC…−3′。「相補的な塩基にして、5′から書く」と覚えよう。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>PCR：<span class="mk">95℃</span>で1本鎖→<span class="mk">55℃</span>でプライマー結合→<span class="mk">72℃</span>で伸長。<span class="mk">耐熱性DNAポリメラーゼ</span>。n回で2ⁿ倍</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>電気泳動：DNAを大きさで分ける</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>DNAはリン酸の部分が <button class="bl" data-a="負（−）"></button> の電気を帯びています。そのため、寒天のようなゲル（アガロースゲル）に入れて電圧をかけると、<span class="mk">＋極のほうへ</span>移動します。この方法を <button class="bl" data-a="電気泳動法"></button> といいます。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 250" role="img" aria-label="電気泳動で、短いDNAほど遠くまで移動する。マーカーと比べて長さを推定する">
+   <rect x="120" y="20" width="300" height="210" rx="8" fill="#eef6ff" stroke="#9db8d9" stroke-width="2"/>
+   <g fill="#7d8f87"><rect x="160" y="30" width="60" height="10" rx="2"/><rect x="300" y="30" width="60" height="10" rx="2"/></g>
+   <text x="80" y="40" text-anchor="middle" font-size="16" font-weight="700" fill="#2a5bb8">− 極</text>
+   <text x="80" y="225" text-anchor="middle" font-size="16" font-weight="700" fill="#c8102e">＋ 極</text>
+   <path d="M80 60 v130" stroke="#7d8f87" stroke-width="4"/><path d="M80 195 l-7 -10 h14z" fill="#7d8f87"/>
+   <text x="190" y="18" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--ink)">マーカー</text>
+   <text x="330" y="18" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--ink)">調べたいDNA</text>
+   <g fill="#a074f5"><rect x="160" y="70" width="60" height="7" rx="2"/><rect x="160" y="105" width="60" height="7" rx="2"/><rect x="160" y="140" width="60" height="7" rx="2"/><rect x="160" y="185" width="60" height="7" rx="2"/></g>
+   <g font-size="12" style="fill:var(--ink)"><text x="235" y="78">5000</text><text x="235" y="113">2000</text><text x="235" y="148">1000</text><text x="235" y="193">500</text></g>
+   <rect class="key" x="300" y="140" width="60" height="7" rx="2" fill="#ff3b4e"/>
+   <path d="M220 143 h80" stroke="#ff3b4e" stroke-width="1.5" stroke-dasharray="4 3"/>
+   <rect class="keybox" x="450" y="60" width="230" height="110" rx="10" fill="#fff3a8"/>
+   <g font-size="14" font-weight="700"><text x="565" y="90" text-anchor="middle" fill="#8a6d00">短いDNAほど速く、</text><text x="565" y="114" text-anchor="middle" fill="#8a6d00">遠くまで進む</text><text x="565" y="148" text-anchor="middle" fill="#c2410c">この例は約1000塩基対</text></g>
+  </svg>
+  <div class="cap">数字はDNAの長さ（塩基対＝bp）</div>
+ </div>
+ <p>ゲルの網目の中を通るので、<span class="mk">短い（小さい）DNAほど速く</span>移動します。長さがわかっているDNA（<button class="bl" data-a="DNAマーカー"></button>）と同時に流してくらべると、調べたいDNAのおよその長さがわかります。</p>
+ <div class="card"><h3>計算のコツ：制限酵素で切れる数</h3><p>4種類の塩基がランダムに並ぶとき、ある6塩基の並びが現れる確率は (1/4)⁶ ＝ 1/4096。つまり <span class="mk">約4000塩基に1回</span> 切れます。全長を4⁶でわると、切れる回数（断片の数）の見当がつきます。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>DNAは<span class="mk">負</span>の電気→<span class="mk">＋極</span>へ移動。<span class="mk">短いほど速い</span>。マーカーとくらべて長さを推定</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s5" data-sec="s5">
+ <div class="sec-head"><h2><span class="no">5</span>塩基配列を読む</h2><div class="abc" data-k="s5">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>DNAの塩基配列を決める方法も、DNA複製のしくみを利用しています（<span class="mk">サンガー法</span>、ジデオキシ法）。</p>
+ <ol>
+  <li>調べたいDNAを1本鎖にし、プライマー・DNAポリメラーゼ・ふつうの材料（ヌクレオチド）を入れて相補的な鎖をつくらせる。</li>
+  <li>このとき、<span class="mk">取りこまれるとそこで合成が止まる特殊なヌクレオチド</span>を少しだけ混ぜておく。特殊なヌクレオチドには、A・T・G・Cごとにちがう色の <button class="bl" data-a="蛍光色素"></button> をつけておく。</li>
+  <li>いろいろな長さで止まったDNAができるので、電気泳動で <span class="mk">短い順に並べ</span>、はしの色を順に読むと塩基配列がわかる。</li>
+ </ol>
+ <div class="fig">
+  <svg viewBox="0 0 700 170" role="img" aria-label="長さのちがうDNA断片を短い順に並べ、末端の色を読むと塩基配列になる">
+   <g>
+    <path d="M40 30 h40" stroke="#7d8f87" stroke-width="6"/><circle cx="86" cy="30" r="8" fill="#ff3b4e"/>
+    <path d="M40 60 h70" stroke="#7d8f87" stroke-width="6"/><circle cx="116" cy="60" r="8" fill="#1fb070"/>
+    <path d="M40 90 h100" stroke="#7d8f87" stroke-width="6"/><circle cx="146" cy="90" r="8" fill="#4d8dff"/>
+    <path d="M40 120 h130" stroke="#7d8f87" stroke-width="6"/><circle cx="176" cy="120" r="8" fill="#ffb02e"/>
+    <path d="M40 150 h160" stroke="#7d8f87" stroke-width="6"/><circle cx="206" cy="150" r="8" fill="#1fb070"/>
+   </g>
+   <path d="M240 90 h60" stroke="#7d8f87" stroke-width="4"/><path d="M300 90 l-10 -7 v14z" fill="#7d8f87"/>
+   <text x="270" y="75" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--ink)">短い順に読む</text>
+   <rect class="keybox" x="330" y="65" width="230" height="50" rx="10" fill="#fff3a8"/>
+   <g font-size="26" font-weight="700" text-anchor="middle"><text x="365" y="100" fill="#ff3b4e">A</text><text x="405" y="100" fill="#1fb070">T</text><text x="445" y="100" fill="#4d8dff">G</text><text x="485" y="100" fill="#d99000">C</text><text x="525" y="100" fill="#1fb070">T</text></g>
+   <text x="620" y="95" text-anchor="middle" font-size="12" style="fill:var(--ink)">＝新しくできた鎖</text>
+  </svg>
+  <div class="cap">読みとれるのは新しくつくった鎖の配列。もとの鎖はその相補的な配列</div>
+ </div>
+ <p>この技術が自動化されて、ヒトのすべての遺伝情報（ゲノム）を読む <span class="mk">ヒトゲノム計画</span>が2003年に完了しました。今はさらに速く大量に読める装置も使われています。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>合成が止まる特殊なヌクレオチド＋<span class="mk">蛍光色素</span>→いろいろな長さのDNA→<span class="mk">電気泳動で短い順</span>に色を読む</div>
+ <div class="tool"><button class="btn" data-all="s5">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s6" data-sec="s6">
+ <div class="sec-head"><h2><span class="no">6</span>遺伝子発現の解析とくらし</h2><div class="abc" data-k="s6">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <ul>
+  <li><button class="bl" data-a="DNAマイクロアレイ"></button>：小さな板の上に何千種類もの遺伝子のDNAを並べたもの。細胞のmRNAを調べることで、<span class="mk">たくさんの遺伝子のはたらき具合（発現量）を一度に</span>調べられる。がん細胞と正常な細胞でくらべれば、がんの原因になる遺伝子の候補が見つかる。</li>
+  <li><b>医療への応用</b>：一人ひとりの遺伝情報に合わせて薬や治療を選ぶ <button class="bl" data-a="テーラーメイド医療"></button>（オーダーメイド医療）が期待されている。PCR法は感染症の検査にも使われる。</li>
+  <li><b>DNA鑑定</b>：くり返し配列の回数のちがい（→ 3-3）をPCR法と電気泳動で調べ、犯罪捜査や親子鑑定に使う。</li>
+ </ul>
+ <div class="card"><h3>バイオテクノロジーの課題</h3><p>病気の治療や食料の生産に大きく役立つ一方、遺伝情報による差別などの人権の問題、生命をどこまで操作してよいかという問題、組換え生物が自然に広がって生態系を乱すおそれなども指摘されています。技術の使い方を社会で考えていくことが大切です。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>多くの遺伝子の発現を一度に調べる＝<span class="mk">DNAマイクロアレイ</span>。個人に合わせた医療＝<span class="mk">テーラーメイド医療</span></div>
+ <div class="tool"><button class="btn" data-all="s6">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第3章 遺伝情報の発現 ／ 5. バイオテクノロジー</footer>
+
+<script>
+{
+const Q=[
+ {q:"DNAの特定の塩基配列を見分けて切る酵素は？",c:["制限酵素","DNAリガーゼ","DNAポリメラーゼ"],a:0,s:"s1"},
+ {q:"DNAの断片どうしをつなぐ酵素は？",c:["制限酵素","DNAリガーゼ","RNAポリメラーゼ"],a:1,s:"s1"},
+ {q:"遺伝子を細胞に運ぶ「運び屋」を何という？",c:["ベクター","プライマー","マーカー"],a:0,s:"s1"},
+ {q:"大腸菌でベクターとして使われる小さな環状DNAは？",c:["プラスミド","クロマチン","テロメア"],a:0,s:"s1"},
+ {q:"外から遺伝子を導入した生物を何という？",c:["トランスジェニック生物","クローン生物","原核生物"],a:0,s:"s2"},
+ {q:"植物に遺伝子を導入するときに利用する細菌は？",c:["大腸菌","アグロバクテリウム","根粒菌"],a:1,s:"s2"},
+ {q:"遺伝子がいつどこではたらくかを光で見るのに使うタンパク質は？",c:["GFP","ヘモグロビン","アクチン"],a:0,s:"s2"},
+ {q:"特定の遺伝子をこわしてはたらかなくしたマウスは？",c:["ノックアウトマウス","トランスジェニックマウス","ヌードマウス"],a:0,s:"s2"},
+ {q:"PCR法で2本鎖DNAを1本鎖にする温度は？",c:["約55℃","約72℃","約95℃"],a:2,s:"s3"},
+ {q:"PCR法で使うDNAポリメラーゼの特徴は？",c:["熱に強い","低温でしかはたらかない","RNAをつくる"],a:0,s:"s3"},
+ {q:"PCR法で20サイクルくり返すと、DNAは理論上何倍？",c:["20倍","40倍","2²⁰倍"],a:2,s:"s3"},
+ {q:"鋳型鎖 3′−CTACG−5′ に結合するプライマーは？",c:["5′−GATGC−3′","5′−CTACG−3′","5′−GCATC−3′"],a:0,s:"s3"},
+ {q:"DNAが帯びている電気は？",c:["正（＋）","負（−）","帯びていない"],a:1,s:"s4"},
+ {q:"電気泳動で速く移動するDNAは？",c:["長いDNA","短いDNA","長さに関係ない"],a:1,s:"s4"},
+ {q:"6塩基の配列を見分ける制限酵素は、ランダムな配列でおよそ何塩基に1回切る？",c:["約24塩基","約4000塩基","約100万塩基"],a:1,s:"s4"},
+ {q:"塩基配列の解析で、いろいろな長さのDNAを読む順番は？",c:["短い順","長い順","ランダム"],a:0,s:"s5"},
+ {q:"たくさんの遺伝子の発現量を一度に調べる技術は？",c:["DNAマイクロアレイ","PCR法","電気泳動法"],a:0,s:"s6"},
+ {q:"一人ひとりの遺伝情報に合わせた医療は？",c:["テーラーメイド医療","再生医療","遺伝子組換え"],a:0,s:"s6"}
+];
+const S=[
+ ["s1","切る＝{制限酵素}、つなぐ＝{DNAリガーゼ}"],
+ ["s1","運び屋＝{ベクター}。大腸菌では{プラスミド}（小さな環状DNA）"],
+ ["s1","ヒトの{インスリン}の遺伝子を大腸菌に入れて大量生産"],
+ ["s2","遺伝子を導入した生物＝{トランスジェニック生物}"],
+ ["s2","植物への導入には{アグロバクテリウム}のプラスミドを使う"],
+ ["s2","緑に光るタンパク質＝{GFP}（オワンクラゲ）。遺伝子をこわす＝{ノックアウト}"],
+ ["s3","DNAを大量にふやす＝{PCR法}：{95}℃→{55}℃→{72}℃"],
+ ["s3","{プライマー}と{耐熱性}DNAポリメラーゼを使う。n回で{2ⁿ}倍"],
+ ["s4","DNAは{負}の電気→{＋極}へ移動＝{電気泳動法}"],
+ ["s4","{短い}DNAほど速い。{DNAマーカー}とくらべて長さを推定"],
+ ["s5","合成が止まる特殊なヌクレオチド＋{蛍光色素}→短い順に色を読む（サンガー法）"],
+ ["s6","発現量を一度に調べる＝{DNAマイクロアレイ}"],
+ ["s6","個人に合わせた医療＝{テーラーメイド医療}"]
+];
+const names={s1:"1 遺伝子組換え",s2:"2 遺伝子を導入した生物",s3:"3 PCR法",s4:"4 電気泳動",s5:"5 塩基配列を読む",s6:"6 発現の解析とくらし"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-3-5-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>
