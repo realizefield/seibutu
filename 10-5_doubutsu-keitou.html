@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>動物の系統｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第5編 生物の進化と系統 ／ 第10章 生物の系統</div>
+  <h1>5. 動物の系統</h1>
+  <p>動物は、<b>胚葉の数</b>、<b>原口が口になるか肛門になるか</b>、<b>脱皮するかどうか</b>など、発生のしかたやからだのつくりで分けられます。分子系統樹とあわせて、動物の大きな枝分かれを見ていきましょう。</p>
+  <div class="hero" aria-label="動物の系統樹の概略">
+   <svg viewBox="0 0 760 200" role="img">
+    <g stroke-width="5" fill="none" stroke-linecap="round" stroke="#7a8599">
+     <path d="M80 45 V185 H342 M211 185 V196 M180 45 V165 H505 M342 165 V185 M390 110 V140 H620 M505 140 V165"/>
+     <path d="M320 110 H460" />
+    </g>
+    <g stroke-width="5" fill="none" stroke-linecap="round"><path d="M320 45 V110" stroke="#4d8dff"/><path d="M460 45 V110" stroke="#ffb02e"/><path d="M620 45 V140" stroke="#1fb070"/></g>
+    <rect class="keybox" x="345" y="86" width="90" height="22" rx="6" fill="#fff3a8" stroke="#e0b400" stroke-width="2"/><text x="390" y="102" font-size="12.5" font-weight="700" text-anchor="middle" fill="#8a6500">旧口動物</text>
+    <g font-weight="700" text-anchor="middle" font-size="12.5">
+     <text x="80" y="34" style="fill:var(--ink)">海綿動物</text><text x="180" y="34" style="fill:var(--ink)">刺胞動物</text>
+     <text x="320" y="22" fill="#2a5bb8">冠輪動物</text><text x="320" y="38" font-size="11" fill="#2a5bb8">（軟体・環形など）</text>
+     <text x="460" y="22" fill="#c2410c">脱皮動物</text><text x="460" y="38" font-size="11" fill="#c2410c">（節足・線形）</text>
+     <text x="620" y="22" fill="#118a55">新口動物</text><text x="620" y="38" font-size="11" fill="#118a55">（棘皮・脊索）</text>
+     <text x="560" y="158" font-size="11" fill="#4a5568">三胚葉の動物</text>
+    </g>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 動物を分ける手がかり</a>
+ <a class="tab" href="#s2">2 海綿・刺胞動物</a>
+ <a class="tab" href="#s3">3 旧口動物</a>
+ <a class="tab" href="#s4">4 新口動物</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>動物を分ける手がかり</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>動物は、多細胞で、ほかの生物を食べる従属栄養の真核生物です。単細胞の原生生物のうち、<span class="mk">襟べん毛虫</span> が動物にもっとも近いと考えられています。動物を分ける主な手がかりは次の3つです。</p>
+ <table class="tb">
+  <tr><th>手がかり</th><th>内容</th></tr>
+  <tr><td><button class="bl" data-a="胚葉"></button></td><td>発生のときにできる細胞の層の数。なし（海綿動物）／2つ＝外胚葉と内胚葉（刺胞動物）／3つ＝さらに <span class="mk">中胚葉</span>（それ以外）</td></tr>
+  <tr><td>原口</td><td>原腸胚の入り口（原口）が、そのまま口になる＝<span class="mk">旧口動物</span>、肛門になり口は反対側にできる＝<span class="mk">新口動物</span></td></tr>
+  <tr><td>体腔</td><td>からだの壁と消化管のあいだのすきま。中胚葉に囲まれた体腔を <span class="mk">真体腔</span> という</td></tr>
+ </table>
+ <div class="fig">
+  <svg viewBox="0 0 760 190" role="img" aria-label="原口が口になる旧口動物と、肛門になる新口動物">
+   <g transform="translate(60,10)">
+    <ellipse cx="150" cy="80" rx="130" ry="55" fill="#d6e6ff" stroke="#4d8dff" stroke-width="3"/>
+    <path d="M20 80 H260" stroke="#ffb02e" stroke-width="10" stroke-linecap="round"/>
+    <circle class="key" cx="20" cy="80" r="12" fill="#fff3a8" stroke="#e0b400" stroke-width="3"/>
+    <g font-weight="700" font-size="13" text-anchor="middle"><text x="20" y="120" fill="#8a6500">原口→口</text><text x="262" y="120" style="fill:var(--ink)">肛門</text><text x="150" y="165" style="fill:var(--ink)">旧口動物（昆虫・貝など）</text></g>
+   </g>
+   <g transform="translate(400,10)">
+    <ellipse cx="150" cy="80" rx="130" ry="55" fill="#c9f2dd" stroke="#1fb070" stroke-width="3"/>
+    <path d="M20 80 H260" stroke="#ffb02e" stroke-width="10" stroke-linecap="round"/>
+    <circle class="key" cx="20" cy="80" r="12" fill="#fff3a8" stroke="#e0b400" stroke-width="3"/>
+    <g font-weight="700" font-size="13" text-anchor="middle"><text x="20" y="120" fill="#8a6500">原口→肛門</text><text x="262" y="120" style="fill:var(--ink)">口</text><text x="150" y="165" style="fill:var(--ink)">新口動物（ウニ・ヒトなど）</text></g>
+   </g>
+  </svg>
+  <p class="cap">黄色＝原口。オレンジ＝消化管。原口が「口」になるか「肛門」になるかで大きく2つに分かれます。</p>
+ </div>
+ <div class="point"><b class="lbl">必須ポイント</b>手がかり＝<span class="mk">胚葉</span>の数・原口のゆくえ・体腔。原口が口＝<span class="mk">旧口動物</span>、肛門＝<span class="mk">新口動物</span>。</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>海綿動物と刺胞動物</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <div class="two">
+  <div class="card"><h3><button class="bl" data-a="海綿動物"></button></h3><p>胚葉の区別がなく、はっきりした組織や器官もない。<b>いちばん早く枝分かれ</b>した動物。えり細胞で水中の食べ物をこしとる（例：カイメン）。</p></div>
+  <div class="card"><h3><button class="bl" data-a="刺胞動物"></button></h3><p>外胚葉と内胚葉の <span class="mk">二胚葉性</span>。口と肛門の区別がない。神経が網のように広がる <span class="mk">散在神経系</span>。刺胞という毒針をもつ（例：クラゲ、イソギンチャク、ヒドラ、サンゴ）。</p></div>
+ </div>
+ <p>これ以外の動物は、中胚葉をもつ <span class="mk">三胚葉性</span> で、からだが左右対称なので <span class="mk">左右相称動物</span> ともよばれます。左右相称動物は、旧口動物と新口動物に分かれます。</p>
+ <div class="point"><b class="lbl">必須ポイント</b><span class="mk">海綿動物</span>＝胚葉なし。<span class="mk">刺胞動物</span>＝二胚葉・散在神経系。そのほかは三胚葉（左右相称動物）。</div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>旧口動物</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>旧口動物は、分子系統樹から、成長のしかたのちがう2つのグループに分けられます。</p>
+ <table class="tb">
+  <tr><th>グループ</th><th>特徴</th><th>おもな動物門と例</th></tr>
+  <tr><td><button class="bl" data-a="冠輪動物"></button></td><td>脱皮せずに成長する。<span class="mk">トロコフォア幼生</span> の時期をもつものが多い</td><td>扁形動物（プラナリア）、輪形動物（ワムシ）、環形動物（ミミズ・ゴカイ）、軟体動物（イカ・タコ・貝）</td></tr>
+  <tr><td><button class="bl" data-a="脱皮動物"></button></td><td>かたい外側の膜（クチクラ）をもち、<b>脱皮して成長する</b></td><td>線形動物（センチュウ・カイチュウ）、<span class="mk">節足動物</span>（昆虫・エビ・クモ）</td></tr>
+ </table>
+ <div class="note">節足動物は、動物の中でもっとも種類が多いグループで、外骨格とあしの節（ふし）が特徴です。</div>
+ <div class="point"><b class="lbl">必須ポイント</b>旧口動物＝<span class="mk">冠輪動物</span>（軟体・環形・扁形、トロコフォア幼生）と<span class="mk">脱皮動物</span>（節足・線形）。</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>新口動物</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>新口動物には、<span class="mk">棘皮動物</span>（ウニ・ヒトデ・ナマコ）と <span class="mk">脊索動物</span> がふくまれます。</p>
+ <p>脊索動物は、発生の途中で、からだを支える棒状の <button class="bl" data-a="脊索"></button> をもつ動物です。</p>
+ <table class="tb">
+  <tr><th>なかま</th><th>脊索の様子</th><th>例</th></tr>
+  <tr><td>原索動物</td><td>一生、または幼生のときだけ脊索をもつ</td><td>ナメクジウオ（一生）、ホヤ（幼生だけ）</td></tr>
+  <tr><td><button class="bl" data-a="脊椎動物"></button></td><td>脊索は発生の途中で <span class="mk">脊椎骨</span>（背骨）におきかわる</td><td>魚類、両生類、は虫類、鳥類、哺乳類</td></tr>
+ </table>
+ <div class="fig">
+  <svg viewBox="0 0 760 195" role="img" aria-label="脊椎動物の系統。魚類、両生類、は虫類と鳥類、哺乳類">
+   <g stroke-width="5" fill="none" stroke-linecap="round" stroke="#1fb070">
+    <path d="M60 160 H220 M110 160 V45 M220 160 V135 H520 M260 135 V45 M520 135 V110 H600 M400 135 V45 M600 110 V85 H680 M560 110 V45 M680 85 V45"/>
+   </g>
+   <circle class="key" cx="220" cy="160" r="8" fill="#fff3a8" stroke="#e0b400" stroke-width="2.5"/><circle class="key" cx="400" cy="135" r="8" fill="#fff3a8" stroke="#e0b400" stroke-width="2.5"/>
+   <g font-weight="700" text-anchor="middle" font-size="13">
+    <text x="110" y="32" style="fill:var(--ink)">魚類</text><text x="260" y="32" style="fill:var(--ink)">両生類</text><text x="400" y="32" style="fill:var(--ink)">哺乳類</text><text x="560" y="32" style="fill:var(--ink)">は虫類</text><text x="680" y="32" style="fill:var(--ink)">鳥類</text>
+    <text x="220" y="186" font-size="11.5" fill="#8a6500">あし（四肢）</text><text x="410" y="152" font-size="11.5" text-anchor="start" fill="#8a6500">羊膜</text>
+   </g>
+  </svg>
+  <p class="cap">黄色の点で新しい特徴が加わります。鳥類は、は虫類（恐竜）のなかまから進化しました。</p>
+ </div>
+ <div class="point"><b class="lbl">必須ポイント</b>新口動物＝<span class="mk">棘皮動物</span>と<span class="mk">脊索動物</span>。<span class="mk">脊索</span>は<span class="mk">脊椎動物</span>では背骨におきかわる。ホヤ・ナメクジウオ＝原索動物。</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第10章 生物の系統 ／ 5. 動物の系統</footer>
+
+<script>
+{
+const Q=[
+ {q:"原口がそのまま口になる動物のグループは？",c:["旧口動物","新口動物","刺胞動物"],a:0,s:"s1"},
+ {q:"動物にもっとも近いと考えられている単細胞の原生生物は？",c:["ゾウリムシ","襟べん毛虫","アメーバ"],a:1,s:"s1"},
+ {q:"胚葉の区別がなく、もっとも早く枝分かれした動物は？",c:["刺胞動物","扁形動物","海綿動物"],a:2,s:"s2"},
+ {q:"クラゲやイソギンチャクの神経系は？",c:["集中神経系","散在神経系","管状神経系"],a:1,s:"s2"},
+ {q:"刺胞動物の胚葉は？",c:["三胚葉","胚葉なし","外胚葉と内胚葉の二胚葉"],a:2,s:"s2"},
+ {q:"脱皮して成長する動物のグループにふくまれるのは？",c:["節足動物","軟体動物","環形動物"],a:0,s:"s3"},
+ {q:"トロコフォア幼生の時期をもつものが多いグループは？",c:["脱皮動物","棘皮動物","冠輪動物"],a:2,s:"s3"},
+ {q:"ウニやヒトデが属する動物門は？",c:["棘皮動物","刺胞動物","節足動物"],a:0,s:"s4"},
+ {q:"脊椎動物で、脊索は発生の途中で何におきかわる？",c:["脊髄","脊椎骨","神経管"],a:1,s:"s4"},
+ {q:"幼生のときだけ脊索をもつ原索動物は？",c:["ホヤ","ナメクジウオ","ヒトデ"],a:0,s:"s4"}
+];
+const S=[
+ ["s1","動物を分ける手がかり＝{胚葉}の数・原口・体腔"],
+ ["s1","原口が口＝{旧口動物}、原口が肛門＝{新口動物}"],
+ ["s2","胚葉なし＝{海綿動物}、二胚葉・散在神経系＝{刺胞動物}"],
+ ["s3","旧口動物＝{冠輪動物}（軟体・環形）と{脱皮動物}（節足・線形）"],
+ ["s4","新口動物＝{棘皮動物}と{脊索動物}"],
+ ["s4","{脊索}は{脊椎動物}では背骨におきかわる"]
+];
+const names={s1:"動物を分ける手がかり",s2:"海綿動物と刺胞動物",s3:"旧口動物",s4:"新口動物"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-10-5-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ニューロンとその興奮｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第3編 生物の環境応答 ／ 第6章 動物の反応と行動</div>
+  <h1>1. ニューロンとその興奮</h1>
+  <p>目や耳で受けた刺激は、<b>ニューロン（神経細胞）</b>を電気の信号として走り、筋肉などに届きます。この単元では、その「電気の信号」がどうやって生まれ、どう伝わるのかを学びます。</p>
+  <div class="hero" aria-label="刺激が受容器から神経系を通って効果器へ伝わり、反応が起こる流れ">
+   <svg viewBox="0 0 760 150" role="img">
+    <g font-weight="700" text-anchor="middle">
+     <rect x="10" y="45" width="100" height="60" rx="12" fill="#ffe3e6" stroke="#ff6b7a" stroke-width="2"/><text x="60" y="81" font-size="15" style="fill:var(--ink)">刺激</text>
+     <rect x="160" y="45" width="120" height="60" rx="12" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/><text x="220" y="72" font-size="14" style="fill:var(--ink)">受容器</text><text x="220" y="92" font-size="11" fill="#2a5bb8">目・耳・皮膚</text>
+     <rect class="keybox" x="330" y="35" width="140" height="80" rx="12" fill="#fff3a8" stroke="#e0b400" stroke-width="3"/><text x="400" y="70" font-size="15" fill="#8a6d00">神経系</text><text x="400" y="92" font-size="11" fill="#8a6d00">ニューロンが伝える</text>
+     <rect x="520" y="45" width="120" height="60" rx="12" fill="#c9f2dd" stroke="#1fb070" stroke-width="2"/><text x="580" y="72" font-size="14" style="fill:var(--ink)">効果器</text><text x="580" y="92" font-size="11" fill="#118a55">筋肉・分泌腺</text>
+     <rect x="680" y="45" width="72" height="60" rx="12" fill="#efe6ff" stroke="#a074f5" stroke-width="2"/><text x="716" y="81" font-size="14" style="fill:var(--ink)">反応</text>
+    </g>
+    <g stroke="#7a8599" stroke-width="3" fill="#7a8599"><path d="M112 75h40"/><path d="M152 75l-8-6v12z"/><path d="M282 75h40"/><path d="M322 75l-8-6v12z"/><path d="M472 75h40"/><path d="M512 75l-8-6v12z"/><path d="M642 75h30"/><path d="M672 75l-8-6v12z"/></g>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 ニューロンの構造</a>
+ <a class="tab" href="#s2">2 静止電位と活動電位</a>
+ <a class="tab" href="#s3">3 全か無かの法則</a>
+ <a class="tab" href="#s4">4 興奮の伝導</a>
+ <a class="tab" href="#s5">5 シナプスでの伝達</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>ニューロンの構造と種類</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>神経系をつくる細胞を <button class="bl" data-a="ニューロン"></button>（神経細胞）といいます。核のある <button class="bl" data-a="細胞体"></button>、そこから短く枝分かれした <button class="bl" data-a="樹状突起"></button>、長くのびた1本の <button class="bl" data-a="軸索"></button> からできています。信号は「樹状突起 → 細胞体 → 軸索」の向きに流れます。</p>
+ <div class="fig">
+  <svg viewBox="0 0 760 230" role="img" aria-label="ニューロンの構造。細胞体、樹状突起、軸索、髄鞘、ランビエ絞輪、神経終末">
+   <g stroke="#4d8dff" stroke-width="4" fill="none" stroke-linecap="round"><path d="M95 115 L40 70 L20 60"/><path d="M40 70 L35 45"/><path d="M95 115 L35 120 L15 135"/><path d="M95 115 L50 170 L30 190"/><path d="M50 170 L60 200"/><path d="M110 95 L90 40 L100 20"/></g>
+   <circle cx="110" cy="115" r="38" fill="#d6e6ff" stroke="#4d8dff" stroke-width="3"/>
+   <circle cx="110" cy="115" r="13" fill="#a074f5"/>
+   <path d="M148 115 H640" stroke="#4d8dff" stroke-width="6"/>
+   <g class="key" fill="#fff3a8" stroke="#e0b400" stroke-width="2.5">
+    <rect x="175" y="100" width="90" height="30" rx="14"/><rect x="285" y="100" width="90" height="30" rx="14"/><rect x="395" y="100" width="90" height="30" rx="14"/><rect x="505" y="100" width="90" height="30" rx="14"/>
+   </g>
+   <g stroke="#4d8dff" stroke-width="4" fill="none" stroke-linecap="round"><path d="M640 115 L690 80"/><path d="M640 115 L700 115"/><path d="M640 115 L690 150"/></g>
+   <g fill="#ffb02e"><circle cx="694" cy="77" r="8"/><circle cx="706" cy="115" r="8"/><circle cx="694" cy="153" r="8"/></g>
+   <g font-size="13" font-weight="700">
+    <text x="110" y="175" text-anchor="middle" fill="#2a5bb8" dy="10">細胞体</text>
+    <text x="10" y="30" fill="#2a5bb8">樹状突起</text>
+    <text x="220" y="75" text-anchor="middle" fill="#8a6d00">髄鞘</text>
+    <path d="M220 80 V98" stroke="#e0b400" stroke-width="1.5"/>
+    <text x="275" y="165" text-anchor="middle" fill="#c2410c">ランビエ絞輪</text>
+    <path d="M275 150 V118" stroke="#c2410c" stroke-width="1.5"/>
+    <text x="440" y="165" text-anchor="middle" fill="#2a5bb8">軸索</text>
+    <text x="690" y="200" text-anchor="middle" fill="#c2410c">神経終末</text>
+   </g>
+   <path d="M300 215 H560" stroke="#ff6b7a" stroke-width="3"/><path d="M560 215 l-10 -6 v12z" fill="#ff6b7a"/>
+   <text x="430" y="207" font-size="12" font-weight="700" text-anchor="middle" fill="#ff3b4e">信号の向き</text>
+  </svg>
+  <div class="cap">黄色の部分が髄鞘。髄鞘のすき間がランビエ絞輪です。</div>
+ </div>
+ <p>軸索に <button class="bl" data-a="神経鞘"></button>（シュワン細胞）が何重にも巻きついたものを <span class="mk">髄鞘</span>（ずいしょう）といいます。髄鞘をもつ神経繊維を <button class="bl" data-a="有髄神経繊維"></button>、もたないものを無髄神経繊維といいます。髄鞘のとぎれた部分が <button class="bl" data-a="ランビエ絞輪"></button>（こうりん）です。</p>
+ <table class="tb">
+  <thead><tr><th>ニューロンの種類</th><th>はたらき</th></tr></thead>
+  <tbody>
+   <tr><td><button class="bl" data-a="感覚ニューロン"></button></td><td>受容器からの情報を中枢へ伝える（感覚神経）</td></tr>
+   <tr><td><button class="bl" data-a="介在ニューロン"></button></td><td>脳や脊髄（中枢神経系）をつくり、情報をつなぐ</td></tr>
+   <tr><td><button class="bl" data-a="運動ニューロン"></button></td><td>中枢からの指令を効果器へ伝える（運動神経）</td></tr>
+  </tbody>
+ </table>
+ <div class="point"><b class="lbl">必須ポイント</b>ニューロン＝<span class="mk">細胞体</span>＋<span class="mk">樹状突起</span>＋<span class="mk">軸索</span>。髄鞘のとぎれ目＝<span class="mk">ランビエ絞輪</span>。</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>静止電位と活動電位</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>刺激を受けていないニューロンでは、細胞の外が＋、内が－に帯電しています。このときの電位差（内側の電位）を <button class="bl" data-a="静止電位"></button> といい、およそ <span class="mk">－60〜－70 mV</span> です。</p>
+ <div class="two">
+  <div class="card"><h3>静止電位ができるわけ</h3><p><button class="bl" data-a="ナトリウムポンプ"></button> が ATP を使って Na⁺ を外へ、K⁺ を内へ運びます（能動輸送）。さらに、いつも開いている <span class="mk">カリウムチャネル</span> から K⁺ が少し外へもれ出すので、内側が－になります。</p></div>
+  <div class="card"><h3>活動電位ができるわけ</h3><p>刺激を受けると <button class="bl" data-a="ナトリウムチャネル"></button> が開き、Na⁺ が一気に内側へ流れこみます。内側が一瞬＋になり、その後 <span class="mk">電位依存性カリウムチャネル</span> が開いて K⁺ が外へ出て、もとにもどります。</p></div>
+ </div>
+ <div class="fig">
+  <svg viewBox="0 0 760 270" role="img" aria-label="活動電位のグラフ。静止電位マイナス70ミリボルトから、ナトリウムの流入でプラス40まで上がり、カリウムの流出でもどる">
+   <path d="M70 20 V230 H730" stroke="#7a8599" stroke-width="2" fill="none"/>
+   <g font-size="12" style="fill:var(--ink)" text-anchor="end"><text x="62" y="54">+40</text><text x="62" y="104">0</text><text x="62" y="194">−70</text></g>
+   <text x="20" y="130" font-size="12" font-weight="700" style="fill:var(--ink)" transform="rotate(-90 20 130)" text-anchor="middle">膜電位(mV)</text>
+   <path d="M70 100 H730" stroke="#c8d0dc" stroke-dasharray="4 4"/>
+   <text x="720" y="250" font-size="12" text-anchor="end" style="fill:var(--ink)">時間(ミリ秒) →</text>
+   <path class="key" d="M260 190 C285 190 290 50 300 50 C312 50 318 205 345 210 C370 214 390 190 420 190" stroke="#ff9f1c" stroke-width="10" fill="none" opacity=".45"/>
+   <path d="M70 190 H260 C285 190 290 50 300 50 C312 50 318 205 345 210 C370 214 390 190 420 190 H730" stroke="#ff3b4e" stroke-width="3.5" fill="none"/>
+   <path d="M240 225 V200" stroke="#2a5bb8" stroke-width="2"/><path d="M240 200 l-5 9h10z" fill="#2a5bb8"/>
+   <text x="240" y="242" font-size="12" font-weight="700" text-anchor="middle" fill="#2a5bb8">刺激</text>
+   <rect x="440" y="30" width="270" height="130" rx="12" fill="#fffbe6" stroke="#e0b400"/>
+   <g font-size="13" font-weight="700">
+    <text x="455" y="58" fill="#2a5bb8">① 静止電位（約−70 mV）</text>
+    <text x="455" y="84" fill="#c2410c">② Na⁺が流入 → 内側が＋に</text>
+    <text x="455" y="110" fill="#118a55">③ K⁺が流出 → もどる</text>
+    <text x="455" y="136" fill="#5b3fc4">④ この変化が「活動電位」</text>
+   </g>
+   <g font-size="13" font-weight="700"><text x="140" y="180" fill="#2a5bb8">①</text><text x="270" y="110" fill="#c2410c">②</text><text x="322" y="110" fill="#118a55">③</text></g>
+  </svg>
+  <div class="cap">興奮は1000分の数秒で起こり、すぐにもとにもどります。</div>
+ </div>
+ <p>この一瞬の電位変化を <button class="bl" data-a="活動電位"></button> といい、活動電位が生じることを <button class="bl" data-a="興奮"></button> といいます。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>静止電位：内側が－（約－70 mV）。刺激 → <span class="mk">Na⁺が流入</span>して内側が＋ → <span class="mk">K⁺が流出</span>してもどる。</div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>全か無かの法則</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>ニューロンを興奮させるのに必要な、いちばん弱い刺激の強さを <button class="bl" data-a="閾値"></button>（いきち）といいます。閾値より弱い刺激では興奮は起こらず、閾値以上ならどんなに強くしても<b>活動電位の大きさは同じ</b>です。これを <button class="bl" data-a="全か無かの法則"></button> といいます。</p>
+ <div class="fig">
+  <svg viewBox="0 0 760 220" role="img" aria-label="刺激の強さと活動電位の大きさ。閾値未満は0、閾値以上は一定">
+   <path d="M70 20 V180 H400" stroke="#7a8599" stroke-width="2" fill="none"/>
+   <text x="235" y="205" font-size="12" font-weight="700" text-anchor="middle" style="fill:var(--ink)">刺激の強さ →</text>
+   <text x="30" y="100" font-size="12" font-weight="700" style="fill:var(--ink)" transform="rotate(-90 30 100)" text-anchor="middle">活動電位の大きさ</text>
+   <path d="M70 180 H190" stroke="#ff3b4e" stroke-width="4"/>
+   <path class="key" d="M190 60 H390" stroke="#ffd23f" stroke-width="12" opacity=".6"/>
+   <path d="M190 60 H390" stroke="#ff3b4e" stroke-width="4"/>
+   <path d="M190 30 V185" stroke="#2a5bb8" stroke-dasharray="5 4" stroke-width="2"/>
+   <text x="190" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="#2a5bb8">閾値</text>
+   <rect x="440" y="30" width="300" height="150" rx="12" fill="#e3f6ec" stroke="#1fb070"/>
+   <g font-size="13" font-weight="700" fill="#118a55"><text x="455" y="58">1本のニューロン：全か無か</text></g>
+   <g font-size="12.5" style="fill:var(--ink)"><text x="455" y="84">刺激が強いと、1本1本の大きさは同じでも</text><text x="455" y="106">・興奮の<tspan font-weight="700" fill="#c2410c">回数（頻度）</tspan>がふえる</text><text x="455" y="128">・興奮する<tspan font-weight="700" fill="#c2410c">ニューロンの数</tspan>がふえる</text><text x="455" y="156">→ これで「強い」と感じる</text></g>
+  </svg>
+ </div>
+ <p>では、強い刺激と弱い刺激はどう区別するのでしょうか。1本のニューロンでは興奮の <button class="bl" data-a="頻度"></button>（回数）がふえ、神経全体では興奮するニューロンの <span class="mk">数</span> がふえることで、刺激の強さが伝えられます。</p>
+ <div class="note">興奮した直後は、少しの間どんな刺激にも反応しません（<b>不応期</b>）。このため興奮は逆もどりせず、一方向に進みます。</div>
+ <div class="point"><b class="lbl">必須ポイント</b><span class="mk">閾値</span>未満 → 興奮しない。閾値以上 → 大きさは一定（<span class="mk">全か無かの法則</span>）。強さは興奮の<span class="mk">頻度</span>と数で伝える。</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>興奮の伝導</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>1本のニューロンの中を興奮が伝わっていくことを <button class="bl" data-a="伝導"></button> といいます。興奮した部分ととなりの静止部の間に弱い電流（<span class="mk">活動電流</span>）が流れ、それが刺激となってとなりが興奮する、というくり返しで進みます。軸索の途中を刺激すると、興奮は<b>両方向</b>に伝わります。</p>
+ <div class="fig">
+  <svg viewBox="0 0 760 230" role="img" aria-label="無髄神経繊維では興奮が順に伝わり、有髄神経繊維ではランビエ絞輪をとびとびに伝わる跳躍伝導">
+   <text x="20" y="35" font-size="14" font-weight="700" style="fill:var(--ink)">無髄神経繊維</text>
+   <rect x="160" y="22" width="560" height="26" rx="13" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/>
+   <rect class="key" x="300" y="22" width="60" height="26" rx="13" fill="#ffb3bb"/>
+   <g fill="#ff3b4e"><path d="M370 62 h50 l-8 -6 v12z"/></g>
+   <text x="330" y="80" font-size="12" text-anchor="middle" fill="#c2410c" font-weight="700">となりへ少しずつ（おそい）</text>
+   <text x="20" y="145" font-size="14" font-weight="700" style="fill:var(--ink)">有髄神経繊維</text>
+   <rect x="160" y="132" width="560" height="26" rx="13" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/>
+   <g fill="#fff3a8" stroke="#e0b400" stroke-width="2"><rect x="175" y="124" width="110" height="42" rx="18"/><rect x="305" y="124" width="110" height="42" rx="18"/><rect x="435" y="124" width="110" height="42" rx="18"/><rect x="565" y="124" width="110" height="42" rx="18"/></g>
+   <g class="key" fill="#ff3b4e"><circle cx="295" cy="145" r="7"/><circle cx="425" cy="145" r="7"/><circle cx="555" cy="145" r="7"/></g>
+   <g stroke="#ff3b4e" stroke-width="3" fill="none"><path d="M295 120 C330 90 390 90 425 120"/><path d="M425 120 C460 90 520 90 555 120"/></g>
+   <g fill="#ff3b4e"><path d="M425 120 l-10 -2 l5 -8z"/><path d="M555 120 l-10 -2 l5 -8z"/></g>
+   <text x="425" y="195" font-size="12" text-anchor="middle" fill="#c2410c" font-weight="700">ランビエ絞輪をとびとびに（跳躍伝導・はやい）</text>
+   <text x="230" y="215" font-size="11" text-anchor="middle" fill="#8a6d00">髄鞘（電気を通さない）</text>
+  </svg>
+ </div>
+ <p>有髄神経繊維では、髄鞘が電気を通さない絶縁体としてはたらくため、興奮は <span class="mk">ランビエ絞輪</span> から絞輪へとびとびに伝わります。これを <button class="bl" data-a="跳躍伝導"></button> といい、無髄神経繊維よりずっと速く伝わります。また、軸索が <button class="bl" data-a="太い"></button> ほど伝導速度は大きくなります。</p>
+ <div class="note">伝導速度の計算：同じ神経の2点（A・B）を刺激して、筋肉が縮むまでの時間の差を求めます。速さ ＝ AとBの距離 ÷ 時間の差。時間の差を使うのは、神経から筋肉への伝達や筋肉が縮むまでの時間を打ち消すためです。</div>
+ <div class="point"><b class="lbl">必須ポイント</b>伝導は<span class="mk">両方向</span>。有髄神経繊維は<span class="mk">跳躍伝導</span>で速い。太いほど速い。</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s5" data-sec="s5">
+ <div class="sec-head"><h2><span class="no">5</span>シナプスでの伝達</h2><div class="abc" data-k="s5">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>ニューロンと次のニューロン（または筋肉）のつなぎ目を <button class="bl" data-a="シナプス"></button> といいます。ここには小さなすき間（シナプス間隙）があり、電気はそのままでは渡れません。そこで化学物質を使って情報を渡します。これを興奮の <button class="bl" data-a="伝達"></button> といいます。</p>
+ <div class="fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="シナプスの図。軸索末端のシナプス小胞から神経伝達物質が放出され、次のニューロンの受容体に結合する">
+   <path d="M40 60 H230 C300 60 320 80 320 125 C320 170 300 190 230 190 H40" fill="#d6e6ff" stroke="#4d8dff" stroke-width="3"/>
+   <g class="key" fill="#fff3a8" stroke="#e0b400" stroke-width="2"><circle cx="250" cy="95" r="14"/><circle cx="275" cy="130" r="14"/><circle cx="245" cy="160" r="14"/></g>
+   <g fill="#ff6b7a"><circle cx="246" cy="92" r="3"/><circle cx="254" cy="98" r="3"/><circle cx="271" cy="127" r="3"/><circle cx="279" cy="133" r="3"/><circle cx="242" cy="157" r="3"/><circle cx="249" cy="163" r="3"/></g>
+   <g fill="#ff6b7a"><circle cx="340" cy="110" r="4"/><circle cx="350" cy="135" r="4"/><circle cx="338" cy="150" r="4"/><circle cx="352" cy="100" r="4"/></g>
+   <path d="M370 40 C380 70 380 180 370 210 H560 V40z" fill="#c9f2dd" stroke="#1fb070" stroke-width="3"/>
+   <g fill="#1fb070"><rect x="368" y="95" width="10" height="16" rx="3"/><rect x="371" y="125" width="10" height="16" rx="3"/><rect x="368" y="155" width="10" height="16" rx="3"/></g>
+   <g font-size="12.5" font-weight="700">
+    <text x="60" y="45" fill="#2a5bb8">前のニューロン（軸索の末端）</text>
+    <text x="150" y="215" fill="#8a6d00">シナプス小胞</text><path d="M210 210 L238 170" stroke="#e0b400" stroke-width="1.5"/>
+    <text x="345" y="235" text-anchor="middle" fill="#c2410c">神経伝達物質</text><path d="M345 222 L345 158" stroke="#c2410c" stroke-width="1.5"/>
+    <text x="440" y="30" fill="#118a55">次のニューロン</text>
+    <text x="400" y="128" fill="#118a55">受容体</text>
+   </g>
+   <rect x="590" y="40" width="160" height="170" rx="12" fill="#fffbe6" stroke="#e0b400"/>
+   <g font-size="12.5" font-weight="700" style="fill:var(--ink)"><text x="603" y="68">① 興奮が末端に届く</text><text x="603" y="98">② Ca²⁺が流入</text><text x="603" y="128">③ 小胞から物質を放出</text><text x="603" y="158">④ 受容体に結合</text><text x="603" y="188">⑤ 次が興奮する</text></g>
+  </svg>
+ </div>
+ <p>興奮が軸索の末端に届くと、<button class="bl" data-a="シナプス小胞"></button> から <button class="bl" data-a="神経伝達物質"></button> が放出されます。代表的なものは <span class="mk">アセチルコリン</span> と <span class="mk">ノルアドレナリン</span> です。これが次の細胞の <span class="mk">受容体</span> に結合すると、イオンチャネルが開いて電位が変化します。</p>
+ <p>神経伝達物質は前のニューロンからしか出ないので、伝達は<b>一方向</b>だけです（伝導は両方向）。</p>
+ <div class="two">
+  <div class="card"><h3>興奮性シナプス</h3><p>Na⁺ などが流入し、次のニューロンを興奮させやすくする（<span class="mk">興奮性シナプス後電位 EPSP</span>）。</p></div>
+  <div class="card"><h3>抑制性シナプス</h3><p><button class="bl" data-a="Cl⁻"></button> が流入して内側がより－になり、興奮しにくくする（抑制性シナプス後電位 IPSP）。例：GABA。</p></div>
+ </div>
+ <div class="note">1つのニューロンには多くのシナプスがあり、届いた電位変化が足し合わされます（<b>加重</b>）。合計が閾値をこえたときだけ興奮します。</div>
+ <div class="point"><b class="lbl">必須ポイント</b>シナプスでは<span class="mk">神経伝達物質</span>で伝える。伝導は両方向、<span class="mk">伝達は一方向</span>。</div>
+ <div class="tool"><button class="btn" data-all="s5">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第6章 動物の反応と行動 ／ 1. ニューロンとその興奮</footer>
+
+<script>
+{
+const Q=[
+ {q:"ニューロンで、核がある部分は？",c:["細胞体","軸索","樹状突起"],a:0,s:"s1"},
+ {q:"髄鞘のとぎれた部分を何という？",c:["シナプス","ランビエ絞輪","神経終末"],a:1,s:"s1"},
+ {q:"中枢からの指令を筋肉へ伝えるニューロンは？",c:["運動ニューロン","感覚ニューロン","介在ニューロン"],a:0,s:"s1"},
+ {q:"静止状態のニューロンで、細胞の内側は？",c:["＋に帯電","－に帯電","帯電していない"],a:1,s:"s2"},
+ {q:"刺激を受けたとき、最初に細胞内へ流れこむイオンは？",c:["K⁺","Cl⁻","Na⁺"],a:2,s:"s2"},
+ {q:"Na⁺を外へ、K⁺を内へATPを使って運ぶしくみは？",c:["ナトリウムチャネル","ナトリウムポンプ","受容体"],a:1,s:"s2"},
+ {q:"興奮を起こすのに必要な最小の刺激の強さは？",c:["不応期","活動電流","閾値"],a:2,s:"s3"},
+ {q:"閾値以上の刺激を強くすると、1本のニューロンの活動電位の大きさは？",c:["変わらない","大きくなる","小さくなる"],a:0,s:"s3"},
+ {q:"刺激が強いとき、1本のニューロンで変わるのは？",c:["活動電位の大きさ","静止電位","興奮の頻度"],a:2,s:"s3"},
+ {q:"有髄神経繊維で、興奮がランビエ絞輪をとびとびに伝わることを何という？",c:["跳躍伝導","伝達","加重"],a:0,s:"s4"},
+ {q:"軸索の途中を刺激したとき、興奮が伝わる向きは？",c:["細胞体の方だけ","両方向","末端の方だけ"],a:1,s:"s4"},
+ {q:"2点刺激で伝導速度を求めるとき、使うのは？",c:["2点の距離÷時間の差","距離×時間","時間÷距離"],a:0,s:"s4"},
+ {q:"シナプスで情報を渡す化学物質を何という？",c:["ホルモン","神経伝達物質","酵素"],a:1,s:"s5"},
+ {q:"シナプスでの伝達の向きは？",c:["両方向","決まっていない","一方向"],a:2,s:"s5"},
+ {q:"抑制性シナプスで流入し、内側をより－にするイオンは？",c:["Na⁺","Cl⁻","Ca²⁺"],a:1,s:"s5"}
+];
+const S=[
+ ["s1","ニューロンは{細胞体}・{樹状突起}・{軸索}からなる"],
+ ["s1","髄鞘をもつ神経繊維＝{有髄神経繊維}。髄鞘のとぎれ目＝{ランビエ絞輪}"],
+ ["s1","情報を中枢へ＝{感覚ニューロン}、効果器へ＝{運動ニューロン}"],
+ ["s2","静止時、細胞内は{－}（約－70 mV）＝{静止電位}"],
+ ["s2","刺激 → {ナトリウムチャネル}が開き{Na⁺}が流入 → 内側が＋"],
+ ["s2","その後{K⁺}が流出してもどる。この電位変化＝{活動電位}"],
+ ["s3","興奮を起こす最小の刺激の強さ＝{閾値}"],
+ ["s3","閾値以上なら大きさは一定＝{全か無かの法則}"],
+ ["s3","刺激の強さは興奮の{頻度}と興奮するニューロンの数で伝える"],
+ ["s4","ニューロン内を興奮が伝わる＝{伝導}（{両方向}）"],
+ ["s4","有髄神経繊維では{跳躍伝導}で速い"],
+ ["s5","ニューロンのつなぎ目＝{シナプス}"],
+ ["s5","{シナプス小胞}から{神経伝達物質}（アセチルコリンなど）を放出"],
+ ["s5","シナプスでの{伝達}は{一方向}"]
+];
+const names={s1:"ニューロンの構造",s2:"静止電位と活動電位",s3:"全か無かの法則",s4:"興奮の伝導",s5:"シナプスでの伝達"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-6-1-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>

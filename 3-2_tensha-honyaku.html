@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>転写と翻訳｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第2編 遺伝情報の発現と発生 ／ 第3章 遺伝情報の発現</div>
+  <h1>2. 転写と翻訳</h1>
+  <p>DNAの遺伝情報は、そのままではタンパク質になりません。まずDNAの情報をRNAに写しとり（<b>転写</b>）、そのRNAの情報をもとにアミノ酸をつないでタンパク質をつくります（<b>翻訳</b>）。</p>
+  <div class="hero" aria-label="DNAから転写でmRNA、翻訳でタンパク質ができる流れ">
+   <svg viewBox="0 0 760 200" role="img">
+    <defs><marker id="h32" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs>
+    <g stroke-width="6" fill="none" stroke-linecap="round">
+     <path d="M40 60 C70 90 100 30 130 60 S190 90 220 60" stroke="#4d8dff"/><path d="M40 90 C70 60 100 120 130 90 S190 60 220 90" stroke="#4d8dff"/>
+    </g>
+    <text x="130" y="140" text-anchor="middle" font-size="18" font-weight="700" fill="#2a5bb8">DNA</text>
+    <path d="M240 75 h70" stroke="#7d8f87" stroke-width="4" marker-end="url(#h32)"/>
+    <rect class="keybox" x="236" y="88" width="80" height="26" rx="8" fill="#fff3a8"/><text x="276" y="107" text-anchor="middle" font-size="15" font-weight="700" fill="#c2410c">転写</text>
+    <path d="M330 75 C360 55 390 95 420 75 S480 55 510 75" stroke="#ff3b4e" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <text x="420" y="140" text-anchor="middle" font-size="18" font-weight="700" fill="#ff3b4e">mRNA</text>
+    <path d="M530 75 h70" stroke="#7d8f87" stroke-width="4" marker-end="url(#h32)"/>
+    <rect class="keybox" x="526" y="88" width="80" height="26" rx="8" fill="#fff3a8"/><text x="566" y="107" text-anchor="middle" font-size="15" font-weight="700" fill="#c2410c">翻訳</text>
+    <g><circle cx="630" cy="75" r="13" fill="#ff9b3d"/><circle cx="656" cy="60" r="13" fill="#4d8dff"/><circle cx="682" cy="75" r="13" fill="#1fb070"/><circle cx="708" cy="60" r="13" fill="#a074f5"/><circle cx="734" cy="75" r="13" fill="#ff3b4e"/></g>
+    <text x="682" y="140" text-anchor="middle" font-size="18" font-weight="700" fill="#118a55">タンパク質</text>
+    <text x="380" y="185" text-anchor="middle" font-size="14" style="fill:var(--ink)">遺伝情報は DNA → RNA → タンパク質 の一方向に流れる（セントラルドグマ）</text>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 遺伝情報の流れ</a>
+ <a class="tab" href="#s2">2 転写</a>
+ <a class="tab" href="#s3">3 スプライシング</a>
+ <a class="tab" href="#s4">4 3種類のRNAと遺伝暗号</a>
+ <a class="tab" href="#s5">5 翻訳のしくみ</a>
+ <a class="tab" href="#s6">6 原核細胞のタンパク質合成</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>遺伝情報の流れ</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>遺伝子のはたらきとは、「どんなタンパク質をつくるか」を決めることです。タンパク質のちがいはアミノ酸の並び方で決まり（→ 1-5 タンパク質）、その並び方を指定しているのがDNAの <span class="mk">塩基の並び方（塩基配列）</span> です。</p>
+ <p>遺伝情報は、<span class="mk">DNA → RNA → タンパク質</span> という一方向に流れます。この考え方を <button class="bl" data-a="セントラルドグマ"></button> といいます。DNAの情報をRNAに写しとる過程を <button class="bl" data-a="転写"></button>、RNAの情報をもとにアミノ酸を並べてタンパク質をつくる過程を <button class="bl" data-a="翻訳"></button> といいます。遺伝子の情報からタンパク質がつくられることを、遺伝子の <button class="bl" data-a="発現"></button> といいます。</p>
+ <p>塩基は4種類しかないのに、アミノ酸は20種類あります。そこで、<span class="mk">塩基3つの並び</span>で1つのアミノ酸を指定しています。この3つ組の暗号を <button class="bl" data-a="トリプレット"></button> といいます。</p>
+ <div class="card"><h3>なぜ3つ組？</h3><p>塩基1つなら4通り、2つなら4×4＝16通りで、20種類のアミノ酸に足りません。3つなら 4×4×4＝<span class="mk">64通り</span> となり、20種類を指定するのに十分です。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>DNA →（<span class="mk">転写</span>）→ RNA →（<span class="mk">翻訳</span>）→ タンパク質＝<span class="mk">セントラルドグマ</span>。塩基3つで1アミノ酸（4³＝64通り）</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>転写：DNAの情報をRNAに写す</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>転写は核の中で行われます。DNAの2本の鎖のうち <span class="mk">片方だけ</span> が鋳型になり、その塩基と相補的なRNAがつくられます。</p>
+ <ol>
+  <li>DNAには、転写のスタート地点の目印になる <button class="bl" data-a="プロモーター"></button> という塩基配列があります。</li>
+  <li><button class="bl" data-a="RNAポリメラーゼ"></button>（RNA合成酵素）が、<button class="bl" data-a="基本転写因子"></button> というタンパク質といっしょにプロモーターに結合すると、二重らせんがほどけます。</li>
+  <li>RNAポリメラーゼは鋳型の鎖にそって進みながら、相補的な塩基をもつRNAのヌクレオチドをつないでいきます（RNAも <span class="mk">5′→3′</span> の向きにのびます）。</li>
+ </ol>
+ <div class="fig">
+  <svg viewBox="0 0 700 200" role="img" aria-label="DNAの鋳型鎖の塩基にRNAの塩基が対応して転写されるようす">
+   <g font-size="16" font-weight="700" text-anchor="middle">
+    <text x="60" y="40" font-size="13" style="fill:var(--ink)">DNA（もう一方の鎖）</text>
+    <g fill="#2a5bb8"><text x="200" y="40">A</text><text x="250" y="40">T</text><text x="300" y="40">G</text><text x="350" y="40">C</text><text x="400" y="40">A</text><text x="450" y="40">G</text></g>
+    <text x="60" y="90" font-size="13" style="fill:var(--ink)">DNA（鋳型鎖）</text>
+    <g fill="#2a5bb8"><text x="200" y="90">T</text><text x="250" y="90">A</text><text x="300" y="90">C</text><text x="350" y="90">G</text><text x="400" y="90">T</text><text x="450" y="90">C</text></g>
+    <g stroke="#9db8d9" stroke-width="2" stroke-dasharray="3 3"><path d="M200 100 v40 M250 100 v40 M300 100 v40 M350 100 v40 M400 100 v40 M450 100 v40"/></g>
+    <text x="60" y="160" font-size="13" style="fill:var(--ink)">できるRNA</text>
+    <rect class="keybox" x="180" y="140" width="290" height="30" rx="8" fill="#fff3a8"/>
+    <g fill="#c8102e"><text x="200" y="162">A</text><text x="250" y="162" fill="#ff3b4e">U</text><text x="300" y="162">G</text><text x="350" y="162">C</text><text x="400" y="162">A</text><text x="450" y="162">G</text></g>
+   </g>
+   <g font-size="13" style="fill:var(--ink)">
+    <text x="510" y="80">鋳型がAならRNAは <tspan font-weight="700" fill="#ff3b4e">U</tspan></text>
+    <text x="510" y="104">T→A、G→C、C→G</text>
+    <text x="510" y="150">RNAは鋳型でない方の</text><text x="510" y="170">鎖と同じ並び（T→U）</text>
+   </g>
+  </svg>
+ </div>
+ <p>DNAの塩基とRNAの塩基の対応は、<span class="mk">A→U</span>、T→A、G→C、C→G です。RNAにはTがないので、<span class="mk">AにはU（ウラシル）</span>が対応します。</p>
+ <p>鋳型になる鎖を <button class="bl" data-a="アンチセンス鎖"></button>（鋳型鎖）、もう一方の鎖を <button class="bl" data-a="センス鎖"></button> といいます。どちらの鎖が鋳型になるかは遺伝子ごとにちがいます。</p>
+ <div class="point"><b class="lbl">必須ポイント</b><span class="mk">RNAポリメラーゼ</span>が<span class="mk">プロモーター</span>に結合して転写開始。鋳型はDNAの片方の鎖。DNAのAにはRNAの<span class="mk">U</span>が対応</div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>スプライシング</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>真核生物の遺伝子には、アミノ酸を指定する部分と、指定しない部分がまざっています。アミノ酸を指定する部分を <button class="bl" data-a="エキソン"></button>、指定しない部分を <button class="bl" data-a="イントロン"></button> といいます。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 230" role="img" aria-label="転写されたRNAからイントロンが取り除かれ、エキソンがつながってmRNAになる">
+   <defs><marker id="f33" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs>
+   <g font-size="13" font-weight="700" text-anchor="middle">
+    <text x="60" y="44" style="fill:var(--ink)">転写された</text><text x="60" y="60" style="fill:var(--ink)">RNA</text>
+    <rect x="120" y="30" width="110" height="34" rx="6" fill="#ff9b3d"/><text x="175" y="52" fill="#fff">エキソン1</text>
+    <rect x="230" y="38" width="90" height="18" rx="4" fill="#cfd8d3"/><text x="275" y="82" style="fill:var(--sub)">イントロン</text>
+    <rect x="320" y="30" width="110" height="34" rx="6" fill="#4d8dff"/><text x="375" y="52" fill="#fff">エキソン2</text>
+    <rect x="430" y="38" width="90" height="18" rx="4" fill="#cfd8d3"/><text x="475" y="82" style="fill:var(--sub)">イントロン</text>
+    <rect x="520" y="30" width="110" height="34" rx="6" fill="#1fb070"/><text x="575" y="52" fill="#fff">エキソン3</text>
+    <path d="M375 92 v40" stroke="#7d8f87" stroke-width="4" marker-end="url(#f33)"/>
+    <rect class="keybox" x="395" y="100" width="190" height="26" rx="8" fill="#fff3a8"/><text x="490" y="118" fill="#c2410c">イントロンを取り除く</text>
+    <text x="60" y="174" style="fill:var(--ink)">mRNA</text>
+    <rect x="210" y="155" width="110" height="34" rx="6" fill="#ff9b3d"/><text x="265" y="177" fill="#fff">エキソン1</text>
+    <rect x="320" y="155" width="110" height="34" rx="6" fill="#4d8dff"/><text x="375" y="177" fill="#fff">エキソン2</text>
+    <rect x="430" y="155" width="110" height="34" rx="6" fill="#1fb070"/><text x="485" y="177" fill="#fff">エキソン3</text>
+    <text x="375" y="218" font-weight="400" style="fill:var(--ink)">核の中で行われ、できたmRNAは核膜孔から細胞質へ出ていく</text>
+   </g>
+  </svg>
+ </div>
+ <p>転写されたばかりのRNAにはイントロンもふくまれています。核の中でイントロンが取り除かれ、エキソンどうしがつなぎ合わされます。これを <button class="bl" data-a="スプライシング"></button> といいます。スプライシングを終えたRNAが <span class="mk">mRNA</span> になります。</p>
+ <div class="card"><h3><button class="bl" data-a="選択的スプライシング"></button></h3><p>同じ遺伝子から転写されたRNAでも、どのエキソンを残すかを変えることで、<span class="mk">ちがうmRNA（ちがうタンパク質）</span>をつくることがあります。たとえば「エキソン1・2・3」と「エキソン1・3」のように組み合わせを変えます。ヒトの遺伝子は約2万個ですが、これで何倍もの種類のタンパク質をつくれます。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>指定する＝<span class="mk">エキソン</span>、指定しない＝<span class="mk">イントロン</span>。イントロンを除いてつなぐ＝<span class="mk">スプライシング</span>（核内）。組み合わせを変える＝選択的スプライシング</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>3種類のRNAと遺伝暗号表</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>タンパク質をつくるときには、役割のちがう3種類のRNAがはたらきます。</p>
+ <div style="overflow-x:auto"><table class="tb">
+  <thead><tr><th>RNA</th><th>役割</th></tr></thead>
+  <tbody>
+   <tr><td><button class="bl" data-a="mRNA"></button>（伝令RNA）</td><td>DNAの遺伝情報を写しとり、リボソームに伝える。連続した塩基3つの並びを <button class="bl" data-a="コドン"></button> という。</td></tr>
+   <tr><td><button class="bl" data-a="tRNA"></button>（転移RNA）</td><td>決まったアミノ酸を結合してリボソームへ運ぶ。コドンと相補的な3つの塩基 <button class="bl" data-a="アンチコドン"></button> をもつ。</td></tr>
+   <tr><td><button class="bl" data-a="rRNA"></button>（リボソームRNA）</td><td>タンパク質とともに <span class="mk">リボソーム</span> をつくる。</td></tr>
+  </tbody>
+ </table></div>
+ <p>どのコドンがどのアミノ酸を指定するかをまとめたものを <button class="bl" data-a="遺伝暗号表"></button>（コドン表）といいます。<span class="mk">ニーレンバーグ</span>が人工のmRNA（UUUU…）からフェニルアラニンだけがつながることを見つけたのをきっかけに、<span class="mk">コラナ</span>らによって64種類すべてのコドンが解読されました。</p>
+ <div style="overflow-x:auto"><table class="tb codon" style="font-size:13px;line-height:1.5">
+<thead><tr><th>1番目</th><th colspan="4">2番目の塩基　U ／ C ／ A ／ G</th><th>3番目</th></tr></thead>
+<tbody>
+<tr><th rowspan="4" style="font-size:20px">U</th><td><b>UUU</b> フェニルアラニン</td><td><b>UCU</b> セリン</td><td><b>UAU</b> チロシン</td><td><b>UGU</b> システイン</td><th>U</th></tr>
+<tr><td><b>UUC</b> フェニルアラニン</td><td><b>UCC</b> セリン</td><td><b>UAC</b> チロシン</td><td><b>UGC</b> システイン</td><th>C</th></tr>
+<tr><td><b>UUA</b> ロイシン</td><td><b>UCA</b> セリン</td><td><b>UAA</b> <b style="color:#ff3b4e">終止</b></td><td><b>UGA</b> <b style="color:#ff3b4e">終止</b></td><th>A</th></tr>
+<tr><td><b>UUG</b> ロイシン</td><td><b>UCG</b> セリン</td><td><b>UAG</b> <b style="color:#ff3b4e">終止</b></td><td><b>UGG</b> トリプトファン</td><th>G</th></tr>
+<tr><th rowspan="4" style="font-size:20px">C</th><td><b>CUU</b> ロイシン</td><td><b>CCU</b> プロリン</td><td><b>CAU</b> ヒスチジン</td><td><b>CGU</b> アルギニン</td><th>U</th></tr>
+<tr><td><b>CUC</b> ロイシン</td><td><b>CCC</b> プロリン</td><td><b>CAC</b> ヒスチジン</td><td><b>CGC</b> アルギニン</td><th>C</th></tr>
+<tr><td><b>CUA</b> ロイシン</td><td><b>CCA</b> プロリン</td><td><b>CAA</b> グルタミン</td><td><b>CGA</b> アルギニン</td><th>A</th></tr>
+<tr><td><b>CUG</b> ロイシン</td><td><b>CCG</b> プロリン</td><td><b>CAG</b> グルタミン</td><td><b>CGG</b> アルギニン</td><th>G</th></tr>
+<tr><th rowspan="4" style="font-size:20px">A</th><td><b>AUU</b> イソロイシン</td><td><b>ACU</b> トレオニン</td><td><b>AAU</b> アスパラギン</td><td><b>AGU</b> セリン</td><th>U</th></tr>
+<tr><td><b>AUC</b> イソロイシン</td><td><b>ACC</b> トレオニン</td><td><b>AAC</b> アスパラギン</td><td><b>AGC</b> セリン</td><th>C</th></tr>
+<tr><td><b>AUA</b> イソロイシン</td><td><b>ACA</b> トレオニン</td><td><b>AAA</b> リシン</td><td><b>AGA</b> アルギニン</td><th>A</th></tr>
+<tr><td><b>AUG</b> <span class="mk">メチオニン（開始）</span></td><td><b>ACG</b> トレオニン</td><td><b>AAG</b> リシン</td><td><b>AGG</b> アルギニン</td><th>G</th></tr>
+<tr><th rowspan="4" style="font-size:20px">G</th><td><b>GUU</b> バリン</td><td><b>GCU</b> アラニン</td><td><b>GAU</b> アスパラギン酸</td><td><b>GGU</b> グリシン</td><th>U</th></tr>
+<tr><td><b>GUC</b> バリン</td><td><b>GCC</b> アラニン</td><td><b>GAC</b> アスパラギン酸</td><td><b>GGC</b> グリシン</td><th>C</th></tr>
+<tr><td><b>GUA</b> バリン</td><td><b>GCA</b> アラニン</td><td><b>GAA</b> グルタミン酸</td><td><b>GGA</b> グリシン</td><th>A</th></tr>
+<tr><td><b>GUG</b> バリン</td><td><b>GCG</b> アラニン</td><td><b>GAG</b> グルタミン酸</td><td><b>GGG</b> グリシン</td><th>G</th></tr>
+</tbody></table></div>
+ <div class="note" style="text-align:center">遺伝暗号表（mRNAのコドン）。試験では表が与えられることが多いので、引き方に慣れておこう。</div>
+ <div class="two">
+  <div class="card"><h3><button class="bl" data-a="開始コドン"></button></h3><p><span class="mk">AUG</span>。翻訳のスタートの合図で、メチオニンを指定する。</p></div>
+  <div class="card"><h3><button class="bl" data-a="終止コドン"></button></h3><p><span class="mk">UAA・UAG・UGA</span> の3つ。対応するアミノ酸がなく、ここで翻訳が終わる。</p></div>
+ </div>
+ <p>64種類のコドンのうち、終止コドンの3つを除く61種類が20種類のアミノ酸を指定します。そのため、<span class="mk">1つのアミノ酸を複数のコドンが指定する</span>ことが多くあります（例：ロイシンは6種類）。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>mRNAの3塩基＝<span class="mk">コドン</span>、tRNAの3塩基＝<span class="mk">アンチコドン</span>。開始コドン<span class="mk">AUG</span>（メチオニン）、終止コドン<span class="mk">UAA・UAG・UGA</span></div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s5" data-sec="s5">
+ <div class="sec-head"><h2><span class="no">5</span>翻訳のしくみ</h2><div class="abc" data-k="s5">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <div class="fig">
+  <svg viewBox="0 0 700 260" role="img" aria-label="リボソームの上でmRNAのコドンとtRNAのアンチコドンが対になり、アミノ酸がつながっていく">
+   <defs><marker id="f35" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#118a55"/></marker></defs>
+   <ellipse cx="350" cy="120" rx="190" ry="70" fill="#e3f6ec" stroke="#1fb070" stroke-width="3"/>
+   <ellipse cx="350" cy="205" rx="230" ry="36" fill="#e3f6ec" stroke="#1fb070" stroke-width="3"/>
+   <text x="590" y="120" font-size="13" font-weight="700" fill="#118a55">リボソーム</text>
+   <path d="M40 200 h620" stroke="#ff3b4e" stroke-width="6"/>
+   <text x="40" y="225" font-size="13" font-weight="700" fill="#ff3b4e">5′</text><text x="650" y="225" font-size="13" font-weight="700" fill="#ff3b4e">3′</text>
+   <g font-size="16" font-weight="700" text-anchor="middle" fill="#c8102e">
+    <text x="200" y="195">AUG</text><text x="290" y="195">GCU</text><text x="380" y="195">UGG</text><text x="470" y="195">UAA</text>
+   </g>
+   <g font-size="13" text-anchor="middle" style="fill:var(--ink)"><text x="470" y="245">終止コドン</text><text x="200" y="245">開始コドン</text></g>
+   <g>
+    <path d="M270 175 v-50 h40 v50" fill="#d6e6ff" stroke="#4d8dff" stroke-width="3"/>
+    <text x="290" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#2a5bb8">CGA</text>
+    <rect class="keybox" x="355" y="160" width="50" height="22" rx="5" fill="#fff3a8"/>
+    <path d="M360 175 v-50 h40 v50" fill="#d6e6ff" stroke="#4d8dff" stroke-width="3"/>
+    <text x="380" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#2a5bb8">ACC</text>
+   </g>
+   <circle cx="200" cy="80" r="16" fill="#ff9b3d"/><text x="200" y="85" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Met</text>
+   <circle cx="290" cy="80" r="16" fill="#a074f5"/><text x="290" y="85" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Ala</text>
+   <circle class="key" cx="380" cy="100" r="16" fill="#4d8dff"/><text x="380" y="105" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Trp</text>
+   <path d="M216 80 h58" stroke="#7d8f87" stroke-width="4"/>
+   <path d="M306 84 l56 12" stroke="#7d8f87" stroke-width="3" stroke-dasharray="4 3"/>
+   <text x="245" y="54" text-anchor="middle" font-size="11" style="fill:var(--ink)">ペプチド結合</text>
+   <path d="M120 145 h-0" />
+   <path d="M480 60 h90" stroke="#118a55" stroke-width="4" marker-end="url(#f35)"/><text x="525" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#118a55">リボソームが進む</text>
+   <text x="380" y="140" text-anchor="middle" font-size="11" style="fill:var(--ink)">tRNA</text>
+  </svg>
+  <div class="cap">コドン UGG にアンチコドン ACC のtRNAが結合し、トリプトファン（Trp）を運んでくる</div>
+ </div>
+ <ol>
+  <li>核から細胞質に出たmRNAに <button class="bl" data-a="リボソーム"></button> が結合します。</li>
+  <li>mRNAのコドンに合うアンチコドンをもつtRNAが、アミノ酸を結合した状態でやってきて、コドンと相補的に結合します。</li>
+  <li>運ばれてきたアミノ酸が、となりのアミノ酸と <button class="bl" data-a="ペプチド結合"></button> でつながります。役目を終えたtRNAははなれていきます。</li>
+  <li>リボソームはmRNAの上を <button class="bl" data-a="5′→3′"></button> の方向に1コドンずつ進み、2〜3をくり返してポリペプチドをのばしていきます。</li>
+  <li><span class="mk">終止コドン</span>にくると、対応するtRNAがないのでポリペプチドがはなれ、翻訳が終わります。</li>
+ </ol>
+ <div class="card"><h3>入試で問われる読みかえ</h3><p>DNA（鋳型鎖）3′−<b>TAC</b>−5′ →（転写）→ mRNAのコドン 5′−<b>AUG</b>−3′ → tRNAのアンチコドン 3′−<b>UAC</b>−5′。<br>コドンとアンチコドンは相補的、アンチコドンは鋳型鎖と同じ並び（TがUになる）。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>リボソームがmRNAを<span class="mk">5′→3′</span>に読み、tRNAがアミノ酸を運ぶ。アミノ酸どうしは<span class="mk">ペプチド結合</span>。終止コドンで終わる</div>
+ <div class="tool"><button class="btn" data-all="s5">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s6" data-sec="s6">
+ <div class="sec-head"><h2><span class="no">6</span>原核細胞のタンパク質合成</h2><div class="abc" data-k="s6">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>大腸菌などの原核細胞には核膜がありません。そのため、DNAから転写されているとちゅうのmRNAに、すぐにリボソームがついて翻訳が始まります。つまり <span class="mk">転写と翻訳が同時に</span> 行われます。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 200" role="img" aria-label="原核細胞では転写中のmRNAにリボソームがついて同時に翻訳される">
+   <path d="M30 40 h640" stroke="#4d8dff" stroke-width="7" stroke-linecap="round"/><text x="40" y="28" font-size="13" font-weight="700" fill="#2a5bb8">DNA</text>
+   <g fill="#ffd3dc" stroke="#ff3b4e" stroke-width="2"><circle cx="150" cy="40" r="10"/><circle cx="260" cy="40" r="10"/><circle cx="370" cy="40" r="10"/><circle cx="480" cy="40" r="10"/><circle cx="590" cy="40" r="10"/></g>
+   <g stroke="#ff3b4e" stroke-width="4" fill="none"><path d="M260 50 C255 80 250 100 245 120"/><path d="M370 50 C365 90 360 120 350 160"/><path d="M480 50 C475 100 470 140 455 185"/><path d="M590 50 C585 100 580 150 560 190"/></g>
+   <g fill="#1fb070"><ellipse cx="250" cy="100" rx="11" ry="8"/><ellipse cx="364" cy="100" rx="11" ry="8"/><ellipse cx="358" cy="140" rx="11" ry="8"/><ellipse cx="476" cy="100" rx="11" ry="8"/><ellipse cx="470" cy="140" rx="11" ry="8"/><ellipse cx="462" cy="175" rx="11" ry="8"/><ellipse cx="586" cy="100" rx="11" ry="8"/><ellipse cx="581" cy="140" rx="11" ry="8"/><ellipse cx="572" cy="175" rx="11" ry="8"/></g>
+   <g stroke="#a074f5" stroke-width="3" fill="none"><path d="M376 140 h14"/><path d="M482 140 h18 M474 175 h28"/><path d="M592 100 h10 M593 140 h22 M584 175 h34"/></g>
+   <rect class="keybox" x="40" y="120" width="160" height="56" rx="10" fill="#fff3a8"/>
+   <text x="120" y="144" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">転写しながら</text><text x="120" y="166" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">翻訳する</text>
+<text x="670" y="20" text-anchor="end" font-size="12" style="fill:var(--ink)">赤い線＝mRNA　緑＝リボソーム　紫＝ポリペプチド</text>
+  </svg>
+ </div>
+ <div style="overflow-x:auto"><table class="tb">
+  <thead><tr><th></th><th>真核細胞</th><th>原核細胞</th></tr></thead>
+  <tbody>
+   <tr><td>転写と翻訳の場所</td><td>転写＝核内、翻訳＝細胞質（別々）</td><td><button class="bl" data-a="同時に"></button> 行われる</td></tr>
+   <tr><td>スプライシング</td><td>行われる</td><td>ほとんど行われない（イントロンがほぼない）</td></tr>
+   <tr><td>DNAの形</td><td>線状（核内にある）</td><td><button class="bl" data-a="環状"></button></td></tr>
+  </tbody>
+ </table></div>
+ <div class="point"><b class="lbl">必須ポイント</b>原核細胞は核膜がないので<span class="mk">転写と翻訳が同時</span>。スプライシングはほとんどない</div>
+ <div class="tool"><button class="btn" data-all="s6">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第3章 遺伝情報の発現 ／ 2. 転写と翻訳</footer>
+
+<script>
+{
+const Q=[
+ {q:"遺伝情報が DNA→RNA→タンパク質 と流れるという考え方は？",c:["セントラルドグマ","オペロン説","半保存的複製"],a:0,s:"s1"},
+ {q:"DNAの情報をRNAに写しとる過程は？",c:["複製","翻訳","転写"],a:2,s:"s1"},
+ {q:"1つのアミノ酸を指定する塩基の数は？",c:["3つ","1つ","2つ"],a:0,s:"s1"},
+ {q:"塩基3つの並び方は全部で何通り？",c:["20通り","64通り","81通り"],a:1,s:"s1"},
+ {q:"転写を行う酵素は？",c:["RNAポリメラーゼ","DNAポリメラーゼ","DNAリガーゼ"],a:0,s:"s2"},
+ {q:"RNAポリメラーゼが結合する、転写開始の目印の配列は？",c:["オペレーター","プロモーター","イントロン"],a:1,s:"s2"},
+ {q:"鋳型鎖の塩基がAのとき、RNAの塩基は？",c:["T","G","U"],a:2,s:"s2"},
+ {q:"DNAの鋳型鎖が TACGTC のとき、できるRNAは？",c:["ATGCAG","AUGCAG","UACGUC"],a:1,s:"s2"},
+ {q:"アミノ酸を指定しない部分を何という？",c:["エキソン","コドン","イントロン"],a:2,s:"s3"},
+ {q:"イントロンを取り除きエキソンをつなぐことを何という？",c:["スプライシング","フレームシフト","クローニング"],a:0,s:"s3"},
+ {q:"同じ遺伝子から異なるmRNAをつくるしくみは？",c:["半保存的複製","遺伝子の再構成","選択的スプライシング"],a:2,s:"s3"},
+ {q:"アミノ酸をリボソームへ運ぶRNAは？",c:["tRNA","mRNA","rRNA"],a:0,s:"s4"},
+ {q:"tRNAがもつ、コドンと相補的な3つの塩基は？",c:["トリプレット","アンチコドン","プライマー"],a:1,s:"s4"},
+ {q:"開始コドンはどれ？",c:["AUG","UAA","UGG"],a:0,s:"s4"},
+ {q:"終止コドンでないものは？",c:["UAA","UGG","UGA"],a:1,s:"s4"},
+ {q:"翻訳でアミノ酸どうしをつなぐ結合は？",c:["水素結合","リン酸エステル結合","ペプチド結合"],a:2,s:"s5"},
+ {q:"リボソームがmRNAを読む向きは？",c:["3′→5′","5′→3′","両方向"],a:1,s:"s5"},
+ {q:"コドンUGGに結合するtRNAのアンチコドンは（3′→5′に読む）？",c:["UGG","TCC","ACC"],a:2,s:"s5"},
+ {q:"原核細胞で転写と翻訳が同時に行われる理由は？",c:["核膜がないから","リボソームがないから","DNAが線状だから"],a:0,s:"s6"},
+ {q:"原核細胞のDNAの形は？",c:["線状","らせんをもたない","環状"],a:2,s:"s6"}
+];
+const S=[
+ ["s1","DNA→（{転写}）→RNA→（{翻訳}）→タンパク質＝{セントラルドグマ}"],
+ ["s1","遺伝子からタンパク質がつくられること＝遺伝子の{発現}"],
+ ["s1","塩基3つで1アミノ酸を指定＝{トリプレット}。4³＝{64}通り"],
+ ["s2","{RNAポリメラーゼ}が{基本転写因子}とともに{プロモーター}に結合して転写開始"],
+ ["s2","鋳型鎖＝{アンチセンス鎖}、もう一方＝{センス鎖}"],
+ ["s2","DNAのA→RNAの{U}、T→A、G→C、C→G"],
+ ["s3","アミノ酸を指定する部分＝{エキソン}、指定しない部分＝{イントロン}"],
+ ["s3","イントロンを除きエキソンをつなぐ＝{スプライシング}（核内）"],
+ ["s3","エキソンの組み合わせを変える＝{選択的スプライシング}"],
+ ["s4","{mRNA}：情報を伝える（3塩基＝{コドン}）"],
+ ["s4","{tRNA}：アミノ酸を運ぶ（3塩基＝{アンチコドン}）／{rRNA}：リボソームをつくる"],
+ ["s4","開始コドン＝{AUG}（メチオニン）、終止コドン＝{UAA}・{UAG}・{UGA}"],
+ ["s4","コドン表：{ニーレンバーグ}が解読を始め、コラナらが完成"],
+ ["s5","リボソームはmRNAを{5′→3′}方向に進み、アミノ酸は{ペプチド結合}でつながる"],
+ ["s6","原核細胞は核膜がない→転写と翻訳が{同時}。スプライシングはほぼなし、DNAは{環状}"]
+];
+const names={s1:"1 遺伝情報の流れ",s2:"2 転写",s3:"3 スプライシング",s4:"4 3種類のRNAと遺伝暗号",s5:"5 翻訳のしくみ",s6:"6 原核細胞のタンパク質合成"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-3-2-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>

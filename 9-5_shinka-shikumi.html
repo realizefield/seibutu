@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自然選択と種分化｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第5編 生物の進化と系統 ／ 第9章 生命の起源と進化</div>
+  <h1>5. 自然選択と種分化</h1>
+  <p>環境に合った性質をもつ個体ほど子を多く残し、その遺伝子が集団に広がります。これが<b>自然選択</b>です。さらに、集団どうしが交配できなくなると、新しい種が生まれます（<b>種分化</b>）。</p>
+  <div class="hero" aria-label="地理的隔離から種分化までの流れ">
+   <svg viewBox="0 0 760 150" role="img">
+    <g font-weight="700" text-anchor="middle">
+     <rect x="15" y="30" width="160" height="70" rx="12" fill="#c9f2dd" stroke="#1fb070" stroke-width="2"/><text x="95" y="60" font-size="14" fill="#118a55">1つの集団</text><text x="95" y="82" font-size="11.5" fill="#118a55">自由に交配</text>
+     <rect x="205" y="30" width="160" height="70" rx="12" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/><text x="285" y="60" font-size="14" fill="#2a5bb8">地理的隔離</text><text x="285" y="82" font-size="11.5" fill="#2a5bb8">山や海で分断</text>
+     <rect x="395" y="30" width="160" height="70" rx="12" fill="#ffe8cc" stroke="#ffb02e" stroke-width="2"/><text x="475" y="60" font-size="14" fill="#c2410c">別々に変化</text><text x="475" y="82" font-size="11.5" fill="#c2410c">突然変異・選択・浮動</text>
+     <rect class="keybox" x="585" y="30" width="160" height="70" rx="12" fill="#fff3a8" stroke="#e0b400" stroke-width="2"/><text x="665" y="60" font-size="14" fill="#8a6500">生殖的隔離</text><text x="665" y="82" font-size="11.5" fill="#8a6500">＝別の種に</text>
+     <g stroke="#7a8599" stroke-width="3" fill="none"><path d="M178 65 h22 M193 58 l7 7 -7 7"/><path d="M368 65 h22 M383 58 l7 7 -7 7"/><path d="M558 65 h22 M573 58 l7 7 -7 7"/></g>
+    </g>
+    <text x="380" y="132" font-size="12" font-weight="700" text-anchor="middle" fill="#4a5568">（種分化のいちばん代表的な流れ＝異所的種分化）</text>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 自然選択と適応</a>
+ <a class="tab" href="#s2">2 共進化と性選択</a>
+ <a class="tab" href="#s3">3 種分化</a>
+ <a class="tab" href="#s4">4 分子時計</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>自然選択と適応</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>生物は生き残れるよりも多くの子を産みます。そのなかで、環境に合った遺伝的変異をもつ個体ほど、生き残って子を多く残します。これをくり返すと、有利な遺伝子の頻度が高まります。このしくみを <button class="bl" data-a="自然選択"></button> といい、<span class="mk">ダーウィン</span> が「種の起源」（1859年）で示しました。</p>
+ <p>自然選択の結果、生物が環境に合った形や性質をもつようになることを <span class="mk">適応</span> といいます。</p>
+ <div class="card"><h3>例：オオシモフリエダシャクの工業暗化</h3><p>イギリスでは、工業化で樹皮がすすで黒くなると、白っぽい型（明色型）は鳥に見つかりやすく食べられ、黒っぽい型（暗色型）がふえました。これを <button class="bl" data-a="工業暗化"></button> といいます。大気汚染が改善されると、明色型がふたたびふえました。</p></div>
+ <div class="fig">
+  <svg viewBox="0 0 760 200" role="img" aria-label="白い樹皮では暗色型が目立ち、黒い樹皮では明色型が目立つ">
+   <g transform="translate(40,10)">
+    <rect x="0" y="0" width="300" height="150" rx="10" fill="#eceae2" stroke="#a8a29a" stroke-width="2"/>
+    <g fill="#d8d4c8"><ellipse cx="60" cy="40" rx="30" ry="8"/><ellipse cx="200" cy="110" rx="40" ry="9"/><ellipse cx="240" cy="30" rx="25" ry="7"/></g>
+    <g fill="#f4f1ea" stroke="#b8b2a6"><path d="M70 90 l-28 -14 v28z M70 90 l28 -14 v28z"/></g>
+    <g class="key" fill="#3a3a40"><path d="M200 70 l-28 -14 v28z M200 70 l28 -14 v28z"/></g>
+    <text x="150" y="178" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--ink)">きれいな樹皮：暗色型が目立つ</text>
+   </g>
+   <g transform="translate(420,10)">
+    <rect x="0" y="0" width="300" height="150" rx="10" fill="#4a4a50" stroke="#2c2c30" stroke-width="2"/>
+    <g class="key" fill="#f4f1ea" stroke="#b8b2a6"><path d="M80 90 l-28 -14 v28z M80 90 l28 -14 v28z"/></g>
+    <g fill="#36363c"><path d="M210 60 l-28 -14 v28z M210 60 l28 -14 v28z"/></g>
+    <text x="150" y="178" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--ink)">すすけた樹皮：明色型が目立つ</text>
+   </g>
+  </svg>
+  <p class="cap">黄色く光っている個体が鳥に見つかりやすく、食べられやすい型です。</p>
+ </div>
+ <p>ほかの生物や背景に似せて身を守る <span class="mk">擬態</span>（例：毒のあるハチに似たアブ、枯れ葉に似たコノハチョウ）も、自然選択で生じた適応の例です。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>有利な変異をもつ個体が多く子を残す＝<span class="mk">自然選択</span>（ダーウィン）。例：<span class="mk">工業暗化</span>、擬態。</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>共進化と性選択</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>2種以上の生物が、たがいに影響しあいながら進化することを <button class="bl" data-a="共進化"></button> といいます。</p>
+ <div class="two">
+  <div class="card"><h3>花と昆虫</h3><p>長い距（きょ：みつをためる管）をもつランと、それに合う長い口をもつガ。花は花粉を運んでもらい、ガはみつを得ます。</p></div>
+  <div class="card"><h3>食べる側と食べられる側</h3><p>植物が毒をもつと、それを分解できる昆虫が現れる。捕食者が速くなると、被食者も速くなる…という「競争」も共進化です。</p></div>
+ </div>
+ <p>クジャクの雄の大きな飾り羽は、生き残るにはむしろ不利です。それでも雌が派手な雄を交配相手に選ぶため、派手な形質が広がりました。このように、<b>交配相手をめぐる競争</b>によって起こる選択を <button class="bl" data-a="性選択"></button> といいます。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>たがいに影響しあう進化＝<span class="mk">共進化</span>（ランとガ）。交配相手をめぐる選択＝<span class="mk">性選択</span>（クジャクの飾り羽）。</div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>種分化</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>1つの種から新しい種が生まれることを <span class="mk">種分化</span> といいます。</p>
+ <p>山や海などで集団が分けられ、自由に交配できなくなることを <button class="bl" data-a="地理的隔離"></button> といいます。分けられた集団は、それぞれ別々に突然変異・自然選択・遺伝的浮動を受けて、少しずつちがっていきます。</p>
+ <p>やがて、ふたたび出会っても交配できない、または子ができても子孫を残せない状態になります。これを <button class="bl" data-a="生殖的隔離"></button> といい、ここで別の種になったといえます。</p>
+ <div class="note">地理的隔離があっても、ときどき行き来して遺伝子の交流があれば、種分化は起こりにくくなります。</div>
+ <table class="tb">
+  <tr><th style="white-space:nowrap">種分化のタイプ</th><th>内容</th></tr>
+  <tr><td style="white-space:nowrap">異所的種分化</td><td>地理的隔離 → 生殖的隔離（ガラパゴス諸島のフィンチなど）</td></tr>
+  <tr><td style="white-space:nowrap">同所的種分化</td><td>同じ場所で生殖的隔離が起こる。植物では、染色体数が倍になる <span class="mk">倍数化</span> によって一気に新しい種ができることがある（例：パンコムギ）</td></tr>
+ </table>
+ <p>種の中での小さな変化（遺伝子頻度の変化など）を <span class="mk">小進化</span>、種分化や、それをこえる大きな変化（新しいなかまの出現）を <span class="mk">大進化</span> といいます。</p>
+ <div class="point"><b class="lbl">必須ポイント</b><span class="mk">地理的隔離</span>→別々に変化→<span class="mk">生殖的隔離</span>＝種分化。植物は<span class="mk">倍数化</span>でも種分化。小進化と大進化。</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>分子時計と進化の証拠</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>タンパク質のアミノ酸配列やDNAの塩基配列の変化は、時間にほぼ比例して積み重なります。これを時計のように使って、生物が分かれた時期を推定する考えを <button class="bl" data-a="分子時計"></button> といいます。</p>
+ <p>生存に重要なはたらきをもつ部分ほど、変化すると不利になるため、変化の速さは<b>おそい</b>です。逆に、はたらきに影響しない部分（中立な部分）は速く変化します。</p>
+ <div class="card"><h3>計算のコツ</h3><p>2種のアミノ酸のちがいが <b>26か所</b> で、分かれたのが <b>1.3億年前</b> とする。<br>分かれてから<b>両方の系統で</b>変化が起こるので、1つの系統あたり 26÷2＝<span class="mk">13か所</span>。<br>→ 1か所変わるのに 1.3億年÷13＝<span class="mk">1000万年</span>。</p>
+ <p>別の2種のちがいが46か所なら、1系統あたり23か所 → 23×1000万年＝<b>2.3億年前</b>に分かれた、と推定できます。</p></div>
+ <p>そのほかの進化の証拠に、祖先でははたらいていたが、今はほとんどはたらきを失った <button class="bl" data-a="痕跡器官"></button> があります（例：ヒトの尾骨、虫垂、目の内側の半月ひだ）。また、化石や、発生の初期のすがたが似ていることも、共通の祖先をもつ証拠です。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>変化の数で分かれた時期を推定＝<span class="mk">分子時計</span>（ちがいの数は<span class="mk">÷2</span>して1系統分に）。重要な部分ほど変化がおそい。はたらきを失った器官＝<span class="mk">痕跡器官</span>。</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第9章 生命の起源と進化 ／ 5. 自然選択と種分化</footer>
+
+<script>
+{
+const Q=[
+ {q:"環境に合った変異をもつ個体が多く子を残し、その遺伝子が広がるしくみは？",c:["自然選択","遺伝的浮動","用不用"],a:0,s:"s1"},
+ {q:"自然選択説を唱えたのは？",c:["メンデル","木村資生","ダーウィン"],a:2,s:"s1"},
+ {q:"すすで黒くなった樹皮で、オオシモフリエダシャクの暗色型がふえた現象は？",c:["工業暗化","擬態","性選択"],a:0,s:"s1"},
+ {q:"ランの長い距とガの長い口のように、たがいに影響しあう進化は？",c:["収束進化","共進化","適応放散"],a:1,s:"s2"},
+ {q:"クジャクの雄の飾り羽が発達した理由として適切なのは？",c:["性選択","工業暗化","遺伝的浮動"],a:0,s:"s2"},
+ {q:"山や海で集団が分けられ、交配できなくなることは？",c:["生殖的隔離","地理的隔離","びん首効果"],a:1,s:"s3"},
+ {q:"交配できない、または子孫を残せない状態になることは？",c:["地理的隔離","遺伝子平衡","生殖的隔離"],a:2,s:"s3"},
+ {q:"植物で、同じ場所で一気に新種ができる原因になるのは？",c:["工業暗化","倍数化","共進化"],a:1,s:"s3"},
+ {q:"2種のアミノ酸のちがいが20か所、1か所の変化に1000万年かかるとき、分かれたのは？",c:["2億年前","2000万年前","1億年前"],a:2,s:"s4"},
+ {q:"分子時計で、変化の速さがおそいのはどんな部分？",c:["生存に重要なはたらきをもつ部分","はたらきに影響しない部分","どこも同じ速さ"],a:0,s:"s4"},
+ {q:"ヒトの尾骨や虫垂のような器官を何という？",c:["相同器官","相似器官","痕跡器官"],a:2,s:"s4"}
+];
+const S=[
+ ["s1","有利な変異をもつ個体が多く子を残す＝{自然選択}（{ダーウィン}）"],
+ ["s1","樹皮が黒くなり暗色型がふえた＝{工業暗化}"],
+ ["s2","たがいに影響しあう進化＝{共進化}"],
+ ["s2","交配相手をめぐる選択＝{性選択}（クジャクの飾り羽）"],
+ ["s3","山や海での分断＝{地理的隔離}"],
+ ["s3","交配できなくなる＝{生殖的隔離}＝種分化"],
+ ["s3","植物は{倍数化}でも種分化する"],
+ ["s4","分子の変化から分岐年代を推定＝{分子時計}（ちがいの数は{÷2}）"],
+ ["s4","はたらきを失った器官＝{痕跡器官}"]
+];
+const names={s1:"自然選択と適応",s2:"共進化と性選択",s3:"種分化",s4:"分子時計と進化の証拠"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-9-5-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>

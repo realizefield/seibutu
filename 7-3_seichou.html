@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>成長の調節（オーキシンなど）｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第3編 生物の環境応答 ／ 第7章 植物の環境応答</div>
+  <h1>3. 成長の調節（オーキシンなど）</h1>
+  <p>植物の芽が光のほうへ曲がるのはなぜでしょう？ 主役は<b>オーキシン</b>という植物ホルモンです。オーキシンの「かたより」が、曲がる・のびる・枝分かれするといった形を決めています。</p>
+  <div class="hero" aria-label="光が片側から当たると、オーキシンが影側に移動し、影側がよくのびて光のほうへ曲がる">
+   <svg viewBox="0 0 760 190" role="img">
+    <circle class="key" cx="80" cy="60" r="26" fill="#ffd23f" stroke="#ff9f1c" stroke-width="2"/>
+    <g stroke="#ffb02e" stroke-width="3"><path d="M115 60 h60"/><path d="M115 85 h60"/></g>
+    <path d="M330 180 V110 C330 70 320 50 300 35" stroke="#1fb070" stroke-width="34" fill="none" stroke-linecap="round"/>
+    <path d="M346 180 V110 C346 70 336 50 316 35" stroke="#7fd6a4" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+    <g class="key" fill="#ffd23f" stroke="#e0b400"><circle cx="340" cy="80" r="5"/><circle cx="342" cy="105" r="5"/><circle cx="343" cy="130" r="5"/><circle cx="343" cy="155" r="5"/><circle cx="330" cy="60" r="5"/></g>
+    <g font-size="12.5" font-weight="700"><text x="60" y="120" fill="#c2410c">光</text><text x="370" y="110" fill="#8a6d00">影側にオーキシンが多い</text><text x="370" y="132" fill="#8a6d00">→ 影側がよくのびる</text><text x="370" y="154" fill="#118a55">→ 光のほうへ曲がる</text><text x="210" y="185" fill="#118a55">幼葉鞘</text></g>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 光屈性の研究</a>
+ <a class="tab" href="#s2">2 オーキシンの移動</a>
+ <a class="tab" href="#s3">3 重力屈性と濃度</a>
+ <a class="tab" href="#s4">4 細胞の成長と頂芽優勢</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>光屈性の研究とオーキシンの発見</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>イネ科植物の芽ばえ（<span class="mk">幼葉鞘</span>（ようようしょう））を使った実験で、光屈性のしくみが明らかになりました。</p>
+ <div class="fig">
+  <svg viewBox="0 0 760 240" role="img" aria-label="光屈性の実験。先端を切ると曲がらない、先端を雲母片で影側をさえぎると曲がらない、寒天片をはさむと曲がる">
+   <g font-size="12" font-weight="700" text-anchor="middle">
+    <g transform="translate(20,20)"><path d="M60 170 V70 C60 50 50 35 35 28" stroke="#1fb070" stroke-width="18" fill="none" stroke-linecap="round"/><text x="60" y="200" fill="#118a55">そのまま</text><text x="60" y="218" fill="#c2410c">光へ曲がる</text></g>
+    <g transform="translate(150,20)"><rect x="51" y="70" width="18" height="100" fill="#1fb070"/><text x="60" y="200" fill="#118a55">先端を切る</text><text x="60" y="218" fill="#7a8599">曲がらない</text></g>
+    <g transform="translate(280,20)"><rect x="51" y="70" width="18" height="100" fill="#1fb070"/><rect x="51" y="45" width="18" height="18" rx="9" fill="#1fb070"/><rect class="key" x="48" y="63" width="24" height="7" fill="#ffd23f"/><text x="60" y="200" fill="#118a55">寒天片をはさむ</text><text x="60" y="218" fill="#c2410c">光へ曲がる</text></g>
+    <g transform="translate(410,20)"><rect x="51" y="70" width="18" height="100" fill="#1fb070"/><rect x="51" y="45" width="18" height="25" rx="9" fill="#1fb070"/><rect x="67" y="40" width="4" height="60" fill="#7a8599"/><text x="60" y="200" fill="#118a55">影側に雲母片</text><text x="60" y="218" fill="#7a8599">曲がらない</text></g>
+    <g transform="translate(540,20)"><rect x="51" y="70" width="18" height="100" fill="#1fb070"/><rect x="51" y="45" width="18" height="25" rx="9" fill="#1fb070"/><rect x="49" y="40" width="4" height="60" fill="#7a8599"/><path d="M60 170 V70 C60 50 50 35 35 28" stroke="#1fb070" stroke-width="0" fill="none"/><text x="60" y="200" fill="#118a55">光側に雲母片</text><text x="60" y="218" fill="#c2410c">光へ曲がる</text></g>
+   </g>
+   <circle cx="22" cy="30" r="14" fill="#ffd23f" stroke="#ff9f1c"/><path d="M40 30 h30" stroke="#ffb02e" stroke-width="3"/><path d="M76 30 l-9 -5 v10z" fill="#ffb02e"/><text x="690" y="34" font-size="12" font-weight="700" text-anchor="middle" fill="#c2410c">光は左から</text>
+  </svg>
+  <div class="cap">雲母片は物質を通さず、寒天は物質を通します。（光は左側から当てています）</div>
+ </div>
+ <p>これらの実験から、①光を感じるのは <b>先端</b>、②先端でつくられた物質が下へ移動して曲がる、③その物質は <b>影側</b> を下へ移動する、ということがわかりました。この物質が <button class="bl" data-a="オーキシン"></button> です。天然のオーキシンの正体は <button class="bl" data-a="インドール酢酸"></button>（IAA）という物質です。</p>
+ <div class="note">光を受け取るのは青色光受容体の <b>フォトトロピン</b>。光が当たると、オーキシンが影側へ移動します。</div>
+ <div class="point"><b class="lbl">必須ポイント</b>光屈性：<span class="mk">先端</span>で光を感じ、オーキシンが<span class="mk">影側</span>へ移動 → 影側がよくのびて光のほうへ曲がる。</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>オーキシンの移動（極性移動）</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>オーキシンは茎の中を、<b>先端側（茎頂側）から基部側（根の方向）へ</b>だけ移動します。重力の向きとは関係なく、茎を逆さにしても同じ向きに移動します。このような一方向の移動を <button class="bl" data-a="極性移動"></button> といいます。</p>
+ <div class="fig">
+  <svg viewBox="0 0 760 230" role="img" aria-label="細胞の基部側にある排出輸送体からオーキシンが出て、下の細胞へ流れる">
+   <g stroke="#1fb070" stroke-width="3" fill="#e3f6ec">
+    <rect x="200" y="15" width="160" height="60" rx="8"/><rect x="200" y="85" width="160" height="60" rx="8"/><rect x="200" y="155" width="160" height="60" rx="8"/>
+   </g>
+   <g class="key" fill="#ff9f1c"><rect x="240" y="69" width="20" height="10" rx="3"/><rect x="300" y="69" width="20" height="10" rx="3"/><rect x="240" y="139" width="20" height="10" rx="3"/><rect x="300" y="139" width="20" height="10" rx="3"/><rect x="240" y="209" width="20" height="10" rx="3"/><rect x="300" y="209" width="20" height="10" rx="3"/></g>
+   <g fill="#4d8dff"><rect x="270" y="11" width="16" height="9" rx="3"/><rect x="270" y="81" width="16" height="9" rx="3"/><rect x="270" y="151" width="16" height="9" rx="3"/></g>
+   <g fill="#ffd23f" stroke="#e0b400"><circle cx="250" cy="45" r="5"/><circle cx="310" cy="40" r="5"/><circle cx="250" cy="115" r="5"/><circle cx="310" cy="110" r="5"/><circle cx="280" cy="185" r="5"/></g>
+   <path d="M150 20 V210" stroke="#7a8599" stroke-width="3"/><path d="M150 218 l-7 -12 h14z" fill="#7a8599"/>
+   <g font-size="12.5" font-weight="700"><text x="20" y="30" fill="#118a55">先端（茎頂）側</text><text x="20" y="215" fill="#8a5a14">基部側</text>
+    <text x="390" y="78" fill="#c2410c">排出輸送体（PINタンパク質）</text><text x="390" y="98" fill="#c2410c">＝細胞の下側（基部側）だけにある</text>
+    <text x="390" y="20" fill="#2a5bb8">取りこみ輸送体</text>
+    <text x="390" y="150" fill="#8a6d00">黄色の粒：オーキシン</text>
+    <text x="390" y="180" style="fill:var(--ink)">→ 上から下へ一方向に流れる</text></g>
+  </svg>
+ </div>
+ <p>極性移動が起こるのは、オーキシンを細胞の外へ出す <button class="bl" data-a="排出輸送体"></button>（PINタンパク質）が、細胞の <span class="mk">基部側</span> の膜にかたよって存在するからです。光が当たると、このPINタンパク質の位置が影側に変わり、オーキシンが影側へ移動します。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>オーキシンは先端側→基部側へ<span class="mk">極性移動</span>。理由は<span class="mk">排出輸送体（PIN）</span>が基部側にあるから。</div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>重力屈性とオーキシン濃度</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>芽ばえを横にすると、茎は上へ、根は下へ曲がります。どちらも、オーキシンが<b>下側</b>にたまることが原因です。では、なぜ反対向きに曲がるのでしょうか。</p>
+ <div class="fig">
+  <svg viewBox="0 0 760 260" role="img" aria-label="オーキシン濃度と成長の関係。根は低い濃度で最もよくのび、茎はそれより高い濃度で最もよくのびる。高すぎると成長をおさえる">
+   <path d="M70 20 V200 H720" stroke="#7a8599" stroke-width="2" fill="none"/>
+   <path d="M70 130 H720" stroke="#c8d0dc" stroke-dasharray="4 4"/>
+   <g font-size="12" style="fill:var(--ink)"><text x="62" y="60" text-anchor="end">促進</text><text x="62" y="134" text-anchor="end">0</text><text x="62" y="195" text-anchor="end">抑制</text><text x="400" y="230" text-anchor="middle" font-weight="700">オーキシンの濃度（高い →）</text></g>
+   <path d="M80 130 C130 130 170 50 210 50 C250 50 270 130 300 170 C320 190 340 190 360 190" stroke="#c9a46a" stroke-width="4" fill="none"/>
+   <path class="key" d="M300 130 C370 130 420 40 470 40 C520 40 560 130 600 175 C620 190 650 190 680 190" stroke="#1fb070" stroke-width="4" fill="none"/>
+   <g font-size="13" font-weight="700"><text x="180" y="40" fill="#8a5a14">根</text><text x="460" y="30" fill="#118a55">茎</text></g>
+   <rect x="80" y="235" width="10" height="10" fill="none"/>
+  </svg>
+  <div class="cap">根は茎よりずっと低い濃度で反応し、茎にちょうどよい濃度では根の成長はおさえられます。</div>
+ </div>
+ <div class="two">
+  <div class="card"><h3>茎（負の重力屈性）</h3><p>下側にオーキシンが多い → 茎にとっては<b>促進</b>の濃度 → 下側がよくのびる → <span class="mk">上へ曲がる</span>。</p></div>
+  <div class="card"><h3>根（正の重力屈性）</h3><p>下側にオーキシンが多い → 根にとっては<b>高すぎて抑制</b> → 上側のほうがよくのびる → <span class="mk">下へ曲がる</span>。</p></div>
+ </div>
+ <p>このように、成長をいちばん促進するオーキシンの濃度（最適濃度）は器官によってちがい、<button class="bl" data-a="根"></button> のほうが茎より低いのです。</p>
+ <p>根で重力を感じるのは、根の先端の <button class="bl" data-a="根冠"></button> にある細胞です。この細胞の中のデンプン粒をもった <span class="mk">アミロプラスト</span> が、重力の方向に沈むことで重力の向きを感じとります。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>横にすると下側にオーキシン。茎は促進で<span class="mk">上へ</span>、根は抑制で<span class="mk">下へ</span>。重力は<span class="mk">根冠のアミロプラスト</span>で感じる。</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>細胞の成長と頂芽優勢</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>植物細胞は、かたい <span class="mk">細胞壁</span> にかこまれています。細胞が大きくなるには、細胞壁をゆるめて水を吸う必要があります。</p>
+ <div class="fig">
+  <svg viewBox="0 0 760 210" role="img" aria-label="セルロース繊維が横向きにそろうと縦にのび、縦向きにそろうと横に太る">
+   <g transform="translate(40,20)">
+    <rect x="0" y="40" width="110" height="80" rx="10" fill="#e3f6ec" stroke="#1fb070" stroke-width="3"/>
+    <g stroke="#1fb070" stroke-width="2"><path d="M5 55 H105"/><path d="M5 70 H105"/><path d="M5 85 H105"/><path d="M5 100 H105"/></g>
+    <path d="M125 80 h40" stroke="#7a8599" stroke-width="3"/><path d="M170 80 l-10 -6 v12z" fill="#7a8599"/>
+    <rect class="key" x="185" y="0" width="110" height="160" rx="10" fill="#fff3a8" stroke="#e0b400" stroke-width="3"/>
+    <g stroke="#1fb070" stroke-width="2"><path d="M190 20 H290"/><path d="M190 50 H290"/><path d="M190 80 H290"/><path d="M190 110 H290"/><path d="M190 140 H290"/></g>
+    <text x="150" y="185" font-size="12.5" font-weight="700" text-anchor="middle" fill="#8a6d00">繊維が横向き → 縦にのびる</text>
+   </g>
+   <g transform="translate(420,20)">
+    <rect x="0" y="40" width="110" height="80" rx="10" fill="#e3f6ec" stroke="#1fb070" stroke-width="3"/>
+    <g stroke="#1fb070" stroke-width="2"><path d="M20 45 V115"/><path d="M40 45 V115"/><path d="M60 45 V115"/><path d="M80 45 V115"/></g>
+    <path d="M125 80 h40" stroke="#7a8599" stroke-width="3"/><path d="M170 80 l-10 -6 v12z" fill="#7a8599"/>
+    <rect x="180" y="35" width="140" height="90" rx="10" fill="#d6e6ff" stroke="#4d8dff" stroke-width="3"/>
+    <g stroke="#1fb070" stroke-width="2"><path d="M200 40 V120"/><path d="M230 40 V120"/><path d="M260 40 V120"/><path d="M290 40 V120"/></g>
+    <text x="150" y="185" font-size="12.5" font-weight="700" text-anchor="middle" fill="#2a5bb8">繊維が縦向き → 横に太る</text>
+   </g>
+  </svg>
+  <div class="cap">細胞壁の <b>セルロース繊維</b> の向きで、細胞がのびる方向が決まります。</div>
+ </div>
+ <ul>
+  <li><b>オーキシン</b>：細胞壁をゆるめ、細胞が水を吸って大きくなるのを助ける（成長の速さ）。</li>
+  <li><b>ジベレリン・ブラシノステロイド</b>：セルロース繊維を <button class="bl" data-a="横"></button> 方向にそろえる → 細胞は縦にのびる。</li>
+  <li><b>エチレン</b>：セルロース繊維を縦方向にそろえる → 細胞は横に太る（茎が太く短くなる）。</li>
+ </ul>
+ <p><b>頂芽優勢</b>：茎の先の芽（頂芽）がのびている間は、わきの芽（側芽）の成長がおさえられます。これを <button class="bl" data-a="頂芽優勢"></button> といいます。頂芽でつくられたオーキシンが下に移動し、側芽の成長をおさえる <span class="mk">サイトカイニン</span> の合成をさまたげるためです。頂芽を切りとると、側芽がのび出します。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>セルロース繊維が<span class="mk">横向き＝縦にのびる</span>（ジベレリン）、縦向き＝太る（エチレン）。頂芽のオーキシン → 側芽をおさえる＝<span class="mk">頂芽優勢</span>。</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第7章 植物の環境応答 ／ 3. 成長の調節（オーキシンなど）</footer>
+
+<script>
+{
+const Q=[
+ {q:"光屈性で光を感じとるのは幼葉鞘のどこ？",c:["基部","先端","中ほど"],a:1,s:"s1"},
+ {q:"光が片側から当たると、オーキシンが多くなるのは？",c:["光側","両側同じ","影側"],a:2,s:"s1"},
+ {q:"天然のオーキシンの正体は？",c:["アブシシン酸","インドール酢酸","ジャスモン酸"],a:1,s:"s1"},
+ {q:"オーキシンが先端側から基部側へだけ移動することを何という？",c:["能動輸送","重力屈性","極性移動"],a:2,s:"s2"},
+ {q:"極性移動が起こる理由は？",c:["排出輸送体が細胞の基部側にあるから","重力で下に落ちるから","先端でしかつくられないから"],a:0,s:"s2"},
+ {q:"成長を最も促進するオーキシン濃度が低いのは？",c:["茎","どちらも同じ","根"],a:2,s:"s3"},
+ {q:"芽ばえを横にすると、根が下へ曲がる理由は？",c:["下側のオーキシンが根には高すぎて成長をおさえるから","下側のオーキシンが少ないから","上側にオーキシンが多いから"],a:0,s:"s3"},
+ {q:"根で重力を感じとる場所は？",c:["根毛","根冠","成長点の上の伸長帯"],a:1,s:"s3"},
+ {q:"ジベレリンがはたらくと、セルロース繊維の向きは？",c:["横向きにそろい、縦にのびる","縦向きにそろい、太る","ばらばらになる"],a:0,s:"s4"},
+ {q:"茎を太く短くする植物ホルモンは？",c:["ジベレリン","エチレン","オーキシン"],a:1,s:"s4"},
+ {q:"頂芽がのびている間、側芽の成長がおさえられる現象は？",c:["光屈性","春化","頂芽優勢"],a:2,s:"s4"}
+];
+const S=[
+ ["s1","光屈性：光は{先端}で感じ、オーキシンは{影側}へ移動"],
+ ["s1","オーキシンの正体＝{インドール酢酸}（IAA）"],
+ ["s2","先端側→基部側への一方向の移動＝{極性移動}"],
+ ["s2","理由：{排出輸送体}（PIN）が細胞の{基部側}にある"],
+ ["s3","最適濃度は{根}のほうが茎より低い"],
+ ["s3","横にすると下側にオーキシン：茎は{上}へ、根は{下}へ曲がる"],
+ ["s3","根で重力を感じる＝{根冠}の{アミロプラスト}"],
+ ["s4","セルロース繊維が{横}向き → 縦にのびる（ジベレリン）"],
+ ["s4","{エチレン}は繊維を縦向きにして茎を太くする"],
+ ["s4","頂芽のオーキシンが側芽をおさえる＝{頂芽優勢}"]
+];
+const names={s1:"光屈性の研究",s2:"オーキシンの移動",s3:"重力屈性と濃度",s4:"細胞の成長と頂芽優勢"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-7-3-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>

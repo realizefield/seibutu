@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>形態形成を調節する遺伝子｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第2編 遺伝情報の発現と発生 ／ 第5章 発生</div>
+  <h1>4. 形態形成を調節する遺伝子</h1>
+  <p>からだの「頭はどっち？」「ここは何番目の節？」といった設計図は、遺伝子が順番にはたらくことで決まっていきます。ショウジョウバエの研究から、そのしくみがわかってきました。</p>
+  <div class="hero" aria-label="ビコイドが前に、ナノスが後ろに濃い。その情報から体節ができ、ホメオティック遺伝子が体節の性質を決める">
+   <svg viewBox="0 0 760 210" role="img">
+    <defs><linearGradient id="bic" x1="0" x2="1"><stop offset="0" stop-color="#4d8dff"/><stop offset=".6" stop-color="#4d8dff" stop-opacity="0"/></linearGradient><linearGradient id="nan" x1="1" x2="0"><stop offset="0" stop-color="#ff3b4e"/><stop offset=".6" stop-color="#ff3b4e" stop-opacity="0"/></linearGradient></defs>
+    <ellipse cx="160" cy="70" rx="130" ry="45" fill="#fff8ec" stroke="#d9a35b" stroke-width="2"/>
+    <ellipse cx="160" cy="70" rx="128" ry="43" fill="url(#bic)" opacity=".7"/><ellipse cx="160" cy="70" rx="128" ry="43" fill="url(#nan)" opacity=".7"/>
+    <text x="60" y="140" font-size="13" font-weight="700" fill="#2a5bb8">前（ビコイド）</text><text x="200" y="140" font-size="13" font-weight="700" fill="#c8102e">後（ナノス）</text>
+    <path d="M300 70 h40" stroke="#7d8f87" stroke-width="3"/><path d="M340 70 l-10 -7 v14z" fill="#7d8f87"/>
+    <g transform="translate(360,25)">
+     <rect x="0" y="20" width="380" height="50" rx="25" fill="#fff8ec" stroke="#d9a35b" stroke-width="2"/>
+     <g fill="#ffb02e" opacity=".75" class="key"><rect x="30" y="20" width="14" height="50"/><rect x="74" y="20" width="14" height="50"/><rect x="118" y="20" width="14" height="50"/><rect x="162" y="20" width="14" height="50"/><rect x="206" y="20" width="14" height="50"/><rect x="250" y="20" width="14" height="50"/><rect x="294" y="20" width="14" height="50"/><rect x="338" y="20" width="14" height="50"/></g>
+     <text x="190" y="100" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--ink)">しま模様に遺伝子がはたらき、体節ができる</text>
+    </g>
+    <rect class="keybox" x="380" y="150" width="340" height="40" rx="10" fill="#fff3a8"/>
+    <text x="550" y="176" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">母性効果遺伝子 → 分節遺伝子 → ホメオティック遺伝子</text>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 ショウジョウバエの発生</a>
+ <a class="tab" href="#s2">2 母性効果遺伝子</a>
+ <a class="tab" href="#s3">3 分節遺伝子</a>
+ <a class="tab" href="#s4">4 ホメオティック遺伝子</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>ショウジョウバエの発生</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>ショウジョウバエの卵は <button class="bl" data-a="心黄卵"></button> です（→ 5-2）。受精卵ではまず <span class="mk">核だけが分裂</span> をくり返し（13回）、核が卵の表面に並んだあと、核のまわりに細胞膜ができて細胞に分かれます。</p>
+ <p>その後、原腸陥入が起こり、<button class="bl" data-a="14"></button> の体節からなる幼虫になります。幼虫は <span class="mk">さなぎ</span> をへて成虫になります（完全変態）。</p>
+ <p>はじめは核だけがふえて細胞の仕切りがないので、卵の中のタンパク質が <span class="mk">広がって濃さの差（濃度勾配）</span> をつくりやすいのがポイントです。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>ショウジョウバエは、はじめ<span class="mk">核だけが分裂</span>→あとで細胞に。<span class="mk">14体節</span>の幼虫→さなぎ→成虫</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>母性効果遺伝子と前後の軸</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>卵の前後（頭と尾の方向）は、<span class="mk">母親</span>の遺伝子で決まります。母親のからだの中で卵がつくられるとき、母親の遺伝子からできた <span class="mk">mRNA</span> が、卵の決まった場所に置かれるからです。このように、母親の遺伝子が子の発生に影響する遺伝子を <button class="bl" data-a="母性効果遺伝子"></button> といいます。</p>
+ <div class="two">
+  <div class="card"><h3><button class="bl" data-a="ビコイド"></button></h3><p>mRNAが卵の <span class="mk">前端</span> にある。受精後に翻訳され、できたタンパク質が広がって、<span class="mk">前が濃く後ろがうすい</span> 濃度勾配ができる。濃いところが頭になる。</p></div>
+  <div class="card"><h3><button class="bl" data-a="ナノス"></button></h3><p>mRNAが卵の <span class="mk">後端</span> にある。タンパク質は <span class="mk">後ろが濃い</span> 濃度勾配をつくり、腹部（後方）をつくるのにはたらく。</p></div>
+ </div>
+ <p>ビコイドやナノスのタンパク質は、濃さに応じて、次に説明する遺伝子の転写を調節する <span class="mk">調節タンパク質</span> としてはたらきます（→ 3-4 発現調節）。</p>
+ <div class="card"><h3>入試のポイント</h3><p>ビコイド遺伝子がはたらかない母親から生まれた卵は、頭ができず、前にも後ろの構造ができた幼虫になります。父親の遺伝子型ではなく、<span class="mk">母親の遺伝子型</span> で決まるのが「母性効果」です。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>前後の軸は<span class="mk">母性効果遺伝子</span>：前端に<span class="mk">ビコイド</span>、後端に<span class="mk">ナノス</span>のmRNA→タンパク質の<span class="mk">濃度勾配</span></div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>分節遺伝子</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>母性効果遺伝子の情報をもとに、胚を14の体節に区切っていく遺伝子を <button class="bl" data-a="分節遺伝子"></button> といいます。3つのグループが <span class="mk">大まかな区切り → 細かい区切り</span> の順にはたらきます。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 230" role="img" aria-label="ギャップ遺伝子は大きな区画、ペアルール遺伝子は7本、セグメントポラリティ遺伝子は14本のしま">
+   <g font-size="13" font-weight="700">
+    <text x="20" y="45" fill="#2a5bb8">① ギャップ遺伝子</text>
+    <rect x="200" y="25" width="460" height="34" rx="17" fill="#fff8ec" stroke="#d9a35b"/>
+    <g opacity=".8"><rect x="215" y="25" width="90" height="34" fill="#4d8dff"/><rect x="320" y="25" width="110" height="34" fill="#1fb070"/><rect x="450" y="25" width="90" height="34" fill="#a074f5"/><rect x="555" y="25" width="80" height="34" fill="#ff9b3d"/></g>
+    <text x="20" y="115" fill="#c8102e">② ペア・ルール遺伝子</text>
+    <rect x="200" y="95" width="460" height="34" rx="17" fill="#fff8ec" stroke="#d9a35b"/>
+    <g fill="#ff3b4e" opacity=".75"><rect x="225" y="95" width="26" height="34"/><rect x="285" y="95" width="26" height="34"/><rect x="345" y="95" width="26" height="34"/><rect x="405" y="95" width="26" height="34"/><rect x="465" y="95" width="26" height="34"/><rect x="525" y="95" width="26" height="34"/><rect x="585" y="95" width="26" height="34"/></g>
+    <text x="20" y="185" fill="#d99000">③ セグメント・</text><text x="20" y="203" fill="#d99000">ポラリティ遺伝子</text>
+    <rect x="200" y="170" width="460" height="34" rx="17" fill="#fff8ec" stroke="#d9a35b"/>
+    <g class="key" fill="#ffb02e"><rect x="214" y="170" width="10" height="34"/><rect x="246" y="170" width="10" height="34"/><rect x="278" y="170" width="10" height="34"/><rect x="310" y="170" width="10" height="34"/><rect x="342" y="170" width="10" height="34"/><rect x="374" y="170" width="10" height="34"/><rect x="406" y="170" width="10" height="34"/><rect x="438" y="170" width="10" height="34"/><rect x="470" y="170" width="10" height="34"/><rect x="502" y="170" width="10" height="34"/><rect x="534" y="170" width="10" height="34"/><rect x="566" y="170" width="10" height="34"/><rect x="598" y="170" width="10" height="34"/><rect x="630" y="170" width="10" height="34"/></g>
+   </g>
+   <g font-size="12" style="fill:var(--ink)"><text x="200" y="78">大まかな区画</text><text x="200" y="148">7本のしま</text><text x="200" y="222">14本のしま（体節の中の前後を決める）</text></g>
+  </svg>
+ </div>
+ <ol>
+  <li><button class="bl" data-a="ギャップ遺伝子"></button>：前後の軸にそって、胚を <span class="mk">大まかな区画</span> に分ける。</li>
+  <li><button class="bl" data-a="ペア・ルール遺伝子"></button>：<span class="mk">7本</span> のしま模様にはたらく（2体節に1本）。</li>
+  <li><button class="bl" data-a="セグメント・ポラリティ遺伝子"></button>：<span class="mk">14本</span> のしま模様にはたらき、各体節の中の前と後ろを決める。</li>
+ </ol>
+ <div class="point"><b class="lbl">必須ポイント</b>分節遺伝子は <span class="mk">ギャップ</span>（大区画）→<span class="mk">ペア・ルール</span>（7本）→<span class="mk">セグメント・ポラリティ</span>（14本）の順</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>ホメオティック遺伝子</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>体節ができると、それぞれの体節が「触角をもつ頭」「あしやはねをもつ胸」などの、どんな体節になるかが決まります。これを決める遺伝子を <button class="bl" data-a="ホメオティック遺伝子"></button> といいます。体節ごとに、はたらくホメオティック遺伝子の組み合わせがちがいます。</p>
+ <div class="two">
+  <div class="card"><h3><button class="bl" data-a="ホメオティック突然変異"></button></h3><p>ホメオティック遺伝子に突然変異が起こると、からだのある部分が、別の部分に置きかわります。<br>例：<span class="mk">アンテナペディア</span>（触角のところにあしが生える）、<span class="mk">ウルトラバイソラックス</span>（はねが4枚になる）</p></div>
+  <div class="card"><h3>ヒトにもある<button class="bl" data-a="Hox遺伝子"></button></h3><p>ショウジョウバエのホメオティック遺伝子とよく似た遺伝子が、マウスやヒトなどの脊椎動物にもあり、<span class="mk">Hox遺伝子</span> とよばれます。染色体上の並び順と、からだの前から後ろではたらく順番が <span class="mk">同じ</span> という共通点があります。</p></div>
+ </div>
+ <p>ホメオティック遺伝子には、<span class="mk">ホメオボックス</span> とよばれる共通の塩基配列がふくまれています。ここからできる部分がDNAに結合して、ほかの遺伝子の転写を調節します。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>体節の性質を決める＝<span class="mk">ホメオティック遺伝子</span>。変異で部分が置きかわる（<span class="mk">アンテナペディア</span>など）。脊椎動物では<span class="mk">Hox遺伝子</span></div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第5章 発生 ／ 4. 形態形成を調節する遺伝子</footer>
+
+<script>
+{
+const Q=[
+ {q:"ショウジョウバエの受精卵で、はじめに起こることは？",c:["核だけが分裂をくり返す","全割の卵割","盤割"],a:0,s:"s1"},
+ {q:"ショウジョウバエの幼虫の体節の数は？",c:["7","14","20"],a:1,s:"s1"},
+ {q:"母親の遺伝子が子の発生に影響する遺伝子を何という？",c:["分節遺伝子","ホメオティック遺伝子","母性効果遺伝子"],a:2,s:"s2"},
+ {q:"卵の前端にmRNAがある遺伝子は？",c:["ナノス","ビコイド","アンテナペディア"],a:1,s:"s2"},
+ {q:"卵の後端にmRNAがある遺伝子は？",c:["ビコイド","ギャップ","ナノス"],a:2,s:"s2"},
+ {q:"ビコイドタンパク質の濃度が高いところは将来どこになる？",c:["頭部","腹部","尾部"],a:0,s:"s2"},
+ {q:"胚を大まかな区画に分ける分節遺伝子は？",c:["ペア・ルール遺伝子","セグメント・ポラリティ遺伝子","ギャップ遺伝子"],a:2,s:"s3"},
+ {q:"7本のしま状にはたらく分節遺伝子は？",c:["ペア・ルール遺伝子","ギャップ遺伝子","セグメント・ポラリティ遺伝子"],a:0,s:"s3"},
+ {q:"分節遺伝子がはたらく順番は？",c:["ペア・ルール→ギャップ→セグメント・ポラリティ","ギャップ→ペア・ルール→セグメント・ポラリティ","セグメント・ポラリティ→ペア・ルール→ギャップ"],a:1,s:"s3"},
+ {q:"各体節がどんな体節になるかを決める遺伝子は？",c:["ホメオティック遺伝子","母性効果遺伝子","調節遺伝子"],a:0,s:"s4"},
+ {q:"触角のところにあしが生える突然変異体は？",c:["ウルトラバイソラックス","アンテナペディア","ビコイド"],a:1,s:"s4"},
+ {q:"脊椎動物にある、ホメオティック遺伝子に似た遺伝子群は？",c:["BMP遺伝子","GFP遺伝子","Hox遺伝子"],a:2,s:"s4"}
+];
+const S=[
+ ["s1","ショウジョウバエ：はじめ{核}だけが分裂→細胞に。{14}体節の幼虫"],
+ ["s2","母親の遺伝子が卵の発生に影響＝{母性効果遺伝子}"],
+ ["s2","前端に{ビコイド}、後端に{ナノス}のmRNA→タンパク質の{濃度勾配}で前後が決まる"],
+ ["s3","{分節遺伝子}：{ギャップ}（大区画）→{ペア・ルール}（7本）→{セグメント・ポラリティ}（14本）"],
+ ["s4","体節の性質を決める＝{ホメオティック遺伝子}"],
+ ["s4","変異で部分が置きかわる＝ホメオティック突然変異（{アンテナペディア}など）"],
+ ["s4","脊椎動物の同じなかま＝{Hox遺伝子}（並び順＝からだの前後の順）"]
+];
+const names={s1:"1 ショウジョウバエの発生",s2:"2 母性効果遺伝子",s3:"3 分節遺伝子",s4:"4 ホメオティック遺伝子"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-5-4-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>

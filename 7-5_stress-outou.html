@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>環境の変化やストレスへの応答｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第3編 生物の環境応答 ／ 第7章 植物の環境応答</div>
+  <h1>5. 環境の変化やストレスへの応答</h1>
+  <p>乾燥、季節の変化、虫や病原体…。逃げられない植物は、からだの中のしくみを切りかえて身を守ります。気孔の開閉、落葉、果実の成熟、食害や病気への防御を見ていきましょう。</p>
+  <div class="hero" aria-label="乾燥・季節・食害・病原体に対する植物の応答">
+   <svg viewBox="0 0 760 150" role="img">
+    <g font-weight="700" text-anchor="middle">
+     <rect class="keybox" x="10" y="30" width="170" height="90" rx="14" fill="#fff3a8" stroke="#e0b400" stroke-width="2"/><text x="95" y="62" font-size="14" fill="#8a6d00">乾燥</text><text x="95" y="90" font-size="12" fill="#8a6d00">アブシシン酸</text><text x="95" y="108" font-size="12" fill="#8a6d00">→ 気孔を閉じる</text>
+     <rect x="200" y="30" width="170" height="90" rx="14" fill="#ffe8cc" stroke="#ffb02e" stroke-width="2"/><text x="285" y="62" font-size="14" fill="#c2410c">秋・実り</text><text x="285" y="90" font-size="12" fill="#c2410c">エチレン</text><text x="285" y="108" font-size="12" fill="#c2410c">→ 落葉・果実の成熟</text>
+     <rect x="390" y="30" width="170" height="90" rx="14" fill="#c9f2dd" stroke="#1fb070" stroke-width="2"/><text x="475" y="62" font-size="14" fill="#118a55">虫に食べられる</text><text x="475" y="90" font-size="12" fill="#118a55">ジャスモン酸</text><text x="475" y="108" font-size="12" fill="#118a55">→ 消化をじゃまする物質</text>
+     <rect x="580" y="30" width="170" height="90" rx="14" fill="#efe6ff" stroke="#a074f5" stroke-width="2"/><text x="665" y="62" font-size="14" fill="#5b3fc4">病原体</text><text x="665" y="90" font-size="12" fill="#5b3fc4">ファイトアレキシン</text><text x="665" y="108" font-size="12" fill="#5b3fc4">過敏感反応</text>
+    </g>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 気孔の開閉</a>
+ <a class="tab" href="#s2">2 落葉と果実の成熟</a>
+ <a class="tab" href="#s3">3 食害・病原体への防御</a>
+ <a class="tab" href="#s4">4 温度への応答</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>気孔の開閉</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>葉の表面にある <span class="mk">気孔</span> は、2つの <button class="bl" data-a="孔辺細胞"></button> にはさまれたすき間です。光合成のためのCO₂を取り入れ、水を蒸散させる出入り口です。</p>
+ <div class="fig">
+  <svg viewBox="0 0 760 230" role="img" aria-label="孔辺細胞が水を吸ってふくらむと気孔が開き、水が出ていくと気孔が閉じる">
+   <g transform="translate(60,20)">
+    <text x="120" y="10" font-size="14" font-weight="700" text-anchor="middle" fill="#118a55">開く（青色光）</text>
+    <path d="M115 30 C40 30 30 170 115 170 C100 140 95 60 115 30z" fill="#7fd6a4" stroke="#1fb070" stroke-width="3"/>
+    <path d="M125 30 C200 30 210 170 125 170 C140 140 145 60 125 30z" fill="#7fd6a4" stroke="#1fb070" stroke-width="3"/>
+    <ellipse class="key" cx="120" cy="100" rx="14" ry="52" fill="#fff3a8"/>
+    <g fill="#4d8dff"><circle cx="70" cy="80" r="5"/><circle cx="75" cy="120" r="5"/><circle cx="170" cy="80" r="5"/><circle cx="165" cy="120" r="5"/></g>
+    <text x="120" y="200" font-size="12" font-weight="700" text-anchor="middle" fill="#2a5bb8">K⁺が入り、水を吸ってふくらむ</text>
+   </g>
+   <g transform="translate(420,20)">
+    <text x="120" y="10" font-size="14" font-weight="700" text-anchor="middle" fill="#c2410c">閉じる（乾燥）</text>
+    <path d="M118 35 C70 35 60 165 118 165 C116 140 116 60 118 35z" fill="#c9f2dd" stroke="#1fb070" stroke-width="3"/>
+    <path d="M122 35 C170 35 180 165 122 165 C124 140 124 60 122 35z" fill="#c9f2dd" stroke="#1fb070" stroke-width="3"/>
+    <text x="120" y="200" font-size="12" font-weight="700" text-anchor="middle" fill="#c2410c">アブシシン酸 → 水が出てしぼむ</text>
+   </g>
+  </svg>
+ </div>
+ <ul>
+  <li><b>開くとき</b>：<span class="mk">青色光</span> を <button class="bl" data-a="フォトトロピン"></button> が受け取ると、孔辺細胞に K⁺ などが入り、水が入ってふくらむ（膨圧が上がる）。孔辺細胞は気孔側の壁が厚いので、ふくらむと外側へ曲がって気孔が開く。</li>
+  <li><b>閉じるとき</b>：水が足りなくなると、葉で <button class="bl" data-a="アブシシン酸"></button> がつくられ、孔辺細胞から K⁺ と水が出ていき、気孔が閉じる。これで水が失われるのを防ぐ。</li>
+ </ul>
+ <div class="point"><b class="lbl">必須ポイント</b>青色光（<span class="mk">フォトトロピン</span>）で開く。乾燥 → <span class="mk">アブシシン酸</span>で閉じる。気孔の開閉は膨圧運動。</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>落葉・落果と果実の成熟</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>秋になると、葉のつけ根に <button class="bl" data-a="離層"></button> という特別な細胞の層ができ、そこから葉が切りはなされて落ちます。</p>
+ <div class="two">
+  <div class="card"><h3>落葉をうながす</h3><p><button class="bl" data-a="エチレン"></button> は、離層の細胞壁を分解する酵素をはたらかせ、落葉・落果を進める。</p></div>
+  <div class="card"><h3>落葉をおさえる</h3><p>葉でつくられる <span class="mk">オーキシン</span> が十分に流れているあいだは、離層はできにくい。葉が老化してオーキシンが減ると、落葉が起こる。</p></div>
+ </div>
+ <p>エチレンは <b>気体</b> の植物ホルモンで、<span class="mk">果実の成熟</span> も進めます。熟したリンゴといっしょにまだかたいキウイフルーツを袋に入れておくと、リンゴから出るエチレンによってキウイが早く熟します。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>葉のつけ根に<span class="mk">離層</span>ができて落葉。<span class="mk">エチレン</span>：落葉・落果と果実の成熟を促進（気体）。オーキシンは落葉をおさえる。</div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>食害や病原体への防御</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <div class="two">
+  <div class="card"><h3>昆虫に食べられたとき</h3><p>傷ついた葉で <button class="bl" data-a="ジャスモン酸"></button> がつくられる。ジャスモン酸は、昆虫の消化酵素のはたらきをじゃまする物質（タンパク質分解酵素阻害物質）をつくらせ、食べられにくくする。食べられていない葉にも情報が伝わる。</p></div>
+  <div class="card"><h3>病原体が入ってきたとき</h3><p>病原体を殺す物質（<button class="bl" data-a="ファイトアレキシン"></button>）をつくる。感染した場所のまわりの細胞が自ら死んで病原体を閉じこめる <span class="mk">過敏感反応</span> も起こる。</p></div>
+ </div>
+ <div class="note">虫に食べられた植物が、においの物質を出して、その虫を食べる天敵（寄生バチなど）をよびよせる例も知られています。</div>
+ <div class="point"><b class="lbl">必須ポイント</b>食害 → <span class="mk">ジャスモン酸</span> → 消化をじゃまする物質。病原体 → <span class="mk">ファイトアレキシン</span>・<span class="mk">過敏感反応</span>。</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>温度への応答</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>冬の寒さにそなえて、植物は細胞の中の糖やアミノ酸をふやします。細胞液がこくなると凍りにくくなり、細胞がこわれるのを防げます。このように、低温にさらされることで寒さに強くなることを <button class="bl" data-a="低温馴化"></button>（じゅんか）といいます。</p>
+ <p>また、冬に入る前に芽は成長を止め、かたいりん片にかこまれた <span class="mk">冬芽</span> となって休眠します。この休眠にも <span class="mk">アブシシン酸</span> がかかわっています。</p>
+ <table class="tb">
+  <thead><tr><th>ストレス</th><th>はたらく物質</th><th>植物の応答</th></tr></thead>
+  <tbody>
+   <tr><td>乾燥</td><td>アブシシン酸</td><td>気孔を閉じる</td></tr>
+   <tr><td>秋・老化</td><td>エチレン</td><td>離層をつくり落葉</td></tr>
+   <tr><td>食害</td><td>ジャスモン酸</td><td>消化をじゃまする物質をつくる</td></tr>
+   <tr><td>病原体</td><td>ファイトアレキシンなど</td><td>病原体を殺す・過敏感反応</td></tr>
+   <tr><td>低温</td><td>糖・アミノ酸がふえる</td><td>凍りにくくなる（低温馴化）</td></tr>
+  </tbody>
+ </table>
+ <div class="point"><b class="lbl">必須ポイント</b>低温で糖をふやして凍りにくくなる＝<span class="mk">低温馴化</span>。冬芽の休眠にもアブシシン酸。</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第7章 植物の環境応答 ／ 5. 環境の変化やストレスへの応答</footer>
+
+<script>
+{
+const Q=[
+ {q:"気孔をつくる2つの細胞は？",c:["表皮細胞","孔辺細胞","さく状組織の細胞"],a:1,s:"s1"},
+ {q:"気孔を開かせる光は？",c:["赤色光","遠赤色光","青色光"],a:2,s:"s1"},
+ {q:"乾燥したときに気孔を閉じさせる植物ホルモンは？",c:["アブシシン酸","ジベレリン","オーキシン"],a:0,s:"s1"},
+ {q:"気孔が開くとき、孔辺細胞に入るイオンは？",c:["Ca²⁺","Cl⁻だけ","K⁺"],a:2,s:"s1"},
+ {q:"葉のつけ根にできて、落葉を起こす細胞の層は？",c:["離層","形成層","糊粉層"],a:0,s:"s2"},
+ {q:"落葉・落果を促進する植物ホルモンは？",c:["オーキシン","エチレン","サイトカイニン"],a:1,s:"s2"},
+ {q:"熟したリンゴでキウイが早く熟すのは、リンゴから何が出るから？",c:["エチレン","ジベレリン","アブシシン酸"],a:0,s:"s2"},
+ {q:"昆虫に食べられたときにつくられ、防御を進める物質は？",c:["エチレン","ジャスモン酸","フロリゲン"],a:1,s:"s3"},
+ {q:"病原体に感染したとき、まわりの細胞が自ら死んで病原体を閉じこめる反応は？",c:["春化","頂芽優勢","過敏感反応"],a:2,s:"s3"},
+ {q:"低温にさらされて寒さに強くなることを何という？",c:["春化","低温馴化","休眠"],a:1,s:"s4"}
+];
+const S=[
+ ["s1","気孔は2つの{孔辺細胞}のすき間"],
+ ["s1","青色光（{フォトトロピン}）で開く。乾燥すると{アブシシン酸}で閉じる"],
+ ["s2","葉のつけ根に{離層}ができて落葉"],
+ ["s2","{エチレン}：落葉・落果と果実の成熟を促進（気体のホルモン）"],
+ ["s3","食害 → {ジャスモン酸} → 消化をじゃまする物質をつくる"],
+ ["s3","病原体 → {ファイトアレキシン}をつくる、{過敏感反応}で閉じこめる"],
+ ["s4","低温で糖をふやして凍りにくくなる＝{低温馴化}"]
+];
+const names={s1:"気孔の開閉",s2:"落葉と果実の成熟",s3:"食害・病原体への防御",s4:"温度への応答"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-7-5-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>

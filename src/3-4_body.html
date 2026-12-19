@@ -1,0 +1,166 @@
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第2編 遺伝情報の発現と発生 ／ 第3章 遺伝情報の発現</div>
+  <h1>4. 遺伝子の発現調節</h1>
+  <p>細胞は、もっている遺伝子をいつも全部使っているわけではありません。<b>必要なときに、必要な遺伝子だけ</b>をはたらかせています。そのスイッチのしくみを学びます。</p>
+  <div class="hero" aria-label="遺伝子のスイッチ。リプレッサーがはずれるとRNAポリメラーゼが進んで転写が始まる">
+   <svg viewBox="0 0 760 200" role="img">
+    <path d="M30 110 h700" stroke="#4d8dff" stroke-width="10" stroke-linecap="round"/>
+    <rect x="120" y="96" width="120" height="28" rx="6" fill="#ffe3c2" stroke="#ff9b3d" stroke-width="2"/><text x="180" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#d9731a">プロモーター</text>
+    <rect x="240" y="96" width="80" height="28" rx="6" fill="#ffd3dc" stroke="#ff3b4e" stroke-width="2"/><text x="280" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#c8102e">オペレーター</text>
+    <rect x="330" y="96" width="380" height="28" rx="6" fill="#c9f2dd" stroke="#1fb070" stroke-width="2"/><text x="520" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#118a55">構造遺伝子（酵素の遺伝子）</text>
+    <ellipse cx="170" cy="80" rx="50" ry="26" fill="#d6e6ff" stroke="#4d8dff" stroke-width="3"/><text x="170" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#2a5bb8">RNAポリメラーゼ</text>
+    <g class="key"><path d="M300 30 l40 0 l10 25 l-30 18 l-30 -18z" fill="#e4deff" stroke="#a074f5" stroke-width="3"/></g>
+    <text x="320" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#5b3fc4">リプレッサーがはずれる</text>
+    <path d="M300 72 l-12 18" stroke="#a074f5" stroke-width="3" stroke-dasharray="4 3"/>
+    <rect class="keybox" x="450" y="50" width="240" height="30" rx="8" fill="#fff3a8"/>
+    <text x="570" y="71" text-anchor="middle" font-size="15" font-weight="700" fill="#c2410c">スイッチON → 転写が始まる</text>
+    <text x="380" y="190" text-anchor="middle" font-size="13" style="fill:var(--ink)">原核生物のオペロン（ラクトースオペロンの例）</text>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 オペロンと用語</a>
+ <a class="tab" href="#s2">2 ラクトースオペロン</a>
+ <a class="tab" href="#s3">3 トリプトファンと正の調節</a>
+ <a class="tab" href="#s4">4 真核生物の転写調節</a>
+ <a class="tab" href="#s5">5 細胞の分化とホルモン</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>オペロンと調節のことば</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>遺伝子からタンパク質がつくられることを発現といいます（→ 3-2）。発現は、おもに <span class="mk">転写を始めるかどうか</span> で調節されています。</p>
+ <p>大腸菌などの原核生物では、いっしょにはたらく複数の遺伝子が並んでいて、まとめて1本のmRNAに転写されます。このようにまとめて調節される遺伝子のまとまりを <button class="bl" data-a="オペロン"></button> といいます。<span class="mk">ジャコブ</span>と<span class="mk">モノー</span>が提唱しました（オペロン説）。</p>
+ <div style="overflow-x:auto"><table class="tb">
+  <thead><tr><th>ことば</th><th>意味</th></tr></thead>
+  <tbody>
+   <tr><td><button class="bl" data-a="プロモーター"></button></td><td>RNAポリメラーゼが結合する塩基配列（転写のスタート地点）</td></tr>
+   <tr><td><button class="bl" data-a="オペレーター"></button></td><td>調節タンパク質が結合する塩基配列（転写調節領域）</td></tr>
+   <tr><td><button class="bl" data-a="調節遺伝子"></button></td><td>調節タンパク質をつくる遺伝子</td></tr>
+   <tr><td><button class="bl" data-a="構造遺伝子"></button></td><td>酵素など、はたらくタンパク質の遺伝子</td></tr>
+   <tr><td><button class="bl" data-a="リプレッサー"></button></td><td>転写をおさえる調節タンパク質（抑制因子）。オペレーターに結合してRNAポリメラーゼをじゃまする</td></tr>
+  </tbody>
+ </table></div>
+ <p>調節タンパク質が転写をおさえるしくみを <span class="mk">負の調節</span>、転写をうながすしくみを <span class="mk">正の調節</span> といいます。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>まとめて調節される遺伝子群＝<span class="mk">オペロン</span>（ジャコブとモノー）。<span class="mk">リプレッサー</span>が<span class="mk">オペレーター</span>に結合すると転写が止まる</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>ラクトースオペロン（負の調節）</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>大腸菌はふだんグルコースをエネルギー源にしますが、グルコースがなくてラクトース（乳糖）があるときは、ラクトースを分解する酵素をつくって利用します。ラクトースがないときに酵素をつくるのはむだなので、スイッチで切りかえています。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 330" role="img" aria-label="ラクトースがないときはリプレッサーがオペレーターに結合して転写が止まり、ラクトースがあるとリプレッサーがはずれて転写される">
+   <g font-size="13" font-weight="700">
+    <text x="20" y="30" font-size="15" fill="#c8102e">ラクトースがないとき</text>
+    <g transform="translate(0,40)">
+     <path d="M20 60 h660" stroke="#4d8dff" stroke-width="8"/>
+     <rect x="30" y="48" width="70" height="24" rx="5" fill="#cfd8d3"/><text x="65" y="95" text-anchor="middle" style="fill:var(--ink)">調節遺伝子</text>
+     <rect x="150" y="48" width="100" height="24" rx="5" fill="#ffe3c2"/><text x="200" y="95" text-anchor="middle" fill="#d9731a">プロモーター</text>
+     <rect x="250" y="48" width="70" height="24" rx="5" fill="#ffd3dc"/><text x="285" y="95" text-anchor="middle" fill="#c8102e">オペレーター</text>
+     <rect x="330" y="48" width="340" height="24" rx="5" fill="#c9f2dd"/><text x="500" y="95" text-anchor="middle" fill="#118a55">構造遺伝子</text>
+     <path d="M255 46 l30 -30 l30 30 z" fill="#e4deff" stroke="#a074f5" stroke-width="3"/><text x="285" y="10" text-anchor="middle" fill="#5b3fc4">リプレッサー</text>
+     <ellipse cx="190" cy="30" rx="44" ry="20" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/><text x="190" y="35" text-anchor="middle" font-size="11" fill="#2a5bb8">RNAポリメラーゼ</text>
+     <text x="500" y="30" text-anchor="middle" fill="#ff3b4e" font-size="14">✕ 進めない → 転写されない</text>
+    </g>
+    <text x="20" y="175" font-size="15" fill="#118a55">ラクトースがあるとき</text>
+    <g transform="translate(0,215)">
+     <path d="M20 60 h660" stroke="#4d8dff" stroke-width="8"/>
+     <rect x="30" y="48" width="70" height="24" rx="5" fill="#cfd8d3"/>
+     <rect x="150" y="48" width="100" height="24" rx="5" fill="#ffe3c2"/>
+     <rect x="250" y="48" width="70" height="24" rx="5" fill="#ffd3dc"/>
+     <rect x="330" y="48" width="340" height="24" rx="5" fill="#c9f2dd"/>
+     <path d="M80 6 l30 -30 l30 30 z" transform="translate(0,20)" fill="#e4deff" stroke="#a074f5" stroke-width="3"/><circle cx="110" cy="12" r="9" fill="#ff9b3d"/>
+     <text x="150" y="-6" font-size="12" fill="#5b3fc4">← ラクトースからできる物質が結合して形が変わり、はずれる</text>
+     <ellipse class="key" cx="420" cy="30" rx="44" ry="20" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/><text x="420" y="35" text-anchor="middle" font-size="11" fill="#2a5bb8">RNAポリメラーゼ</text>
+     <path d="M470 30 h60" stroke="#118a55" stroke-width="4"/><path d="M530 30 l-10 -7 v14z" fill="#118a55"/>
+     <rect class="keybox" x="540" y="15" width="140" height="28" rx="7" fill="#fff3a8"/><text x="610" y="34" text-anchor="middle" fill="#c2410c">転写される</text>
+     <text x="350" y="105" text-anchor="middle" font-size="12" font-weight="400" style="fill:var(--ink)">→ ラクトースを分解する3種類の酵素がつくられる</text>
+    </g>
+   </g>
+  </svg>
+ </div>
+ <ol>
+  <li><b>ラクトースがないとき</b>：調節遺伝子からつくられた <span class="mk">リプレッサー</span> がオペレーターに結合しています。RNAポリメラーゼはプロモーターから先に進めず、酵素の遺伝子は <button class="bl" data-a="転写されない"></button>。</li>
+  <li><b>ラクトースがあるとき</b>：ラクトースからできる物質がリプレッサーに結合すると、リプレッサーの形が変わり、オペレーターから <span class="mk">はずれます</span>。するとRNAポリメラーゼが進み、ラクトースの分解にはたらく3種類の酵素の遺伝子がまとめて <button class="bl" data-a="転写される"></button>。</li>
+ </ol>
+ <p>リプレッサー（抑制因子）がはずれることで転写が進むので、ラクトースオペロンは <button class="bl" data-a="負の調節"></button> の例です。なお、グルコースがあるときは、ラクトースがあっても転写はほとんど起こりません（グルコースを優先して使う）。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>ラクトースなし＝リプレッサーが<span class="mk">オペレーター</span>に結合→転写されない。ラクトースあり＝リプレッサーが<span class="mk">はずれる</span>→転写される（<span class="mk">負の調節</span>）</div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>トリプトファンオペロンと正の調節</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <div class="two">
+  <div class="card"><h3><button class="bl" data-a="トリプトファンオペロン"></button>（負の調節）</h3><p>アミノ酸のトリプトファンをつくる酵素の遺伝子群。<br>・トリプトファンが<span class="mk">足りない</span>：リプレッサーははたらかない形なので、酵素の遺伝子が転写される。<br>・トリプトファンが<span class="mk">十分ある</span>：トリプトファンがリプレッサーに結合して<span class="mk">はたらく形</span>になり、オペレーターに結合 → 転写が止まる。<br>つくりすぎをふせぐしくみです。</p></div>
+  <div class="card"><h3><button class="bl" data-a="アラビノースオペロン"></button>（正の調節）</h3><p>糖のアラビノースを分解する酵素の遺伝子群。<br>グルコースがなく、アラビノースがあるとき、アラビノースが結合して活性化した <button class="bl" data-a="活性化因子"></button>（アクチベーター）が、プロモーターのとなりの領域に結合し、転写を <span class="mk">うながします</span>。</p></div>
+ </div>
+ <div style="overflow-x:auto"><table class="tb">
+  <thead><tr><th>オペロン</th><th>スイッチを入れるもの</th><th>調節の種類</th></tr></thead>
+  <tbody>
+   <tr><td>ラクトース</td><td>ラクトースがあると、リプレッサーがはずれる</td><td>負の調節</td></tr>
+   <tr><td>トリプトファン</td><td>トリプトファンがあると、リプレッサーが結合して止まる</td><td>負の調節</td></tr>
+   <tr><td>アラビノース</td><td>アラビノースがあると、活性化因子が結合して進む</td><td><button class="bl" data-a="正の調節"></button></td></tr>
+  </tbody>
+ </table></div>
+ <div class="point"><b class="lbl">必須ポイント</b>トリプトファンが多い→リプレッサーが<span class="mk">オペレーターに結合</span>して合成ストップ。活性化因子がうながす＝<span class="mk">正の調節</span>（アラビノースオペロン）</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>真核生物の転写調節</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>真核生物の転写のしくみは、原核生物より複雑です。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 220" role="img" aria-label="真核生物では基本転写因子とRNAポリメラーゼがプロモーターに集まり、離れた転写調節領域に結合した調節タンパク質がはたらきかける">
+   <path d="M30 150 C150 150 160 150 230 150 C280 150 300 80 260 60 C220 40 200 120 250 150 C320 150 400 150 670 150" stroke="#4d8dff" stroke-width="8" fill="none" stroke-linecap="round"/>
+   <rect x="380" y="140" width="80" height="20" rx="4" fill="#ffe3c2" stroke="#ff9b3d" stroke-width="2"/><text x="420" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#d9731a">プロモーター</text>
+   <rect x="470" y="140" width="190" height="20" rx="4" fill="#c9f2dd" stroke="#1fb070" stroke-width="2"/><text x="565" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#118a55">遺伝子</text>
+   <rect x="60" y="140" width="90" height="20" rx="4" fill="#ffd3dc" stroke="#ff3b4e" stroke-width="2"/><text x="105" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#c8102e">転写調節領域</text>
+   <g class="key"><path d="M80 138 l25 -30 l25 30z" fill="#e4deff" stroke="#a074f5" stroke-width="3"/></g>
+   <text x="105" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="#5b3fc4">調節タンパク質</text>
+   <path d="M130 112 C200 60 300 60 370 110" stroke="#a074f5" stroke-width="3" stroke-dasharray="5 4" fill="none"/>
+   <rect x="370" y="112" width="40" height="26" rx="6" fill="#fff3a8" stroke="#e0b400" stroke-width="2"/>
+   <ellipse cx="445" cy="118" rx="40" ry="22" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/>
+   <text x="390" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#8a6d00">基本転写因子</text>
+   <text x="470" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#2a5bb8">RNAポリメラーゼ</text>
+   <text x="350" y="212" text-anchor="middle" font-size="13" style="fill:var(--ink)">DNAが曲がり、離れた場所の調節タンパク質が転写複合体にはたらきかける</text>
+  </svg>
+ </div>
+ <ul>
+  <li><b>クロマチンのゆるみ</b>：真核生物のDNAは <button class="bl" data-a="ヒストン"></button> に巻きついて密に折りたたまれています（クロマチン）。転写するときは、その部分の構造が <span class="mk">ゆるんで</span> RNAポリメラーゼが結合できるようになる必要があります。</li>
+  <li><b>基本転写因子</b>：真核生物のRNAポリメラーゼは、<span class="mk">単独ではプロモーターに結合できません</span>。<button class="bl" data-a="基本転写因子"></button> とともに <span class="mk">転写複合体</span> をつくって結合します。</li>
+  <li><b>調節タンパク質</b>：プロモーターから離れた場所にある <button class="bl" data-a="転写調節領域"></button> に、活性化因子や抑制因子などの調節タンパク質が結合し、転写複合体にはたらきかけて転写を強めたり弱めたりします。</li>
+ </ul>
+ <div style="overflow-x:auto"><table class="tb">
+  <thead><tr><th></th><th>原核生物</th><th>真核生物</th></tr></thead>
+  <tbody>
+   <tr><td>調節の単位</td><td>オペロン（まとめて転写）</td><td>遺伝子ごと</td></tr>
+   <tr><td>RNAポリメラーゼ</td><td>単独でプロモーターに結合</td><td>基本転写因子が必要</td></tr>
+   <tr><td>DNAのようす</td><td>ヒストンなし</td><td>クロマチン（ゆるめる必要）</td></tr>
+  </tbody>
+ </table></div>
+ <div class="point"><b class="lbl">必須ポイント</b>真核生物：<span class="mk">クロマチン</span>がゆるむ／<span class="mk">基本転写因子</span>とRNAポリメラーゼで転写複合体／離れた<span class="mk">転写調節領域</span>に調節タンパク質</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s5" data-sec="s5">
+ <div class="sec-head"><h2><span class="no">5</span>細胞の分化とホルモンによる調節</h2><div class="abc" data-k="s5">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>からだの細胞は、どれも同じ遺伝子をもっています。それでも筋肉や神経など、ちがう細胞になれるのは、<span class="mk">はたらかせる遺伝子の組み合わせ</span>がちがうからです。このように細胞が特定の形やはたらきをもつようになることを <button class="bl" data-a="分化"></button> といいます。</p>
+ <p>分化の過程では、<span class="mk">1つの調節タンパク質が、複数の遺伝子の転写をまとめて調節する</span> ことがあります。それらの遺伝子が同じ塩基配列の転写調節領域をもっているからだと考えられています。調節タンパク質の遺伝子がさらに別の調節タンパク質の遺伝子を調節し、段階的に分化が進みます（→ 発生の単元）。</p>
+ <div class="two">
+  <div class="card"><h3>脂溶性のホルモン</h3><p>ステロイドホルモン（性ホルモンなど）や <span class="mk">甲状腺ホルモン</span>。細胞膜を通りぬけ、細胞内の <button class="bl" data-a="受容体"></button> と結合します。この結合したものが <span class="mk">調節タンパク質として</span> DNAにはたらき、転写を調節します。</p></div>
+  <div class="card"><h3>水溶性のホルモン</h3><p><span class="mk">インスリン</span> など。細胞膜を通りぬけられないので、<span class="mk">細胞膜の表面の受容体</span> に結合し、細胞の中に情報を伝えて調節タンパク質をはたらかせます。</p></div>
+ </div>
+ <div class="point"><b class="lbl">必須ポイント</b>分化＝はたらく遺伝子の組み合わせのちがい。脂溶性ホルモン（ステロイド・甲状腺ホルモン）は<span class="mk">細胞内の受容体</span>、水溶性（インスリン）は<span class="mk">細胞膜の受容体</span></div>
+ <div class="tool"><button class="btn" data-all="s5">この節の答えをぜんぶ見る</button></div>
+</section>
+
+@@TAIL@@
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第3章 遺伝情報の発現 ／ 4. 遺伝子の発現調節</footer>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>減数分裂｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第2編 遺伝情報の発現と発生 ／ 第4章 生殖</div>
+  <h1>2. 減数分裂</h1>
+  <p>卵や精子をつくるときには、染色体の数を半分にする特別な分裂 <b>減数分裂</b> が行われます。半分になった卵と精子が受精するので、子の染色体の数は親と同じに保たれます。</p>
+  <div class="hero" aria-label="2nの母細胞から2回の分裂でnの細胞が4個でき、受精で2nにもどる">
+   <svg viewBox="0 0 760 200" role="img">
+    <defs><marker id="h42" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs>
+    <circle cx="70" cy="100" r="50" fill="#e3f6ec" stroke="#1fb070" stroke-width="3"/>
+    <g stroke-width="7" stroke-linecap="round"><path d="M50 80 v40" stroke="#4d8dff"/><path d="M65 80 v40" stroke="#ff3b4e"/><path d="M82 88 v24" stroke="#4d8dff"/><path d="M95 88 v24" stroke="#ff3b4e"/></g>
+    <text x="70" y="172" text-anchor="middle" font-size="16" font-weight="700" fill="#118a55">2n</text>
+    <path d="M130 100 h50" stroke="#7d8f87" stroke-width="4" marker-end="url(#h42)"/><text x="155" y="88" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--ink)">第一分裂</text>
+    <circle cx="230" cy="60" r="34" fill="#e3f6ec" stroke="#1fb070" stroke-width="3"/><circle cx="230" cy="140" r="34" fill="#e3f6ec" stroke="#1fb070" stroke-width="3"/>
+    <g stroke-width="6" stroke-linecap="round"><path d="M220 45 v30" stroke="#4d8dff"/><path d="M240 52 v16" stroke="#ff3b4e"/><path d="M220 125 v30" stroke="#ff3b4e"/><path d="M240 132 v16" stroke="#4d8dff"/></g>
+    <path d="M275 100 h50" stroke="#7d8f87" stroke-width="4" marker-end="url(#h42)"/><text x="300" y="88" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--ink)">第二分裂</text>
+    <g fill="#fff8d6" stroke="#e0b400" stroke-width="3" class="key"><circle cx="370" cy="40" r="22"/><circle cx="370" cy="85" r="22"/><circle cx="370" cy="130" r="22"/><circle cx="370" cy="175" r="22"/></g>
+    <text x="440" y="110" font-size="16" font-weight="700" fill="#c2410c">n が 4個</text>
+    <path d="M520 100 h50" stroke="#7d8f87" stroke-width="4" marker-end="url(#h42)"/><text x="545" y="88" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--ink)">受精</text>
+    <circle cx="660" cy="100" r="50" fill="#e3f6ec" stroke="#1fb070" stroke-width="3"/><text x="660" y="108" text-anchor="middle" font-size="20" font-weight="700" fill="#118a55">2n</text>
+    <text x="660" y="172" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--ink)">受精卵</text>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 有性生殖と無性生殖</a>
+ <a class="tab" href="#s2">2 減数分裂の流れ</a>
+ <a class="tab" href="#s3">3 DNA量の変化</a>
+ <a class="tab" href="#s4">4 体細胞分裂とのちがい</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>有性生殖と無性生殖</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <div class="two">
+  <div class="card"><h3><button class="bl" data-a="有性生殖"></button></h3><p>卵や精子などの <button class="bl" data-a="配偶子"></button> が合体（受精）して新しい個体をつくる生殖。両親から遺伝子を半分ずつ受けつぐので、<span class="mk">子の遺伝子の組み合わせは親とちがう</span>ことが多い。</p></div>
+  <div class="card"><h3><button class="bl" data-a="無性生殖"></button></h3><p>配偶子によらない生殖。親のからだの一部が分かれて新しい個体になるので、<span class="mk">子の遺伝情報は親と同じ</span>（クローン）。<br>例：分裂（ゾウリムシ）、出芽（酵母）、栄養生殖（ジャガイモのいも・イチゴのほふく茎）</p></div>
+ </div>
+ <p>有性生殖では、さまざまな遺伝子の組み合わせの子が生まれます。環境が変わったときに生き残る個体がいる可能性が高くなるのが、有性生殖の利点です。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>配偶子の合体＝<span class="mk">有性生殖</span>（子は多様）。配偶子によらない＝<span class="mk">無性生殖</span>（子は親と同じ遺伝情報）</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>減数分裂の流れ</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>減数分裂では、間期にDNAを1回複製したあと、<span class="mk">2回つづけて分裂</span>します（<span class="mk">第一分裂</span>と<span class="mk">第二分裂</span>）。その結果、1個の母細胞から、染色体数が半分（n）の細胞が <span class="mk">4個</span> できます。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 300" role="img" aria-label="第一分裂前期に相同染色体が対合して二価染色体をつくり、乗換えが起こる。第一分裂で相同染色体が分かれ、第二分裂で染色分体が分かれる">
+   <g font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--ink)">
+    <g transform="translate(70,0)">
+     <circle cx="0" cy="110" r="60" fill="#e3f6ec" stroke="#1fb070" stroke-width="2"/>
+     <g stroke-width="7" stroke-linecap="round"><path d="M-16 75 v70" stroke="#4d8dff"/><path d="M-6 75 v70" stroke="#4d8dff"/><path d="M6 75 v70" stroke="#ff3b4e"/><path d="M16 75 v70" stroke="#ff3b4e"/></g>
+     <g class="key"><path d="M-6 120 l12 10" stroke="#ff3b4e" stroke-width="7" stroke-linecap="round"/><path d="M6 120 l-12 10" stroke="#4d8dff" stroke-width="7" stroke-linecap="round"/></g>
+     <text x="0" y="195">第一分裂 前期</text><text x="0" y="213" font-weight="400" font-size="12">相同染色体が対合</text><text x="0" y="229" font-weight="400" font-size="12">＝二価染色体・乗換え</text>
+    </g>
+    <g transform="translate(220,0)">
+     <circle cx="0" cy="110" r="60" fill="#e3f6ec" stroke="#1fb070" stroke-width="2"/>
+     <path d="M0 52 v116" stroke="#cfd8d3" stroke-width="2" stroke-dasharray="4 3"/>
+     <g stroke-width="7" stroke-linecap="round"><path d="M-30 80 v60" stroke="#4d8dff"/><path d="M-20 80 v60" stroke="#4d8dff"/><path d="M20 80 v60" stroke="#ff3b4e"/><path d="M30 80 v60" stroke="#ff3b4e"/></g>
+     <text x="0" y="195">第一分裂 後期</text><text x="0" y="213" font-weight="400" font-size="12">相同染色体が</text><text x="0" y="229" font-weight="400" font-size="12">両極に分かれる</text>
+    </g>
+    <g transform="translate(370,0)">
+     <circle cx="0" cy="70" r="38" fill="#e3f6ec" stroke="#1fb070" stroke-width="2"/><circle cx="0" cy="150" r="38" fill="#e3f6ec" stroke="#1fb070" stroke-width="2"/>
+     <g stroke-width="6" stroke-linecap="round"><path d="M-6 50 v40" stroke="#4d8dff"/><path d="M6 50 v40" stroke="#4d8dff"/><path d="M-6 130 v40" stroke="#ff3b4e"/><path d="M6 130 v40" stroke="#ff3b4e"/></g>
+     <text x="0" y="213">第一分裂 終期</text><text x="0" y="229" font-weight="400" font-size="12">n の細胞が2個</text>
+    </g>
+    <g transform="translate(520,0)">
+     <g fill="#fff8d6" stroke="#e0b400" stroke-width="2"><circle cx="-28" cy="70" r="24"/><circle cx="28" cy="70" r="24"/><circle cx="-28" cy="150" r="24"/><circle cx="28" cy="150" r="24"/></g>
+     <g stroke-width="6" stroke-linecap="round"><path d="M-28 58 v24" stroke="#4d8dff"/><path d="M28 58 v24" stroke="#4d8dff"/><path d="M-28 138 v24" stroke="#ff3b4e"/><path d="M28 138 v24" stroke="#ff3b4e"/></g>
+     <text x="0" y="213">第二分裂 終了</text><text x="0" y="229" font-weight="400" font-size="12">染色分体が分かれ n が4個</text>
+    </g>
+   </g>
+   <text x="350" y="275" text-anchor="middle" font-size="13" style="fill:var(--ink)">青＝父由来の染色体、赤＝母由来の染色体（1本の染色体は2本の染色分体からなる）</text>
+  </svg>
+ </div>
+ <div style="overflow-x:auto"><table class="tb">
+  <thead><tr><th>時期</th><th>起こること</th></tr></thead>
+  <tbody>
+   <tr><td>第一分裂 前期</td><td>相同染色体どうしが平行にくっつく（<button class="bl" data-a="対合"></button>）。対合した4本の染色分体のまとまりを <button class="bl" data-a="二価染色体"></button> という。このとき、相同染色体の一部が入れかわる <button class="bl" data-a="乗換え"></button> が起こることがある。</td></tr>
+   <tr><td>第一分裂 中期</td><td>二価染色体が赤道面に並ぶ。</td></tr>
+   <tr><td>第一分裂 後期</td><td>対合していた <span class="mk">相同染色体が分かれて</span> 両極へ移動する。</td></tr>
+   <tr><td>第一分裂 終期</td><td>細胞質が分かれ、染色体数が半分（<span class="mk">n</span>）の細胞が2個できる。続いて <span class="mk">DNAを複製しないで</span> 第二分裂に入る。</td></tr>
+   <tr><td>第二分裂</td><td>体細胞分裂と同じように、それぞれの染色体の <span class="mk">染色分体が分かれる</span>。n の細胞が合計 <button class="bl" data-a="4"></button> 個できる。</td></tr>
+  </tbody>
+ </table></div>
+ <div class="point"><b class="lbl">必須ポイント</b>第一分裂前期に<span class="mk">対合</span>→<span class="mk">二価染色体</span>（<span class="mk">乗換え</span>）。第一分裂で相同染色体が分かれて n に。第二分裂の前にDNA複製なし。最後は n の細胞が4個</div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>細胞1個あたりのDNA量の変化</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>グラフの問題がよく出ます。母細胞のDNA量（G₁期）を「2」として考えましょう。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 260" role="img" aria-label="減数分裂でのDNA量の変化。2からS期で4、第一分裂後に2、第二分裂後に1">
+   <g font-size="13" style="fill:var(--ink)">
+    <path d="M80 30 v190 h580" stroke="#7d8f87" stroke-width="2" fill="none"/>
+    <text x="70" y="64" text-anchor="end">4</text><text x="70" y="124" text-anchor="end">2</text><text x="70" y="154" text-anchor="end">1</text>
+    <g stroke="#e3e9e6" stroke-width="1"><path d="M80 60 h580 M80 120 h580 M80 150 h580"/></g>
+    <path class="key" d="M80 120 h80 l60 -60 h140 v60 h120 v30 h160" stroke="#ff3b4e" stroke-width="4" fill="none"/>
+    <g font-weight="700" text-anchor="middle"><text x="120" y="240">G₁期</text><text x="190" y="240">S期</text><text x="290" y="240">第一分裂</text><text x="420" y="240">第二分裂</text><text x="580" y="240">配偶子</text></g>
+    <text x="150" y="80" text-anchor="middle" font-size="12">複製で2倍</text>
+    <text x="400" y="110" font-size="12">半分に</text><text x="530" y="140" font-size="12">さらに半分に</text>
+    <text x="30" y="30" font-size="12">DNA量</text>
+   </g>
+   <rect class="keybox" x="470" y="20" width="210" height="50" rx="10" fill="#fff3a8"/>
+   <text x="575" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">2 → 4 → 2 → 1</text>
+  </svg>
+ </div>
+ <p>S期でDNAが複製されて <span class="mk">4</span>（2倍）になり、第一分裂で <span class="mk">2</span>、第二分裂で <span class="mk">1</span> になります。つまり、配偶子のDNA量はもとの体細胞（G₁期）の <button class="bl" data-a="半分"></button> です。体細胞分裂では、2 → 4 → 2 と、もとの量にもどる点がちがいます。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>減数分裂のDNA量：<span class="mk">2→4→2→1</span>（配偶子はG₁期の半分）。体細胞分裂は2→4→2</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>体細胞分裂とのちがい</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <div style="overflow-x:auto"><table class="tb">
+  <thead><tr><th></th><th>体細胞分裂</th><th>減数分裂</th></tr></thead>
+  <tbody>
+   <tr><td>分裂の回数</td><td>1回</td><td><span class="mk">2回</span>（連続）</td></tr>
+   <tr><td>できる細胞の数</td><td>2個</td><td><span class="mk">4個</span></td></tr>
+   <tr><td>染色体数</td><td>2n → 2n（変わらない）</td><td>2n → <span class="mk">n</span>（半分）</td></tr>
+   <tr><td>相同染色体の対合</td><td>起こらない</td><td><span class="mk">起こる</span>（二価染色体）</td></tr>
+   <tr><td>行われる場所</td><td>からだの細胞（根の先・茎の先など）</td><td>配偶子をつくる場所（動物の精巣・卵巣、植物のおしべのやく・めしべの胚珠）</td></tr>
+  </tbody>
+ </table></div>
+ <p>減数分裂の第一分裂で相同染色体が分かれるとき、1対の対立遺伝子（A と a）は <span class="mk">別々の細胞に入ります</span>。これが <button class="bl" data-a="分離の法則"></button> のしくみです（→ 4-1）。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>減数分裂は<span class="mk">2回</span>分裂・<span class="mk">4個</span>・<span class="mk">n</span>・<span class="mk">対合あり</span>。相同染色体が分かれる＝対立遺伝子が分かれる（分離の法則）</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第4章 生殖 ／ 2. 減数分裂</footer>
+
+<script>
+{
+const Q=[
+ {q:"卵や精子などの配偶子が合体して新個体をつくる生殖は？",c:["無性生殖","栄養生殖","有性生殖"],a:2,s:"s1"},
+ {q:"無性生殖でできた子の遺伝情報は？",c:["親と同じ","親とまったくちがう","半分だけ親と同じ"],a:0,s:"s1"},
+ {q:"ジャガイモのいもでふえるのは何生殖？",c:["有性生殖","栄養生殖（無性生殖）","出芽"],a:1,s:"s1"},
+ {q:"減数分裂で、1個の母細胞からできる細胞の数は？",c:["4個","2個","8個"],a:0,s:"s2"},
+ {q:"相同染色体どうしが平行にくっつくことを何という？",c:["乗換え","対合","受精"],a:1,s:"s2"},
+ {q:"対合した相同染色体のまとまりを何という？",c:["性染色体","染色分体","二価染色体"],a:2,s:"s2"},
+ {q:"対合した相同染色体の一部が入れかわることを何という？",c:["突然変異","乗換え","スプライシング"],a:1,s:"s2"},
+ {q:"減数分裂で染色体数が半分（n）になるのはいつ？",c:["第二分裂","間期","第一分裂"],a:2,s:"s2"},
+ {q:"第一分裂と第二分裂の間に起こらないことは？",c:["DNAの複製","染色体の移動","細胞質の分裂"],a:0,s:"s2"},
+ {q:"G₁期のDNA量を2とすると、第二分裂後の細胞のDNA量は？",c:["4","2","1"],a:2,s:"s3"},
+ {q:"G₁期のDNA量を2とすると、第一分裂前期のDNA量は？",c:["4","2","1"],a:0,s:"s3"},
+ {q:"減数分裂にあって体細胞分裂にないものは？",c:["染色体の複製","相同染色体の対合","紡錘体の形成"],a:1,s:"s4"},
+ {q:"被子植物で減数分裂が行われる場所は？",c:["やく・胚珠","根の先","茎の先"],a:0,s:"s4"},
+ {q:"減数分裂で対立遺伝子Aとaが別々の配偶子に入ることを何という？",c:["独立の法則","分離の法則","優性の法則"],a:1,s:"s4"}
+];
+const S=[
+ ["s1","配偶子の合体＝{有性生殖}（子は多様）、配偶子によらない＝{無性生殖}（子は親と同じ）"],
+ ["s1","無性生殖の例：分裂・{出芽}・{栄養生殖}"],
+ ["s2","DNA複製のあと{2}回分裂し、{n}の細胞が{4}個できる"],
+ ["s2","第一分裂前期：相同染色体が{対合}→{二価染色体}、一部が入れかわる＝{乗換え}"],
+ ["s2","第一分裂で{相同染色体}が分かれ n に。第二分裂の前にDNA複製は{ない}"],
+ ["s2","第二分裂では{染色分体}が分かれる"],
+ ["s3","DNA量：{2}→{4}→{2}→{1}（配偶子はG₁期の半分）"],
+ ["s4","体細胞分裂は2n→2n・2個／減数分裂は2n→{n}・{4}個・{対合}あり"],
+ ["s4","相同染色体が分かれる＝対立遺伝子が分かれる＝{分離の法則}"]
+];
+const names={s1:"1 有性生殖と無性生殖",s2:"2 減数分裂の流れ",s3:"3 DNA量の変化",s4:"4 体細胞分裂とのちがい"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-4-2-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>
