@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人類の進化｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第5編 生物の進化と系統 ／ 第9章 生命の起源と進化</div>
+  <h1>3. 人類の進化</h1>
+  <p>ヒトは<b>霊長類</b>（サルのなかま）の一員です。樹の上で暮らしたサルのなかまから、地上で<b>直立二足歩行</b>をするヒトが生まれるまでの道のりを見ていきましょう。</p>
+  <div class="hero" aria-label="人類の進化の流れ。猿人、原人、旧人、新人">
+   <svg viewBox="0 0 760 150" role="img">
+    <g font-weight="700" text-anchor="middle">
+     <rect x="20" y="40" width="160" height="60" rx="10" fill="#e6eaf0" stroke="#7a8599" stroke-width="2"/><text x="100" y="66" font-size="15" fill="#4a5568">猿人</text><text x="100" y="88" font-size="11.5" fill="#4a5568">約700万年前〜</text>
+     <rect x="205" y="40" width="160" height="60" rx="10" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/><text x="285" y="66" font-size="15" fill="#2a5bb8">原人</text><text x="285" y="88" font-size="11.5" fill="#2a5bb8">約200万年前〜</text>
+     <rect x="390" y="40" width="160" height="60" rx="10" fill="#c9f2dd" stroke="#1fb070" stroke-width="2"/><text x="470" y="66" font-size="15" fill="#118a55">旧人</text><text x="470" y="88" font-size="11.5" fill="#118a55">約60万年前〜</text>
+     <rect class="keybox" x="575" y="40" width="165" height="60" rx="10" fill="#fff3a8" stroke="#e0b400" stroke-width="2"/><text x="657" y="66" font-size="15" fill="#8a6500">新人（ヒト）</text><text x="657" y="88" font-size="11.5" fill="#8a6500">約30万年前〜</text>
+     <g fill="#7a8599"><path d="M182 70 l18 0 -6 -6 M200 70 l-6 6" stroke="#7a8599" stroke-width="3" fill="none"/><path d="M367 70 l18 0 -6 -6 M385 70 l-6 6" stroke="#7a8599" stroke-width="3" fill="none"/><path d="M552 70 l18 0 -6 -6 M570 70 l-6 6" stroke="#7a8599" stroke-width="3" fill="none"/></g>
+    </g>
+    <text x="380" y="132" font-size="12" font-weight="700" text-anchor="middle" fill="#4a5568">（矢印は「この順に一列で変わった」という意味ではなく、だいたいの出現順です）</text>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 霊長類の特徴</a>
+ <a class="tab" href="#s2">2 類人猿とヒト</a>
+ <a class="tab" href="#s3">3 二足歩行とからだ</a>
+ <a class="tab" href="#s4">4 人類の歩み</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>霊長類の特徴</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>サル・類人猿・ヒトをまとめて <span class="mk"><ruby>霊長類<rt>れいちょうるい</rt></ruby></span> といいます。霊長類の祖先は、森の木の上で生活していました。樹上生活に合わせて、次のような特徴が発達しました。</p>
+ <div class="two">
+  <div class="card"><h3>ものをにぎる手</h3><p>親指がほかの4本の指と向かい合う <button class="bl" data-a="拇指対向性"></button>（<ruby>拇指<rt>ぼし</rt></ruby>＝親指）により、枝をしっかりにぎれます。指先には平らな <span class="mk">平づめ</span> があります。</p></div>
+  <div class="card"><h3>前を向いた2つの目</h3><p>両目が顔の正面に並んでいるので、両目で見える範囲が重なり、距離がわかる <button class="bl" data-a="立体視"></button> ができます。枝から枝へ飛び移るのに役立ちました。</p></div>
+ </div>
+ <div class="fig">
+  <svg viewBox="0 0 760 190" role="img" aria-label="目が横向きだと両目で見える範囲は狭く、正面向きだと広い">
+   <g transform="translate(40,10)">
+    <ellipse cx="150" cy="120" rx="40" ry="28" fill="#ffe8cc" stroke="#c2410c" stroke-width="2"/>
+    <circle cx="114" cy="112" r="7" fill="#4a5568"/><circle cx="186" cy="112" r="7" fill="#4a5568"/>
+    <path d="M114 112 L10 60 L70 10 Z" fill="#d6e6ff" opacity=".7"/><path d="M186 112 L290 60 L230 10 Z" fill="#ffe3e6" opacity=".7"/>
+    <path class="key" d="M150 40 L135 10 L165 10 Z" fill="#fff3a8" stroke="#e0b400" stroke-width="2"/>
+    <text x="150" y="165" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--ink)">目が横向き：重なりが小さい</text>
+   </g>
+   <g transform="translate(400,10)">
+    <ellipse cx="150" cy="120" rx="40" ry="28" fill="#ffe8cc" stroke="#c2410c" stroke-width="2"/>
+    <circle cx="135" cy="98" r="7" fill="#4a5568"/><circle cx="165" cy="98" r="7" fill="#4a5568"/>
+    <path d="M135 98 L60 10 L200 10 Z" fill="#d6e6ff" opacity=".6"/><path d="M165 98 L100 10 L240 10 Z" fill="#ffe3e6" opacity=".6"/>
+    <path class="key" d="M150 80 L100 10 L200 10 Z" fill="#fff3a8" stroke="#e0b400" stroke-width="2" opacity=".85"/>
+    <text x="150" y="165" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--ink)">目が正面向き：重なりが大きい＝立体視</text>
+   </g>
+  </svg>
+  <p class="cap">黄色の部分が両目で同時に見える範囲。ここが広いほど、距離を正確につかめます。</p>
+ </div>
+ <div class="point"><b class="lbl">必須ポイント</b>樹上生活で発達＝<span class="mk">拇指対向性</span>（親指が向かい合う）・平づめ・<span class="mk">立体視</span>（目が正面）。</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>類人猿とヒト</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>霊長類のうち、尾がなく、からだが大きい <button class="bl" data-a="類人猿"></button> には、テナガザル・オランウータン・ゴリラ・チンパンジー・ボノボがいます。DNAの塩基配列を比べると、ヒトにいちばん近いのは <span class="mk">チンパンジー</span>（とボノボ）です。</p>
+ <p>ヒトとチンパンジーの祖先が分かれたのは、約 <span class="mk">700万年前</span> のアフリカと考えられています。森が減って草原が広がるなかで、地上で生活するようになったなかまが、ヒトの系統につながりました。</p>
+ <div class="note">「ヒトはチンパンジーから進化した」のではありません。<b>共通の祖先</b>から、ヒトの系統とチンパンジーの系統に分かれた、が正しい言い方です。</div>
+ <div class="point"><b class="lbl">必須ポイント</b>尾のない大型の霊長類＝<span class="mk">類人猿</span>。ヒトに最も近いのはチンパンジー。分かれたのは約700万年前のアフリカ。</div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>二足歩行とからだの変化</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>ヒトの系統の最大の特徴は、からだをまっすぐ立てて2本の足で歩く <button class="bl" data-a="直立二足歩行"></button> です。二足歩行に合わせて、骨格が次のように変わりました。</p>
+ <table class="tb">
+  <tr><th>部分</th><th>ゴリラ（類人猿）</th><th>ヒト</th></tr>
+  <tr><td>大後頭孔（頭骨の穴）</td><td>後ろ寄り</td><td>真下に開く → 頭を真上から支える</td></tr>
+  <tr><td>脊柱（背骨）</td><td>ゆるい弓形</td><td>ゆるい <span class="mk">S字</span> に曲がる</td></tr>
+  <tr><td>骨盤</td><td>縦に長い</td><td><span class="mk">幅が広く</span>低い → 内臓を下から支える</td></tr>
+  <tr><td>足</td><td>親指が横に開く（ものをにぎれる）</td><td>親指がそろい、<span class="mk">土踏まず</span>がある</td></tr>
+  <tr><td>あご・歯</td><td>あごが前に出て、犬歯が大きい</td><td>あごが小さく <span class="mk">おとがい</span>（下あごの先）がある、犬歯が小さい</td></tr>
+  <tr><td>脳</td><td>約500mL</td><td>約1400mL と大きい</td></tr>
+ </table>
+ <div class="fig">
+  <svg viewBox="0 0 760 230" role="img" aria-label="大後頭孔の位置。ゴリラは後ろ寄り、ヒトは真下">
+   <g transform="translate(60,15)">
+    <path d="M40 120 C20 60 80 20 150 30 C220 40 250 90 230 130 C210 150 120 150 40 120 Z" fill="#f2efe6" stroke="#7a8599" stroke-width="3"/>
+    <path d="M40 120 C30 140 60 160 100 155" fill="none" stroke="#7a8599" stroke-width="3"/>
+    <ellipse class="key" cx="205" cy="140" rx="16" ry="7" fill="#fff3a8" stroke="#e0b400" stroke-width="2"/>
+    <path d="M205 150 L230 200" stroke="#4d8dff" stroke-width="6"/>
+    <text x="140" y="210" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--ink)">ゴリラ：穴が後ろ寄り</text>
+   </g>
+   <g transform="translate(420,15)">
+    <path d="M60 110 C40 40 110 5 160 15 C220 25 245 80 225 120 C200 145 110 145 60 110 Z" fill="#f2efe6" stroke="#7a8599" stroke-width="3"/>
+    <path d="M60 110 C55 130 70 145 95 145" fill="none" stroke="#7a8599" stroke-width="3"/>
+    <ellipse class="key" cx="155" cy="135" rx="16" ry="7" fill="#fff3a8" stroke="#e0b400" stroke-width="2"/>
+    <path d="M155 145 L155 200" stroke="#4d8dff" stroke-width="6"/>
+    <text x="150" y="210" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--ink)">ヒト：穴が真下（背骨が真下に）</text>
+   </g>
+  </svg>
+  <p class="cap">黄色＝大後頭孔（脊髄が通る穴）、青＝背骨の向き。ヒトは頭を背骨の真上にのせてバランスをとります。</p>
+ </div>
+ <div class="point"><b class="lbl">必須ポイント</b>二足歩行で、<span class="mk">大後頭孔が真下</span>・脊柱が<span class="mk">S字</span>・骨盤が<span class="mk">幅広</span>・<span class="mk">土踏まず</span>。あごが小さく<span class="mk">おとがい</span>あり、犬歯が小さい、脳が大きい。</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>人類の歩み</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <table class="tb">
+  <tr><th>段階</th><th>代表例</th><th>特徴</th></tr>
+  <tr><td><button class="bl" data-a="猿人"></button></td><td>サヘラントロプス、アウストラロピテクス</td><td>二足歩行を始めた。脳はまだ小さい（約400〜500mL）</td></tr>
+  <tr><td><button class="bl" data-a="原人"></button></td><td>ホモ・エレクトス（ジャワ原人・北京原人）</td><td>脳が大きくなり、石器を改良し火を使った。アフリカから <span class="mk">ユーラシアへ広がった</span></td></tr>
+  <tr><td>旧人</td><td><span class="mk">ネアンデルタール人</span></td><td>大きな脳。死者を埋葬したと考えられる。約4万年前に絶滅</td></tr>
+  <tr><td>新人</td><td><span class="mk">ホモ・サピエンス</span>（現在のヒト）</td><td>約30万年前にアフリカで誕生し、世界中に広がった</td></tr>
+ </table>
+ <p>現在のヒトはすべて <button class="bl" data-a="ホモ・サピエンス"></button> という1つの種です。アフリカで生まれたホモ・サピエンスが世界へ広がったという考えを <span class="mk">アフリカ単一起源説</span> といい、ミトコンドリアDNAなどの解析から支持されています。</p>
+ <div class="note">ゲノムの解析から、現在のヒト（アフリカ以外の人々）のDNAには、ネアンデルタール人のDNAがわずかに混じっていることがわかっています。出会って交配したことがあったのです。</div>
+ <div class="point"><b class="lbl">必須ポイント</b><span class="mk">猿人</span>（二足歩行開始）→<span class="mk">原人</span>（火・アフリカの外へ）→旧人（ネアンデルタール人）→新人（<span class="mk">ホモ・サピエンス</span>）。現生人類はアフリカ起源。</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第9章 生命の起源と進化 ／ 3. 人類の進化</footer>
+
+<script>
+{
+const Q=[
+ {q:"親指がほかの指と向かい合い、枝をにぎれる性質を何という？",c:["立体視","拇指対向性","平づめ"],a:1,s:"s1"},
+ {q:"両目が顔の正面にあることで発達した能力は？",c:["色覚の消失","嗅覚の発達","立体視"],a:2,s:"s1"},
+ {q:"霊長類の特徴が発達したのは、もともとどんな生活をしていたから？",c:["樹上生活","水中生活","地中生活"],a:0,s:"s1"},
+ {q:"DNAの比較から、ヒトに最も近い類人猿は？",c:["オランウータン","テナガザル","チンパンジー"],a:2,s:"s2"},
+ {q:"ヒトとチンパンジーの系統が分かれたのはいつごろ？",c:["約700万年前","約7000万年前","約7万年前"],a:0,s:"s2"},
+ {q:"ヒトの大後頭孔の位置は？",c:["頭骨の後ろ寄り","頭骨の真下","頭骨の前方"],a:1,s:"s3"},
+ {q:"二足歩行に合わせたヒトの骨盤の特徴は？",c:["幅が広く低い","縦に長い","左右に分かれている"],a:0,s:"s3"},
+ {q:"ヒトにはあり、類人猿にはない下あごの先の出っぱりは？",c:["眼窩上隆起","おとがい","大後頭孔"],a:1,s:"s3"},
+ {q:"二足歩行を始めた最初の段階の人類は？",c:["原人","旧人","猿人"],a:2,s:"s4"},
+ {q:"ネアンデルタール人はどの段階？",c:["猿人","旧人","新人"],a:1,s:"s4"},
+ {q:"現在のヒトの種名は？",c:["ホモ・エレクトス","アウストラロピテクス","ホモ・サピエンス"],a:2,s:"s4"}
+];
+const S=[
+ ["s1","親指がほかの指と向かい合う＝{拇指対向性}"],
+ ["s1","目が正面にあり距離がわかる＝{立体視}"],
+ ["s2","尾がなく大型の霊長類＝{類人猿}、ヒトに最も近いのは{チンパンジー}"],
+ ["s2","ヒトとチンパンジーが分かれたのは約{700万年前}"],
+ ["s3","ヒトの大後頭孔は頭骨の{真下}、脊柱は{S字}"],
+ ["s3","ヒトの骨盤は{幅が広い}、足に{土踏まず}、あごに{おとがい}"],
+ ["s4","{猿人}→{原人}→旧人→新人の順に出現"],
+ ["s4","旧人の代表＝{ネアンデルタール人}、新人＝{ホモ・サピエンス}"]
+];
+const names={s1:"霊長類の特徴",s2:"類人猿とヒト",s3:"二足歩行とからだ",s4:"人類の歩み"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-9-3-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>

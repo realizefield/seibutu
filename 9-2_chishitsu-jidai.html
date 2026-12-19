@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地質時代と生物の変遷｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第5編 生物の進化と系統 ／ 第9章 生命の起源と進化</div>
+  <h1>2. 地質時代と生物の変遷</h1>
+  <p>地層や化石を手がかりに、地球の歴史は<b>先カンブリア時代・古生代・中生代・新生代</b>に分けられます。それぞれの時代に、どんな生物が栄え、どんなできごとが起きたのかをたどりましょう。</p>
+  <div class="hero" aria-label="地質時代の区分。先カンブリア時代、古生代、中生代、新生代">
+   <svg viewBox="0 0 760 140" role="img">
+    <g font-weight="700" text-anchor="middle">
+     <rect x="10" y="40" width="300" height="56" rx="8" fill="#e6eaf0" stroke="#7a8599" stroke-width="2"/><text x="160" y="66" font-size="14" fill="#4a5568">先カンブリア時代</text><text x="160" y="86" font-size="11.5" fill="#4a5568">46億〜5.4億年前</text>
+     <rect class="keybox" x="315" y="40" width="190" height="56" rx="8" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/><text x="410" y="66" font-size="14" fill="#2a5bb8">古生代</text><text x="410" y="86" font-size="11.5" fill="#2a5bb8">5.4億〜2.5億年前</text>
+     <rect x="510" y="40" width="130" height="56" rx="8" fill="#c9f2dd" stroke="#1fb070" stroke-width="2"/><text x="575" y="66" font-size="14" fill="#118a55">中生代</text><text x="575" y="86" font-size="11.5" fill="#118a55">〜6600万年前</text>
+     <rect x="645" y="40" width="105" height="56" rx="8" fill="#ffe8cc" stroke="#ffb02e" stroke-width="2"/><text x="697" y="66" font-size="14" fill="#c2410c">新生代</text><text x="697" y="86" font-size="11.5" fill="#c2410c">現在まで</text>
+    </g>
+    <text x="380" y="124" font-size="12" font-weight="700" text-anchor="middle" fill="#4a5568">（長さは実際の年数の比とはちがいます。先カンブリア時代は全体の約9割）</text>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 先カンブリア時代</a>
+ <a class="tab" href="#s2">2 古生代と陸上進出</a>
+ <a class="tab" href="#s3">3 中生代と新生代</a>
+ <a class="tab" href="#s4">4 進化のパターン</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>先カンブリア時代</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>地球の誕生から約5億4千万年前までを <span class="mk">先カンブリア時代</span> といいます。生命の誕生、シアノバクテリアの出現、真核生物・多細胞生物の出現がこの時代に起こりました。</p>
+ <p>先カンブリア時代の終わりごろ（約6億年前）の地層からは、からだがやわらかく平たい大型の多細胞生物の化石が見つかっています。これを <button class="bl" data-a="エディアカラ生物群"></button> といいます。</p>
+ <div class="note">この時代には、地球全体が氷におおわれる「全球凍結」が何度か起こったと考えられています。</div>
+ <div class="point"><b class="lbl">必須ポイント</b>先カンブリア時代の終わり＝<span class="mk">エディアカラ生物群</span>（やわらかく平たい大型の多細胞生物）。</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>古生代と陸上への進出</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>古生代のはじめ（カンブリア紀）に、かたい殻や骨格をもつ多様な動物が一気に現れました。これを <button class="bl" data-a="カンブリア爆発"></button> といい、カナダで見つかった <span class="mk">バージェス動物群</span> や中国の <span class="mk">チェンジャン動物群</span> が有名です。<span class="mk">三葉虫</span> は古生代を代表する生物です。</p>
+ <table class="tb">
+  <thead><tr><th>紀</th><th>おもなできごと</th></tr></thead>
+  <tbody>
+   <tr><td>カンブリア紀</td><td>カンブリア爆発、三葉虫が栄える</td></tr>
+   <tr><td>オルドビス紀</td><td>最初の脊椎動物（あごのない魚類）</td></tr>
+   <tr><td>シルル紀</td><td><button class="bl" data-a="植物"></button> が陸上に進出（クックソニア）</td></tr>
+   <tr><td>デボン紀</td><td>魚類が栄える、<button class="bl" data-a="両生類"></button> が陸上に進出</td></tr>
+   <tr><td>石炭紀</td><td>シダ植物の大森林（石炭のもと）、は虫類が出現</td></tr>
+   <tr><td>ペルム紀</td><td>終わりに史上最大の <span class="mk">大量絶滅</span></td></tr>
+  </tbody>
+ </table>
+ <div class="two">
+  <div class="card"><h3>植物の陸上進出に必要だったもの</h3><p>乾燥を防ぐ <b>クチクラ層</b>、水の出入りを調節する <b>気孔</b>、水や養分を運ぶ <b>維管束</b>。</p></div>
+  <div class="card"><h3>動物の陸上進出に必要だったもの</h3><p>からだを支える骨格と筋肉（あし）、空気呼吸をする <b>肺</b>、乾燥にたえる皮膚。は虫類は乾燥に強い <button class="bl" data-a="羊膜"></button> をもつ卵で、完全に陸上で繁殖できるようになった。</p></div>
+ </div>
+ <div class="point"><b class="lbl">必須ポイント</b>カンブリア紀に<span class="mk">カンブリア爆発</span>（バージェス動物群）。シルル紀に<span class="mk">植物</span>、デボン紀に<span class="mk">両生類</span>が陸上へ。</div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>中生代と新生代</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <table class="tb">
+  <thead><tr><th>時代</th><th>動物</th><th>植物</th></tr></thead>
+  <tbody>
+   <tr><td><b>中生代</b><br>（三畳紀・ジュラ紀・白亜紀）</td><td><button class="bl" data-a="は虫類"></button>（恐竜）が栄える。アンモナイト。三畳紀に哺乳類、ジュラ紀に鳥類が出現</td><td><button class="bl" data-a="裸子植物"></button> が栄える。白亜紀に被子植物が出現</td></tr>
+   <tr><td><b>新生代</b><br>（古第三紀・新第三紀・第四紀）</td><td><button class="bl" data-a="哺乳類"></button> が栄える。第四紀に人類が広がる</td><td>被子植物が栄える</td></tr>
+  </tbody>
+ </table>
+ <p>白亜紀の終わり（約6600万年前）には、巨大な隕石の衝突などによって恐竜やアンモナイトが絶滅しました。その後、空いたニッチに哺乳類が広がりました。</p>
+ <div class="note">地層の時代を決める手がかりになる化石を <b>示準化石</b> といいます。例：三葉虫（古生代）、アンモナイト・恐竜（中生代）、ビカリア・マンモス（新生代）。</div>
+ <div class="point"><b class="lbl">必須ポイント</b>中生代＝<span class="mk">は虫類（恐竜）・裸子植物</span>。新生代＝<span class="mk">哺乳類・被子植物</span>。示準化石：三葉虫＝古生代、アンモナイト＝中生代。</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>進化のパターン</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <div class="two">
+  <div class="card"><h3><button class="bl" data-a="適応放散"></button></h3><p>1つの祖先から、さまざまな環境に適応して多くの種に分かれていくこと。<br>例：オーストラリアの有袋類（カンガルー・コアラ・フクロモモンガなど）、ガラパゴス諸島のフィンチ。</p></div>
+  <div class="card"><h3><button class="bl" data-a="収束進化"></button></h3><p>異なる系統の生物が、似た環境に適応して、似た形になること（収れん）。<br>例：フクロモモンガ（有袋類）とモモンガ（真獣類）、サメ（魚類）とイルカ（哺乳類）の体形。</p></div>
+ </div>
+ <div class="fig">
+  <svg viewBox="0 0 760 215" role="img" aria-label="適応放散は1つの祖先から枝分かれし、収束進化は別々の祖先から似た形になる">
+   <g transform="translate(20,10)">
+    <circle cx="160" cy="170" r="12" fill="#ffd23f" stroke="#e0b400" stroke-width="2"/>
+    <g stroke="#1fb070" stroke-width="4" fill="none"><path d="M160 160 L40 30"/><path d="M160 160 L110 30"/><path d="M160 160 L210 30"/><path d="M160 160 L280 30"/></g>
+    <g fill="#c9f2dd" stroke="#1fb070" stroke-width="2"><circle cx="40" cy="25" r="12"/><rect x="98" y="15" width="24" height="20" rx="4"/><path d="M210 12 l12 22 h-24z"/><ellipse cx="280" cy="25" rx="16" ry="10"/></g>
+    <text x="160" y="195" font-size="13" font-weight="700" text-anchor="middle" fill="#118a55">適応放散：1つ → さまざまな形</text>
+   </g>
+   <g transform="translate(420,10)">
+    <circle cx="60" cy="170" r="12" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/><circle cx="260" cy="170" r="12" fill="#ffe3e6" stroke="#ff6b7a" stroke-width="2"/>
+    <g stroke-width="4" fill="none"><path d="M60 160 C70 100 120 60 140 30" stroke="#4d8dff"/><path d="M260 160 C250 100 200 60 180 30" stroke="#ff6b7a"/></g>
+    <g class="key" fill="#fff3a8" stroke="#e0b400" stroke-width="2"><ellipse cx="140" cy="25" rx="20" ry="11"/><ellipse cx="180" cy="25" rx="20" ry="11"/></g>
+    <text x="160" y="195" font-size="13" font-weight="700" text-anchor="middle" fill="#c2410c">収束進化：別々 → 似た形</text>
+   </g>
+  </svg>
+ </div>
+ <p>形やはたらきがちがっても、発生のもとが同じ器官を <button class="bl" data-a="相同器官"></button>（ヒトのうでとクジラの胸びれ、鳥のつばさ）、発生のもとはちがうが、はたらきが似ている器官を <span class="mk">相似器官</span>（鳥のつばさと昆虫のはね）といいます。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>1つの祖先から多様化＝<span class="mk">適応放散</span>。別系統が似た形に＝<span class="mk">収束進化</span>。もとが同じ＝<span class="mk">相同器官</span>、はたらきが同じ＝相似器官。</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第9章 生命の起源と進化 ／ 2. 地質時代と生物の変遷</footer>
+
+<script>
+{
+const Q=[
+ {q:"先カンブリア時代の終わりの、やわらかく平たい大型の多細胞生物の化石群は？",c:["バージェス動物群","チェンジャン動物群","エディアカラ生物群"],a:2,s:"s1"},
+ {q:"古生代のはじめに多様な動物が一気に現れたことを何という？",c:["適応放散","カンブリア爆発","大量絶滅"],a:1,s:"s2"},
+ {q:"植物が陸上に進出したのは何紀？",c:["カンブリア紀","白亜紀","シルル紀"],a:2,s:"s2"},
+ {q:"両生類が陸上に進出したのは何紀？",c:["デボン紀","ジュラ紀","石炭紀"],a:0,s:"s2"},
+ {q:"は虫類が完全に陸上で繁殖できるようになった理由は？",c:["えらをもつから","外骨格をもつから","羊膜をもつ卵を産むから"],a:2,s:"s2"},
+ {q:"恐竜が栄えた時代は？",c:["中生代","古生代","新生代"],a:0,s:"s3"},
+ {q:"中生代に栄えた植物は？",c:["被子植物","裸子植物","シダ植物"],a:1,s:"s3"},
+ {q:"古生代の示準化石は？",c:["三葉虫","アンモナイト","マンモス"],a:0,s:"s3"},
+ {q:"オーストラリアの有袋類が多くの種に分かれたことは？",c:["収束進化","適応放散","共進化"],a:1,s:"s4"},
+ {q:"サメとイルカの体形が似ているのは？",c:["適応放散","相同器官","収束進化"],a:2,s:"s4"},
+ {q:"ヒトのうでとクジラの胸びれの関係は？",c:["相似器官","相同器官","痕跡器官"],a:1,s:"s4"}
+];
+const S=[
+ ["s1","先カンブリア時代末の大型多細胞生物＝{エディアカラ生物群}"],
+ ["s2","カンブリア紀に多様な動物が出現＝{カンブリア爆発}（バージェス動物群）"],
+ ["s2","シルル紀に{植物}、デボン紀に{両生類}が陸上へ"],
+ ["s2","は虫類は{羊膜}をもつ卵で陸上繁殖"],
+ ["s3","中生代＝{は虫類}（恐竜）と{裸子植物}"],
+ ["s3","新生代＝{哺乳類}と被子植物"],
+ ["s4","1つの祖先から多様化＝{適応放散}、別系統が似た形に＝{収束進化}"],
+ ["s4","発生のもとが同じ器官＝{相同器官}、はたらきが似た器官＝相似器官"]
+];
+const names={s1:"先カンブリア時代",s2:"古生代と陸上進出",s3:"中生代と新生代",s4:"進化のパターン"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-9-2-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>

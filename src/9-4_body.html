@@ -1,0 +1,114 @@
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第5編 生物の進化と系統 ／ 第9章 生命の起源と進化</div>
+  <h1>4. 進化のしくみ（遺伝子頻度）</h1>
+  <p>進化とは、集団の中で<b>遺伝子の割合（遺伝子頻度）</b>が世代をこえて変わっていくことです。割合が変わる理由と、変わらない場合の計算（ハーディ・ワインベルグの法則）を学びましょう。</p>
+  <div class="hero" aria-label="集団の遺伝子の割合が世代を通じて変わるようす">
+   <svg viewBox="0 0 760 150" role="img">
+    <g font-weight="700" text-anchor="middle">
+     <rect x="20" y="25" width="200" height="90" rx="12" fill="#f4f7fb" stroke="#7a8599" stroke-width="2"/>
+     <rect x="280" y="25" width="200" height="90" rx="12" fill="#f4f7fb" stroke="#7a8599" stroke-width="2"/>
+     <rect class="keybox" x="540" y="25" width="200" height="90" rx="12" fill="#fffbe0" stroke="#e0b400" stroke-width="2"/>
+     <path d="M224 70 h48 M262 62 l10 8 -10 8" stroke="#7a8599" stroke-width="3" fill="none"/><path d="M484 70 h48 M522 62 l10 8 -10 8" stroke="#7a8599" stroke-width="3" fill="none"/>
+     <text x="120" y="138" font-size="13" fill="#4a5568">第1世代 A:a＝7:3</text><text x="380" y="138" font-size="13" fill="#4a5568">第2世代 A:a＝5:5</text><text x="640" y="138" font-size="13" fill="#8a6500">第3世代 A:a＝3:7</text>
+    </g>
+    <g><circle cx="42" cy="42" r="6" fill="#ff6b7a"/><circle cx="59" cy="42" r="6" fill="#ff6b7a"/><circle cx="76" cy="42" r="6" fill="#4d8dff"/><circle cx="93" cy="42" r="6" fill="#4d8dff"/><circle cx="110" cy="42" r="6" fill="#4d8dff"/><circle cx="127" cy="42" r="6" fill="#4d8dff"/><circle cx="144" cy="42" r="6" fill="#4d8dff"/><circle cx="161" cy="42" r="6" fill="#ff6b7a"/><circle cx="178" cy="42" r="6" fill="#4d8dff"/><circle cx="195" cy="42" r="6" fill="#4d8dff"/><circle cx="42" cy="67" r="6" fill="#4d8dff"/><circle cx="59" cy="67" r="6" fill="#4d8dff"/><circle cx="76" cy="67" r="6" fill="#ff6b7a"/><circle cx="93" cy="67" r="6" fill="#ff6b7a"/><circle cx="110" cy="67" r="6" fill="#4d8dff"/><circle cx="127" cy="67" r="6" fill="#ff6b7a"/><circle cx="144" cy="67" r="6" fill="#4d8dff"/><circle cx="161" cy="67" r="6" fill="#ff6b7a"/><circle cx="178" cy="67" r="6" fill="#4d8dff"/><circle cx="195" cy="67" r="6" fill="#ff6b7a"/><circle cx="42" cy="92" r="6" fill="#4d8dff"/><circle cx="59" cy="92" r="6" fill="#ff6b7a"/><circle cx="76" cy="92" r="6" fill="#4d8dff"/><circle cx="93" cy="92" r="6" fill="#4d8dff"/><circle cx="110" cy="92" r="6" fill="#4d8dff"/><circle cx="127" cy="92" r="6" fill="#4d8dff"/><circle cx="144" cy="92" r="6" fill="#4d8dff"/><circle cx="161" cy="92" r="6" fill="#4d8dff"/><circle cx="178" cy="92" r="6" fill="#4d8dff"/><circle cx="195" cy="92" r="6" fill="#4d8dff"/><circle cx="302" cy="42" r="6" fill="#4d8dff"/><circle cx="319" cy="42" r="6" fill="#4d8dff"/><circle cx="336" cy="42" r="6" fill="#4d8dff"/><circle cx="353" cy="42" r="6" fill="#4d8dff"/><circle cx="370" cy="42" r="6" fill="#ff6b7a"/><circle cx="387" cy="42" r="6" fill="#ff6b7a"/><circle cx="404" cy="42" r="6" fill="#ff6b7a"/><circle cx="421" cy="42" r="6" fill="#4d8dff"/><circle cx="438" cy="42" r="6" fill="#4d8dff"/><circle cx="455" cy="42" r="6" fill="#ff6b7a"/><circle cx="302" cy="67" r="6" fill="#ff6b7a"/><circle cx="319" cy="67" r="6" fill="#ff6b7a"/><circle cx="336" cy="67" r="6" fill="#ff6b7a"/><circle cx="353" cy="67" r="6" fill="#ff6b7a"/><circle cx="370" cy="67" r="6" fill="#ff6b7a"/><circle cx="387" cy="67" r="6" fill="#4d8dff"/><circle cx="404" cy="67" r="6" fill="#ff6b7a"/><circle cx="421" cy="67" r="6" fill="#4d8dff"/><circle cx="438" cy="67" r="6" fill="#4d8dff"/><circle cx="455" cy="67" r="6" fill="#ff6b7a"/><circle cx="302" cy="92" r="6" fill="#4d8dff"/><circle cx="319" cy="92" r="6" fill="#4d8dff"/><circle cx="336" cy="92" r="6" fill="#4d8dff"/><circle cx="353" cy="92" r="6" fill="#4d8dff"/><circle cx="370" cy="92" r="6" fill="#ff6b7a"/><circle cx="387" cy="92" r="6" fill="#ff6b7a"/><circle cx="404" cy="92" r="6" fill="#4d8dff"/><circle cx="421" cy="92" r="6" fill="#4d8dff"/><circle cx="438" cy="92" r="6" fill="#ff6b7a"/><circle cx="455" cy="92" r="6" fill="#ff6b7a"/><circle cx="562" cy="42" r="6" fill="#4d8dff"/><circle cx="579" cy="42" r="6" fill="#ff6b7a"/><circle cx="596" cy="42" r="6" fill="#ff6b7a"/><circle cx="613" cy="42" r="6" fill="#ff6b7a"/><circle cx="630" cy="42" r="6" fill="#ff6b7a"/><circle cx="647" cy="42" r="6" fill="#ff6b7a"/><circle cx="664" cy="42" r="6" fill="#ff6b7a"/><circle cx="681" cy="42" r="6" fill="#ff6b7a"/><circle cx="698" cy="42" r="6" fill="#ff6b7a"/><circle cx="715" cy="42" r="6" fill="#4d8dff"/><circle cx="562" cy="67" r="6" fill="#ff6b7a"/><circle cx="579" cy="67" r="6" fill="#4d8dff"/><circle cx="596" cy="67" r="6" fill="#ff6b7a"/><circle cx="613" cy="67" r="6" fill="#ff6b7a"/><circle cx="630" cy="67" r="6" fill="#ff6b7a"/><circle cx="647" cy="67" r="6" fill="#4d8dff"/><circle cx="664" cy="67" r="6" fill="#4d8dff"/><circle cx="681" cy="67" r="6" fill="#ff6b7a"/><circle cx="698" cy="67" r="6" fill="#4d8dff"/><circle cx="715" cy="67" r="6" fill="#4d8dff"/><circle cx="562" cy="92" r="6" fill="#4d8dff"/><circle cx="579" cy="92" r="6" fill="#ff6b7a"/><circle cx="596" cy="92" r="6" fill="#ff6b7a"/><circle cx="613" cy="92" r="6" fill="#4d8dff"/><circle cx="630" cy="92" r="6" fill="#ff6b7a"/><circle cx="647" cy="92" r="6" fill="#ff6b7a"/><circle cx="664" cy="92" r="6" fill="#ff6b7a"/><circle cx="681" cy="92" r="6" fill="#ff6b7a"/><circle cx="698" cy="92" r="6" fill="#ff6b7a"/><circle cx="715" cy="92" r="6" fill="#ff6b7a"/></g>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 変異と遺伝子プール</a>
+ <a class="tab" href="#s2">2 ハーディ・ワインベルグ</a>
+ <a class="tab" href="#s3">3 計算のしかた</a>
+ <a class="tab" href="#s4">4 遺伝的浮動と中立説</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>変異と遺伝子プール</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>同じ種でも、個体ごとに形や性質に少しずつちがいがあります。これを <span class="mk">変異</span> といいます。変異には、環境によって生じて子に伝わらない <span class="mk">環境変異</span> と、DNAのちがいによって生じて子に伝わる <button class="bl" data-a="遺伝的変異"></button> があります。進化にかかわるのは遺伝的変異だけです。</p>
+ <p>遺伝的変異のもとは、DNAの <span class="mk">突然変異</span> と、減数分裂や受精での遺伝子の組み合わせの変化（組換え・独立の法則）です。</p>
+ <p>ある集団がもつ遺伝子全体を <button class="bl" data-a="遺伝子プール"></button> といい、その中で、ある遺伝子が占める割合を <button class="bl" data-a="遺伝子頻度"></button> といいます。<b>遺伝子頻度が世代をこえて変わること</b>が、進化です。</p>
+ <div class="note">例：100個体の集団に、遺伝子Aが120個、aが80個あれば（合計200個）、Aの遺伝子頻度は120÷200＝0.6、aは0.4です。</div>
+ <div class="point"><b class="lbl">必須ポイント</b>進化にかかわるのは<span class="mk">遺伝的変異</span>。集団の遺伝子全体＝<span class="mk">遺伝子プール</span>。その中の割合＝<span class="mk">遺伝子頻度</span>。遺伝子頻度の変化＝進化。</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>ハーディ・ワインベルグの法則</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>次の条件がそろった集団では、遺伝子頻度は何世代たっても変わりません。これを <button class="bl" data-a="ハーディ・ワインベルグの法則"></button> といい、遺伝子頻度が変わらない状態を <span class="mk">遺伝子平衡</span> といいます。</p>
+ <table class="tb">
+  <tr><th>成り立つ条件</th><th>条件がくずれると…</th></tr>
+  <tr><td>① 集団が十分に大きい</td><td>偶然で割合が変わる（遺伝的浮動）</td></tr>
+  <tr><td>② 自由に交配する（相手を選ばない）</td><td>特定の組み合わせがふえる</td></tr>
+  <tr><td>③ 突然変異が起こらない</td><td>新しい遺伝子が加わる</td></tr>
+  <tr><td>④ 自然選択がはたらかない</td><td>有利な遺伝子がふえる</td></tr>
+  <tr><td>⑤ ほかの集団との出入り（移入・移出）がない</td><td>外から遺伝子が入る・出る</td></tr>
+ </table>
+ <p>つまり、<b>実際の生物の集団では、これらの条件のどれかがくずれるため、進化が起こる</b>のです。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>大きな集団・自由交配・突然変異なし・<span class="mk">自然選択なし</span>・移出入なし → 遺伝子頻度は変わらない（<span class="mk">ハーディ・ワインベルグの法則</span>）。</div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>計算のしかた</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>遺伝子Aの頻度を <b>p</b>、aの頻度を <b>q</b> とします（<b>p＋q＝1</b>）。自由に交配すると、次の世代の遺伝子型の割合は、下の表のかけ算で求められます。</p>
+ <div class="fig">
+  <svg viewBox="0 0 760 230" role="img" aria-label="p と q の表。AA は p の2乗、Aa は 2pq、aa は q の2乗">
+   <g transform="translate(200,10)" font-weight="700" text-anchor="middle">
+    <text x="240" y="22" font-size="14" style="fill:var(--ink)">精子</text><text x="-22" y="145" font-size="14" style="fill:var(--ink)">卵</text>
+    <rect x="120" y="35" width="120" height="40" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/><text x="180" y="61" font-size="15" fill="#2a5bb8">A（p）</text>
+    <rect x="240" y="35" width="120" height="40" fill="#ffe3e6" stroke="#ff6b7a" stroke-width="2"/><text x="300" y="61" font-size="15" fill="#c0303f">a（q）</text>
+    <rect x="0" y="75" width="120" height="65" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/><text x="60" y="113" font-size="15" fill="#2a5bb8">A（p）</text>
+    <rect x="0" y="140" width="120" height="65" fill="#ffe3e6" stroke="#ff6b7a" stroke-width="2"/><text x="60" y="178" font-size="15" fill="#c0303f">a（q）</text>
+    <rect x="120" y="75" width="120" height="65" fill="#fff" stroke="#7a8599" stroke-width="2"/><text x="180" y="113" font-size="16" style="fill:var(--ink)">AA：p²</text>
+    <rect class="keybox" x="240" y="75" width="120" height="65" fill="#fff3a8" stroke="#e0b400" stroke-width="2"/><text x="300" y="113" font-size="16" fill="#8a6500">Aa：pq</text>
+    <rect class="keybox" x="120" y="140" width="120" height="65" fill="#fff3a8" stroke="#e0b400" stroke-width="2"/><text x="180" y="178" font-size="16" fill="#8a6500">Aa：pq</text>
+    <rect x="240" y="140" width="120" height="65" fill="#fff" stroke="#7a8599" stroke-width="2"/><text x="300" y="178" font-size="16" style="fill:var(--ink)">aa：q²</text>
+   </g>
+  </svg>
+  <p class="cap">AA：Aa：aa ＝ p²：2pq：q²（黄色の2マスを合わせて 2pq）。合計すると (p＋q)²＝1。</p>
+ </div>
+ <p><b>よく出る解き方</b>：劣性（潜性）の形質を示す個体（aa）の割合から始めます。aaの割合＝<button class="bl" data-a="q²"></button> なので、その平方根がqです。</p>
+ <div class="card"><h3>例題</h3><p>ある集団で、潜性形質（aa）の個体が16％いた。A、aの遺伝子頻度と、ヘテロ接合体（Aa）の割合を求めよ。</p>
+ <p>q²＝0.16 → q＝<span class="mk">0.4</span>、p＝1−0.4＝<span class="mk">0.6</span>。<br>Aa＝2pq＝2×0.6×0.4＝<span class="mk">0.48</span>（48％）。AA＝p²＝0.36（36％）。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>p＋q＝1。AA：Aa：aa＝<span class="mk">p²：2pq：q²</span>。まず aa の割合＝q² から q を出す。</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>遺伝的浮動と中立説</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>有利でも不利でもない遺伝子でも、どの個体がたまたま子を多く残すかによって、遺伝子頻度は偶然に変わります。これを <button class="bl" data-a="遺伝的浮動"></button> といいます。<b>集団が小さいほど</b>、遺伝的浮動の影響は大きくなります。</p>
+ <div class="fig">
+  <svg viewBox="0 0 760 200" role="img" aria-label="びん首効果。大きな集団が急に減ると、残った個体の遺伝子の割合がもとと大きく変わる">
+   <g font-weight="700" text-anchor="middle">
+    <path d="M60 30 H300 L400 80 V120 L300 170 H60 Z" fill="#f4f7fb" stroke="#7a8599" stroke-width="2"/>
+    <path d="M400 80 H440 V120 H400" fill="#fffbe0" stroke="#e0b400" stroke-width="2"/>
+    <path d="M440 80 L540 30 H720 V170 H540 L440 120" fill="#f4f7fb" stroke="#7a8599" stroke-width="2"/>
+    <g fill="#4d8dff"><circle cx="90" cy="60" r="8"/><circle cx="130" cy="90" r="8"/><circle cx="170" cy="55" r="8"/><circle cx="210" cy="120" r="8"/><circle cx="250" cy="70" r="8"/><circle cx="110" cy="140" r="8"/></g>
+    <g fill="#ff6b7a"><circle cx="150" cy="125" r="8"/><circle cx="190" cy="90" r="8"/><circle cx="240" cy="145" r="8"/><circle cx="280" cy="105" r="8"/><circle cx="90" cy="105" r="8"/></g>
+    <g fill="#1fb070"><circle cx="230" cy="40" r="8"/><circle cx="320" cy="100" r="8"/><circle cx="170" cy="155" r="8"/></g>
+    <g class="key"><circle cx="412" cy="91" r="6" fill="#ff6b7a"/><circle cx="429" cy="100" r="6" fill="#ff6b7a"/><circle cx="413" cy="110" r="6" fill="#4d8dff"/></g>
+    <g fill="#ff6b7a"><circle cx="570" cy="60" r="8"/><circle cx="610" cy="100" r="8"/><circle cx="650" cy="60" r="8"/><circle cx="690" cy="120" r="8"/><circle cx="580" cy="140" r="8"/><circle cx="640" cy="145" r="8"/></g>
+    <g fill="#4d8dff"><circle cx="680" cy="80" r="8"/></g>
+    <text x="190" y="192" font-size="13" style="fill:var(--ink)">もとの集団（3色が混ざる）</text>
+    <text x="420" y="65" font-size="12" fill="#8a6500">急に減る</text>
+    <text x="630" y="192" font-size="13" style="fill:var(--ink)">回復後（赤がほとんど）</text>
+   </g>
+  </svg>
+  <p class="cap">災害などで個体数が急に減ると、たまたま生き残った個体の遺伝子の割合が、その後の集団に引きつがれます。</p>
+ </div>
+ <p>このように、集団が急に小さくなったことで遺伝子頻度が大きく変わることを <button class="bl" data-a="びん首効果"></button> といいます。少数の個体が新しい場所に移り住んで集団をつくる場合も、同じように遺伝子頻度が偏ります（<span class="mk">創始者効果</span>）。</p>
+ <p>DNAに起こる突然変異の多くは、生存に有利でも不利でもない（<span class="mk">中立</span>な）ものです。こうした中立な突然変異が遺伝的浮動によって集団に広がることで、分子レベルの進化が起こるという考えを <button class="bl" data-a="中立説"></button> といい、<span class="mk">木村資生</span> が提唱しました。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>偶然による遺伝子頻度の変化＝<span class="mk">遺伝的浮動</span>（小さい集団ほど大きい）。急な減少による偏り＝<span class="mk">びん首効果</span>。中立な変異が浮動で広がる＝<span class="mk">中立説</span>（木村資生）。</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+@@TAIL@@
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第9章 生命の起源と進化 ／ 4. 進化のしくみ（遺伝子頻度）</footer>
