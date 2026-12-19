@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>遺伝子の多様な組み合わせ｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第2編 遺伝情報の発現と発生 ／ 第4章 生殖</div>
+  <h1>3. 遺伝子の多様な組み合わせ</h1>
+  <p>2組以上の遺伝子に注目すると、遺伝子が別々の染色体にあるか、同じ染色体にあるかで、子の比がかわります。入試で計算問題がよく出るところです。</p>
+  <div class="hero" aria-label="独立している遺伝子と、連鎖している遺伝子のちがい">
+   <svg viewBox="0 0 760 210" role="img">
+    <g transform="translate(60,20)">
+     <rect x="0" y="0" width="30" height="130" rx="15" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/><rect x="45" y="0" width="30" height="130" rx="15" fill="#ffd3dc" stroke="#ff3b4e" stroke-width="2"/>
+     <rect x="130" y="20" width="30" height="100" rx="15" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/><rect x="175" y="20" width="30" height="100" rx="15" fill="#ffd3dc" stroke="#ff3b4e" stroke-width="2"/>
+     <g font-size="16" font-weight="700" text-anchor="middle"><text x="15" y="60" fill="#2a5bb8">A</text><text x="60" y="60" fill="#c8102e">a</text><text x="145" y="75" fill="#2a5bb8">B</text><text x="190" y="75" fill="#c8102e">b</text></g>
+     <text x="102" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#118a55">独立（別々の染色体）</text>
+     <text x="102" y="190" text-anchor="middle" font-size="12" style="fill:var(--ink)">自由に組み合わさる</text>
+    </g>
+    <g transform="translate(470,20)">
+     <rect x="0" y="0" width="30" height="130" rx="15" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/><rect x="45" y="0" width="30" height="130" rx="15" fill="#ffd3dc" stroke="#ff3b4e" stroke-width="2"/>
+     <g font-size="16" font-weight="700" text-anchor="middle"><text x="15" y="40" fill="#2a5bb8">A</text><text x="60" y="40" fill="#c8102e">a</text><text x="15" y="100" fill="#2a5bb8">B</text><text x="60" y="100" fill="#c8102e">b</text></g>
+     <g class="key"><path d="M30 70 l15 0" stroke="#e0b400" stroke-width="6"/></g>
+     <text x="40" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#118a55">連鎖（同じ染色体）</text>
+     <text x="40" y="190" text-anchor="middle" font-size="12" style="fill:var(--ink)">いっしょに動く。乗換えで組換え</text>
+     <rect class="keybox" x="110" y="40" width="160" height="56" rx="10" fill="#fff3a8"/>
+     <text x="190" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#8a6d00">間で乗換えが起こると</text><text x="190" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">Ab・aB ができる</text>
+    </g>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 独立の法則</a>
+ <a class="tab" href="#s2">2 連鎖と組換え</a>
+ <a class="tab" href="#s3">3 組換え価の求め方</a>
+ <a class="tab" href="#s4">4 染色体地図</a>
+ <a class="tab" href="#s5">5 多様な遺伝子の組み合わせ</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>独立の法則</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>異なる染色体にある遺伝子どうしは <button class="bl" data-a="独立"></button> しているといいます。独立している遺伝子は、減数分裂のときにおたがいに関係なく配偶子に入ります。これを <button class="bl" data-a="独立の法則"></button> といいます。</p>
+ <p>たとえば AaBb（A と B が独立）がつくる配偶子は、AB・Ab・aB・ab が <span class="mk">1：1：1：1</span> です。</p>
+ <div class="two">
+  <div class="card"><h3>AaBb の自家受精（AaBb×AaBb）</h3><p>子の表現型は<br>〔AB〕：〔Ab〕：〔aB〕：〔ab〕＝<button class="bl" data-a="9：3：3：1"></button><br>1組ずつ考えると、A について〔A〕：〔a〕＝3：1、B についても 3：1。かけ合わせて (3：1)×(3：1)＝9：3：3：1。</p></div>
+  <div class="card"><h3>AaBb の検定交雑（AaBb×aabb）</h3><p>aabbの配偶子は ab だけなので、子の表現型の比＝AaBbの配偶子の比。<br>〔AB〕：〔Ab〕：〔aB〕：〔ab〕＝<button class="bl" data-a="1：1：1：1"></button></p></div>
+ </div>
+ <div class="point"><b class="lbl">必須ポイント</b>別々の染色体＝<span class="mk">独立</span>。AaBb の配偶子は 1：1：1：1。自家受精で<span class="mk">9：3：3：1</span>、検定交雑で<span class="mk">1：1：1：1</span></div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>連鎖と組換え</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>同じ染色体にある遺伝子どうしは <button class="bl" data-a="連鎖"></button> しているといいます。連鎖している遺伝子は、ふつういっしょに配偶子に入ります。</p>
+ <p>ところが、減数分裂の第一分裂前期に相同染色体の間で <span class="mk">乗換え</span> が起こると、連鎖していた遺伝子の組み合わせが変わります。これを遺伝子の <button class="bl" data-a="組換え"></button> といいます。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 220" role="img" aria-label="ABとabの相同染色体の間で乗換えが起こり、Abとab、aBができる">
+   <defs><marker id="f43" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs>
+   <g font-size="15" font-weight="700" text-anchor="middle">
+    <g transform="translate(60,20)">
+     <rect x="0" y="0" width="24" height="150" rx="12" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/><rect x="30" y="0" width="24" height="150" rx="12" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/>
+     <rect x="80" y="0" width="24" height="150" rx="12" fill="#ffd3dc" stroke="#ff3b4e" stroke-width="2"/><rect x="110" y="0" width="24" height="150" rx="12" fill="#ffd3dc" stroke="#ff3b4e" stroke-width="2"/>
+     <text x="12" y="35" fill="#2a5bb8">A</text><text x="42" y="35" fill="#2a5bb8">A</text><text x="92" y="35" fill="#c8102e">a</text><text x="122" y="35" fill="#c8102e">a</text>
+     <text x="12" y="130" fill="#2a5bb8">B</text><text x="42" y="130" fill="#2a5bb8">B</text><text x="92" y="130" fill="#c8102e">b</text><text x="122" y="130" fill="#c8102e">b</text>
+     <g class="key"><path d="M44 80 L90 70 M44 70 L90 80" stroke="#e0b400" stroke-width="5"/></g>
+     <text x="67" y="195" font-size="13" style="fill:var(--ink)">乗換え（二価染色体）</text>
+    </g>
+    <path d="M230 95 h70" stroke="#7d8f87" stroke-width="4" marker-end="url(#f43)"/>
+    <g transform="translate(340,20)">
+     <rect x="0" y="0" width="24" height="150" rx="12" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/>
+     <rect x="60" y="0" width="24" height="75" rx="12" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/><rect x="60" y="75" width="24" height="75" rx="12" fill="#ffd3dc" stroke="#ff3b4e" stroke-width="2"/>
+     <rect x="120" y="0" width="24" height="75" rx="12" fill="#ffd3dc" stroke="#ff3b4e" stroke-width="2"/><rect x="120" y="75" width="24" height="75" rx="12" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/>
+     <rect x="180" y="0" width="24" height="150" rx="12" fill="#ffd3dc" stroke="#ff3b4e" stroke-width="2"/>
+     <text x="12" y="35" fill="#2a5bb8">A</text><text x="72" y="35" fill="#2a5bb8">A</text><text x="132" y="35" fill="#c8102e">a</text><text x="192" y="35" fill="#c8102e">a</text>
+     <text x="12" y="130" fill="#2a5bb8">B</text><text x="72" y="130" fill="#c8102e">b</text><text x="132" y="130" fill="#2a5bb8">B</text><text x="192" y="130" fill="#c8102e">b</text>
+     <text x="12" y="175" font-size="13" style="fill:var(--ink)">AB</text><text x="72" y="175" font-size="13" fill="#c2410c">Ab</text><text x="132" y="175" font-size="13" fill="#c2410c">aB</text><text x="192" y="175" font-size="13" style="fill:var(--ink)">ab</text>
+     <text x="102" y="200" font-size="13" fill="#c2410c">組換えでできた配偶子＝Ab・aB</text>
+    </g>
+   </g>
+  </svg>
+ </div>
+ <p>組換えでできる配偶子（Ab・aB）は、組換えなしの配偶子（AB・ab）より少なくなります。そのため、AB と ab が連鎖しているとき、配偶子の比は <span class="mk">AB：Ab：aB：ab ＝ n：1：1：n</span>（n＞1）になります。</p>
+ <div class="card"><h3>どの組み合わせで連鎖している？</h3><p>AとB（aとb）が同じ染色体 → 多い配偶子は AB と ab → n：1：1：n<br>Aとb（aとB）が同じ染色体 → 多い配偶子は Ab と aB → 1：n：n：1<br>組換えがまったく起こらなければ、それぞれ 1：0：0：1、0：1：1：0 になります。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>同じ染色体＝<span class="mk">連鎖</span>。<span class="mk">乗換え</span>で組み合わせが変わる＝<span class="mk">組換え</span>。組換えの配偶子は少ない（n：1：1：n）</div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>組換え価の求め方</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>できた配偶子全体のうち、組換えを起こした配偶子の割合を <button class="bl" data-a="組換え価"></button> といいます。</p>
+ <div class="point" style="font-size:18px"><b class="lbl">公式</b>組換え価（％）＝ <span class="mk">組換えを起こした配偶子の数 ÷ 全配偶子の数 × 100</span></div>
+ <p>配偶子の比は直接見えないので、<span class="mk">検定交雑</span>（劣性ホモ aabb とかけ合わせる）で調べます。検定交雑の子の表現型の比＝配偶子の比です（→ 4-1）。</p>
+ <div class="card"><h3>例題</h3><p>AaBb を aabb と検定交雑したら、子の表現型が〔AB〕：〔Ab〕：〔aB〕：〔ab〕＝ 45：5：5：45 になった。<br>・多いのは〔AB〕と〔ab〕→ A と B（a と b）が連鎖している<br>・組換えでできたのは〔Ab〕と〔aB〕<br>・組換え価 ＝ (5＋5) ÷ (45＋5＋5＋45) × 100 ＝ <button class="bl" data-a="10％"></button></p></div>
+ <div style="overflow-x:auto"><table class="tb">
+  <thead><tr><th>遺伝子の関係</th><th>検定交雑の結果 〔AB〕：〔Ab〕：〔aB〕：〔ab〕</th><th>組換え価</th></tr></thead>
+  <tbody>
+   <tr><td>独立</td><td>1：1：1：1</td><td>50％（見かけ上）</td></tr>
+   <tr><td>完全に連鎖（組換えなし）</td><td>1：0：0：1</td><td>0％</td></tr>
+   <tr><td>連鎖して組換えあり</td><td>n：1：1：n</td><td>2/(2n＋2)×100 ＝ 100/(n＋1) ％</td></tr>
+  </tbody>
+ </table></div>
+ <p>組換え価は <span class="mk">0％ 以上 50％ 未満</span> になります。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>組換え価＝<span class="mk">組換えの配偶子÷全配偶子×100</span>。検定交雑の比＝配偶子の比。n：1：1：n なら <span class="mk">100/(n＋1)％</span></div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>染色体地図と三点交雑</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>乗換えは染色体のどこでも同じくらいの割合で起こると考えると、<span class="mk">遺伝子どうしが離れているほど組換えが起こりやすく</span>、組換え価は大きくなります。そこで、組換え価を距離とみなして遺伝子の並び順を示した図を <button class="bl" data-a="染色体地図"></button> といいます（<span class="mk">モーガン</span>がショウジョウバエで作成）。</p>
+ <p>3つの遺伝子について2つずつの組換え価を調べ、並び順を決める方法を <button class="bl" data-a="三点交雑"></button> といいます。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 170" role="img" aria-label="A-B間7％、B-C間3％、A-C間10％なら、A・B・Cの順に並ぶ">
+   <rect x="60" y="70" width="580" height="26" rx="13" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/>
+   <g font-size="18" font-weight="700" text-anchor="middle"><text x="120" y="60" fill="#c8102e">A</text><text x="456" y="60" fill="#c8102e">B</text><text x="600" y="60" fill="#c8102e">C</text></g>
+   <g stroke="#c8102e" stroke-width="3"><path d="M120 66 v34 M456 66 v34 M600 66 v34"/></g>
+   <g font-size="14" font-weight="700" text-anchor="middle" style="fill:var(--ink)">
+    <path d="M120 115 h336" stroke="#7d8f87" stroke-width="2"/><text x="288" y="135">7</text>
+    <path d="M456 115 h144" stroke="#7d8f87" stroke-width="2"/><text x="528" y="135">3</text>
+    <path class="key" d="M120 150 h480" stroke="#e0b400" stroke-width="4"/><text x="360" y="168">10（＝7＋3）</text>
+   </g>
+   <text x="40" y="30" font-size="13" style="fill:var(--ink)">A−B 7％、B−C 3％、A−C 10％ → 間にあるのは B</text>
+  </svg>
+ </div>
+ <p>いちばん大きい組換え価（A−C の 10％）が両はしの2つの遺伝子の距離です。7＋3＝10 になるので、<span class="mk">B が A と C の間</span>にあるとわかります。</p>
+ <div class="card"><h3>参考：二重乗換え</h3><p>離れた2つの遺伝子の間で乗換えが2回起こると、両はしの遺伝子の組み合わせはもとと同じになります。そのため、遠い遺伝子どうしでは、組換え価が実際の距離より小さく出ることがあります。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>離れているほど組換え価が大きい→<span class="mk">染色体地図</span>（モーガン）。いちばん大きい組換え価が両はし＝<span class="mk">三点交雑</span>で順番を決める</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s5" data-sec="s5">
+ <div class="sec-head"><h2><span class="no">5</span>多様な遺伝子の組み合わせ</h2><div class="abc" data-k="s5">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>有性生殖では、次の3つのしくみで、子の遺伝子の組み合わせがとても多様になります。</p>
+ <ol>
+  <li><b>相同染色体の分かれ方</b>：減数分裂で、どの相同染色体（父由来か母由来か）が同じ配偶子に入るかは偶然。ヒト（n＝23）では、それだけで <button class="bl" data-a="2²³"></button> 通り（約840万通り）の配偶子ができる。</li>
+  <li><b>乗換えによる組換え</b>：同じ染色体上の遺伝子の組み合わせも変わる。</li>
+  <li><b>受精</b>：どの卵とどの精子が受精するかも偶然。</li>
+ </ol>
+ <div class="card"><h3>計算のコツ：配偶子と子の遺伝子型の種類</h3><p>AaBbDd で、A と B が連鎖、D は別の染色体にあるとき：<br>・組換えなし → 配偶子は（AB・ab）×（D・d）＝ <span class="mk">4種類</span>、子の遺伝子型は 3×3＝<span class="mk">9種類</span><br>・組換えあり → 配偶子は（AB・Ab・aB・ab）×（D・d）＝ <span class="mk">8種類</span>、子の遺伝子型は 3×3×3＝<span class="mk">27種類</span></p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>多様性のもと：<span class="mk">相同染色体の分かれ方</span>（ヒトで2²³通り）・<span class="mk">乗換え</span>・<span class="mk">受精</span></div>
+ <div class="tool"><button class="btn" data-all="s5">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第4章 生殖 ／ 3. 遺伝子の多様な組み合わせ</footer>
+
+<script>
+{
+const Q=[
+ {q:"異なる染色体にある遺伝子の関係を何という？",c:["独立","連鎖","組換え"],a:0,s:"s1"},
+ {q:"AとBが独立のとき、AaBbがつくる配偶子AB：Ab：aB：abの比は？",c:["1：1：1：1","9：3：3：1","1：0：0：1"],a:0,s:"s1"},
+ {q:"AとBが独立のとき、AaBbの自家受精で子の表現型の比は？",c:["1：1：1：1","3：1","9：3：3：1"],a:2,s:"s1"},
+ {q:"同じ染色体にある遺伝子の関係を何という？",c:["独立","連鎖","優性"],a:1,s:"s2"},
+ {q:"連鎖している遺伝子の組み合わせが乗換えで変わることを何という？",c:["組換え","突然変異","分離"],a:0,s:"s2"},
+ {q:"AとB（aとb）が連鎖し組換えが起こるとき、配偶子の比は？",c:["n：1：1：n","1：n：n：1","1：1：1：1"],a:0,s:"s2"},
+ {q:"組換え価の求め方は？",c:["組換えの配偶子÷全配偶子×100","組換えの配偶子÷組換えなしの配偶子×100","優性の個体÷全個体×100"],a:0,s:"s3"},
+ {q:"検定交雑で〔AB〕：〔Ab〕：〔aB〕：〔ab〕＝45：5：5：45。組換え価は？",c:["5％","10％","20％"],a:1,s:"s3"},
+ {q:"検定交雑で〔AB〕：〔Ab〕：〔aB〕：〔ab〕＝4：1：1：4。組換え価は？",c:["10％","20％","25％"],a:1,s:"s3"},
+ {q:"組換え価の範囲は？",c:["0％以上50％未満","0％以上100％以下","50％以上100％未満"],a:0,s:"s3"},
+ {q:"遺伝子どうしが離れているほど、組換え価は？",c:["大きくなる","小さくなる","変わらない"],a:0,s:"s4"},
+ {q:"ショウジョウバエで染色体地図をつくったのは？",c:["メンデル","モーガン","ジャコブ"],a:1,s:"s4"},
+ {q:"A−B 7％、B−C 3％、A−C 10％ のとき、真ん中の遺伝子は？",c:["A","B","C"],a:1,s:"s4"},
+ {q:"ヒト（n＝23）で、相同染色体の分かれ方だけでできる配偶子の種類は？",c:["23通り","46通り","2²³通り"],a:2,s:"s5"},
+ {q:"AとBが連鎖（組換えなし）、Dは独立のとき、AaBbDdの配偶子の種類は？",c:["4種類","8種類","9種類"],a:0,s:"s5"}
+];
+const S=[
+ ["s1","別々の染色体＝{独立}。互いに関係なく配偶子に入る＝{独立の法則}"],
+ ["s1","AaBb：自家受精で{9：3：3：1}、検定交雑で{1：1：1：1}"],
+ ["s2","同じ染色体＝{連鎖}。乗換えで組み合わせが変わる＝{組換え}"],
+ ["s2","AB連鎖で組換えあり→配偶子 AB：Ab：aB：ab＝{n：1：1：n}"],
+ ["s3","{組換え価}（％）＝組換えの配偶子÷全配偶子×100"],
+ ["s3","検定交雑の子の比＝配偶子の比。n：1：1：n なら{100/(n＋1)}％"],
+ ["s3","組換え価は{0}％以上{50}％未満"],
+ ["s4","離れているほど組換え価が大きい→{染色体地図}（{モーガン}）"],
+ ["s4","3遺伝子の組換え価から順番を決める＝{三点交雑}"],
+ ["s5","多様性のもと：相同染色体の分かれ方（ヒトで{2²³}通り）・{乗換え}・{受精}"]
+];
+const names={s1:"1 独立の法則",s2:"2 連鎖と組換え",s3:"3 組換え価の求め方",s4:"4 染色体地図",s5:"5 多様な遺伝子の組み合わせ"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-4-3-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>
