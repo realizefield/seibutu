@@ -98,6 +98,7 @@ h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-ra
 footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
 @media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
 </style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
 </head>
 <body>
 <header class="top">
@@ -223,6 +224,13 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
   </tbody>
  </table></div>
  <p>どのコドンがどのアミノ酸を指定するかをまとめたものを <button class="bl" data-a="遺伝暗号表"></button>（コドン表）といいます。<span class="mk">ニーレンバーグ</span>が人工のmRNA（UUUU…）からフェニルアラニンだけがつながることを見つけたのをきっかけに、<span class="mk">コラナ</span>らによって64種類すべてのコドンが解読されました。</p>
+ <div class="card"><h3>入試に出る：人工mRNAでコドンを決める考え方</h3><p>くり返しのある人工mRNAを試験管で翻訳させ、できたポリペプチドを調べます。読みはじめの位置は決まっていないものとします。</p>
+  <ul>
+   <li><b>2塩基のくり返し</b> UCUCUC… → 読みわくはどこから読んでも UCU・CUC の<span class="mk">交互</span>。できるのは <span class="mk">2種類のアミノ酸が交互に並んだ1種類</span>のペプチド。</li>
+   <li><b>3塩基のくり返し</b> UUCUUC… → 読み始めで UUC・UCU・CUU の<span class="mk">3通りの読みわく</span>。できるのは <span class="mk">1種類のアミノ酸だけでできたペプチドが3種類</span>。</li>
+   <li><b>4塩基のくり返し</b> UUACUUAC… → 4つのコドンが順にくり返す。終止コドン（UAA など）がふくまれる読みわくでは短いペプチドしかできない。</li>
+  </ul>
+  <p>2つの実験で共通して出てくるアミノ酸とコドンを照らし合わせると、どのコドンがどのアミノ酸かを決められます。</p></div>
  <div style="overflow-x:auto"><table class="tb codon" style="font-size:13px;line-height:1.5">
 <thead><tr><th>1番目</th><th colspan="4">2番目の塩基　U ／ C ／ A ／ G</th><th>3番目</th></tr></thead>
 <tbody>
@@ -364,7 +372,8 @@ const Q=[
  {q:"リボソームがmRNAを読む向きは？",c:["3′→5′","5′→3′","両方向"],a:1,s:"s5"},
  {q:"コドンUGGに結合するtRNAのアンチコドンは（3′→5′に読む）？",c:["UGG","TCC","ACC"],a:2,s:"s5"},
  {q:"原核細胞で転写と翻訳が同時に行われる理由は？",c:["核膜がないから","リボソームがないから","DNAが線状だから"],a:0,s:"s6"},
- {q:"原核細胞のDNAの形は？",c:["線状","らせんをもたない","環状"],a:2,s:"s6"}
+ {q:"原核細胞のDNAの形は？",c:["線状","らせんをもたない","環状"],a:2,s:"s6"},
+ {q:"人工mRNA UUCUUCUUC…（読みはじめは自由）を翻訳させると、できるペプチドは？",c:["2種類のアミノ酸が交互に並ぶ1種類","1種類のアミノ酸だけのペプチドが3種類","アミノ酸が3種類ずつ並ぶ1種類"],a:1,s:"s4"}
 ];
 const S=[
  ["s1","DNA→（{転写}）→RNA→（{翻訳}）→タンパク質＝{セントラルドグマ}"],

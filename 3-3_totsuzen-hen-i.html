@@ -98,6 +98,7 @@ h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-ra
 footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
 @media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
 </style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
 </head>
 <body>
 <header class="top">
@@ -127,6 +128,8 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
  <a class="tab" href="#s2">2 置換と鎌状赤血球症</a>
  <a class="tab" href="#s3">3 挿入・欠失とフレームシフト</a>
  <a class="tab" href="#s4">4 ゲノムの多様性</a>
+ <a class="tab" href="#s5">5 遺伝子と酵素</a>
+ <a class="tab" href="#s6">6 代謝異常とDNAの修復</a>
  <a class="tab" href="#renshu">練習問題</a>
  <a class="tab red" href="#akasheet">赤シートまとめ</a>
 </div></nav>
@@ -229,6 +232,90 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
  <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
 </section>
 
+<section id="s5" data-sec="s5">
+ <div class="sec-head"><h2><span class="no">5</span>遺伝子と酵素（一遺伝子一酵素説）</h2><div class="abc" data-k="s5">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>生き物の体の中では、物質がいくつもの酵素によって順番に変えられていきます（代謝経路）。酵素はタンパク質なので、<span class="mk">遺伝子が変わると酵素が変わり、代謝経路のどこかが止まる</span>ことがあります。これを確かめたのが、<button class="bl" data-a="ビードル"></button> と <button class="bl" data-a="テータム"></button> の <button class="bl" data-a="アカパンカビ"></button> を使った実験です。</p>
+ <ul>
+  <li>アカパンカビの野生株は、糖や無機塩類だけの <button class="bl" data-a="最少培地"></button> でも、必要なアミノ酸を自分で合成して育つ。</li>
+  <li>X線を当てて突然変異を起こさせると、最少培地では育たず、<span class="mk">アルギニンを加えると育つ株</span>（アルギニン要求株）ができた。</li>
+  <li>アルギニン要求株は、最少培地に何を加えると育つかで、3つのタイプ（Ⅰ・Ⅱ・Ⅲ）に分けられた。</li>
+ </ul>
+ <div class="fig">
+  <svg viewBox="0 0 720 200" role="img" aria-label="アルギニンができるまでの代謝経路と、各変異株が欠いている酵素">
+   <defs><marker id="a35" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs>
+   <g font-size="15" font-weight="700" text-anchor="middle">
+    <rect x="10" y="60" width="110" height="44" rx="10" fill="#eef3f1"/><text x="65" y="88" style="fill:var(--ink)">前駆物質</text>
+    <rect x="200" y="60" width="110" height="44" rx="10" fill="#d6e6ff"/><text x="255" y="88" fill="#2a5bb8">オルニチン</text>
+    <rect x="390" y="60" width="110" height="44" rx="10" fill="#e9fbf1"/><text x="445" y="88" fill="#118a55">シトルリン</text>
+    <rect class="keybox" x="580" y="60" width="120" height="44" rx="10" fill="#fff3a8"/><text x="640" y="88" fill="#c2410c">アルギニン</text>
+    <path d="M122 82 h70" stroke="#7d8f87" stroke-width="4" marker-end="url(#a35)"/>
+    <path d="M312 82 h70" stroke="#7d8f87" stroke-width="4" marker-end="url(#a35)"/>
+    <path d="M502 82 h70" stroke="#7d8f87" stroke-width="4" marker-end="url(#a35)"/>
+    <g font-size="13"><text x="160" y="50" fill="#6b3fc4">酵素1</text><text x="350" y="50" fill="#6b3fc4">酵素2</text><text x="540" y="50" fill="#6b3fc4">酵素3</text></g>
+    <g font-size="13" fill="#ff3b4e"><text x="160" y="135">✕ Ⅰ型</text><text x="350" y="135">✕ Ⅱ型</text><text x="540" y="135">✕ Ⅲ型</text></g>
+    <g font-size="12" font-weight="400" style="fill:var(--ink)"><text x="160" y="155">遺伝子1の変異</text><text x="350" y="155">遺伝子2の変異</text><text x="540" y="155">遺伝子3の変異</text></g>
+    <text x="360" y="190" font-size="13" font-weight="400" style="fill:var(--ink)">止まった所より「後ろ」の物質を加えると育つ</text>
+   </g>
+  </svg>
+ </div>
+ <div style="overflow-x:auto"><table class="tb">
+  <thead><tr><th>最少培地に加えた物質</th><th>なし</th><th>オルニチン</th><th>シトルリン</th><th>アルギニン</th><th>欠けている酵素</th></tr></thead>
+  <tbody>
+   <tr><td>野生株</td><td>○</td><td>○</td><td>○</td><td>○</td><td>なし</td></tr>
+   <tr><td>Ⅰ型</td><td>×</td><td>○</td><td>○</td><td>○</td><td><b>酵素1</b></td></tr>
+   <tr><td>Ⅱ型</td><td>×</td><td>×</td><td>○</td><td>○</td><td><b>酵素2</b></td></tr>
+   <tr><td>Ⅲ型</td><td>×</td><td>×</td><td>×</td><td>○</td><td><b>酵素3</b></td></tr>
+  </tbody>
+ </table></div>
+ <p>考え方：育つ株が<span class="mk">多い物質ほど経路の後ろ</span>にあります。アルギニンはどの株でも育つのでいちばん後ろ、次にシトルリン、オルニチンの順です。また、Ⅱ型の株ではシトルリンの手前で止まるので、<span class="mk">オルニチンがたまります</span>。</p>
+ <p>この結果から、ビードルとテータムは「1つの遺伝子が1つの酵素の合成を決めている」という <button class="bl" data-a="一遺伝子一酵素説"></button> をとなえました。現在では、1つの遺伝子は1本のポリペプチドを指定すると考えられています（一遺伝子一ポリペプチド説）。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>アカパンカビ（ビードルとテータム）→<span class="mk">一遺伝子一酵素説</span>。前駆物質→<span class="mk">オルニチン</span>→<span class="mk">シトルリン</span>→アルギニン。止まった所の<span class="mk">手前の物質がたまり</span>、後ろの物質を加えると育つ</div>
+ <div class="tool"><button class="btn" data-all="s5">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s6" data-sec="s6">
+ <div class="sec-head"><h2><span class="no">6</span>ヒトの代謝異常とDNAの修復</h2><div class="abc" data-k="s6">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>ヒトでも、酵素の遺伝子に突然変異があると、代謝経路が途中で止まって病気になることがあります。アミノ酸の <span class="mk">フェニルアラニン</span> の代謝経路が、入試によく出ます。</p>
+ <div class="fig">
+  <svg viewBox="0 0 720 240" role="img" aria-label="フェニルアラニンの代謝経路と、酵素が欠けたときの病気">
+   <defs><marker id="a36" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs>
+   <g font-size="14" font-weight="700" text-anchor="middle">
+    <rect x="10" y="40" width="130" height="40" rx="10" fill="#d6e6ff"/><text x="75" y="66" fill="#2a5bb8">フェニルアラニン</text>
+    <rect x="230" y="40" width="100" height="40" rx="10" fill="#d6e6ff"/><text x="280" y="66" fill="#2a5bb8">チロシン</text>
+    <rect x="420" y="40" width="160" height="40" rx="10" fill="#d6e6ff"/><text x="500" y="66" fill="#2a5bb8">ホモゲンチジン酸</text>
+    <rect x="620" y="40" width="90" height="40" rx="10" fill="#eef3f1"/><text x="665" y="66" style="fill:var(--ink)">CO₂・H₂O</text>
+    <rect x="230" y="150" width="100" height="40" rx="10" fill="#f3e3d3"/><text x="280" y="176" fill="#8a4b14">メラニン</text>
+    <path d="M142 60 h80" stroke="#7d8f87" stroke-width="4" marker-end="url(#a36)"/>
+    <path d="M332 60 h80" stroke="#7d8f87" stroke-width="4" marker-end="url(#a36)"/>
+    <path d="M582 60 h30" stroke="#7d8f87" stroke-width="4" marker-end="url(#a36)"/>
+    <path d="M280 82 v60" stroke="#7d8f87" stroke-width="4" marker-end="url(#a36)"/>
+    <path d="M75 82 v60" stroke="#ff3b4e" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#a36)"/>
+    <text x="75" y="170" font-size="13" fill="#ff3b4e">フェニルピルビン酸</text>
+    <rect class="keybox" x="148" y="14" width="74" height="24" rx="8" fill="#fff3a8"/>
+    <g font-size="13"><text x="185" y="31" fill="#c2410c">✕ 酵素A</text><text x="330" y="118" fill="#c2410c">✕ 酵素B</text><text x="597" y="31" fill="#c2410c">✕ 酵素C</text></g>
+    <g font-size="12" font-weight="400" style="fill:var(--ink)"><text x="75" y="215">A欠損：フェニルケトン尿症</text><text x="300" y="215">B欠損：アルビノ（白皮症）</text><text x="560" y="110">C欠損：アルカプトン尿症</text></g>
+   </g>
+  </svg>
+ </div>
+ <div style="overflow-x:auto"><table class="tb">
+  <thead><tr><th>病気</th><th>はたらかない酵素</th><th>どうなる</th></tr></thead>
+  <tbody>
+   <tr><td><button class="bl" data-a="フェニルケトン尿症"></button></td><td>フェニルアラニン → チロシン</td><td>フェニルアラニンがたまり、フェニルピルビン酸が尿に出る。脳の発達に影響するので、新生児のうちに検査し食事で治療する</td></tr>
+   <tr><td><button class="bl" data-a="アルビノ"></button>（白皮症）</td><td>チロシン → メラニン</td><td>黒い色素メラニンができず、皮ふや毛が白くなる</td></tr>
+   <tr><td><button class="bl" data-a="アルカプトン尿症"></button></td><td>ホモゲンチジン酸の分解</td><td>ホモゲンチジン酸が尿に出て、空気にふれると尿が黒くなる</td></tr>
+  </tbody>
+ </table></div>
+ <h3>DNAの修復</h3>
+ <p>DNAは、紫外線や化学物質で毎日のように傷つきます。たとえば紫外線は、となり合ったチミンどうしをくっつけてしまいます。それでも突然変異がめったに起こらないのは、細胞に <button class="bl" data-a="DNAの修復"></button> のしくみがあるからです。</p>
+ <ul>
+  <li>複製のとき、DNAポリメラーゼはまちがった塩基をつなぐと、それを取り除いてつなぎ直す（<span class="mk">校正</span>）。</li>
+  <li>傷ついた部分は、修復にはたらく酵素が<span class="mk">切り取り</span>、反対側の鎖を鋳型にして正しい塩基をつなぎ直す。最後に <span class="mk">DNAリガーゼ</span> がつなぐ。</li>
+  <li>修復がまにあわなかった変化が、突然変異として残る。</li>
+ </ul>
+ <div class="point"><b class="lbl">必須ポイント</b>フェニルアラニン→チロシンの酵素なし＝<span class="mk">フェニルケトン尿症</span>／チロシン→メラニンなし＝<span class="mk">アルビノ</span>／ホモゲンチジン酸を分解できない＝<span class="mk">アルカプトン尿症</span>。傷は切り取って反対側の鎖を鋳型に<span class="mk">修復</span></div>
+ <div class="tool"><button class="btn" data-all="s6">この節の答えをぜんぶ見る</button></div>
+</section>
+
 <section id="renshu">
  <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
  <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
@@ -261,7 +348,13 @@ const Q=[
  {q:"AUG GCU CAU… の2番目のコドンのGが欠失すると、2番目のコドンは？",c:["GCU","UCA","CUC"],a:2,s:"s3"},
  {q:"個人の間に見られる1塩基単位の塩基配列のちがいは？",c:["SNP","PCR","GFP"],a:0,s:"s4"},
  {q:"SNPが多く見られ、形質に影響しにくい場所は？",c:["エキソン","イントロン","プロモーター"],a:1,s:"s4"},
- {q:"DNA鑑定（個人識別）に利用されるのは？",c:["くり返し配列の回数のちがい","コドン表のちがい","リボソームの数"],a:0,s:"s4"}
+ {q:"DNA鑑定（個人識別）に利用されるのは？",c:["くり返し配列の回数のちがい","コドン表のちがい","リボソームの数"],a:0,s:"s4"},
+ {q:"アカパンカビを使って一遺伝子一酵素説をとなえたのは？",c:["メセルソンとスタール","ビードルとテータム","ジャコブとモノー"],a:1,s:"s5"},
+ {q:"アルギニン要求株のうち、シトルリンかアルギニンを加えると育つ株が欠いている酵素は？",c:["オルニチン→シトルリンの酵素","前駆物質→オルニチンの酵素","シトルリン→アルギニンの酵素"],a:0,s:"s5"},
+ {q:"アルギニンを加えたときだけ育つ株の細胞にたまる物質は？",c:["オルニチン","アルギニン","シトルリン"],a:2,s:"s5"},
+ {q:"フェニルアラニンをチロシンに変える酵素が欠けて起こる病気は？",c:["アルカプトン尿症","フェニルケトン尿症","アルビノ"],a:1,s:"s6"},
+ {q:"チロシンからメラニンをつくれないと起こるのは？",c:["アルビノ（白皮症）","鎌状赤血球症","フェニルケトン尿症"],a:0,s:"s6"},
+ {q:"DNAの傷ついた部分を切り取ったあと、正しい塩基を入れるときの鋳型は？",c:["mRNA","反対側の鎖","tRNA"],a:1,s:"s6"}
 ];
 const S=[
  ["s1","塩基配列の変化＝{突然変異}：{置換}・{欠失}・{挿入}"],
@@ -271,9 +364,15 @@ const S=[
  ["s3","1塩基の挿入・欠失→読みわくがずれる＝{フレームシフト}（影響が大きい）"],
  ["s3","3の倍数の挿入・欠失→読みわくは{ずれない}"],
  ["s4","個人間の1塩基のちがい＝{一塩基多型}（{SNP}）。多くは{イントロン}にある"],
- ["s4","くり返し配列の回数のちがい→{個人識別}（DNA鑑定）"]
+ ["s4","くり返し配列の回数のちがい→{個人識別}（DNA鑑定）"],
+ ["s5","{ビードル}と{テータム}：{アカパンカビ}の栄養要求株→{一遺伝子一酵素説}"],
+ ["s5","前駆物質→{オルニチン}→{シトルリン}→{アルギニン}"],
+ ["s5","止まった所の{手前}の物質がたまる。{後ろ}の物質を加えると育つ"],
+ ["s6","フェニルアラニン→チロシンの酵素なし＝{フェニルケトン尿症}"],
+ ["s6","チロシン→メラニンなし＝{アルビノ}／ホモゲンチジン酸を分解できない＝{アルカプトン尿症}"],
+ ["s6","DNAの傷は切り取り、{反対側の鎖}を鋳型に修復。複製時はDNAポリメラーゼが{校正}"]
 ];
-const names={s1:"1 突然変異とは",s2:"2 置換と鎌状赤血球症",s3:"3 挿入・欠失とフレームシフト",s4:"4 ゲノムの多様性"};
+const names={s1:"1 突然変異とは",s2:"2 置換と鎌状赤血球症",s3:"3 挿入・欠失とフレームシフト",s4:"4 ゲノムの多様性",s5:"5 遺伝子と酵素（一遺伝子一酵素説）",s6:"6 ヒトの代謝異常とDNAの修復"};
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
