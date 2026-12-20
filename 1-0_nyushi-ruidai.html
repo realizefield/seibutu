@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>/* GAMBA体験版の見張り：体験版の入口を開いたブラウザだけで働きます */try{if(parseInt(localStorage.getItem("gamba_demo_start"),10)){var g=document.createElement("script");g.src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js";document.head.appendChild(g);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第1章 細胞と分子 入試問題（類題）｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="crumb"><a href="index.html" style="color:inherit">目次</a> ／ 第1編 生命現象と物質 ／ 第1章 細胞と分子</div>
+<h1>第1章 細胞と分子 入試問題（類題）</h1>
+<p>入試によく出るテーマ（細胞小器官、細胞骨格とモータータンパク質、膜輸送、タンパク質の構造、免疫、酵素の反応速度）をもとに作った練習問題です。例題3題と問題9題があります。答えは最初から入っています。まず問題と答えを読んで解き方をつかみ、次に「はがす」で答えを隠して自分で解いてみよう。わからないときは各問の下のボタンで、その単元の解説へ飛べます。</p>
+</div></header>
+<nav class="tabs" aria-label="分野"><div class="wrap" id="chips"></div></nav>
+<main class="wrap">
+<style>
+.tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.tb th,.tb td{border:1px solid var(--line);padding:6px 8px;text-align:left}.tb thead th{background:var(--paper)}
+.pq{border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0;background:var(--bg)}
+.pqh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.pqh h2{font-size:clamp(19px,3.4vw,24px);margin:0;flex:1 1 260px}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}.tag.k{color:var(--sub)}
+.src{font-size:13px;color:var(--sub);width:100%}
+.pbody p{margin:8px 0}.pbody p.sq{font-weight:700;margin-top:12px}.pbody p.opt{padding-left:1.2em;color:var(--ink)}
+.ul{text-decoration:underline;font-size:.85em}
+.pf{margin:10px 0;text-align:center}.pf img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:6px}
+.pans{margin-top:14px;background:var(--paper);border-radius:12px;padding:12px 14px}
+.pah{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.btn.sm{min-height:40px;font-size:14px;padding:6px 12px}
+.al{margin:8px 0;padding-left:0;list-style:none}.al li{margin:6px 0;line-height:1.9}
+.al .bl{min-width:3em;text-align:left;white-space:normal}
+.kai{font-size:15px}.links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chipb{cursor:pointer;background:var(--bg)}.chipb[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.pq[hidden]{display:none}
+.flow{background:var(--paper);border:2px dashed var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;line-height:2}
+.pf svg .key{filter:drop-shadow(0 0 4px #ffd93d)}
+</style>
+<div class="tool" style="margin-top:16px"><button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">答えの部分をタップすると、1つずつはがしたり、もどしたりできます。</span></div>
+<article class="pq" id="qe1" data-unit="細胞の構造" data-kind="基本例題">
+<div class="pqh"><h2>例題1　細胞小器官のはたらき</h2><span class="tag">細胞の構造</span><span class="tag k">基本例題</span></div>
+<div class="pbody"><p class="">次のア～キは、真核細胞にみられる構造である。</p><p class="opt">ア 核　イ ミトコンドリア　ウ 葉緑体　エ リボソーム　オ ゴルジ体　カ リソソーム　キ 中心体</p><p class="sq">(1) 二重膜でできていて独自のDNAをもち、細胞内共生によってできたと考えられるものをすべて選べ。</p><p class="sq">(2) 膜をもたないものをすべて選べ。</p><p class="sq">(3) 大腸菌の細胞にもあるものを1つ選べ。</p><p class="sq">(4) すい臓の細胞でつくられた消化酵素が細胞外へ出るまでに通る構造を、順に3つ並べよ（小胞体を含めてよい）。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qe1">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="イ・ウ"></button></li><li><b>(2)</b> <button class="bl" data-a="エ・キ"></button></li><li><b>(3)</b> <button class="bl" data-a="エ"></button></li><li><b>(4)</b> <button class="bl" data-a="リボソーム → 小胞体 → ゴルジ体"></button></li></ul>
+<p class="kai"><b>解説</b>　ミトコンドリアと葉緑体は、取りこまれた原核生物がもとになったと考えられ、二重膜と独自のDNAをもつ（核も二重膜の核膜をもつが、細胞内共生でできたものではない）。リボソームと中心体は膜をもたない。原核細胞にもあるのはリボソーム。分泌タンパク質はリボソームでつくられ、小胞体→ゴルジ体を通り、エキソサイトーシスで外へ出る。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="1-1_saibou-kouzou.html#s4">1-1 細胞小器官 →</a><a class="go" href="1-1_saibou-kouzou.html#s2">1-1 原核細胞 →</a></div></div>
+</article><article class="pq" id="qe2" data-unit="酵素" data-kind="考察例題">
+<div class="pqh"><h2>例題2　酵素の反応速度と阻害</h2><span class="tag">酵素</span><span class="tag k">考察例題</span></div>
+<div class="pbody"><p class="">下のグラフのAは、ある酵素の量を一定にして、基質濃度と反応速度の関係を調べた結果である。B・Cは、それぞれ別の阻害物質を一定量加えて同じ実験をした結果である。</p><div class="pf"><svg viewBox="0 0 600 250" role="img" aria-label="基質濃度と反応速度のグラフ" font-family="Hiragino Sans,Meiryo,sans-serif">
+<line x1="60" y1="20" x2="60" y2="200" stroke="#555" stroke-width="2"/><line x1="60" y1="200" x2="560" y2="200" stroke="#555" stroke-width="2"/>
+<text x="310" y="236" font-size="14" text-anchor="middle" fill="#2b2b2b">基質濃度 →</text>
+<text x="26" y="110" font-size="14" fill="#2b2b2b" transform="rotate(-90 26 110)" text-anchor="middle">反応速度 →</text>
+<path d="M60.0 200.0 L68.0 164.3 L76.0 142.3 L84.0 127.4 L92.0 116.7 L100.0 108.5 L108.0 102.2 L116.0 97.1 L124.0 92.9 L132.0 89.3 L140.0 86.4 L148.0 83.8 L156.0 81.6 L164.0 79.6 L172.0 77.9 L180.0 76.4 L188.0 75.0 L196.0 73.8 L204.0 72.6 L212.0 71.6 L220.0 70.7 L228.0 69.8 L236.0 69.0 L244.0 68.3 L252.0 67.6 L260.0 67.0 L268.0 66.4 L276.0 65.9 L284.0 65.4 L292.0 64.9 L300.0 64.5 L308.0 64.0 L316.0 63.6 L324.0 63.3 L332.0 62.9 L340.0 62.6 L348.0 62.2 L356.0 61.9 L364.0 61.7 L372.0 61.4 L380.0 61.1 L388.0 60.9 L396.0 60.6 L404.0 60.4 L412.0 60.2 L420.0 60.0 L428.0 59.8 L436.0 59.6 L444.0 59.4 L452.0 59.2 L460.0 59.0 L468.0 58.9 L476.0 58.7 L484.0 58.5 L492.0 58.4 L500.0 58.2 L508.0 58.1 L516.0 58.0 L524.0 57.8 L532.0 57.7 L540.0 57.6" fill="none" stroke="#1fb070" stroke-width="4" /><path d="M60.0 200.0 L68.0 181.7 L76.0 167.4 L84.0 155.9 L92.0 146.4 L100.0 138.5 L108.0 131.8 L116.0 126.1 L124.0 121.1 L132.0 116.7 L140.0 112.8 L148.0 109.3 L156.0 106.2 L164.0 103.5 L172.0 100.9 L180.0 98.6 L188.0 96.6 L196.0 94.6 L204.0 92.9 L212.0 91.2 L220.0 89.7 L228.0 88.3 L236.0 87.0 L244.0 85.8 L252.0 84.6 L260.0 83.5 L268.0 82.5 L276.0 81.6 L284.0 80.7 L292.0 79.8 L300.0 79.0 L308.0 78.3 L316.0 77.6 L324.0 76.9 L332.0 76.2 L340.0 75.6 L348.0 75.0 L356.0 74.4 L364.0 73.9 L372.0 73.4 L380.0 72.9 L388.0 72.4 L396.0 72.0 L404.0 71.5 L412.0 71.1 L420.0 70.7 L428.0 70.3 L436.0 69.9 L444.0 69.6 L452.0 69.2 L460.0 68.9 L468.0 68.6 L476.0 68.2 L484.0 67.9 L492.0 67.6 L500.0 67.4 L508.0 67.1 L516.0 66.8 L524.0 66.6 L532.0 66.3 L540.0 66.1" fill="none" stroke="#2a5bb8" stroke-width="4" stroke-dasharray="8 6"/><path d="M60.0 200.0 L68.0 182.1 L76.0 171.2 L84.0 163.7 L92.0 158.3 L100.0 154.3 L108.0 151.1 L116.0 148.5 L124.0 146.4 L132.0 144.7 L140.0 143.2 L148.0 141.9 L156.0 140.8 L164.0 139.8 L172.0 139.0 L180.0 138.2 L188.0 137.5 L196.0 136.9 L204.0 136.3 L212.0 135.8 L220.0 135.3 L228.0 134.9 L236.0 134.5 L244.0 134.2 L252.0 133.8 L260.0 133.5 L268.0 133.2 L276.0 132.9 L284.0 132.7 L292.0 132.5 L300.0 132.2 L308.0 132.0 L316.0 131.8 L324.0 131.6 L332.0 131.5 L340.0 131.3 L348.0 131.1 L356.0 131.0 L364.0 130.8 L372.0 130.7 L380.0 130.6 L388.0 130.4 L396.0 130.3 L404.0 130.2 L412.0 130.1 L420.0 130.0 L428.0 129.9 L436.0 129.8 L444.0 129.7 L452.0 129.6 L460.0 129.5 L468.0 129.4 L476.0 129.3 L484.0 129.3 L492.0 129.2 L500.0 129.1 L508.0 129.1 L516.0 129.0 L524.0 128.9 L532.0 128.9 L540.0 128.8" fill="none" stroke="#e8590c" stroke-width="4" stroke-dasharray="2 6"/>
+<g font-size="15" font-weight="700"><text x="545" y="58" fill="#1fb070">A</text><text x="545" y="88" fill="#2a5bb8">B</text><text x="545" y="138" fill="#e8590c">C</text></g>
+</svg></div><p class="sq">(1) Aで、基質濃度が高くなると反応速度が一定になるのはなぜか。</p><p class="sq">(2) 基質とよく似た形の物質を加えたのはB・Cのどちらか。また、この阻害を何というか。</p><p class="sq">(3) Cの阻害物質が結合する、活性部位とは別の部位を何というか。</p><p class="sq">(4) Bで、基質濃度を十分高くすると反応速度はどうなるか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qe2">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="すべての酵素が基質と結合して（酵素－基質複合体になって）ふさがるから"></button></li><li><b>(2)</b> <button class="bl" data-a="B・競争的阻害"></button></li><li><b>(3)</b> <button class="bl" data-a="アロステリック部位"></button></li><li><b>(4)</b> <button class="bl" data-a="Aとほぼ同じ最大の速度に近づく"></button></li></ul>
+<p class="kai"><b>解説</b>　競争的阻害では、阻害物質と基質が活性部位をうばい合う。基質をふやすと基質が勝つので、最大速度は変わらない（B）。非競争的阻害では阻害物質が活性部位以外に結合して酵素の形を変えるので、基質をふやしても最大速度が下がったまま（C）。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="1-7_kouso.html#s3">1-7 酵素の性質 →</a><a class="go" href="1-7_kouso.html#s5">1-7 酵素の阻害 →</a></div></div>
+</article><article class="pq" id="qe3" data-unit="細胞膜とその働き" data-kind="基本例題">
+<div class="pqh"><h2>例題3　浸透と細胞の体積</h2><span class="tag">細胞膜とその働き</span><span class="tag k">基本例題</span></div>
+<div class="pbody"><p class="">ヒトの赤血球と植物の表皮細胞を、濃度の異なる3種類の食塩水（ア 0.3％、イ 0.9％、ウ 3％）に入れた。0.9％食塩水は赤血球と等張である。</p><p class="sq">(1) 赤血球が破裂する（溶血する）のはア～ウのどれか。</p><p class="sq">(2) 植物細胞で、細胞膜が細胞壁からはなれる現象を何というか。それが起こるのはア～ウのどれか。</p><p class="sq">(3) 植物細胞をアに入れても破裂しないのはなぜか。</p><p class="sq">(4) 細胞膜のように、水は通すが溶質は通しにくい性質を何というか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qe3">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="ア"></button></li><li><b>(2)</b> <button class="bl" data-a="原形質分離・ウ"></button></li><li><b>(3)</b> <button class="bl" data-a="じょうぶな細胞壁があり、それ以上ふくらめないから"></button></li><li><b>(4)</b> <button class="bl" data-a="半透性"></button></li></ul>
+<p class="kai"><b>解説</b>　水は濃度の低い液から高い液へ膜を通って移動する（浸透）。低張液（ア）では細胞に水が入り、赤血球は破裂する。植物は細胞壁があるので破裂せず、細胞壁を押す圧力（膨圧）が生じる。高張液（ウ）では水が出て、植物細胞は原形質分離を起こす。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="1-3_saibou-maku.html#s3">1-3 物質の移動 →</a><a class="go" href="1-4_maku-hataraki.html#s1">1-4 アクアポリン →</a></div></div>
+</article><article class="pq" id="qp1" data-unit="細胞を構成する物質" data-kind="知識">
+<div class="pqh"><h2>問題1　生体物質と元素</h2><span class="tag">細胞を構成する物質</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="sq">(1) 次の物質のうち、窒素（N）をふくむものをすべて選べ。</p><p class="opt">ア グルコース　イ DNA　ウ 脂肪　エ タンパク質　オ ATP　カ セルロース</p><p class="sq">(2) リン（P）をふくむものを、(1)のア～カからすべて選べ。</p><p class="sq">(3) 動物細胞で、水の次に多い物質は何か。</p><p class="sq">(4) 植物が細胞壁に、動物が肝臓や筋肉にたくわえる多糖をそれぞれ答えよ（植物は細胞壁の成分を答える）。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp1">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="イ・エ・オ"></button></li><li><b>(2)</b> <button class="bl" data-a="イ・オ"></button></li><li><b>(3)</b> <button class="bl" data-a="タンパク質"></button></li><li><b>(4)</b> <button class="bl" data-a="植物：セルロース、動物：グリコーゲン"></button></li></ul>
+<p class="kai"><b>解説</b>　炭水化物と脂肪は C・H・O だけでできている。核酸と ATP は塩基（N）とリン酸（P）をもつ。タンパク質はアミノ基（N）をもち、S をふくむものもある。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="1-0_busshitsu.html#s1">1-0 物質の割合と元素 →</a><a class="go" href="1-0_busshitsu.html#s4">1-0 炭水化物 →</a></div></div>
+</article><article class="pq" id="qp2" data-unit="細胞骨格" data-kind="知識">
+<div class="pqh"><h2>問題2　細胞骨格とモータータンパク質</h2><span class="tag">細胞骨格</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="">細胞骨格には、アクチンフィラメント・微小管・中間径フィラメントの3種類がある。</p><p class="sq">(1) 3種類を太いほうから順に並べよ。</p><p class="sq">(2) 次の①～④に最も関係が深い細胞骨格を答えよ。</p><p class="opt">① 紡錘糸　② 動物細胞の細胞質分裂（くびれ）　③ 繊毛の 9＋2 構造　④ 皮ふを強くするケラチン</p><p class="sq">(3) 微小管の上を、＋端の方向へ物質を運ぶモータータンパク質と、－端の方向へ運ぶモータータンパク質をそれぞれ答えよ。</p><p class="sq">(4) アクチンフィラメントと結合して筋収縮や原形質流動を起こすモータータンパク質を答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp2">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="微小管 → 中間径フィラメント → アクチンフィラメント"></button></li><li><b>(2)</b> <button class="bl" data-a="① 微小管　② アクチンフィラメント　③ 微小管　④ 中間径フィラメント"></button></li><li><b>(3)</b> <button class="bl" data-a="＋端：キネシン、－端：ダイニン"></button></li><li><b>(4)</b> <button class="bl" data-a="ミオシン"></button></li></ul>
+<p class="kai"><b>解説</b>　太さは微小管（約25nm）＞中間径フィラメント（約10nm）＞アクチンフィラメント（約7nm）。モータータンパク質はATPを分解したエネルギーで動く。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="1-2_saibou-kokkaku.html#s1">1-2 3種類の細胞骨格 →</a><a class="go" href="1-2_saibou-kokkaku.html#s4">1-2 モータータンパク質 →</a></div></div>
+</article><article class="pq" id="qp3" data-unit="細胞膜とその働き" data-kind="知識">
+<div class="pqh"><h2>問題3　膜輸送のしくみ</h2><span class="tag">細胞膜とその働き</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="">細胞膜を通る物質の移動について答えよ。</p><p class="sq">(1) 次の①～④の輸送は、受動輸送・能動輸送のどちらか。</p><p class="opt">① アクアポリンによる水の移動　② ナトリウムポンプによる Na⁺ のくみ出し　③ 酸素がリン脂質二重層を通りぬける　④ グルコースが担体で濃度の低い側へ運ばれる</p><p class="sq">(2) ナトリウムポンプは、1回の輸送で Na⁺ と K⁺ をそれぞれ何個ずつ、細胞の内外どちらへ運ぶか。</p><p class="sq">(3) 細胞を低温にしたり、呼吸を止める薬を加えたりすると、はたらきが弱まるのは(1)の①～④のどれか。理由も答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp3">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="① 受動輸送　② 能動輸送　③ 受動輸送　④ 受動輸送"></button></li><li><b>(2)</b> <button class="bl" data-a="Na⁺ 3個を細胞外へ、K⁺ 2個を細胞内へ"></button></li><li><b>(3)</b> <button class="bl" data-a="②。能動輸送は呼吸でつくられるATPのエネルギーを使うから"></button></li></ul>
+<p class="kai"><b>解説</b>　濃度の高い方から低い方への移動は、エネルギーのいらない受動輸送。ナトリウムポンプはATPを分解して、濃度の差にさからって Na⁺ を外へ、K⁺ を中へ運ぶ能動輸送。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="1-3_saibou-maku.html#s3">1-3 受動輸送と能動輸送 →</a><a class="go" href="1-4_maku-hataraki.html#s1">1-4 輸送タンパク質 →</a></div></div>
+</article><article class="pq" id="qp4" data-unit="細胞膜とその働き" data-kind="知識">
+<div class="pqh"><h2>問題4　細胞接着</h2><span class="tag">細胞膜とその働き</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="sq">(1) 次の①～④にあてはまる細胞接着の名前を答えよ。</p><p class="opt">① 細胞のすきまをふさぎ、物質がもれないようにする　② カドヘリンで細胞どうしをつなぎ、中間径フィラメントと結合する　③ インテグリンで細胞と基底膜をつなぐ　④ 管状のタンパク質で隣の細胞とつながり、イオンや小さい分子が行き来する</p><p class="sq">(2) 心筋の細胞がいっせいに収縮できるのは、(1)の①～④のどれが多いからか。</p><p class="sq">(3) カドヘリンが細胞どうしを結合するのに必要なイオンは何か。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp4">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="① 密着結合　② デスモソーム　③ ヘミデスモソーム　④ ギャップ結合"></button></li><li><b>(2)</b> <button class="bl" data-a="④"></button></li><li><b>(3)</b> <button class="bl" data-a="カルシウムイオン（Ca²⁺）"></button></li></ul>
+<p class="kai"><b>解説</b>　カドヘリンは同じ種類のカドヘリンどうしが Ca²⁺ のあるときに結合する。ギャップ結合は電気的な興奮を隣の細胞に直接伝えるので、心筋がまとまって縮める。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="1-4_maku-hataraki.html#s5">1-4 細胞接着 →</a></div></div>
+</article><article class="pq" id="qp5" data-unit="タンパク質" data-kind="計算">
+<div class="pqh"><h2>問題5　タンパク質の構造</h2><span class="tag">タンパク質</span><span class="tag k">計算</span></div>
+<div class="pbody"><p class="sq">(1) アミノ酸が100個つながったポリペプチドができるとき、何分子の水がとれるか。</p><p class="sq">(2) 20種類のアミノ酸が3個つながったペプチドは、何通りできるか。</p><p class="sq">(3) 次の①～③は、タンパク質の一次～四次構造のどれにあたるか。</p><p class="opt">① αヘリックスやβシート　② ヘモグロビンのように4本のポリペプチドが組み合わさる　③ アミノ酸の並び順</p><p class="sq">(4) タンパク質を加熱すると、アミノ酸の並び順は変わらないのにはたらきを失う。この理由を説明せよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp5">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="99分子"></button></li><li><b>(2)</b> <button class="bl" data-a="8000通り（20³）"></button></li><li><b>(3)</b> <button class="bl" data-a="① 二次構造　② 四次構造　③ 一次構造"></button></li><li><b>(4)</b> <button class="bl" data-a="熱で水素結合などが切れて立体構造が変わり（変性）、はたらくための形が失われるから"></button></li></ul>
+<p class="kai"><b>解説</b>　ペプチド結合1つにつき水1分子がとれる。100個つながると結合は99か所。並び順は、1番目・2番目・3番目それぞれに20通りなので 20×20×20。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="1-5_tanpakushitsu.html#s2">1-5 アミノ酸とペプチド結合 →</a><a class="go" href="1-5_tanpakushitsu.html#s3">1-5 立体構造 →</a><a class="go" href="1-5_tanpakushitsu.html#s4">1-5 変性と失活 →</a></div></div>
+</article><article class="pq" id="qp6" data-unit="免疫" data-kind="考察">
+<div class="pqh"><h2>問題6　体液性免疫と二次応答</h2><span class="tag">免疫</span><span class="tag k">考察</span></div>
+<div class="pbody"><p class="">マウスに抗原Xを注射し、4週間後に再び抗原Xと、初めての抗原Yを同時に注射した。</p><p class="sq">(1) 2回目の注射のあと、抗原Xに対する抗体は、抗原Yに対する抗体とくらべて、つくられる速さと量はどうなるか。</p><p class="sq">(2) (1)のような反応を何というか。また、この反応を起こす細胞を答えよ。</p><p class="sq">(3) 樹状細胞から抗原の情報を受けとり、B細胞を活性化するリンパ球を答えよ。</p><p class="sq">(4) 抗体の、抗原と結合する部分を何というか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp6">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="すばやく、多量につくられる"></button></li><li><b>(2)</b> <button class="bl" data-a="二次応答・記憶細胞"></button></li><li><b>(3)</b> <button class="bl" data-a="ヘルパーT細胞"></button></li><li><b>(4)</b> <button class="bl" data-a="可変部"></button></li></ul>
+<p class="kai"><b>解説</b>　1回目の感染で記憶細胞ができているので、同じ抗原が再び入るとすぐに増えて多量の抗体をつくる（二次応答）。初めての抗原Yには一次応答しか起こらない。予防接種はこのしくみを利用している。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="1-6_meneki.html#s2">1-6 体液性免疫 →</a></div></div>
+</article><article class="pq" id="qp7" data-unit="免疫" data-kind="考察">
+<div class="pqh"><h2>問題7　拒絶反応と細胞性免疫</h2><span class="tag">免疫</span><span class="tag k">考察</span></div>
+<div class="pbody"><p class="">遺伝的に異なる系統A・Bのマウスがある。系統Aのマウスに系統Bの皮ふを移植すると、約10日で脱落した。</p><p class="sq">(1) 移植片を攻撃したのは、おもに何という細胞か。</p><p class="sq">(2) この反応で、移植片が「自己でない」と見分けられる目印になる分子を答えよ。</p><p class="sq">(3) 1回目の移植片が脱落した系統Aのマウスに、もう一度系統Bの皮ふを移植すると、脱落するまでの日数はどうなるか。理由も答えよ。</p><p class="sq">(4) 生まれたばかりの胸腺を除いたマウスでは、拒絶反応が起こりにくい。その理由を答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp7">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="キラーT細胞"></button></li><li><b>(2)</b> <button class="bl" data-a="MHC抗原（ヒトではHLA）"></button></li><li><b>(3)</b> <button class="bl" data-a="短くなる。記憶細胞が残っていて、すばやく強く反応するから"></button></li><li><b>(4)</b> <button class="bl" data-a="T細胞は胸腺で成熟するので、T細胞ができないから"></button></li></ul>
+<p class="kai"><b>解説</b>　移植片の拒絶は、キラーT細胞が移植片の細胞を直接攻撃する細胞性免疫。T細胞は骨髄でつくられ胸腺で成熟する。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="1-6_meneki.html#s4">1-6 細胞性免疫 →</a><a class="go" href="1-6_meneki.html#s5">1-6 自己と非自己 →</a></div></div>
+</article><article class="pq" id="qp8" data-unit="酵素" data-kind="考察">
+<div class="pqh"><h2>問題8　補酵素の実験</h2><span class="tag">酵素</span><span class="tag k">考察</span></div>
+<div class="pbody"><p class="">酵母のしぼり汁をセロハンの袋に入れて、水の中にしばらく置き、袋の中の液（A）と外の液（B）に分けた。</p><p class="sq">(1) A・Bをそれぞれグルコースと混ぜると、アルコール発酵は起こるか。</p><p class="sq">(2) AとBを混ぜてグルコースを加えると、発酵は起こるか。</p><p class="sq">(3) Bを煮沸してから、Aと混ぜてグルコースを加えると発酵は起こるか。理由も答えよ。</p><p class="sq">(4) この実験から、補酵素とアポ酵素の性質を2つずつ答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp8">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="どちらも起こらない"></button></li><li><b>(2)</b> <button class="bl" data-a="起こる"></button></li><li><b>(3)</b> <button class="bl" data-a="起こる。Bにある補酵素は熱に強いから"></button></li><li><b>(4)</b> <button class="bl" data-a="補酵素：低分子でセロハン膜を通る・熱に強い／アポ酵素：タンパク質でセロハン膜を通らない・熱に弱い"></button></li></ul>
+<p class="kai"><b>解説</b>　補酵素（NAD⁺など）は小さい分子なのでセロハン膜を通って外液Bに出る。タンパク質のアポ酵素は袋の中Aに残る。両方そろってはじめて酵素がはたらく。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="1-7_kouso.html#s4">1-7 補酵素 →</a></div></div>
+</article><article class="pq" id="qp9" data-unit="酵素" data-kind="考察">
+<div class="pqh"><h2>問題9　カタラーゼの実験</h2><span class="tag">酵素</span><span class="tag k">考察</span></div>
+<div class="pbody"><p class="">過酸化水素水を入れた試験管ア～エに、次のものを入れた。</p><p class="opt">ア 生の肝臓片　イ 煮沸した肝臓片　ウ 酸化マンガン(Ⅳ)　エ 煮沸した酸化マンガン(Ⅳ)</p><p class="sq">(1) 気体がさかんに発生する試験管をすべて選べ。</p><p class="sq">(2) 発生する気体を答えよ。また、この反応の化学反応式を書け。</p><p class="sq">(3) アで泡が出なくなったあと、肝臓片を加えると泡は出るか。過酸化水素水を加えるとどうか。</p><p class="sq">(4) イで泡が出ない理由を答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp9">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="ア・ウ・エ"></button></li><li><b>(2)</b> <button class="bl" data-a="酸素、2H₂O₂ → 2H₂O ＋ O₂"></button></li><li><b>(3)</b> <button class="bl" data-a="肝臓片を加えても出ない、過酸化水素水を加えると出る"></button></li><li><b>(4)</b> <button class="bl" data-a="カタラーゼ（タンパク質）が熱で変性し、失活したから"></button></li></ul>
+<p class="kai"><b>解説</b>　泡が止まるのは基質（過酸化水素）がなくなったから。酵素は反応の前後で変わらないので、基質を足せばまた反応する。無機触媒の酸化マンガン(Ⅳ)は熱で失活しない。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="1-7_kouso.html#s8">1-7 カタラーゼの実験 →</a></div></div>
+</article>
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第1章 細胞と分子 入試問題（類題）　※入試頻出テーマをもとに本教材で作成したオリジナルの類題です。</footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const U=["すべて", "細胞を構成する物質", "細胞の構造", "細胞骨格", "細胞膜とその働き", "タンパク質", "免疫", "酵素"];
+$("#chips").innerHTML=U.map((u,i)=>`<button class="tab chipb" data-u="${i}" aria-pressed="${i===0}">${u}</button>`).join("");
+$$(".chipb").forEach(b=>b.addEventListener("click",()=>{$$(".chipb").forEach(x=>x.setAttribute("aria-pressed",x===b));const u=U[+b.dataset.u];$$(".pq").forEach(q=>q.hidden=!(u==="すべて"||q.dataset.unit===u))}));
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.addEventListener("click",()=>{b.classList.toggle("open");sync()})});
+const lbl=(bs,s)=>bs.some(b=>b.classList.contains("open"))?s+"答えをはがす":s+"答えをもどす";
+function sync(){$$("[data-peel]").forEach(btn=>btn.textContent=lbl($$("#"+btn.dataset.peel+" .bl"),"この問題の"));$("#peelAll").textContent=lbl($$(".bl"),"ぜんぶの")+($$(".bl").some(b=>b.classList.contains("open"))?"（隠す）":"")}
+$$("[data-peel]").forEach(btn=>btn.addEventListener("click",()=>{const bs=$$("#"+btn.dataset.peel+" .bl");const hide=bs.some(b=>b.classList.contains("open"));bs.forEach(b=>b.classList.toggle("open",!hide));sync()}));
+$("#peelAll").addEventListener("click",()=>{const hide=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!hide));sync()});
+}
+</script>
+</body>
+</html>

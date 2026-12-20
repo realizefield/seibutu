@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>/* GAMBA体験版の見張り：体験版の入口を開いたブラウザだけで働きます */try{if(parseInt(localStorage.getItem("gamba_demo_start"),10)){var g=document.createElement("script");g.src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js";document.head.appendChild(g);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第10章 生物の系統 入試問題（類題）｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="crumb"><a href="index.html" style="color:inherit">目次</a> ／ 第5編 生物の進化と系統 ／ 第10章 生物の系統</div>
+<h1>第10章 生物の系統 入試問題（類題）</h1>
+<p>入試によく出るテーマ（分類階級と学名、系統樹の読み方、3ドメイン、藻類と菌類、植物の系統と生活環、動物の系統）をもとに作った練習問題です。例題2題と問題6題があります。答えは最初から入っています。まず問題と答えを読んで解き方をつかみ、次に「はがす」で答えを隠して自分で解いてみよう。わからないときは各問の下のボタンで、その単元の解説へ飛べます。</p>
+</div></header>
+<nav class="tabs" aria-label="分野"><div class="wrap" id="chips"></div></nav>
+<main class="wrap">
+<style>
+.tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.tb th,.tb td{border:1px solid var(--line);padding:6px 8px;text-align:left}.tb thead th{background:var(--paper)}
+.pq{border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0;background:var(--bg)}
+.pqh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.pqh h2{font-size:clamp(19px,3.4vw,24px);margin:0;flex:1 1 260px}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}.tag.k{color:var(--sub)}
+.src{font-size:13px;color:var(--sub);width:100%}
+.pbody p{margin:8px 0}.pbody p.sq{font-weight:700;margin-top:12px}.pbody p.opt{padding-left:1.2em;color:var(--ink)}
+.ul{text-decoration:underline;font-size:.85em}
+.pf{margin:10px 0;text-align:center}.pf img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:6px}
+.pans{margin-top:14px;background:var(--paper);border-radius:12px;padding:12px 14px}
+.pah{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.btn.sm{min-height:40px;font-size:14px;padding:6px 12px}
+.al{margin:8px 0;padding-left:0;list-style:none}.al li{margin:6px 0;line-height:1.9}
+.al .bl{min-width:3em;text-align:left;white-space:normal}
+.kai{font-size:15px}.links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chipb{cursor:pointer;background:var(--bg)}.chipb[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.pq[hidden]{display:none}
+.flow{background:var(--paper);border:2px dashed var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;line-height:2}
+.pf svg .key{filter:drop-shadow(0 0 4px #ffd93d)}
+</style>
+<div class="tool" style="margin-top:16px"><button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">答えの部分をタップすると、1つずつはがしたり、もどしたりできます。</span></div>
+<article class="pq" id="qe1" data-unit="分類と系統樹" data-kind="基本例題">
+<div class="pqh"><h2>例題1　系統樹の読み方</h2><span class="tag">分類と系統樹</span><span class="tag k">基本例題</span></div>
+<div class="pbody"><p class="">下の図は、4種の哺乳類の系統樹である。P・Q・R は枝分かれした点を表す。</p><div class="pf"><svg viewBox="0 0 690 230" role="img" aria-label="系統樹" font-family="Hiragino Sans,Meiryo,sans-serif">
+<g stroke="#1fb070" stroke-width="4" fill="none">
+<path d="M40 120 H120 V60 H200 V30 H560"/><path d="M200 60 V90 H560"/>
+<path d="M120 120 V180 H320 V150 H560"/><path d="M320 180 V210 H560"/>
+</g>
+<g font-size="15" font-weight="700" fill="#2b2b2b"><text x="566" y="35">ヒト</text><text x="566" y="95">チンパンジー</text><text x="566" y="155">ウマ</text><text x="566" y="215">ウシ</text></g>
+<g font-size="14" font-weight="700" fill="#2a5bb8"><text x="108" y="112">P</text><text x="188" y="52">Q</text><text x="308" y="172">R</text></g>
+</svg></div><p class="sq">(1) 枝分かれした点 P・Q・R は、何を表しているか。</p><p class="sq">(2) ヒトにとって、ウマとチンパンジーのどちらが近縁か。</p><p class="sq">(3) ウマとウシに最も近い共通の祖先を表す点は、P・Q・R のどれか。</p><p class="sq">(4) DNAの塩基配列やタンパク質のアミノ酸配列のちがいをもとにつくった系統樹を何というか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qe1">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="共通の祖先"></button></li><li><b>(2)</b> <button class="bl" data-a="チンパンジー"></button></li><li><b>(3)</b> <button class="bl" data-a="R"></button></li><li><b>(4)</b> <button class="bl" data-a="分子系統樹"></button></li></ul>
+<p class="kai"><b>解説</b>　系統樹では、より新しい点（右側）で枝分かれした生物どうしほど近縁。ヒトとチンパンジーはQで、ウマとウシはRで分かれた。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="10-1_bunrui.html#s3">10-1 系統樹 →</a><a class="go" href="10-1_bunrui.html#s4">10-1 分子系統樹 →</a></div></div>
+</article><article class="pq" id="qe2" data-unit="植物の系統" data-kind="考察例題">
+<div class="pqh"><h2>例題2　植物の生活環</h2><span class="tag">植物の系統</span><span class="tag k">考察例題</span></div>
+<div class="pbody"><p class="">コケ植物（ゼニゴケ）とシダ植物（イヌワラビ）の生活環を比べる。</p><p class="sq">(1) ふだん目にするゼニゴケの本体は、配偶体と胞子体のどちらか。核相も答えよ。</p><p class="sq">(2) ふだん目にするイヌワラビの本体は、配偶体と胞子体のどちらか。核相も答えよ。</p><p class="sq">(3) シダ植物の配偶体を何というか。</p><p class="sq">(4) 胞子ができるときに起こる細胞分裂を答えよ。</p><p class="sq">(5) コケ植物とシダ植物の受精に、共通して必要なものは何か。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qe2">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="配偶体・n"></button></li><li><b>(2)</b> <button class="bl" data-a="胞子体・2n"></button></li><li><b>(3)</b> <button class="bl" data-a="前葉体"></button></li><li><b>(4)</b> <button class="bl" data-a="減数分裂"></button></li><li><b>(5)</b> <button class="bl" data-a="水（精子が泳いで卵に達するため）"></button></li></ul>
+<p class="kai"><b>解説</b>　胞子体（2n）が減数分裂で胞子（n）をつくり、胞子が発芽して配偶体（n）になる。配偶体の卵と精子が受精すると受精卵（2n）から胞子体ができる。種子植物は花粉管で精細胞を運ぶので、受精に水がいらない。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="10-4_shokubutsu-keitou.html#s1">10-4 陸上への適応 →</a><a class="go" href="10-4_shokubutsu-keitou.html#s2">10-4 コケ植物 →</a><a class="go" href="10-4_shokubutsu-keitou.html#s3">10-4 シダ植物 →</a></div></div>
+</article><article class="pq" id="qp1" data-unit="分類と系統樹" data-kind="知識">
+<div class="pqh"><h2>問題1　分類階級と学名</h2><span class="tag">分類と系統樹</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="sq">(1) 次の分類階級を、大きいものから順に並べよ。</p><p class="opt">科・綱・種・ドメイン・目・界・属・門</p><p class="sq">(2) ヒトの学名 Homo sapiens のように、属名と種小名で表す方法を何というか。また、この方法を広めた人を答えよ。</p><p class="sq">(3) ウマとロバの間には子（ラバ）が生まれるが、ウマとロバは別の種とされる。その理由を答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp1">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="ドメイン → 界 → 門 → 綱 → 目 → 科 → 属 → 種"></button></li><li><b>(2)</b> <button class="bl" data-a="二名法・リンネ"></button></li><li><b>(3)</b> <button class="bl" data-a="ラバにはほとんど生殖能力がないから"></button></li></ul>
+<p class="kai"><b>解説</b>　種は、自然の状態で交配して、生殖能力のある子をつくれる個体の集まり。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="10-1_bunrui.html#s1">10-1 種と分類階級 →</a><a class="go" href="10-1_bunrui.html#s2">10-1 学名と二名法 →</a></div></div>
+</article><article class="pq" id="qp2" data-unit="3ドメイン" data-kind="知識">
+<div class="pqh"><h2>問題2　3ドメイン説</h2><span class="tag">3ドメイン</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="sq">(1) ウーズが、3ドメイン説を提案するときに比べた分子は何か。</p><p class="sq">(2) 3つのドメインを答えよ。</p><p class="sq">(3) 古細菌は、細菌と真核生物のどちらに近いか。</p><p class="sq">(4) 次の①～⑤は、どのドメインに属するか。</p><p class="opt">① 大腸菌　② メタン菌　③ シアノバクテリア　④ 酵母　⑤ 高度好塩菌</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp2">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="rRNA（リボソームRNA）の塩基配列"></button></li><li><b>(2)</b> <button class="bl" data-a="細菌（バクテリア）・古細菌（アーキア）・真核生物（ユーカリア）"></button></li><li><b>(3)</b> <button class="bl" data-a="真核生物"></button></li><li><b>(4)</b> <button class="bl" data-a="① 細菌　② 古細菌　③ 細菌　④ 真核生物　⑤ 古細菌"></button></li></ul>
+<p class="kai"><b>解説</b>　rRNA はすべての生物がもち、変化がゆっくりなので、遠い関係の生物どうしの比較に向いている。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="10-2_3domain.html#s2">10-2 3ドメイン説 →</a><a class="go" href="10-2_3domain.html#s4">10-2 古細菌 →</a></div></div>
+</article><article class="pq" id="qp3" data-unit="原生生物と菌類" data-kind="知識">
+<div class="pqh"><h2>問題3　藻類と菌類</h2><span class="tag">原生生物と菌類</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="sq">(1) クロロフィル a と b をもつ藻類のなかまを2つ答えよ。</p><p class="sq">(2) 陸上植物に最も近縁な藻類を答えよ。</p><p class="sq">(3) 菌類の細胞壁の主成分を答えよ。</p><p class="sq">(4) 菌類と藻類（またはシアノバクテリア）が共生したものを何というか。</p><p class="sq">(5) シイタケやマツタケは、菌類のどのなかまに属するか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp3">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="緑藻類・シャジクモ類"></button></li><li><b>(2)</b> <button class="bl" data-a="シャジクモ類"></button></li><li><b>(3)</b> <button class="bl" data-a="キチン"></button></li><li><b>(4)</b> <button class="bl" data-a="地衣類"></button></li><li><b>(5)</b> <button class="bl" data-a="担子菌類"></button></li></ul>
+<p class="kai"><b>解説</b>　褐藻類やケイ藻類はクロロフィル a と c をもつ。陸上植物はクロロフィル a と b をもち、シャジクモ類と共通の祖先から進化した。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="10-3_genseiseibutsu-kinrui.html#s2">10-3 藻類 →</a><a class="go" href="10-3_genseiseibutsu-kinrui.html#s3">10-3 菌類のからだ →</a><a class="go" href="10-3_genseiseibutsu-kinrui.html#s4">10-3 菌類のなかま →</a></div></div>
+</article><article class="pq" id="qp4" data-unit="植物の系統" data-kind="知識">
+<div class="pqh"><h2>問題4　植物の分類</h2><span class="tag">植物の系統</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="sq">次の①～④の特徴をもつ植物のなかまを、コケ植物・シダ植物・裸子植物・被子植物から選べ（あてはまるものをすべて）。</p><p class="opt">① 維管束をもつ　② 種子をつくる　③ 子房があり、重複受精をする　④ 本体が配偶体である</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp4">この問題の答えをはがす</button></div><ul class="al"><li><b>①</b> <button class="bl" data-a="シダ植物・裸子植物・被子植物"></button></li><li><b>②</b> <button class="bl" data-a="裸子植物・被子植物"></button></li><li><b>③</b> <button class="bl" data-a="被子植物"></button></li><li><b>④</b> <button class="bl" data-a="コケ植物"></button></li></ul>
+<p class="kai"><b>解説</b>　陸上植物は、維管束 → 種子 → 子房（果実）の順に、陸上の乾燥した環境に適した特徴を獲得してきた。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="10-4_shokubutsu-keitou.html#s4">10-4 種子植物 →</a></div></div>
+</article><article class="pq" id="qp5" data-unit="動物の系統" data-kind="知識">
+<div class="pqh"><h2>問題5　動物の系統</h2><span class="tag">動物の系統</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="sq">(1) 原口がそのまま口になる動物と、原口が肛門になり口は別にできる動物を、それぞれ何というか。</p><p class="sq">(2) 次の①～⑥の動物を、下のア～エに分けよ。</p><p class="opt">① イカ　② ミミズ　③ バッタ　④ ウニ　⑤ ナメクジウオ　⑥ クラゲ</p><p class="opt">ア 刺胞動物　イ 旧口動物（冠輪動物）　ウ 旧口動物（脱皮動物）　エ 新口動物</p><p class="sq">(3) 胚葉の分化が見られない動物のなかまを答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp5">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="旧口動物・新口動物"></button></li><li><b>(2)</b> <button class="bl" data-a="① イ　② イ　③ ウ　④ エ　⑤ エ　⑥ ア"></button></li><li><b>(3)</b> <button class="bl" data-a="海綿動物"></button></li></ul>
+<p class="kai"><b>解説</b>　軟体動物（イカ）と環形動物（ミミズ）は冠輪動物、節足動物（バッタ）や線形動物は脱皮しながら成長する脱皮動物。棘皮動物（ウニ）と脊索動物（ナメクジウオ・脊椎動物）は新口動物。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="10-5_doubutsu-keitou.html#s1">10-5 動物を分ける手がかり →</a><a class="go" href="10-5_doubutsu-keitou.html#s3">10-5 旧口動物 →</a><a class="go" href="10-5_doubutsu-keitou.html#s4">10-5 新口動物 →</a></div></div>
+</article><article class="pq" id="qp6" data-unit="3ドメイン" data-kind="考察">
+<div class="pqh"><h2>問題6　五界説と3ドメイン説</h2><span class="tag">3ドメイン</span><span class="tag k">考察</span></div>
+<div class="pbody"><p class="sq">(1) 五界説の5つの界を答えよ。</p><p class="sq">(2) 五界説で原核生物界にまとめられていたものは、3ドメイン説ではどう分けられたか。</p><p class="sq">(3) 原生生物界にふくまれるものを、次のア～オからすべて選べ。</p><p class="opt">ア ゾウリムシ　イ コンブ　ウ アオカビ　エ アメーバ　オ 粘菌</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp6">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="原核生物界・原生生物界・植物界・菌界・動物界"></button></li><li><b>(2)</b> <button class="bl" data-a="細菌と古細菌の2つのドメインに分けられた"></button></li><li><b>(3)</b> <button class="bl" data-a="ア・イ・エ・オ"></button></li></ul>
+<p class="kai"><b>解説</b>　アオカビは菌界。原生生物は、動物・植物・菌類のどれにも入らない真核生物で、原生動物・藻類・粘菌類などをふくむ。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="10-2_3domain.html#s1">10-2 五界説 →</a><a class="go" href="10-3_genseiseibutsu-kinrui.html#s1">10-3 原生生物とは →</a></div></div>
+</article>
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第10章 生物の系統 入試問題（類題）　※入試頻出テーマをもとに本教材で作成したオリジナルの類題です。</footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const U=["すべて", "分類と系統樹", "3ドメイン", "原生生物と菌類", "植物の系統", "動物の系統"];
+$("#chips").innerHTML=U.map((u,i)=>`<button class="tab chipb" data-u="${i}" aria-pressed="${i===0}">${u}</button>`).join("");
+$$(".chipb").forEach(b=>b.addEventListener("click",()=>{$$(".chipb").forEach(x=>x.setAttribute("aria-pressed",x===b));const u=U[+b.dataset.u];$$(".pq").forEach(q=>q.hidden=!(u==="すべて"||q.dataset.unit===u))}));
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.addEventListener("click",()=>{b.classList.toggle("open");sync()})});
+const lbl=(bs,s)=>bs.some(b=>b.classList.contains("open"))?s+"答えをはがす":s+"答えをもどす";
+function sync(){$$("[data-peel]").forEach(btn=>btn.textContent=lbl($$("#"+btn.dataset.peel+" .bl"),"この問題の"));$("#peelAll").textContent=lbl($$(".bl"),"ぜんぶの")+($$(".bl").some(b=>b.classList.contains("open"))?"（隠す）":"")}
+$$("[data-peel]").forEach(btn=>btn.addEventListener("click",()=>{const bs=$$("#"+btn.dataset.peel+" .bl");const hide=bs.some(b=>b.classList.contains("open"));bs.forEach(b=>b.classList.toggle("open",!hide));sync()}));
+$("#peelAll").addEventListener("click",()=>{const hide=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!hide));sync()});
+}
+</script>
+</body>
+</html>

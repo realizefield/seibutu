@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>/* GAMBA体験版の見張り：体験版の入口を開いたブラウザだけで働きます */try{if(parseInt(localStorage.getItem("gamba_demo_start"),10)){var g=document.createElement("script");g.src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js";document.head.appendChild(g);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第8章 生物群集と生態系 入試問題（類題）｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="crumb"><a href="index.html" style="color:inherit">目次</a> ／ 第4編 生態と環境 ／ 第8章 生物群集と生態系</div>
+<h1>第8章 生物群集と生態系 入試問題（類題）</h1>
+<p>入試によく出るテーマ（標識再捕法、成長曲線と密度効果、生存曲線、血縁度、種間関係とキーストーン種、物質収支とエネルギー効率、生物多様性）をもとに作った練習問題です。例題2題と問題8題があります。答えは最初から入っています。まず問題と答えを読んで解き方をつかみ、次に「はがす」で答えを隠して自分で解いてみよう。わからないときは各問の下のボタンで、その単元の解説へ飛べます。</p>
+</div></header>
+<nav class="tabs" aria-label="分野"><div class="wrap" id="chips"></div></nav>
+<main class="wrap">
+<style>
+.tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.tb th,.tb td{border:1px solid var(--line);padding:6px 8px;text-align:left}.tb thead th{background:var(--paper)}
+.pq{border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0;background:var(--bg)}
+.pqh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.pqh h2{font-size:clamp(19px,3.4vw,24px);margin:0;flex:1 1 260px}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}.tag.k{color:var(--sub)}
+.src{font-size:13px;color:var(--sub);width:100%}
+.pbody p{margin:8px 0}.pbody p.sq{font-weight:700;margin-top:12px}.pbody p.opt{padding-left:1.2em;color:var(--ink)}
+.ul{text-decoration:underline;font-size:.85em}
+.pf{margin:10px 0;text-align:center}.pf img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:6px}
+.pans{margin-top:14px;background:var(--paper);border-radius:12px;padding:12px 14px}
+.pah{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.btn.sm{min-height:40px;font-size:14px;padding:6px 12px}
+.al{margin:8px 0;padding-left:0;list-style:none}.al li{margin:6px 0;line-height:1.9}
+.al .bl{min-width:3em;text-align:left;white-space:normal}
+.kai{font-size:15px}.links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chipb{cursor:pointer;background:var(--bg)}.chipb[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.pq[hidden]{display:none}
+.flow{background:var(--paper);border:2px dashed var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;line-height:2}
+.pf svg .key{filter:drop-shadow(0 0 4px #ffd93d)}
+</style>
+<div class="tool" style="margin-top:16px"><button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">答えの部分をタップすると、1つずつはがしたり、もどしたりできます。</span></div>
+<article class="pq" id="qe1" data-unit="個体群" data-kind="計算例題">
+<div class="pqh"><h2>例題1　標識再捕法</h2><span class="tag">個体群</span><span class="tag k">計算例題</span></div>
+<div class="pbody"><p class="">ある池でコイを 60 匹つかまえ、ひれに標識をつけて池にもどした。1週間後に 50 匹つかまえたところ、そのうち 12 匹に標識がついていた。</p><p class="sq">(1) この池のコイの個体数を推定せよ。</p><p class="sq">(2) この方法で正しく推定するための条件を2つ答えよ。</p><p class="sq">(3) 植物や動きの少ない動物の個体数を調べるときに使う方法を答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qe1">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="250 匹"></button></li><li><b>(2)</b> <button class="bl" data-a="標識が調査中にとれない／標識した個体としていない個体が同じようにつかまる（標識が行動や生存に影響しない、調査中に出入りや出生・死亡が少ない、などでもよい）"></button></li><li><b>(3)</b> <button class="bl" data-a="区画法"></button></li></ul>
+<p class="kai"><b>解説</b>　全体の数N：標識した数60 ＝ 2回目にとった数50：その中の標識12 という比が成り立つ。N＝60×50÷12＝250。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="8-1_kotaigun.html#s1">8-1 個体群密度の調べ方 →</a></div></div>
+</article><article class="pq" id="qe2" data-unit="物質生産" data-kind="計算例題">
+<div class="pqh"><h2>例題2　生産者の物質収支</h2><span class="tag">物質生産</span><span class="tag k">計算例題</span></div>
+<div class="pbody"><p class="">ある森林の1年間の物質収支（単位はすべて t/ha）を調べた。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>項目</th><th>総生産量</th><th>呼吸量</th><th>被食量</th><th>枯死量</th></tr></thead><tbody><tr><td>量</td><td>50</td><td>28</td><td>2</td><td>12</td></tr></tbody></table></div><p class="sq">(1) 純生産量を求めよ。</p><p class="sq">(2) 成長量を求めよ。</p><p class="sq">(3) この森林の一次消費者の摂食量が 2、不消化排出量が 0.8 のとき、一次消費者の同化量を求めよ。</p><p class="sq">(4) 森林が遷移して極相林になると、成長量はどうなるか。理由も答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qe2">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="22 t/ha"></button></li><li><b>(2)</b> <button class="bl" data-a="8 t/ha"></button></li><li><b>(3)</b> <button class="bl" data-a="1.2 t/ha"></button></li><li><b>(4)</b> <button class="bl" data-a="0に近づく。からだ（幹や根など呼吸する部分）がふえて呼吸量が大きくなり、純生産量の多くが枯死量と被食量になるから"></button></li></ul>
+<p class="kai"><b>解説</b>　純生産量＝総生産量－呼吸量＝50－28＝22。成長量＝純生産量－（被食量＋枯死量）＝22－14＝8。同化量＝摂食量－不消化排出量＝2－0.8＝1.2。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="8-4_busshitsu-seisan.html#s1">8-4 生産者の物質収支 →</a><a class="go" href="8-4_busshitsu-seisan.html#s2">8-4 消費者の物質収支 →</a></div></div>
+</article><article class="pq" id="qp1" data-unit="個体群" data-kind="知識">
+<div class="pqh"><h2>問題1　成長曲線と密度効果</h2><span class="tag">個体群</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="sq">(1) 実際の個体群の成長曲線はどんな形になるか。また、個体数がそれ以上ふえない上限の値を何というか。</p><p class="sq">(2) (1)のように個体数がふえにくくなる原因を2つ答えよ。</p><p class="sq">(3) 植物を密に植えても、まばらに植えても、ある程度時間がたつと面積あたりの重さがほぼ同じになる。これを何というか。</p><p class="sq">(4) トノサマバッタが高い密度で育つと、からだの色や翅の長さが変わる。この現象を何というか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp1">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="S字形・環境収容力"></button></li><li><b>(2)</b> <button class="bl" data-a="食物の不足、生活空間の不足（排出物の増加、なども可）"></button></li><li><b>(3)</b> <button class="bl" data-a="最終収量一定の法則"></button></li><li><b>(4)</b> <button class="bl" data-a="相変異"></button></li></ul>
+<p class="kai"><b>解説</b>　個体群密度が高くなると、食物や空間をめぐる種内競争が強くなり、出生率が下がって死亡率が上がる（密度効果）。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="8-1_kotaigun.html#s2">8-1 個体群の成長 →</a><a class="go" href="8-1_kotaigun.html#s3">8-1 密度効果 →</a></div></div>
+</article><article class="pq" id="qp2" data-unit="個体群" data-kind="知識">
+<div class="pqh"><h2>問題2　生存曲線</h2><span class="tag">個体群</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="sq">(1) 生まれた子の多くが若いうちに死ぬ生存曲線の型を何というか。この型の動物の例を答えよ。</p><p class="sq">(2) ヒトやゾウのような晩死型の動物に共通する特徴を、産む子の数と親の世話の点から答えよ。</p><p class="sq">(3) 年齢ごとの個体数をグラフにしたもので、若い個体が多いものを何型というか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp2">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="早死型・魚類や貝類（カキなど）"></button></li><li><b>(2)</b> <button class="bl" data-a="産む子の数は少ないが、親が子の世話をよくする"></button></li><li><b>(3)</b> <button class="bl" data-a="幼若型（ピラミッド型）"></button></li></ul>
+<p class="kai"><b>解説</b>　早死型の動物はたくさんの卵を産み、親の保護が少ない。晩死型は少ない子を手厚く育てるので、子が若いうちに死ぬ割合が小さい。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="8-1_kotaigun.html#s4">8-1 生命表と齢構成 →</a></div></div>
+</article><article class="pq" id="qp3" data-unit="個体群の中の関係" data-kind="計算">
+<div class="pqh"><h2>問題3　血縁度</h2><span class="tag">個体群の中の関係</span><span class="tag k">計算</span></div>
+<div class="pbody"><p class="">ミツバチの雌（女王・働きバチ）は受精卵から生まれる二倍体（2n）、雄は未受精卵から生まれる一倍体（n）である。</p><p class="sq">(1) 働きバチどうし（同じ父と母をもつ姉妹）の血縁度を求めよ。</p><p class="sq">(2) 働きバチと、自分が産んだと仮定した娘との血縁度を求めよ。</p><p class="sq">(3) 働きバチが自分では子を産まず、女王の子（妹）の世話をするのは、なぜ有利だと考えられるか。</p><p class="sq">(4) 自分の子だけでなく、血縁者を通じて残す遺伝子も合わせた適応度を何というか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp3">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="3/4"></button></li><li><b>(2)</b> <button class="bl" data-a="1/2"></button></li><li><b>(3)</b> <button class="bl" data-a="妹との血縁度（3/4）が自分の娘との血縁度（1/2）より高く、妹を育てるほうが自分と同じ遺伝子を多く残せるから"></button></li><li><b>(4)</b> <button class="bl" data-a="包括適応度"></button></li></ul>
+<p class="kai"><b>解説</b>　父親（n）の遺伝子はすべての娘に同じものが伝わるので、父由来で共通する確率は1、母由来で共通する確率は1/2。父由来・母由来それぞれ半分ずつなので (1＋1/2)÷2＝3/4。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="8-2_kotaigun-kankei.html#s4">8-2 社会性昆虫と血縁度 →</a></div></div>
+</article><article class="pq" id="qp4" data-unit="個体群の中の関係" data-kind="考察">
+<div class="pqh"><h2>問題4　なわばりの大きさ</h2><span class="tag">個体群の中の関係</span><span class="tag k">考察</span></div>
+<div class="pbody"><p class="">なわばりを広げると、得られる食物などの利益はふえるが、見まわりや争いなどのコストもふえる。</p><p class="sq">(1) 最適ななわばりの大きさは、どのように決まるか。</p><p class="sq">(2) 個体群密度が高くなると、なわばりを守るコストはどうなるか。その結果、なわばりはどうなるか。</p><p class="sq">(3) 群れで生活する利点を1つ、不利な点を1つ答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp4">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="利益からコストを引いた値が最大になる大きさ"></button></li><li><b>(2)</b> <button class="bl" data-a="侵入者が多くなりコストが大きくなるので、なわばりは小さくなる（なわばりをつくらなくなる）"></button></li><li><b>(3)</b> <button class="bl" data-a="利点：天敵を早く見つけられる（食物を見つけやすい）／不利な点：食物をめぐる争いがふえる（病気がうつりやすい）"></button></li></ul>
+<p class="kai"><b>解説</b>　群れの大きさやなわばりの大きさは、利益とコストの差が最も大きくなるように決まると考えられる。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="8-2_kotaigun-kankei.html#s2">8-2 なわばり →</a><a class="go" href="8-2_kotaigun-kankei.html#s1">8-2 群れ →</a></div></div>
+</article><article class="pq" id="qp5" data-unit="種間関係と群集" data-kind="知識">
+<div class="pqh"><h2>問題5　種間関係</h2><span class="tag">種間関係と群集</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="sq">次の①～⑥の関係を、下のア～カから選べ。</p><p class="opt">① ゾウリムシとヒメゾウリムシを同じ容器で飼うと、ヒメゾウリムシだけが残る　② イワナとヤマメが、川の上流と下流に分かれてすむ　③ アリとアブラムシ（アリは甘い汁をもらい、アブラムシは天敵から守られる）　④ カクレウオがナマコの体内にすむ（ナマコは得も損もしない）　⑤ カイチュウがヒトの腸にすむ　⑥ ヤマネコとカンジキウサギの個体数が周期的に増減する</p><p class="opt">ア 種間競争（競争的排除）　イ すみわけ　ウ 相利共生　エ 片利共生　オ 寄生　カ 被食者－捕食者相互関係</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp5">この問題の答えをはがす</button></div><ul class="al"><li><b>①</b> <button class="bl" data-a="ア"></button></li><li><b>②</b> <button class="bl" data-a="イ"></button></li><li><b>③</b> <button class="bl" data-a="ウ"></button></li><li><b>④</b> <button class="bl" data-a="エ"></button></li><li><b>⑤</b> <button class="bl" data-a="オ"></button></li><li><b>⑥</b> <button class="bl" data-a="カ"></button></li></ul>
+<p class="kai"><b>解説</b>　ニッチ（生態的地位）が似た種どうしは強く競争し、一方がいなくなることがある（競争的排除）。すみわけ・食いわけによってニッチをずらすと共存できる。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="8-3_seibutsu-gunshuu.html#s2">8-3 種間競争とニッチ →</a><a class="go" href="8-3_seibutsu-gunshuu.html#s3">8-3 共生と寄生 →</a></div></div>
+</article><article class="pq" id="qp6" data-unit="種間関係と群集" data-kind="考察">
+<div class="pqh"><h2>問題6　キーストーン種</h2><span class="tag">種間関係と群集</span><span class="tag k">考察</span></div>
+<div class="pbody"><p class="">北アメリカの海岸で、ラッコが乱獲によって減ると、ウニがふえてケルプ（大型の海藻）の森がなくなった。ケルプの森にすむ多くの魚や貝も減った。</p><p class="sq">(1) ラッコのように、生態系のバランスを保つのに大きな影響をもつ種を何というか。</p><p class="sq">(2) ラッコがケルプに与える影響は、ウニを通して起こる。このような影響を何というか。</p><p class="sq">(3) 台風や山火事のような撹乱について、撹乱が中程度のときに種の数が最も多くなるという考えを何というか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp6">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="キーストーン種"></button></li><li><b>(2)</b> <button class="bl" data-a="間接効果"></button></li><li><b>(3)</b> <button class="bl" data-a="中規模撹乱説"></button></li></ul>
+<p class="kai"><b>解説</b>　ラッコはウニを食べてケルプを守っている。ラッコが減るとウニが増え、ケルプが食べつくされる。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="8-3_seibutsu-gunshuu.html#s4">8-3 群集の多様性 →</a></div></div>
+</article><article class="pq" id="qp7" data-unit="物質生産" data-kind="計算">
+<div class="pqh"><h2>問題7　エネルギー効率</h2><span class="tag">物質生産</span><span class="tag k">計算</span></div>
+<div class="pbody"><p class="">ある湖の生態系で、各栄養段階の同化量（生産者は総生産量）を調べた（単位 J/cm²・年）。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>栄養段階</th><th>生産者</th><th>一次消費者</th><th>二次消費者</th></tr></thead><tbody><tr><td>同化量（総生産量）</td><td>500</td><td>60</td><td>9</td></tr></tbody></table></div><p class="sq">(1) 一次消費者のエネルギー効率は何％か。</p><p class="sq">(2) 二次消費者のエネルギー効率は何％か。</p><p class="sq">(3) 栄養段階が上がるにつれて、エネルギーが小さくなるのはなぜか。</p><p class="sq">(4) 物質とエネルギーの移動のちがいを答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp7">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="12％"></button></li><li><b>(2)</b> <button class="bl" data-a="15％"></button></li><li><b>(3)</b> <button class="bl" data-a="各段階で呼吸によって熱として失われたり、食べられずに枯死・死亡したりするから"></button></li><li><b>(4)</b> <button class="bl" data-a="物質は生態系の中を循環するが、エネルギーは循環せず、最後は熱として生態系の外へ出ていく"></button></li></ul>
+<p class="kai"><b>解説</b>　エネルギー効率（％）＝その栄養段階の同化量÷1つ前の栄養段階の同化量×100。60÷500×100＝12、9÷60×100＝15。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="8-4_busshitsu-seisan.html#s3">8-4 生態ピラミッドとエネルギー効率 →</a><a class="go" href="8-4_busshitsu-seisan.html#s4">8-4 炭素と窒素の循環 →</a></div></div>
+</article><article class="pq" id="qp8" data-unit="多様性と保全" data-kind="知識">
+<div class="pqh"><h2>問題8　生物多様性の保全</h2><span class="tag">多様性と保全</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="sq">(1) 生物多様性の3つのレベルを答えよ。</p><p class="sq">(2) 道路などで生息地がこまかく分かれることを何というか。それによって何が起こりやすくなるか。</p><p class="sq">(3) 個体数が少なくなった集団で、近親交配によって生存に不利な形質が現れやすくなることを何というか。</p><p class="sq">(4) 人間によって本来の生息地から別の地域に持ちこまれ、定着した生物を何というか。日本での例を1つあげよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp8">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="遺伝的多様性・種多様性・生態系多様性"></button></li><li><b>(2)</b> <button class="bl" data-a="分断化・集団が小さくなり、絶滅しやすくなる（近交弱勢や遺伝的多様性の低下が起こる）"></button></li><li><b>(3)</b> <button class="bl" data-a="近交弱勢"></button></li><li><b>(4)</b> <button class="bl" data-a="外来生物・オオクチバス（ブラックバス）、アライグマ、マングースなど"></button></li></ul>
+<p class="kai"><b>解説</b>　小さな集団では、近交弱勢や遺伝的多様性の低下で個体数がさらに減り、絶滅にむかう悪循環（絶滅の渦）が起こりやすい。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="8-5_tayousei-hozen.html#s1">8-5 生物多様性 →</a><a class="go" href="8-5_tayousei-hozen.html#s3">8-5 多様性をおびやかすもの →</a><a class="go" href="8-5_tayousei-hozen.html#s4">8-5 絶滅を防ぐために →</a></div></div>
+</article>
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第8章 生物群集と生態系 入試問題（類題）　※入試頻出テーマをもとに本教材で作成したオリジナルの類題です。</footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const U=["すべて", "個体群", "個体群の中の関係", "種間関係と群集", "物質生産", "多様性と保全"];
+$("#chips").innerHTML=U.map((u,i)=>`<button class="tab chipb" data-u="${i}" aria-pressed="${i===0}">${u}</button>`).join("");
+$$(".chipb").forEach(b=>b.addEventListener("click",()=>{$$(".chipb").forEach(x=>x.setAttribute("aria-pressed",x===b));const u=U[+b.dataset.u];$$(".pq").forEach(q=>q.hidden=!(u==="すべて"||q.dataset.unit===u))}));
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.addEventListener("click",()=>{b.classList.toggle("open");sync()})});
+const lbl=(bs,s)=>bs.some(b=>b.classList.contains("open"))?s+"答えをはがす":s+"答えをもどす";
+function sync(){$$("[data-peel]").forEach(btn=>btn.textContent=lbl($$("#"+btn.dataset.peel+" .bl"),"この問題の"));$("#peelAll").textContent=lbl($$(".bl"),"ぜんぶの")+($$(".bl").some(b=>b.classList.contains("open"))?"（隠す）":"")}
+$$("[data-peel]").forEach(btn=>btn.addEventListener("click",()=>{const bs=$$("#"+btn.dataset.peel+" .bl");const hide=bs.some(b=>b.classList.contains("open"));bs.forEach(b=>b.classList.toggle("open",!hide));sync()}));
+$("#peelAll").addEventListener("click",()=>{const hide=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!hide));sync()});
+}
+</script>
+</body>
+</html>

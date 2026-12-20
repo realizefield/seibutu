@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>/* GAMBA体験版の見張り：体験版の入口を開いたブラウザだけで働きます */try{if(parseInt(localStorage.getItem("gamba_demo_start"),10)){var g=document.createElement("script");g.src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js";document.head.appendChild(g);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第7章 植物の環境応答 入試問題（類題）｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="crumb"><a href="index.html" style="color:inherit">目次</a> ／ 第3編 生物の環境応答 ／ 第7章 植物の環境応答</div>
+<h1>第7章 植物の環境応答 入試問題（類題）</h1>
+<p>入試によく出るテーマ（光受容体、光発芽種子、ジベレリンとアミラーゼ、オーキシンの実験、限界暗期と光中断、気孔とアブシシン酸）をもとに作った練習問題です。例題2題と問題7題があります。答えは最初から入っています。まず問題と答えを読んで解き方をつかみ、次に「はがす」で答えを隠して自分で解いてみよう。わからないときは各問の下のボタンで、その単元の解説へ飛べます。</p>
+</div></header>
+<nav class="tabs" aria-label="分野"><div class="wrap" id="chips"></div></nav>
+<main class="wrap">
+<style>
+.tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.tb th,.tb td{border:1px solid var(--line);padding:6px 8px;text-align:left}.tb thead th{background:var(--paper)}
+.pq{border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0;background:var(--bg)}
+.pqh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.pqh h2{font-size:clamp(19px,3.4vw,24px);margin:0;flex:1 1 260px}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}.tag.k{color:var(--sub)}
+.src{font-size:13px;color:var(--sub);width:100%}
+.pbody p{margin:8px 0}.pbody p.sq{font-weight:700;margin-top:12px}.pbody p.opt{padding-left:1.2em;color:var(--ink)}
+.ul{text-decoration:underline;font-size:.85em}
+.pf{margin:10px 0;text-align:center}.pf img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:6px}
+.pans{margin-top:14px;background:var(--paper);border-radius:12px;padding:12px 14px}
+.pah{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.btn.sm{min-height:40px;font-size:14px;padding:6px 12px}
+.al{margin:8px 0;padding-left:0;list-style:none}.al li{margin:6px 0;line-height:1.9}
+.al .bl{min-width:3em;text-align:left;white-space:normal}
+.kai{font-size:15px}.links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chipb{cursor:pointer;background:var(--bg)}.chipb[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.pq[hidden]{display:none}
+.flow{background:var(--paper);border:2px dashed var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;line-height:2}
+.pf svg .key{filter:drop-shadow(0 0 4px #ffd93d)}
+</style>
+<div class="tool" style="margin-top:16px"><button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">答えの部分をタップすると、1つずつはがしたり、もどしたりできます。</span></div>
+<article class="pq" id="qe1" data-unit="花芽形成" data-kind="考察例題">
+<div class="pqh"><h2>例題1　限界暗期と光中断</h2><span class="tag">花芽形成</span><span class="tag k">考察例題</span></div>
+<div class="pbody"><p class="">限界暗期が 10 時間の短日植物Aと、限界暗期が 10 時間の長日植物Bがある。次の①～④の条件で育てた（1日は24時間）。</p><p class="opt">① 明期 16 時間・暗期 8 時間　② 明期 12 時間・暗期 12 時間　③ 明期 8 時間・暗期 16 時間で、暗期の中ほどに短時間の光を当てる　④ 明期 8 時間・暗期 16 時間で、明期の中ほどに短時間の暗期を入れる</p><p class="sq">(1) 短日植物Aが花芽を形成する条件をすべて選べ。</p><p class="sq">(2) 長日植物Bが花芽を形成する条件をすべて選べ。</p><p class="sq">(3) ③の短時間の光を何というか。この光の効果をもっとも強く打ち消すのは何色の光か。</p><p class="sq">(4) 日の長さを感じとる器官と、そこでつくられて茎頂へ運ばれる物質を答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qe1">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="②・④"></button></li><li><b>(2)</b> <button class="bl" data-a="①・③"></button></li><li><b>(3)</b> <button class="bl" data-a="光中断・遠赤色光"></button></li><li><b>(4)</b> <button class="bl" data-a="葉・フロリゲン（FTタンパク質など）"></button></li></ul>
+<p class="kai"><b>解説</b>　花芽形成を決めるのは、明期の長さではなく「連続した暗期」の長さ。②と④は連続暗期が10時間以上（④は明期を区切っても暗期16時間は連続のまま）。③は光中断で連続暗期が8時間ずつに分かれるので、短日植物は咲かず長日植物が咲く。光中断の受容体はフィトクロムで、赤色光の効果は遠赤色光で打ち消される。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="7-4_kaga-keisei.html#s2">7-4 限界暗期と光中断 →</a><a class="go" href="7-4_kaga-keisei.html#s3">7-4 フロリゲン →</a></div></div>
+</article><article class="pq" id="qe2" data-unit="成長（オーキシン）" data-kind="考察例題">
+<div class="pqh"><h2>例題2　オーキシンと光屈性</h2><span class="tag">成長（オーキシン）</span><span class="tag k">考察例題</span></div>
+<div class="pbody"><p class="">マカラスムギの幼葉鞘を使って、片側から光を当てる実験をした。</p><p class="opt">ア 先端を切りとる　イ 先端に光を通さないキャップをかぶせる　ウ 先端の下の部分に光を通さない筒をかぶせる　エ 先端の影側に雲母片をさしこむ　オ 先端の光側に雲母片をさしこむ</p><p class="sq">(1) 光の方向へ曲がるものをすべて選べ。</p><p class="sq">(2) この実験からわかる、光を受けとる部分はどこか。</p><p class="sq">(3) 光が当たると、オーキシンは先端で光側と影側のどちらへ移動するか。</p><p class="sq">(4) オーキシンが先端から基部の方向にだけ移動する性質を何というか。また、その原因となる輸送タンパク質を答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qe2">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="ウ・オ"></button></li><li><b>(2)</b> <button class="bl" data-a="幼葉鞘の先端"></button></li><li><b>(3)</b> <button class="bl" data-a="影側"></button></li><li><b>(4)</b> <button class="bl" data-a="極性移動・PINタンパク質（オーキシンの排出輸送体）"></button></li></ul>
+<p class="kai"><b>解説</b>　アは先端がないので曲がらない、イは光を感じられないので曲がらない。エは影側へ移動したオーキシンが雲母片で下へ行けず、曲がらない。オは光側に雲母片があっても影側にオーキシンが下りられるので曲がる。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="7-3_seichou.html#s1">7-3 光屈性の研究 →</a><a class="go" href="7-3_seichou.html#s2">7-3 オーキシンの移動 →</a></div></div>
+</article><article class="pq" id="qp1" data-unit="光受容体と植物ホルモン" data-kind="知識">
+<div class="pqh"><h2>問題1　光受容体</h2><span class="tag">光受容体と植物ホルモン</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="sq">次の①～⑤にかかわる光受容体を、フィトクロム・フォトトロピン・クリプトクロムから選べ。</p><p class="opt">① 光発芽種子の発芽　② 光屈性　③ 気孔の開口　④ 光中断による花芽形成の調節　⑤ 青色光による胚軸の伸長の抑制</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp1">この問題の答えをはがす</button></div><ul class="al"><li><b>①</b> <button class="bl" data-a="フィトクロム"></button></li><li><b>②</b> <button class="bl" data-a="フォトトロピン"></button></li><li><b>③</b> <button class="bl" data-a="フォトトロピン"></button></li><li><b>④</b> <button class="bl" data-a="フィトクロム"></button></li><li><b>⑤</b> <button class="bl" data-a="クリプトクロム"></button></li></ul>
+<p class="kai"><b>解説</b>　フィトクロムは赤色光・遠赤色光、フォトトロピンとクリプトクロムは青色光を受けとる。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="7-1_kankyou-outou.html#s2">7-1 光受容体 →</a></div></div>
+</article><article class="pq" id="qp2" data-unit="発芽" data-kind="考察">
+<div class="pqh"><h2>問題2　光発芽種子</h2><span class="tag">発芽</span><span class="tag k">考察</span></div>
+<div class="pbody"><p class="">レタスの種子を吸水させ、暗所で次のように光を当てた（R＝赤色光、FR＝遠赤色光）。</p><p class="opt">① R　② R→FR　③ R→FR→R　④ R→FR→R→FR　⑤ 光を当てない</p><p class="sq">(1) 発芽するものをすべて選べ。</p><p class="sq">(2) 赤色光を受けとったフィトクロムは何型に変わるか。</p><p class="sq">(3) 光発芽種子は、ほかの植物の葉の下（かげ）では発芽しにくい。その理由を、葉を通りぬける光に注目して答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp2">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="①・③"></button></li><li><b>(2)</b> <button class="bl" data-a="Pfr型"></button></li><li><b>(3)</b> <button class="bl" data-a="葉は赤色光を吸収し遠赤色光を通すので、かげには遠赤色光が多く、フィトクロムがPr型になるから"></button></li></ul>
+<p class="kai"><b>解説</b>　最後に当てた光が赤色光なら発芽し、遠赤色光なら発芽しない。かげで発芽しないことで、光合成できない場所での発芽を避けている。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="7-2_hatsuga.html#s3">7-2 光発芽種子 →</a></div></div>
+</article><article class="pq" id="qp3" data-unit="発芽" data-kind="考察">
+<div class="pqh"><h2>問題3　ジベレリンとアミラーゼ</h2><span class="tag">発芽</span><span class="tag k">考察</span></div>
+<div class="pbody"><p class="">オオムギの種子を、胚をふくむ半分（A）と胚をふくまない半分（B）に切り分け、デンプンをふくむ寒天の上に置いた。</p><p class="sq">(1) Aのまわりではデンプンが分解されたが、Bのまわりでは分解されなかった。Bのまわりでもデンプンを分解させるには、何を加えればよいか。</p><p class="sq">(2) (1)の物質を受けとってアミラーゼをつくる組織を答えよ。</p><p class="sq">(3) 種子の休眠を保ち、(1)の物質と逆のはたらきをする植物ホルモンを答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp3">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="ジベレリン"></button></li><li><b>(2)</b> <button class="bl" data-a="糊粉層"></button></li><li><b>(3)</b> <button class="bl" data-a="アブシシン酸"></button></li></ul>
+<p class="kai"><b>解説</b>　胚でつくられたジベレリンが糊粉層にはたらき、アミラーゼの遺伝子の発現を起こす。アミラーゼは胚乳のデンプンを糖に分解し、胚の成長に使われる。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="7-2_hatsuga.html#s2">7-2 ジベレリンとアミラーゼ →</a></div></div>
+</article><article class="pq" id="qp4" data-unit="成長（オーキシン）" data-kind="考察">
+<div class="pqh"><h2>問題4　オーキシン濃度と根・茎</h2><span class="tag">成長（オーキシン）</span><span class="tag k">考察</span></div>
+<div class="pbody"><p class="">芽ばえを水平に置くと、茎は上へ、根は下へ曲がった。オーキシンは重力によって茎でも根でも下側に多くなる。</p><p class="sq">(1) 茎が上へ曲がる理由を、オーキシンの濃度と成長の関係から説明せよ。</p><p class="sq">(2) 根が下へ曲がる理由を説明せよ。</p><p class="sq">(3) 根で重力を感じる細胞がある部分と、重力の方向に沈む細胞内の構造を答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp4">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="茎の最適濃度は高いので、オーキシンの多い下側がよく成長するから"></button></li><li><b>(2)</b> <button class="bl" data-a="根の最適濃度は低く、下側のオーキシン濃度は高すぎて成長がおさえられ、上側がよく成長するから"></button></li><li><b>(3)</b> <button class="bl" data-a="根冠・アミロプラスト"></button></li></ul>
+<p class="kai"><b>解説</b>　同じ濃度でも、根は茎より低い濃度で成長が最大になり、高すぎる濃度では成長がおさえられる。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="7-3_seichou.html#s3">7-3 重力屈性と濃度 →</a></div></div>
+</article><article class="pq" id="qp5" data-unit="成長（オーキシン）" data-kind="考察">
+<div class="pqh"><h2>問題5　頂芽優勢</h2><span class="tag">成長（オーキシン）</span><span class="tag k">考察</span></div>
+<div class="pbody"><p class="">植物の頂芽を切りとると、側芽がのび始めた。</p><p class="sq">(1) 頂芽があるときに側芽の成長をおさえている植物ホルモンを答えよ。</p><p class="sq">(2) 頂芽を切りとった切り口に、(1)の物質をふくむ寒天をのせると、側芽はどうなるか。</p><p class="sq">(3) この現象を何というか。</p><p class="sq">(4) 側芽の成長を促進する植物ホルモンを答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp5">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="オーキシン"></button></li><li><b>(2)</b> <button class="bl" data-a="のびない（成長がおさえられる）"></button></li><li><b>(3)</b> <button class="bl" data-a="頂芽優勢"></button></li><li><b>(4)</b> <button class="bl" data-a="サイトカイニン"></button></li></ul>
+<p class="kai"><b>解説</b>　頂芽でつくられたオーキシンが下へ移動し、側芽の成長をおさえる。サイトカイニンは側芽の成長を促す。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="7-3_seichou.html#s4">7-3 細胞の成長と頂芽優勢 →</a></div></div>
+</article><article class="pq" id="qp6" data-unit="花芽形成" data-kind="知識">
+<div class="pqh"><h2>問題6　春化と花芽形成</h2><span class="tag">花芽形成</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="sq">(1) 秋まきコムギは、冬の低温を経験しないと春に花芽をつけない。このように、一定期間の低温によって花芽を形成できるようになることを何というか。</p><p class="sq">(2) 日の長さに関係なく、一定の大きさに育つと花芽をつける植物を何というか。例を1つあげよ。</p><p class="sq">(3) 短日植物の葉の一部だけを短日条件にすると、花芽は形成されるか。</p><p class="sq">(4) 茎の途中の師部を環状にはぎとると、(3)の結果はどうなるか。理由も答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp6">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="春化"></button></li><li><b>(2)</b> <button class="bl" data-a="中性植物・トマト（エンドウ、トウモロコシなど）"></button></li><li><b>(3)</b> <button class="bl" data-a="形成される"></button></li><li><b>(4)</b> <button class="bl" data-a="その先には花芽が形成されない。フロリゲンは師管を通って運ばれるから"></button></li></ul>
+<p class="kai"><b>解説</b>　日の長さは葉で受けとられ、葉でつくられたフロリゲンが師管を通って茎頂へ運ばれる。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="7-4_kaga-keisei.html#s4">7-4 春化 →</a><a class="go" href="7-4_kaga-keisei.html#s3">7-4 フロリゲン →</a></div></div>
+</article><article class="pq" id="qp7" data-unit="ストレス応答" data-kind="知識">
+<div class="pqh"><h2>問題7　気孔の開閉とストレス応答</h2><span class="tag">ストレス応答</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="sq">(1) 気孔が開くとき、孔辺細胞ではどのイオンが流れこみ、水はどう動くか。</p><p class="sq">(2) 乾燥すると気孔を閉じさせる植物ホルモンを答えよ。</p><p class="sq">(3) 昆虫に葉を食べられると合成され、消化をさまたげる物質をつくらせる植物ホルモンを答えよ。</p><p class="sq">(4) 果実の成熟と落葉を促進する気体の植物ホルモンを答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp7">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="K⁺ が流れこみ、浸透圧が上がって水が入る（膨圧が上がる）"></button></li><li><b>(2)</b> <button class="bl" data-a="アブシシン酸"></button></li><li><b>(3)</b> <button class="bl" data-a="ジャスモン酸"></button></li><li><b>(4)</b> <button class="bl" data-a="エチレン"></button></li></ul>
+<p class="kai"><b>解説</b>　青色光をフォトトロピンが受けとると、孔辺細胞に K⁺ が入り、水が入ってふくらむ。孔辺細胞は気孔側の細胞壁が厚いので、ふくらむと外側へ曲がって気孔が開く。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="7-5_stress-outou.html#s1">7-5 気孔の開閉 →</a><a class="go" href="7-5_stress-outou.html#s3">7-5 食害への防御 →</a></div></div>
+</article>
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第7章 植物の環境応答 入試問題（類題）　※入試頻出テーマをもとに本教材で作成したオリジナルの類題です。</footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const U=["すべて", "光受容体と植物ホルモン", "発芽", "成長（オーキシン）", "花芽形成", "ストレス応答"];
+$("#chips").innerHTML=U.map((u,i)=>`<button class="tab chipb" data-u="${i}" aria-pressed="${i===0}">${u}</button>`).join("");
+$$(".chipb").forEach(b=>b.addEventListener("click",()=>{$$(".chipb").forEach(x=>x.setAttribute("aria-pressed",x===b));const u=U[+b.dataset.u];$$(".pq").forEach(q=>q.hidden=!(u==="すべて"||q.dataset.unit===u))}));
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.addEventListener("click",()=>{b.classList.toggle("open");sync()})});
+const lbl=(bs,s)=>bs.some(b=>b.classList.contains("open"))?s+"答えをはがす":s+"答えをもどす";
+function sync(){$$("[data-peel]").forEach(btn=>btn.textContent=lbl($$("#"+btn.dataset.peel+" .bl"),"この問題の"));$("#peelAll").textContent=lbl($$(".bl"),"ぜんぶの")+($$(".bl").some(b=>b.classList.contains("open"))?"（隠す）":"")}
+$$("[data-peel]").forEach(btn=>btn.addEventListener("click",()=>{const bs=$$("#"+btn.dataset.peel+" .bl");const hide=bs.some(b=>b.classList.contains("open"));bs.forEach(b=>b.classList.toggle("open",!hide));sync()}));
+$("#peelAll").addEventListener("click",()=>{const hide=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!hide));sync()});
+}
+</script>
+</body>
+</html>
