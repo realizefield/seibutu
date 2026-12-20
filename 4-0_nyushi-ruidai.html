@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第4章 生殖 入試問題（類題）｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="crumb"><a href="index.html" style="color:inherit">目次</a> ／ 第2編 遺伝情報の発現と発生 ／ 第4章 生殖</div>
+<h1>第4章 生殖 入試問題（類題）</h1>
+<p>入試によく出る遺伝の計算（減数分裂、独立と連鎖、組換え価、いろいろな遺伝、伴性遺伝）をもとに作った練習問題です。例題3題と問題10題があります。答えは最初から入っています。まず問題と答えを読んで解き方をつかみ、次に「はがす」で答えを隠して自分で解いてみよう。わからないときは各問の下のボタンで、その単元の解説へ飛べます。</p>
+</div></header>
+<nav class="tabs" aria-label="分野"><div class="wrap" id="chips"></div></nav>
+<main class="wrap">
+<style>
+.tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.tb th,.tb td{border:1px solid var(--line);padding:6px 8px;text-align:left}.tb thead th{background:var(--paper)}
+.pq{border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0;background:var(--bg)}
+.pqh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.pqh h2{font-size:clamp(19px,3.4vw,24px);margin:0;flex:1 1 260px}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}.tag.k{color:var(--sub)}
+.src{font-size:13px;color:var(--sub);width:100%}
+.pbody p{margin:8px 0}.pbody p.sq{font-weight:700;margin-top:12px}.pbody p.opt{padding-left:1.2em;color:var(--ink)}
+.ul{text-decoration:underline;font-size:.85em}
+.pf{margin:10px 0;text-align:center}.pf img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:6px}
+.pans{margin-top:14px;background:var(--paper);border-radius:12px;padding:12px 14px}
+.pah{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.btn.sm{min-height:40px;font-size:14px;padding:6px 12px}
+.al{margin:8px 0;padding-left:0;list-style:none}.al li{margin:6px 0;line-height:1.9}
+.al .bl{min-width:3em;text-align:left;white-space:normal}
+.kai{font-size:15px}.links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chipb{cursor:pointer;background:var(--bg)}.chipb[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.pq[hidden]{display:none}
+.flow{background:var(--paper);border:2px dashed var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;line-height:2}
+.pf svg .key{filter:drop-shadow(0 0 4px #ffd93d)}
+</style>
+<div class="tool" style="margin-top:16px"><button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">答えの部分をタップすると、1つずつはがしたり、もどしたりできます。</span></div>
+<article class="pq" id="qe1" data-unit="減数分裂" data-kind="基本例題">
+<div class="pqh"><h2>例題1　減数分裂とDNA量</h2><span class="tag">減数分裂</span><span class="tag k">基本例題</span></div>
+<div class="pbody"><p class="">下のグラフは、ある動物の生殖細胞がつくられるときの、細胞1個あたりのDNA量の変化を表している。ア～オは時期を表す。</p><div class="pf"><svg viewBox="0 0 600 250" role="img" aria-label="減数分裂でのDNA量の変化" font-family="Hiragino Sans,Meiryo,sans-serif">
+<line x1="50" y1="20" x2="50" y2="210" stroke="#555" stroke-width="2"/><line x1="50" y1="210" x2="580" y2="210" stroke="#555" stroke-width="2"/>
+<g font-size="13" fill="#2b2b2b" text-anchor="end"><text x="44" y="74">4</text><text x="44" y="154">2</text><text x="44" y="194">1</text></g>
+<text x="20" y="120" font-size="13" fill="#2b2b2b" transform="rotate(-90 20 120)" text-anchor="middle">DNA量（相対値）</text>
+<path d="M60 150 L150 150 L210 70 L300 70 L330 70 L330 150 L420 150 L450 150 L450 190 L560 190" fill="none" stroke="#1fb070" stroke-width="4"/>
+<g stroke="#bbb" stroke-dasharray="4 4"><line x1="150" y1="20" x2="150" y2="210"/><line x1="210" y1="20" x2="210" y2="210"/><line x1="330" y1="20" x2="330" y2="210"/><line x1="450" y1="20" x2="450" y2="210"/></g>
+<text x="105" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="#2a5bb8">ア</text><text x="180" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="#2a5bb8">イ</text><text x="255" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="#2a5bb8">ウ</text><text x="380" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="#2a5bb8">エ</text><text x="505" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="#2a5bb8">オ</text></svg></div><p class="sq">(1) DNAが複製されているのは、ア～オのどの時期か。</p><p class="sq">(2) 相同染色体どうしが対合して二価染色体をつくるのは、どの分裂の何期か。</p><p class="sq">(3) 相同染色体が分かれて別々の細胞に入るのは、第一分裂と第二分裂のどちらか。</p><p class="sq">(4) この動物の体細胞の染色体数が 2n＝8 のとき、オの細胞1個の染色体数を答えよ。</p><p class="sq">(5) この動物がつくる配偶子の、染色体の組み合わせは何通りか（乗換えは考えない）。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qe1">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="イ"></button></li><li><b>(2)</b> <button class="bl" data-a="第一分裂の前期"></button></li><li><b>(3)</b> <button class="bl" data-a="第一分裂"></button></li><li><b>(4)</b> <button class="bl" data-a="4本"></button></li><li><b>(5)</b> <button class="bl" data-a="16通り（2⁴）"></button></li></ul>
+<p class="kai"><b>解説</b>　DNAはS期（イ）に複製されて2倍（4）になり、第一分裂で半分（2）、第二分裂でさらに半分（1）になる。第一分裂で相同染色体が分かれるので、染色体数は n＝4 になる。相同染色体が4組あり、それぞれ2通りずつの分かれ方があるので 2⁴＝16 通り。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="4-2_gensuu-bunretsu.html#s2">4-2 減数分裂の流れ →</a><a class="go" href="4-2_gensuu-bunretsu.html#s3">4-2 DNA量の変化 →</a></div></div>
+</article><article class="pq" id="qe2" data-unit="遺伝子の組み合わせ" data-kind="計算例題">
+<div class="pqh"><h2>例題2　二遺伝子雑種と検定交雑</h2><span class="tag">遺伝子の組み合わせ</span><span class="tag k">計算例題</span></div>
+<div class="pbody"><p class="">エンドウの種子の形の丸（A）はしわ（a）に対して、子葉の色の黄色（B）は緑色（b）に対して優性で、2組の遺伝子は別々の染色体にある。丸・黄色の純系（AABB）としわ・緑色の純系（aabb）をかけ合わせて F₁ をつくった。</p><p class="sq">(1) F₁ の遺伝子型と表現型を答えよ。</p><p class="sq">(2) F₁ がつくる配偶子の遺伝子型とその比を答えよ。</p><p class="sq">(3) F₁ を自家受精させた F₂ の表現型の比を答えよ。</p><p class="sq">(4) F₂ の丸・黄色の種子のうち、遺伝子型が AaBb のものの割合を答えよ。</p><p class="sq">(5) F₁ をしわ・緑色の個体と交雑した子の表現型の比を答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qe2">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="AaBb、丸・黄色"></button></li><li><b>(2)</b> <button class="bl" data-a="AB：Ab：aB：ab＝1：1：1：1"></button></li><li><b>(3)</b> <button class="bl" data-a="丸黄：丸緑：しわ黄：しわ緑＝9：3：3：1"></button></li><li><b>(4)</b> <button class="bl" data-a="4/9"></button></li><li><b>(5)</b> <button class="bl" data-a="丸黄：丸緑：しわ黄：しわ緑＝1：1：1：1"></button></li></ul>
+<p class="kai"><b>解説</b>　(4) 丸・黄色の 9 のうち、AA:Aa＝1:2、BB:Bb＝1:2 なので、AaBb は 2/3×2/3＝4/9。(5) 劣性ホモとの交雑（検定交雑）では、F₁ の配偶子の比がそのまま子の表現型の比になる。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="4-3_idenshi-kumiawase.html#s1">4-3 独立の法則 →</a><a class="go" href="4-1_senshokutai-idenshi.html#s5">4-1 一遺伝子雑種と検定交雑 →</a></div></div>
+</article><article class="pq" id="qe3" data-unit="遺伝子の組み合わせ" data-kind="計算例題">
+<div class="pqh"><h2>例題3　組換え価と F₂ の比</h2><span class="tag">遺伝子の組み合わせ</span><span class="tag k">計算例題</span></div>
+<div class="pbody"><p class="">遺伝子 A（a）と B（b）は同じ染色体にある。AABB と aabb をかけ合わせた F₁（AaBb）を aabb と交雑すると、次の結果になった。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>表現型</th><th>[AB]</th><th>[Ab]</th><th>[aB]</th><th>[ab]</th></tr></thead><tbody><tr><td>個体数</td><td>420</td><td>80</td><td>80</td><td>420</td></tr></tbody></table></div><p class="sq">(1) A と B の組換え価を求めよ。</p><p class="sq">(2) 組換え価が20％のとき、F₁ がつくる配偶子の比 AB：Ab：aB：ab を答えよ。</p><p class="sq">(3) (2)の F₁ を自家受精させたとき、F₂ の表現型の比 [AB]：[Ab]：[aB]：[ab] を答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qe3">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="16％（（80＋80）÷1000×100）"></button></li><li><b>(2)</b> <button class="bl" data-a="4：1：1：4"></button></li><li><b>(3)</b> <button class="bl" data-a="66：9：9：16"></button></li></ul>
+<p class="kai"><b>解説</b>　(2) 組換えでできる Ab と aB が合わせて20％（各10％）、もとの組み合わせの AB と ab が各40％で 4：1：1：4。(3) 配偶子 AB 4、Ab 1、aB 1、ab 4（合計10）の組み合わせ表を書く。[ab] は ab×ab で 4×4＝16。[Ab] は Ab×Ab 1 と Ab×ab が 2×1×4＝8 で 9。[aB] も 9。残りの 100－16－9－9＝66 が [AB]。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="4-3_idenshi-kumiawase.html#s3">4-3 組換え価の求め方 →</a></div></div>
+</article><article class="pq" id="qp1" data-unit="染色体と遺伝子" data-kind="知識">
+<div class="pqh"><h2>問題1　性染色体と性決定</h2><span class="tag">染色体と遺伝子</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="sq">(1) 次の生物の性決定の型を、XY型・XO型・ZW型・ZO型から選べ。また、雄と雌のどちらが2種類の配偶子をつくるか答えよ。</p><p class="opt">① ヒト　② ニワトリ　③ バッタ　④ カイコガ　⑤ ショウジョウバエ</p><p class="sq">(2) 体細胞の染色体が 2n＝24 で XO型の生物の雄の体細胞の染色体数を答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp1">この問題の答えをはがす</button></div><ul class="al"><li><b>①</b> <button class="bl" data-a="XY型、雄"></button></li><li><b>②</b> <button class="bl" data-a="ZW型、雌"></button></li><li><b>③</b> <button class="bl" data-a="XO型、雄"></button></li><li><b>④</b> <button class="bl" data-a="ZW型、雌"></button></li><li><b>⑤</b> <button class="bl" data-a="XY型、雄"></button></li><li><b>(2)</b> <button class="bl" data-a="23本"></button></li></ul>
+<p class="kai"><b>解説</b>　XY型・XO型は雄が2種類の精子（X をもつ・もたない）をつくる「雄ヘテロ型」。ZW型・ZO型は雌が2種類の卵をつくる「雌ヘテロ型」。XO型の雄は性染色体が1本少ない。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="4-1_senshokutai-idenshi.html#s2">4-1 性染色体と性決定 →</a></div></div>
+</article><article class="pq" id="qp2" data-unit="減数分裂" data-kind="計算">
+<div class="pqh"><h2>問題2　配偶子の組み合わせ</h2><span class="tag">減数分裂</span><span class="tag k">計算</span></div>
+<div class="pbody"><p class="">ヒトの体細胞の染色体は 2n＝46 である。</p><p class="sq">(1) 1人のヒトがつくる配偶子の染色体の組み合わせは何通りか。累乗で答えよ（乗換えは考えない）。</p><p class="sq">(2) 1組の両親から生まれる子の染色体の組み合わせは何通りか。累乗で答えよ。</p><p class="sq">(3) 実際には、(1)よりさらに多様な配偶子ができる。その理由となる現象を答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp2">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="2²³通り（約840万通り）"></button></li><li><b>(2)</b> <button class="bl" data-a="2⁴⁶通り（約70兆通り）"></button></li><li><b>(3)</b> <button class="bl" data-a="減数分裂の第一分裂前期に起こる乗換え（染色体の一部の交換）"></button></li></ul>
+<p class="kai"><b>解説</b>　相同染色体23組のそれぞれが、父由来・母由来のどちらを配偶子に入れるかで2通り。子は精子と卵の組み合わせなので 2²³×2²³＝2⁴⁶。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="4-2_gensuu-bunretsu.html#s1">4-2 有性生殖と無性生殖 →</a><a class="go" href="4-3_idenshi-kumiawase.html#s5">4-3 多様な遺伝子の組み合わせ →</a></div></div>
+</article><article class="pq" id="qp3" data-unit="遺伝子の組み合わせ" data-kind="計算">
+<div class="pqh"><h2>問題3　三点交雑と染色体地図</h2><span class="tag">遺伝子の組み合わせ</span><span class="tag k">計算</span></div>
+<div class="pbody"><p class="">同じ染色体にある3つの遺伝子 A・B・C について、2つずつの組換え価を調べると次のようになった。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>遺伝子の組</th><th>A と B</th><th>B と C</th><th>A と C</th></tr></thead><tbody><tr><td>組換え価</td><td>12％</td><td>5％</td><td>7％</td></tr></tbody></table></div><p class="sq">(1) 3つの遺伝子の染色体上の並び順を答えよ。</p><p class="sq">(2) この方法で遺伝子の位置を表した図を何というか。</p><p class="sq">(3) 組換え価が大きいほど、2つの遺伝子の距離はどうだと考えられるか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp3">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="A－C－B（B－C－A でもよい）"></button></li><li><b>(2)</b> <button class="bl" data-a="染色体地図（遺伝子地図）"></button></li><li><b>(3)</b> <button class="bl" data-a="はなれている"></button></li></ul>
+<p class="kai"><b>解説</b>　いちばん大きい組換え価（A と B の12％）の2つが両はしにくる。間に C があり、A－C が7、C－B が5で、7＋5＝12 になって合う。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="4-3_idenshi-kumiawase.html#s4">4-3 染色体地図 →</a></div></div>
+</article><article class="pq" id="qp4" data-unit="遺伝子の組み合わせ" data-kind="考察">
+<div class="pqh"><h2>問題4　連鎖しているかどうかを見分ける</h2><span class="tag">遺伝子の組み合わせ</span><span class="tag k">考察</span></div>
+<div class="pbody"><p class="">遺伝子 D（d）と E（e）について、DdEe の個体を ddee と交雑したところ、次の2つの場合が考えられた。</p><p class="opt">場合①　[DE]：[De]：[dE]：[de]＝1：1：1：1</p><p class="opt">場合②　[DE]：[De]：[dE]：[de]＝1：4：4：1</p><p class="sq">(1) 場合①では、D と E の遺伝子はどのような関係にあるか。</p><p class="sq">(2) 場合②で、DdEe の個体の染色体には、D と e、d と E のどちらの組み合わせが同じ染色体にのっていたと考えられるか。</p><p class="sq">(3) 場合②の組換え価を求めよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp4">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="別々の染色体にある（独立）"></button></li><li><b>(2)</b> <button class="bl" data-a="D と e、d と E がそれぞれ同じ染色体にのっていた"></button></li><li><b>(3)</b> <button class="bl" data-a="20％（（1＋1）÷10×100）"></button></li></ul>
+<p class="kai"><b>解説</b>　検定交雑で数が多い組み合わせ（De と dE）が、もともと同じ染色体にのっていた組み合わせ。少ないほうが組換えでできたもの。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="4-3_idenshi-kumiawase.html#s2">4-3 連鎖と組換え →</a><a class="go" href="4-3_idenshi-kumiawase.html#s3">4-3 組換え価の求め方 →</a></div></div>
+</article><article class="pq" id="qp5" data-unit="いろいろな遺伝" data-kind="計算">
+<div class="pqh"><h2>問題5　不完全優性と致死遺伝子</h2><span class="tag">いろいろな遺伝</span><span class="tag k">計算</span></div>
+<div class="pbody"><p class="sq">(1) マルバアサガオの赤花（RR）と白花（rr）の F₁ は桃色の花をつける。F₁ どうしをかけ合わせた F₂ の表現型の比を答えよ。</p><p class="sq">(2) (1)の F₂ の桃色の花を白花とかけ合わせた子の表現型の比を答えよ。</p><p class="sq">(3) ハツカネズミの黄色の毛の遺伝子 Y は、黒の遺伝子 y に対して優性だが、YY の個体は胎児のうちに死ぬ。黄色どうしをかけ合わせて生まれる子の、黄色：黒の比を答えよ。</p><p class="sq">(4) (3)で、黄色どうしのかけ合わせで生まれた子の数は、黄色と黒のかけ合わせの場合とくらべて、平均でどうなると考えられるか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp5">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="赤：桃：白＝1：2：1"></button></li><li><b>(2)</b> <button class="bl" data-a="桃：白＝1：1"></button></li><li><b>(3)</b> <button class="bl" data-a="黄色：黒＝2：1"></button></li><li><b>(4)</b> <button class="bl" data-a="約3/4に減る（YYの1/4が生まれないため）"></button></li></ul>
+<p class="kai"><b>解説</b>　(3) Yy×Yy→YY：Yy：yy＝1：2：1 のうち YY が死ぬので、黄（Yy）：黒（yy）＝2：1。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="4-4_iroiro-iden.html#s1">4-4 優性・劣性だけではない遺伝 →</a></div></div>
+</article><article class="pq" id="qp6" data-unit="いろいろな遺伝" data-kind="計算">
+<div class="pqh"><h2>問題6　ABO式血液型の家系</h2><span class="tag">いろいろな遺伝</span><span class="tag k">計算</span></div>
+<div class="pbody"><p class="">A型の父とB型の母の間に、O型の子が生まれた。</p><p class="sq">(1) 父と母の遺伝子型を答えよ。</p><p class="sq">(2) この両親から次に生まれる子が AB型である確率を答えよ。</p><p class="sq">(3) この両親の子として生まれる可能性のある血液型をすべて答えよ。</p><p class="sq">(4) ABO式血液型のように、1つの遺伝子座に3つ以上の対立遺伝子があるものを何というか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp6">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="父 AO、母 BO"></button></li><li><b>(2)</b> <button class="bl" data-a="1/4"></button></li><li><b>(3)</b> <button class="bl" data-a="A型・B型・AB型・O型"></button></li><li><b>(4)</b> <button class="bl" data-a="複対立遺伝子"></button></li></ul>
+<p class="kai"><b>解説</b>　O型の子（OO）は、父からも母からも O を受けついでいる。AO×BO→AB：AO：BO：OO＝1：1：1：1。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="4-4_iroiro-iden.html#s1">4-4 優性・劣性だけではない遺伝 →</a></div></div>
+</article><article class="pq" id="qp7" data-unit="いろいろな遺伝" data-kind="計算">
+<div class="pqh"><h2>問題7　ショウジョウバエの白眼（正逆交雑）</h2><span class="tag">いろいろな遺伝</span><span class="tag k">計算</span></div>
+<div class="pbody"><p class="">ショウジョウバエの眼の色の遺伝子は X 染色体上にあり、赤眼（W）は白眼（w）に対して優性である。</p><p class="sq">(1) 赤眼の雌（純系）と白眼の雄をかけ合わせた。F₁ と F₂ の表現型の比を、雌雄別に答えよ。</p><p class="sq">(2) 白眼の雌と赤眼の雄をかけ合わせた。F₁ と F₂ の表現型の比を、雌雄別に答えよ。</p><p class="sq">(3) (1)と(2)のように雌雄を入れかえた交雑で結果がちがうことから、何がわかるか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp7">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="F₁：雌雄とも赤眼。F₂：雌はすべて赤眼、雄は赤眼：白眼＝1：1"></button></li><li><b>(2)</b> <button class="bl" data-a="F₁：雌は赤眼、雄は白眼。F₂：雌雄とも赤眼：白眼＝1：1"></button></li><li><b>(3)</b> <button class="bl" data-a="眼の色の遺伝子が性染色体（X染色体）上にある（伴性遺伝）"></button></li></ul>
+<p class="kai"><b>解説</b>　(2) XʷXʷ×XᵂY → F₁ 雌 XᵂXʷ（赤）、雄 XʷY（白）。F₁どうし → 雌 XᵂXʷ・XʷXʷ（赤：白＝1：1）、雄 XᵂY・XʷY（赤：白＝1：1）。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="4-4_iroiro-iden.html#s2">4-4 伴性遺伝 →</a></div></div>
+</article><article class="pq" id="qp8" data-unit="いろいろな遺伝" data-kind="計算">
+<div class="pqh"><h2>問題8　ヒトの伴性遺伝（血友病）</h2><span class="tag">いろいろな遺伝</span><span class="tag k">計算</span></div>
+<div class="pbody"><p class="">血友病の遺伝子 h は、正常の遺伝子 H に対して劣性で、X 染色体上にある。正常な男性と、血友病の遺伝子をもつが発症していない女性（保因者）が結婚した。</p><p class="sq">(1) この女性の遺伝子型を答えよ。</p><p class="sq">(2) 生まれる男の子が血友病である確率を答えよ。</p><p class="sq">(3) 生まれる女の子が保因者である確率を答えよ。</p><p class="sq">(4) 生まれる子が「血友病の男の子」である確率を答えよ。</p><p class="sq">(5) 血友病の男性の X 染色体上の遺伝子 h は、祖父母のうちだれから受けついだ可能性があるか。父方・母方で答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp8">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="XᴴXʰ"></button></li><li><b>(2)</b> <button class="bl" data-a="1/2"></button></li><li><b>(3)</b> <button class="bl" data-a="1/2"></button></li><li><b>(4)</b> <button class="bl" data-a="1/4"></button></li><li><b>(5)</b> <button class="bl" data-a="母方（母方の祖父か祖母）"></button></li></ul>
+<p class="kai"><b>解説</b>　男の子の X は必ず母から来る。母 XᴴXʰ から Xʰ を受けつぐ確率が 1/2。(4) 男の子である 1/2 × 血友病 1/2＝1/4。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="4-4_iroiro-iden.html#s2">4-4 伴性遺伝 →</a></div></div>
+</article><article class="pq" id="qp9" data-unit="いろいろな遺伝" data-kind="考察">
+<div class="pqh"><h2>問題9　三毛猫とX染色体の不活性化</h2><span class="tag">いろいろな遺伝</span><span class="tag k">考察</span></div>
+<div class="pbody"><p class="">ネコの毛を茶色にする遺伝子 O と黒にする遺伝子 o は、X 染色体上にある対立遺伝子である。XᴼXᵒ の雌は、茶と黒のまだら（白い部分は別の遺伝子による）になる。</p><p class="sq">(1) XᴼXᵒ の雌がまだらになるしくみを、「不活性化」という語を使って説明せよ。</p><p class="sq">(2) 茶色の雄（XᴼY）と黒の雌（XᵒXᵒ）の子の毛の色を、雌雄別に答えよ。</p><p class="sq">(3) 三毛の雄がほとんどいない理由を答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp9">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="発生の初期に、細胞ごとにどちらか一方の X 染色体がランダムに不活性化され、それが分裂後も受けつがれるので、Xᴼ がはたらく部分（茶）と Xᵒ がはたらく部分（黒）ができる"></button></li><li><b>(2)</b> <button class="bl" data-a="雌：茶と黒のまだら（XᴼXᵒ）　雄：黒（XᵒY）"></button></li><li><b>(3)</b> <button class="bl" data-a="雄は X 染色体を1本しかもたず、O と o を両方もてないから"></button></li></ul>
+<p class="kai"><b>解説</b>　雄の X は母から来るので、(2)の雄はすべて黒。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="4-4_iroiro-iden.html#s3">4-4 X染色体の不活性化 →</a></div></div>
+</article><article class="pq" id="qp10" data-unit="いろいろな遺伝" data-kind="計算">
+<div class="pqh"><h2>問題10　遺伝子どうしが影響しあう遺伝</h2><span class="tag">いろいろな遺伝</span><span class="tag k">計算</span></div>
+<div class="pbody"><p class="">スイートピーの花の色は、2組の独立した遺伝子 C（c）と P（p）で決まり、C と P の両方があるときだけ紫色、それ以外は白色になる。白花（CCpp）と白花（ccPP）をかけ合わせると、F₁ はすべて紫色になった。</p><p class="sq">(1) F₁ の遺伝子型を答えよ。</p><p class="sq">(2) F₁ を自家受精させた F₂ の、紫：白の比を答えよ。</p><p class="sq">(3) F₁ を ccpp と交雑したときの、紫：白の比を答えよ。</p><p class="sq">(4) このような関係にある遺伝子を何というか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp10">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="CcPp"></button></li><li><b>(2)</b> <button class="bl" data-a="9：7"></button></li><li><b>(3)</b> <button class="bl" data-a="1：3"></button></li><li><b>(4)</b> <button class="bl" data-a="補足遺伝子"></button></li></ul>
+<p class="kai"><b>解説</b>　(2) 9：3：3：1 のうち、C と P の両方をもつ 9 だけが紫。(3) 検定交雑で CP：Cp：cP：cp＝1：1：1：1、紫は CP の1だけ。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="4-4_iroiro-iden.html#s4">4-4 遺伝子どうしが影響しあう遺伝 →</a></div></div>
+</article>
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第4章 生殖 入試問題（類題）　※入試頻出テーマをもとに本教材で作成したオリジナルの類題です。</footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const U=["すべて", "染色体と遺伝子", "減数分裂", "遺伝子の組み合わせ", "いろいろな遺伝"];
+$("#chips").innerHTML=U.map((u,i)=>`<button class="tab chipb" data-u="${i}" aria-pressed="${i===0}">${u}</button>`).join("");
+$$(".chipb").forEach(b=>b.addEventListener("click",()=>{$$(".chipb").forEach(x=>x.setAttribute("aria-pressed",x===b));const u=U[+b.dataset.u];$$(".pq").forEach(q=>q.hidden=!(u==="すべて"||q.dataset.unit===u))}));
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.addEventListener("click",()=>{b.classList.toggle("open");sync()})});
+const lbl=(bs,s)=>bs.some(b=>b.classList.contains("open"))?s+"答えをはがす":s+"答えをもどす";
+function sync(){$$("[data-peel]").forEach(btn=>btn.textContent=lbl($$("#"+btn.dataset.peel+" .bl"),"この問題の"));$("#peelAll").textContent=lbl($$(".bl"),"ぜんぶの")+($$(".bl").some(b=>b.classList.contains("open"))?"（隠す）":"")}
+$$("[data-peel]").forEach(btn=>btn.addEventListener("click",()=>{const bs=$$("#"+btn.dataset.peel+" .bl");const hide=bs.some(b=>b.classList.contains("open"));bs.forEach(b=>b.classList.toggle("open",!hide));sync()}));
+$("#peelAll").addEventListener("click",()=>{const hide=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!hide));sync()});
+}
+</script>
+</body>
+</html>

@@ -98,6 +98,7 @@ h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-ra
 footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
 @media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
 </style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
 </head>
 <body>
 <header class="top">
@@ -259,7 +260,8 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
   <div class="card"><h3>脂溶性のホルモン</h3><p>ステロイドホルモン（性ホルモンなど）や <span class="mk">甲状腺ホルモン</span>。細胞膜を通りぬけ、細胞内の <button class="bl" data-a="受容体"></button> と結合します。この結合したものが <span class="mk">調節タンパク質として</span> DNAにはたらき、転写を調節します。</p></div>
   <div class="card"><h3>水溶性のホルモン</h3><p><span class="mk">インスリン</span> など。細胞膜を通りぬけられないので、<span class="mk">細胞膜の表面の受容体</span> に結合し、細胞の中に情報を伝えて調節タンパク質をはたらかせます。</p></div>
  </div>
- <div class="point"><b class="lbl">必須ポイント</b>分化＝はたらく遺伝子の組み合わせのちがい。脂溶性ホルモン（ステロイド・甲状腺ホルモン）は<span class="mk">細胞内の受容体</span>、水溶性（インスリン）は<span class="mk">細胞膜の受容体</span></div>
+ <div class="card"><h3>だ腺染色体のパフ：遺伝子がはたらいている所が見える</h3><p>ショウジョウバエやユスリカの幼虫のだ腺の細胞には、ふつうの100～150倍も太い <button class="bl" data-a="だ腺染色体"></button> があります。ところどころがふくらんでいて、この部分を <button class="bl" data-a="パフ"></button> といいます。パフでは染色体がほどけていて、<span class="mk">さかんに転写（mRNAの合成）が行われています</span>。発生の時期によってパフの位置が変わることから、<span class="mk">時期によってはたらく遺伝子が変わる</span>ことがわかります。パフの位置はホルモン（エクジソン）を与えても変わります。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>だ腺染色体の<span class="mk">パフ</span>＝転写がさかんな所。分化＝はたらく遺伝子の組み合わせのちがい。脂溶性ホルモン（ステロイド・甲状腺ホルモン）は<span class="mk">細胞内の受容体</span>、水溶性（インスリン）は<span class="mk">細胞膜の受容体</span></div>
  <div class="tool"><button class="btn" data-all="s5">この節の答えをぜんぶ見る</button></div>
 </section>
 
@@ -298,7 +300,8 @@ const Q=[
  {q:"真核生物で調節タンパク質が結合する、プロモーターから離れた領域は？",c:["複製起点","転写調節領域","テロメア"],a:1,s:"s4"},
  {q:"同じ遺伝子をもつ細胞がちがう細胞になれる理由は？",c:["遺伝子の数がちがう","DNAの塩基がちがう","はたらく遺伝子の組み合わせがちがう"],a:2,s:"s5"},
  {q:"細胞内の受容体と結合して転写を調節するホルモンは？",c:["インスリン","ステロイドホルモン","グルカゴン"],a:1,s:"s5"},
- {q:"インスリンが結合する受容体があるのは？",c:["核の中","リボソーム","細胞膜の表面"],a:2,s:"s5"}
+ {q:"インスリンが結合する受容体があるのは？",c:["核の中","リボソーム","細胞膜の表面"],a:2,s:"s5"},
+ {q:"だ腺染色体のパフでさかんに行われていることは？",c:["DNAの複製","転写（mRNAの合成）","染色体の分離"],a:1,s:"s5"}
 ];
 const S=[
  ["s1","まとめて調節される遺伝子群＝{オペロン}（{ジャコブ}と{モノー}）"],
@@ -314,7 +317,8 @@ const S=[
  ["s4","離れた{転写調節領域}に調節タンパク質が結合して転写を調節"],
  ["s5","細胞が特定のはたらきをもつ＝{分化}（はたらく遺伝子の組み合わせがちがう）"],
  ["s5","脂溶性ホルモン（ステロイド・甲状腺ホルモン）→{細胞内}の受容体"],
- ["s5","水溶性ホルモン（インスリン）→{細胞膜}の受容体"]
+ ["s5","水溶性ホルモン（インスリン）→{細胞膜}の受容体"],
+ ["s5","だ腺染色体の{パフ}＝ほどけて{転写}がさかんな所。時期で位置が変わる"]
 ];
 const names={s1:"1 オペロンと用語",s2:"2 ラクトースオペロン",s3:"3 トリプトファンと正の調節",s4:"4 真核生物の転写調節",s5:"5 細胞の分化とホルモン"};
 

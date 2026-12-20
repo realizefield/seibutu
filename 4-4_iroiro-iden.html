@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>いろいろな遺伝｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第2編 遺伝情報の発現と発生 ／ 第4章 生殖</div>
+  <h1>4. いろいろな遺伝</h1>
+  <p>メンデルの法則では「優性か劣性か」の2通りで考えました。実際には、中間の色になる遺伝、生まれてこない組み合わせがある遺伝、性別によって現れ方がちがう遺伝などがあります。入試の計算問題でよく出るので、ひとつずつ比の出し方を身につけよう。</p>
+  <div class="hero" aria-label="X染色体の不活性化で、毛の色がまだらになる三毛猫のしくみ">
+   <svg viewBox="0 0 760 210" role="img">
+    <defs><marker id="h44" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs>
+    <g font-weight="700" text-anchor="middle">
+     <circle cx="110" cy="95" r="70" fill="#fff7e8" stroke="#ff9b3d" stroke-width="4"/>
+     <rect x="78" y="55" width="22" height="80" rx="11" fill="#ff9b3d"/><rect x="120" y="55" width="22" height="80" rx="11" fill="#4b4b4b"/>
+     <text x="89" y="152" font-size="13" fill="#c2410c">X<tspan font-size="10" dy="-6">O</tspan></text><text x="131" y="152" font-size="13" style="fill:var(--ink)">X<tspan font-size="10" dy="-6">o</tspan></text>
+     <text x="110" y="195" font-size="14" style="fill:var(--ink)">雌の受精卵（X が2本）</text>
+     <path d="M190 95 h60" stroke="#7d8f87" stroke-width="4" marker-end="url(#h44)"/>
+     <g transform="translate(330,95)">
+      <circle cx="-40" cy="-30" r="30" fill="#fff7e8" stroke="#ff9b3d" stroke-width="3"/><rect x="-50" y="-50" width="18" height="40" rx="9" fill="#ff9b3d"/><circle cx="-24" cy="-22" r="9" fill="#9a9a9a"/>
+      <circle cx="40" cy="30" r="30" fill="#f1f1f1" stroke="#4b4b4b" stroke-width="3"/><rect x="40" y="10" width="18" height="40" rx="9" fill="#4b4b4b"/><circle cx="26" cy="38" r="9" fill="#ffb877"/>
+      <text x="0" y="95" font-size="13" style="fill:var(--ink)">細胞ごとに片方のXが不活性化</text>
+     </g>
+     <path d="M420 95 h60" stroke="#7d8f87" stroke-width="4" marker-end="url(#h44)"/>
+     <g class="keybox"><ellipse cx="620" cy="95" rx="120" ry="70" fill="#ffffff" stroke="#ffd93d" stroke-width="5"/></g>
+     <ellipse cx="580" cy="70" rx="45" ry="30" fill="#ff9b3d"/><ellipse cx="665" cy="110" rx="48" ry="32" fill="#4b4b4b"/><ellipse cx="560" cy="125" rx="30" ry="20" fill="#4b4b4b"/><ellipse cx="680" cy="60" rx="28" ry="18" fill="#ff9b3d"/>
+     <text x="620" y="195" font-size="14" style="fill:var(--ink)">茶と黒のまだら（三毛猫）</text>
+    </g>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 優性・劣性だけではない遺伝</a>
+ <a class="tab" href="#s2">2 伴性遺伝</a>
+ <a class="tab" href="#s3">3 X染色体の不活性化</a>
+ <a class="tab" href="#s4">4 遺伝子どうしが影響しあう遺伝</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>優性・劣性だけではない遺伝</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <h3>不完全優性：中間の形質が出る</h3>
+ <p>対立遺伝子の間に優劣がはっきりせず、ヘテロ接合体が両親の中間の形質になるものを <button class="bl" data-a="不完全優性"></button> といいます。マルバアサガオの花の色がその例です。</p>
+ <div class="fig">
+  <svg viewBox="0 0 700 190" role="img" aria-label="マルバアサガオの花の色の不完全優性">
+   <g font-weight="700" text-anchor="middle" font-size="14">
+    <circle cx="70" cy="55" r="26" fill="#ff5a6e"/><text x="70" y="100" style="fill:var(--ink)">赤 RR</text>
+    <text x="135" y="60" style="fill:var(--ink)">×</text>
+    <circle cx="200" cy="55" r="26" fill="#ffffff" stroke="#c9c9c9" stroke-width="3"/><text x="200" y="100" style="fill:var(--ink)">白 rr</text>
+    <path d="M250 55 h40" stroke="#7d8f87" stroke-width="4"/>
+    <g class="keybox"><circle cx="340" cy="55" r="26" fill="#ffb3c0"/></g><text x="340" y="100" style="fill:var(--ink)">F₁ 桃 Rr</text>
+    <path d="M390 55 h40" stroke="#7d8f87" stroke-width="4"/>
+    <circle cx="470" cy="55" r="20" fill="#ff5a6e"/><circle cx="530" cy="55" r="20" fill="#ffb3c0"/><circle cx="580" cy="55" r="20" fill="#ffb3c0"/><circle cx="640" cy="55" r="20" fill="#ffffff" stroke="#c9c9c9" stroke-width="3"/>
+    <text x="555" y="100" style="fill:var(--ink)">F₂ 赤：桃：白 ＝ 1：2：1</text>
+    <text x="350" y="160" font-size="13" font-weight="400" style="fill:var(--ink)">遺伝子型の比（RR：Rr：rr）が、そのまま表現型の比になる</text>
+   </g>
+  </svg>
+ </div>
+ <h3>致死遺伝子：生まれてこない組み合わせがある</h3>
+ <p>ある遺伝子をホモ接合でもつと、発生の途中で死んでしまうことがあります。このような遺伝子を <button class="bl" data-a="致死遺伝子"></button> といいます。ハツカネズミの毛を黄色にする遺伝子 Y は、毛の色については優性ですが、<span class="mk">YY になると胎児のうちに死ぬ</span>（致死作用については劣性）。</p>
+ <ul>
+  <li>黄色（Yy）どうしをかけ合わせると、YY：Yy：yy ＝ 1：2：1 のうち YY は生まれない。</li>
+  <li>生まれる子は <span class="mk">黄色：黒（非黄色）＝ 2：1</span> になる。3：1 にならないのが目印。</li>
+ </ul>
+ <h3>複対立遺伝子：対立遺伝子が3つ以上</h3>
+ <p>1つの遺伝子座に3種類以上の対立遺伝子があるとき、それらを <button class="bl" data-a="複対立遺伝子"></button> といいます。ヒトの <span class="mk">ABO式血液型</span> は、A・B・O の3つの対立遺伝子で決まります。AとBの間には優劣がなく（どちらも現れる）、AとBはOに対して優性です。</p>
+ <div style="overflow-x:auto"><table class="tb">
+  <thead><tr><th>血液型（表現型）</th><th>A型</th><th>B型</th><th>AB型</th><th>O型</th></tr></thead>
+  <tbody><tr><td>遺伝子型</td><td>AA・AO</td><td>BB・BO</td><td>AB</td><td>OO</td></tr></tbody>
+ </table></div>
+ <p>例：A型（AO）とB型（BO）の両親からは、AB・AO・BO・OO が 1：1：1：1 で生まれる可能性があり、<span class="mk">4つの血液型すべて</span>が出ることがあります。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>不完全優性 F₂＝<span class="mk">1：2：1</span>／致死遺伝子 ヘテロどうし→<span class="mk">2：1</span>／ABO式血液型は<span class="mk">複対立遺伝子</span>（A＝B＞O）</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>伴性遺伝</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>性染色体の上にある遺伝子による遺伝を <button class="bl" data-a="伴性遺伝"></button> といいます。ふつうはX染色体上の遺伝子をさします。XY型の雄（男性）はXを <span class="mk">1本しかもたない</span> ので、劣性の遺伝子でも1つあれば形質が現れます。そのため、<span class="mk">劣性の形質は雄（男性）に多く現れます</span>。</p>
+ <p>遺伝子はX染色体に右肩の文字をつけて書きます。例：X<sup>A</sup>（正常）、X<sup>a</sup>（劣性の形質）。Y染色体には対応する遺伝子がありません。</p>
+ <h3>モーガンのショウジョウバエ（白眼）</h3>
+ <p>ショウジョウバエの眼の色の遺伝子はX染色体上にあり、赤眼（W）が白眼（w）に対して優性です。</p>
+ <div class="two">
+  <div class="card"><h3>赤眼の雌 × 白眼の雄</h3><p>X<sup>W</sup>X<sup>W</sup> × X<sup>w</sup>Y<br>F₁：雌 X<sup>W</sup>X<sup>w</sup>（赤）、雄 X<sup>W</sup>Y（赤）→ <span class="mk">すべて赤眼</span><br>F₂：雌はすべて赤眼、雄は <span class="mk">赤眼：白眼＝1：1</span><br>→ 白眼は雄にだけ出る</p></div>
+  <div class="card"><h3>白眼の雌 × 赤眼の雄（逆の交雑）</h3><p>X<sup>w</sup>X<sup>w</sup> × X<sup>W</sup>Y<br>F₁：雌 X<sup>W</sup>X<sup>w</sup>（赤）、雄 X<sup>w</sup>Y（<span class="mk">白</span>）<br>→ 母の形質が息子に、父の形質が娘に出る<br>F₂：雌・雄とも <span class="mk">赤眼：白眼＝1：1</span></p></div>
+ </div>
+ <p>雌雄を入れかえた交雑（正逆交雑）で結果が変わるのが、<span class="mk">伴性遺伝を見分ける目印</span> です。常染色体の遺伝子なら、どちらでも結果は同じになります。</p>
+ <h3>ヒトの伴性遺伝</h3>
+ <p>ヒトでは、赤と緑の見分け方にかかわる遺伝子（色覚の多様性）や、血液が固まりにくくなる <span class="mk">血友病</span> の遺伝子がX染色体上にあります。</p>
+ <div style="overflow-x:auto"><table class="tb">
+  <thead><tr><th>母 X<sup>A</sup>X<sup>a</sup>（形質は出ない・保因者）× 父 X<sup>A</sup>Y</th><th>X<sup>A</sup>（父から）</th><th>Y（父から）</th></tr></thead>
+  <tbody>
+   <tr><td>X<sup>A</sup>（母から）</td><td>X<sup>A</sup>X<sup>A</sup> 娘・出ない</td><td>X<sup>A</sup>Y 息子・出ない</td></tr>
+   <tr><td>X<sup>a</sup>（母から）</td><td>X<sup>A</sup>X<sup>a</sup> 娘・出ない（保因者）</td><td><b>X<sup>a</sup>Y 息子・出る</b></td></tr>
+  </tbody>
+ </table></div>
+ <p>息子の <span class="mk">1/2</span> に形質が出て、娘には出ません。息子のX染色体は <span class="mk">必ず母から</span> 受けつぐからです。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>X上の遺伝子＝<span class="mk">伴性遺伝</span>。劣性形質は<span class="mk">雄（男性）</span>に多い。息子のXは<span class="mk">母</span>から。<span class="mk">正逆交雑</span>で結果がちがう</div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>X染色体の不活性化</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>哺乳類の雌はX染色体を2本、雄は1本もっています。雌ではX上の遺伝子がはたらきすぎないように、<span class="mk">2本のうち1本が凝縮してはたらかなくなります</span>。これを <button class="bl" data-a="X染色体の不活性化"></button> といいます。凝縮したX染色体は、核の中に小さなかたまり（バー小体）として見えます。</p>
+ <ul>
+  <li>どちらのXが不活性化されるかは、<span class="mk">発生の初期に細胞ごとにランダム</span>に決まる。</li>
+  <li>一度決まると、その細胞が分裂してできた細胞でも <span class="mk">同じXが不活性のまま</span> 受けつがれる。</li>
+  <li>そのため雌のからだは、父由来のXがはたらく細胞と、母由来のXがはたらく細胞が混じった <span class="mk">モザイク</span> になる。</li>
+ </ul>
+ <div class="card"><h3>三毛猫はほとんどが雌</h3><p>ネコの毛を茶色にする遺伝子 O と、黒にする遺伝子 o は、X染色体上にあります。X<sup>O</sup>X<sup>o</sup> の雌では、X<sup>O</sup> がはたらく所は茶色、X<sup>o</sup> がはたらく所は黒になり、茶と黒の <span class="mk">まだら</span> ができます（白い部分は別の常染色体の遺伝子による）。雄はXが1本なので茶か黒のどちらかしかなく、ふつう <span class="mk">三毛にならない</span> のです（XXY の雄などはまれな例外）。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>哺乳類の雌は細胞ごとに<span class="mk">ランダム</span>にXが1本<span class="mk">不活性化</span>→体は<span class="mk">モザイク</span>。三毛猫（X<sup>O</sup>X<sup>o</sup>）は雌</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>遺伝子どうしが影響しあう遺伝</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>2組の遺伝子が独立していても、1つの形質に一緒にかかわると、F₂の比が 9：3：3：1 からくずれます。<span class="mk">比の合計が16</span>なら「独立した2組の遺伝子」と見ぬけます。9：3：3：1 のどこがまとまったかを考えよう。</p>
+ <div style="overflow-x:auto"><table class="tb">
+  <thead><tr><th>名前</th><th>しくみ</th><th>例</th><th>F₂の比</th></tr></thead>
+  <tbody>
+   <tr><td><button class="bl" data-a="補足遺伝子"></button></td><td>2つの優性遺伝子 C と P が<span class="mk">両方そろって</span>はじめて形質が出る</td><td>スイートピーの花の色（白×白→F₁が紫）</td><td>紫：白＝<b>9：7</b></td></tr>
+   <tr><td><button class="bl" data-a="条件遺伝子"></button></td><td>色素をつくる C があるときだけ、もう一方の A（灰色にする）がはたらく</td><td>ハツカネズミの毛の色</td><td>灰：黒：白＝<b>9：3：4</b></td></tr>
+   <tr><td><button class="bl" data-a="抑制遺伝子"></button></td><td>I が、黄色にする Y のはたらきをおさえる</td><td>カイコのまゆの色</td><td>白：黄＝<b>13：3</b></td></tr>
+   <tr><td>被覆遺伝子</td><td>W があると、もう一方の遺伝子の形質がかくれる</td><td>カボチャの果実の色</td><td>白：黄：緑＝<b>12：3：1</b></td></tr>
+  </tbody>
+ </table></div>
+ <div class="card"><h3>考え方の例：補足遺伝子 9：7</h3><p>F₁ CcPp の自家受精で、F₂ は [CP]：[Cp]：[cP]：[cp] ＝ 9：3：3：1。紫になるのは C と P が両方ある [CP] の <span class="mk">9</span> だけで、残りの 3＋3＋1＝<span class="mk">7</span> は白になります。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>F₂の比の合計が<span class="mk">16</span>→独立した2組。補足遺伝子<span class="mk">9：7</span>／条件遺伝子<span class="mk">9：3：4</span>／抑制遺伝子<span class="mk">13：3</span></div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第4章 生殖 ／ 4. いろいろな遺伝</footer>
+
+<script>
+{
+const Q=[
+ {q:"赤花RRと白花rrのマルバアサガオのF₁が桃色になった。このような遺伝を何という？",c:["不完全優性","伴性遺伝","複対立遺伝子"],a:0,s:"s1"},
+ {q:"不完全優性で、F₁（桃）を自家受精したF₂の赤：桃：白は？",c:["3：1：0","1：2：1","9：3：4"],a:1,s:"s1"},
+ {q:"ホモ接合になると死んでしまう遺伝子を何という？",c:["抑制遺伝子","致死遺伝子","補足遺伝子"],a:1,s:"s1"},
+ {q:"黄色のハツカネズミ（Yy）どうしの子の、黄色：黒の比は？",c:["3：1","1：1","2：1"],a:2,s:"s1"},
+ {q:"ABO式血液型のように、対立遺伝子が3つ以上あるものを何という？",c:["複対立遺伝子","条件遺伝子","連鎖"],a:0,s:"s1"},
+ {q:"A型（AO）とB型（BO）の両親から生まれる可能性のある血液型は？",c:["A型とB型だけ","AB型だけ","A・B・AB・Oの4つすべて"],a:2,s:"s1"},
+ {q:"X染色体上の遺伝子による遺伝を何という？",c:["伴性遺伝","限性遺伝","独立"],a:0,s:"s2"},
+ {q:"X上の劣性の形質が男性に多く現れる理由は？",c:["男性はXを1本しかもたないから","Y染色体が優性だから","男性は減数分裂をしないから"],a:0,s:"s2"},
+ {q:"白眼の雌（XʷXʷ）と赤眼の雄（XᵂY）のF₁の雄の眼の色は？",c:["すべて赤眼","すべて白眼","赤：白＝1：1"],a:1,s:"s2"},
+ {q:"保因者の母（XᴬXᵃ）と正常な父（XᴬY）の息子が形質を表す確率は？",c:["0","1/4","1/2"],a:2,s:"s2"},
+ {q:"息子のX染色体は、だれから受けつぐ？",c:["必ず母","必ず父","父か母のどちらか"],a:0,s:"s2"},
+ {q:"哺乳類の雌で、2本のX染色体のうち1本がはたらかなくなることを何という？",c:["X染色体の不活性化","乗換え","スプライシング"],a:0,s:"s3"},
+ {q:"どちらのX染色体が不活性化されるかは？",c:["いつも父由来","いつも母由来","細胞ごとにランダム"],a:2,s:"s3"},
+ {q:"三毛猫がほとんど雌である理由は？",c:["毛色の遺伝子がX上にあり、雌はXを2本もつから","毛色の遺伝子がY上にあるから","雄は致死になるから"],a:0,s:"s3"},
+ {q:"F₂で紫：白＝9：7になる遺伝は？",c:["抑制遺伝子","補足遺伝子","被覆遺伝子"],a:1,s:"s4"},
+ {q:"カイコのまゆの色で、F₂が白：黄＝13：3になるのは？",c:["抑制遺伝子","条件遺伝子","致死遺伝子"],a:0,s:"s4"},
+ {q:"ハツカネズミの毛色で、F₂が灰：黒：白＝9：3：4になるのは？",c:["補足遺伝子","条件遺伝子","不完全優性"],a:1,s:"s4"}
+];
+const S=[
+ ["s1","{不完全優性}：ヘテロが中間（マルバアサガオ 赤：桃：白＝{1：2：1}）"],
+ ["s1","{致死遺伝子}：ヘテロどうしの子が{2：1}（ハツカネズミの黄色）"],
+ ["s1","ABO式血液型＝{複対立遺伝子}。AとBは優劣なし、Oに対して{優性}"],
+ ["s2","X上の遺伝子による遺伝＝{伴性遺伝}。劣性形質は{男性（雄）}に多い"],
+ ["s2","息子のX染色体は必ず{母}から受けつぐ"],
+ ["s2","白眼雌×赤眼雄→F₁の雄はすべて{白眼}（正逆交雑で結果がちがう）"],
+ ["s2","ヒトの伴性遺伝の例：色覚にかかわる遺伝子・{血友病}"],
+ ["s3","哺乳類の雌はXの1本が{不活性化}（バー小体）。どちらかは細胞ごとに{ランダム}"],
+ ["s3","不活性化は分裂後も受けつがれ、体は{モザイク}になる。例：{三毛猫}"],
+ ["s4","F₂の比の合計が{16}→独立した2組の遺伝子"],
+ ["s4","{補足遺伝子} 9：7／{条件遺伝子} 9：3：4／{抑制遺伝子} 13：3"]
+];
+const names={s1:"1 優性・劣性だけではない遺伝",s2:"2 伴性遺伝",s3:"3 X染色体の不活性化",s4:"4 遺伝子どうしが影響しあう遺伝"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-4-4-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>
