@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>/* GAMBA体験版の見張り：体験版の入口を開いたブラウザだけで働きます */try{if(parseInt(localStorage.getItem("gamba_demo_start"),10)){var g=document.createElement("script");g.src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js";document.head.appendChild(g);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第6章 動物の反応と行動 入試問題（類題）｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="crumb"><a href="index.html" style="color:inherit">目次</a> ／ 第3編 生物の環境応答 ／ 第6章 動物の反応と行動</div>
+<h1>第6章 動物の反応と行動 入試問題（類題）</h1>
+<p>入試によく出るテーマ（活動電位とイオンの動き、伝導速度の計算、目と耳のしくみ、反射弓、筋収縮のしくみ、動物の行動）をもとに作った練習問題です。例題2題と問題8題があります。答えは最初から入っています。まず問題と答えを読んで解き方をつかみ、次に「はがす」で答えを隠して自分で解いてみよう。わからないときは各問の下のボタンで、その単元の解説へ飛べます。</p>
+</div></header>
+<nav class="tabs" aria-label="分野"><div class="wrap" id="chips"></div></nav>
+<main class="wrap">
+<style>
+.tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.tb th,.tb td{border:1px solid var(--line);padding:6px 8px;text-align:left}.tb thead th{background:var(--paper)}
+.pq{border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0;background:var(--bg)}
+.pqh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.pqh h2{font-size:clamp(19px,3.4vw,24px);margin:0;flex:1 1 260px}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}.tag.k{color:var(--sub)}
+.src{font-size:13px;color:var(--sub);width:100%}
+.pbody p{margin:8px 0}.pbody p.sq{font-weight:700;margin-top:12px}.pbody p.opt{padding-left:1.2em;color:var(--ink)}
+.ul{text-decoration:underline;font-size:.85em}
+.pf{margin:10px 0;text-align:center}.pf img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:6px}
+.pans{margin-top:14px;background:var(--paper);border-radius:12px;padding:12px 14px}
+.pah{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.btn.sm{min-height:40px;font-size:14px;padding:6px 12px}
+.al{margin:8px 0;padding-left:0;list-style:none}.al li{margin:6px 0;line-height:1.9}
+.al .bl{min-width:3em;text-align:left;white-space:normal}
+.kai{font-size:15px}.links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chipb{cursor:pointer;background:var(--bg)}.chipb[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.pq[hidden]{display:none}
+.flow{background:var(--paper);border:2px dashed var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;line-height:2}
+.pf svg .key{filter:drop-shadow(0 0 4px #ffd93d)}
+</style>
+<div class="tool" style="margin-top:16px"><button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">答えの部分をタップすると、1つずつはがしたり、もどしたりできます。</span></div>
+<article class="pq" id="qe1" data-unit="ニューロン" data-kind="基本例題">
+<div class="pqh"><h2>例題1　活動電位とイオンの動き</h2><span class="tag">ニューロン</span><span class="tag k">基本例題</span></div>
+<div class="pbody"><p class="">下のグラフは、ニューロンの軸索に刺激を与えたときの膜電位（細胞外を0としたときの細胞内の電位）の変化である。</p><div class="pf"><svg viewBox="0 0 600 240" role="img" aria-label="膜電位の変化" font-family="Hiragino Sans,Meiryo,sans-serif">
+<line x1="60" y1="20" x2="60" y2="210" stroke="#555" stroke-width="2"/><line x1="60" y1="210" x2="560" y2="210" stroke="#555" stroke-width="2"/>
+<line x1="60" y1="80" x2="560" y2="80" stroke="#bbb" stroke-dasharray="4 4"/>
+<g font-size="13" fill="#2b2b2b" text-anchor="end"><text x="54" y="45">＋40</text><text x="54" y="84">0</text><text x="54" y="174">－70</text></g>
+<text x="20" y="120" font-size="13" fill="#2b2b2b" transform="rotate(-90 20 120)" text-anchor="middle">膜電位（mV）</text>
+<text x="430" y="232" font-size="13" text-anchor="middle" fill="#2b2b2b">時間（ミリ秒）→</text>
+<path d="M60 170 L150 170 L165 160 L180 40 L195 40 L215 185 L250 180 L300 170 L560 170" fill="none" stroke="#1fb070" stroke-width="4"/>
+<g font-size="15" font-weight="700" fill="#2a5bb8"><text x="100" y="160">ア</text><text x="150" y="110">イ</text><text x="215" y="120">ウ</text><text x="380" y="160">エ</text></g>
+<text x="150" y="230" font-size="13" text-anchor="middle" fill="#e8590c" font-weight="700">↑刺激</text>
+</svg></div><p class="sq">(1) アの電位を何というか。このとき細胞内が負になっているのは、おもにどのイオンが細胞外へもれ出ているからか。</p><p class="sq">(2) イで電位が急に上がるのは、どのイオンがどの向きに移動するからか。</p><p class="sq">(3) ウで電位が下がるのは、どのイオンがどの向きに移動するからか。</p><p class="sq">(4) 刺激の強さを2倍にすると、活動電位の大きさはどうなるか。この法則を何というか。</p><p class="sq">(5) 細胞内の Na⁺ を外へ、K⁺ を中へもどし、濃度の差を保っているしくみを答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qe1">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="静止電位・K⁺"></button></li><li><b>(2)</b> <button class="bl" data-a="Na⁺ が細胞外から細胞内へ流れこむ（ナトリウムチャネルが開く）"></button></li><li><b>(3)</b> <button class="bl" data-a="K⁺ が細胞内から細胞外へ流れ出る"></button></li><li><b>(4)</b> <button class="bl" data-a="変わらない・全か無かの法則"></button></li><li><b>(5)</b> <button class="bl" data-a="ナトリウムポンプ（能動輸送）"></button></li></ul>
+<p class="kai"><b>解説</b>　静止時は一部のカリウムチャネルが開いていて K⁺ が外へもれ、内側が約－70mV になる。刺激で電位依存性ナトリウムチャネルが開くと Na⁺ が流入して内側が正になり、そのあと K⁺ が流出してもとにもどる。閾値以上の刺激なら活動電位の大きさは一定。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="6-1_neuron.html#s2">6-1 静止電位と活動電位 →</a><a class="go" href="6-1_neuron.html#s3">6-1 全か無かの法則 →</a></div></div>
+</article><article class="pq" id="qe2" data-unit="ニューロン" data-kind="計算例題">
+<div class="pqh"><h2>例題2　伝導速度の計算</h2><span class="tag">ニューロン</span><span class="tag k">計算例題</span></div>
+<div class="pbody"><p class="">カエルのふくらはぎの筋肉と、それにつながる座骨神経を取り出した。筋肉から 20mm はなれた神経の点Aを刺激すると 6.0 ミリ秒後に、80mm はなれた点Bを刺激すると 8.0 ミリ秒後に筋肉が収縮した。</p><p class="sq">(1) この神経の興奮の伝導速度は何 m/秒 か。</p><p class="sq">(2) 興奮が神経の末端に着いてから、筋肉が収縮を始めるまでの時間は何ミリ秒か。</p><p class="sq">(3) (2)の時間には、どんなことが起こっているか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qe2">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="30 m/秒"></button></li><li><b>(2)</b> <button class="bl" data-a="5.3 ミリ秒（約5.3）"></button></li><li><b>(3)</b> <button class="bl" data-a="神経と筋肉のシナプス（神経筋接合部）での伝達物質による伝達と、筋肉の興奮から収縮までの過程"></button></li></ul>
+<p class="kai"><b>解説</b>　(1) AとBの距離の差 60mm を、時間の差 2.0 ミリ秒で伝わるので 60mm÷2.0ms＝30mm/ms＝30 m/秒。(2) Aから末端までの 20mm にかかる時間は 20÷30≒0.67 ミリ秒。6.0－0.67≒5.3 ミリ秒。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="6-1_neuron.html#s4">6-1 興奮の伝導 →</a><a class="go" href="6-1_neuron.html#s5">6-1 シナプスでの伝達 →</a></div></div>
+</article><article class="pq" id="qp1" data-unit="ニューロン" data-kind="知識">
+<div class="pqh"><h2>問題1　伝導と伝達</h2><span class="tag">ニューロン</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="sq">(1) 有髄神経繊維で、興奮がとびとびに伝わることを何というか。そのとき興奮が起こる部分を答えよ。</p><p class="sq">(2) 軸索の途中を刺激すると、興奮は軸索をどの方向に伝わるか。</p><p class="sq">(3) シナプスで興奮が一方向にしか伝わらない理由を答えよ。</p><p class="sq">(4) 神経の末端に興奮が届くと、末端に流れこんで伝達物質の放出を起こさせるイオンは何か。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp1">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="跳躍伝導・ランビエ絞輪"></button></li><li><b>(2)</b> <button class="bl" data-a="両方向"></button></li><li><b>(3)</b> <button class="bl" data-a="シナプス小胞（伝達物質）は軸索の末端にだけあり、受容体は次のニューロン側にだけあるから"></button></li><li><b>(4)</b> <button class="bl" data-a="Ca²⁺（カルシウムイオン）"></button></li></ul>
+<p class="kai"><b>解説</b>　髄鞘は電気を通しにくいので、興奮はランビエ絞輪からランビエ絞輪へととびとびに伝わり、速い。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="6-1_neuron.html#s4">6-1 興奮の伝導 →</a><a class="go" href="6-1_neuron.html#s5">6-1 シナプスでの伝達 →</a></div></div>
+</article><article class="pq" id="qp2" data-unit="目と耳" data-kind="知識">
+<div class="pqh"><h2>問題2　目の遠近調節と視細胞</h2><span class="tag">目と耳</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="sq">(1) 遠くを見ている状態から近くを見るとき、毛様筋・チン小帯・水晶体はそれぞれどうなるか。</p><p class="sq">(2) 明るい場所から暗い場所へ入ると、しばらくして見えるようになる。これを何というか。また、このときふえる視物質は何か。</p><p class="sq">(3) 色を見分けるのは桿体細胞と錐体細胞のどちらか。また、その細胞が多いのは網膜のどこか。</p><p class="sq">(4) 視神経が網膜を出ていく部分には視細胞がない。この部分を何というか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp2">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="毛様筋が収縮し、チン小帯がゆるみ、水晶体が厚くなる"></button></li><li><b>(2)</b> <button class="bl" data-a="暗順応・ロドプシン"></button></li><li><b>(3)</b> <button class="bl" data-a="錐体細胞・黄斑"></button></li><li><b>(4)</b> <button class="bl" data-a="盲斑"></button></li></ul>
+<p class="kai"><b>解説</b>　水晶体は自分の弾力で厚くなろうとする。毛様筋が縮むとチン小帯がゆるみ、水晶体が厚くなって焦点距離が短くなる。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="6-2_juyouki.html#s3">6-2 2種類の視細胞 →</a><a class="go" href="6-2_juyouki.html#s4">6-2 明るさと遠近の調節 →</a></div></div>
+</article><article class="pq" id="qp3" data-unit="目と耳" data-kind="知識">
+<div class="pqh"><h2>問題3　耳のしくみ</h2><span class="tag">目と耳</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="sq">(1) 音が聴細胞に届くまでの順に、次の語を並べよ。</p><p class="opt">うずまき管の基底膜・鼓膜・耳小骨・外耳道</p><p class="sq">(2) 聴細胞のある器官を何というか。</p><p class="sq">(3) からだの傾きを感じる器官と、回転を感じる器官をそれぞれ答えよ。</p><p class="sq">(4) 高い音と低い音は、基底膜のどこが大きく振動するかで区別される。うずまき管の入口付近が大きく振動するのはどちらの音か。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp3">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="外耳道 → 鼓膜 → 耳小骨 → うずまき管の基底膜"></button></li><li><b>(2)</b> <button class="bl" data-a="コルチ器"></button></li><li><b>(3)</b> <button class="bl" data-a="傾き：前庭、回転：半規管"></button></li><li><b>(4)</b> <button class="bl" data-a="高い音"></button></li></ul>
+<p class="kai"><b>解説</b>　基底膜は入口付近ほど幅がせまくかたいので高い音で、奥ほど幅が広くやわらかいので低い音でよく振動する。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="6-2_juyouki.html#s5">6-2 耳のしくみ →</a></div></div>
+</article><article class="pq" id="qp4" data-unit="神経系" data-kind="知識">
+<div class="pqh"><h2>問題4　脳の各部と反射</h2><span class="tag">神経系</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="sq">(1) 次の①～⑤の中枢は、大脳・間脳・中脳・小脳・延髄のどこにあるか。</p><p class="opt">① 呼吸運動・心臓の拍動　② 体温・血糖量の調節　③ 体の平衡を保つ　④ 瞳孔の大きさの調節　⑤ 言語・記憶</p><p class="sq">(2) しつがい腱反射の反射弓を、受容器から順に並べよ。</p><p class="opt">運動神経・筋紡錘・脊髄・感覚神経・筋肉（効果器）</p><p class="sq">(3) しつがい腱反射では、感覚神経と運動神経が直接シナプスをつくる。感覚神経は脊髄の背根と腹根のどちらを通るか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp4">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="① 延髄　② 間脳（視床下部）　③ 小脳　④ 中脳　⑤ 大脳"></button></li><li><b>(2)</b> <button class="bl" data-a="筋紡錘 → 感覚神経 → 脊髄 → 運動神経 → 筋肉"></button></li><li><b>(3)</b> <button class="bl" data-a="背根"></button></li></ul>
+<p class="kai"><b>解説</b>　反射は大脳を通らないので、意識より先にすばやく起こる。しつがい腱反射は、介在ニューロンを通らない単純な反射弓の例。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="6-3_shinkeikei.html#s2">6-3 脳のつくりと働き →</a><a class="go" href="6-3_shinkeikei.html#s4">6-3 反射 →</a></div></div>
+</article><article class="pq" id="qp5" data-unit="筋肉" data-kind="考察">
+<div class="pqh"><h2>問題5　サルコメアの長さと張力</h2><span class="tag">筋肉</span><span class="tag k">考察</span></div>
+<div class="pbody"><p class="">骨格筋のサルコメアで、アクチンフィラメント（片側）は 1.0µm、ミオシンフィラメントは 1.6µm の長さである（Z膜の厚さは考えない）。</p><p class="sq">(1) 筋肉が収縮するとき、長さが変わらないのは明帯と暗帯のどちらか。</p><p class="sq">(2) サルコメアの長さが 3.6µm のとき、筋肉は張力を発生できるか。理由も答えよ。</p><p class="sq">(3) サルコメアの長さを 3.6µm から短くしていくと、張力はどうなるか。</p><p class="sq">(4) 筋収縮のとき、筋小胞体から放出されてトロポニンに結合するイオンは何か。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp5">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="暗帯"></button></li><li><b>(2)</b> <button class="bl" data-a="発生できない。アクチンとミオシンが重なる部分がなく、ミオシン頭部がアクチンをたぐり寄せられないから"></button></li><li><b>(3)</b> <button class="bl" data-a="重なりがふえるほど張力は大きくなる"></button></li><li><b>(4)</b> <button class="bl" data-a="Ca²⁺"></button></li></ul>
+<p class="kai"><b>解説</b>　暗帯の長さはミオシンフィラメントの長さそのもの。サルコメアの長さ 1.0×2＋1.6＝3.6µm でちょうど重なりが0になる。重なりがふえるほどはたらくミオシン頭部がふえ、張力が大きくなる（ある長さより短くなると、アクチンどうしがぶつかって張力は下がる）。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="6-4_kinniku.html#s2">6-4 滑り説 →</a><a class="go" href="6-4_kinniku.html#s3">6-4 収縮のしくみ →</a></div></div>
+</article><article class="pq" id="qp6" data-unit="筋肉" data-kind="知識">
+<div class="pqh"><h2>問題6　単収縮と強縮</h2><span class="tag">筋肉</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="sq">(1) 筋肉に1回だけ刺激を与えたときの収縮を何というか。</p><p class="sq">(2) 刺激の間隔を短くしていくと、収縮が重なって大きくなる。収縮が完全につながったものを何というか。</p><p class="sq">(3) 筋肉の中にたくわえられ、ADP にリン酸をわたしてすばやく ATP を再生する物質を答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp6">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="単収縮"></button></li><li><b>(2)</b> <button class="bl" data-a="完全強縮"></button></li><li><b>(3)</b> <button class="bl" data-a="クレアチンリン酸"></button></li></ul>
+<p class="kai"><b>解説</b>　刺激の頻度が高いと、1回の収縮が終わる前に次の収縮が始まり、不完全強縮→完全強縮となる。からだの運動はふつう完全強縮による。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="6-4_kinniku.html#s4">6-4 収縮とエネルギー →</a></div></div>
+</article><article class="pq" id="qp7" data-unit="行動" data-kind="考察">
+<div class="pqh"><h2>問題7　ミツバチのダンス</h2><span class="tag">行動</span><span class="tag k">考察</span></div>
+<div class="pbody"><p class="">ミツバチの働きバチは、えさ場が遠いとき、巣箱の中の垂直な巣板の上で8の字ダンスをして仲間にえさ場を知らせる。</p><p class="sq">(1) 8の字ダンスの直進部分が真上を向いているとき、えさ場はどの方向にあるか。</p><p class="sq">(2) 直進部分が真上から右へ 90° かたむいていた。このとき太陽が南にあるとすると、えさ場はどの方位にあるか。</p><p class="sq">(3) えさ場が遠いほど、ダンスはどうなるか。</p><p class="sq">(4) ミツバチが太陽の位置を手がかりに方向を決めることを何というか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp7">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="太陽の方向"></button></li><li><b>(2)</b> <button class="bl" data-a="西"></button></li><li><b>(3)</b> <button class="bl" data-a="ゆっくりになる（一定時間の回数が少なくなる）"></button></li><li><b>(4)</b> <button class="bl" data-a="太陽コンパス（を使った定位）"></button></li></ul>
+<p class="kai"><b>解説</b>　巣板の真上が太陽の方向にあたる。真上から右へ90°なら、太陽の方向に向いて右へ90°の方向。南を向いたときの右は西なので、えさ場は西にある。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="6-5_koudou.html#s3">6-5 コミュニケーション →</a><a class="go" href="6-5_koudou.html#s2">6-5 走性と定位 →</a></div></div>
+</article><article class="pq" id="qp8" data-unit="行動" data-kind="知識">
+<div class="pqh"><h2>問題8　生得的行動と学習</h2><span class="tag">行動</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="sq">次の①～⑥は、下のア～カのどれにあたるか。</p><p class="opt">① イトヨの雄が、腹の赤い模型を攻撃する　② ガの雄が、雌の出す物質のほうへ飛んでいく　③ アメフラシの水管に何度もふれると、えらを引っこめなくなる　④ ハイイロガンのひなが、ふ化後に最初に見た動くものについて歩く　⑤ イヌがベルの音を聞くだけでだ液を出すようになる　⑥ ネズミがレバーを押すとえさが出る箱で、レバーをよく押すようになる</p><p class="opt">ア かぎ刺激　イ 性フェロモン　ウ 慣れ　エ 刷込み　オ 古典的条件づけ　カ オペラント条件づけ</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp8">この問題の答えをはがす</button></div><ul class="al"><li><b>①</b> <button class="bl" data-a="ア"></button></li><li><b>②</b> <button class="bl" data-a="イ"></button></li><li><b>③</b> <button class="bl" data-a="ウ"></button></li><li><b>④</b> <button class="bl" data-a="エ"></button></li><li><b>⑤</b> <button class="bl" data-a="オ"></button></li><li><b>⑥</b> <button class="bl" data-a="カ"></button></li></ul>
+<p class="kai"><b>解説</b>　①②は生まれつきの生得的行動、③～⑥は経験によって変わる学習。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="6-5_koudou.html#s1">6-5 かぎ刺激 →</a><a class="go" href="6-5_koudou.html#s4">6-5 学習 →</a></div></div>
+</article>
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第6章 動物の反応と行動 入試問題（類題）　※入試頻出テーマをもとに本教材で作成したオリジナルの類題です。</footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const U=["すべて", "ニューロン", "目と耳", "神経系", "筋肉", "行動"];
+$("#chips").innerHTML=U.map((u,i)=>`<button class="tab chipb" data-u="${i}" aria-pressed="${i===0}">${u}</button>`).join("");
+$$(".chipb").forEach(b=>b.addEventListener("click",()=>{$$(".chipb").forEach(x=>x.setAttribute("aria-pressed",x===b));const u=U[+b.dataset.u];$$(".pq").forEach(q=>q.hidden=!(u==="すべて"||q.dataset.unit===u))}));
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.addEventListener("click",()=>{b.classList.toggle("open");sync()})});
+const lbl=(bs,s)=>bs.some(b=>b.classList.contains("open"))?s+"答えをはがす":s+"答えをもどす";
+function sync(){$$("[data-peel]").forEach(btn=>btn.textContent=lbl($$("#"+btn.dataset.peel+" .bl"),"この問題の"));$("#peelAll").textContent=lbl($$(".bl"),"ぜんぶの")+($$(".bl").some(b=>b.classList.contains("open"))?"（隠す）":"")}
+$$("[data-peel]").forEach(btn=>btn.addEventListener("click",()=>{const bs=$$("#"+btn.dataset.peel+" .bl");const hide=bs.some(b=>b.classList.contains("open"));bs.forEach(b=>b.classList.toggle("open",!hide));sync()}));
+$("#peelAll").addEventListener("click",()=>{const hide=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!hide));sync()});
+}
+</script>
+</body>
+</html>
