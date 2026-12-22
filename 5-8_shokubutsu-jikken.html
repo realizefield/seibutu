@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>/* GAMBA体験版の見張り：体験版の入口を開いたブラウザだけで働きます */try{if(parseInt(localStorage.getItem("gamba_demo_start"),10)){var g=document.createElement("script");g.src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js";document.head.appendChild(g);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>植物の生殖の実験・計算｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第2編 遺伝情報の発現と発生 ／ 第5章 発生</div>
+  <h1>8. 植物の生殖の実験・計算</h1>
+  <p>花粉や胚のうの問題は、<span class="mk">「いくつできる？」「染色体は何組？」「遺伝子はだれから来た？」</span>の3つを順に考えれば解けます。後半では、花粉管がどうやって胚珠を見つけるのかなど、有名な実験を読みとります。</p>
+  <div class="hero">
+   <svg viewBox="0 0 760 185" role="img" aria-label="胚のうの助細胞が出す物質に引きよせられて、花粉管が曲がって伸びていく"><defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><g font-size="14" font-weight="700" text-anchor="middle"><g transform="translate(560,85) scale(1.1)"><ellipse  cx="0" cy="0" rx="46" ry="66" fill="#eafbf0" stroke="#1f9d63" stroke-width="3"/><circle  cx="-20" cy="-48" r="8" fill="#dfe6e2" stroke="#777" stroke-width="1.5"/><circle  cx="0" cy="-48" r="8" fill="#dfe6e2" stroke="#777" stroke-width="1.5"/><circle  cx="20" cy="-48" r="8" fill="#dfe6e2" stroke="#777" stroke-width="1.5"/><circle  cx="-8" cy="-8" r="9" fill="#ffb347" stroke="#a3601a" stroke-width="2"/><circle  cx="9" cy="-8" r="9" fill="#ffb347" stroke="#a3601a" stroke-width="2"/><ellipse  cx="0" cy="30" rx="11" ry="14" fill="#ffd93d" stroke="#b58900" stroke-width="2"/><ellipse class="key" cx="-19" cy="46" rx="8" ry="12" fill="#7cc8f8" stroke="#1d6fb8" stroke-width="2"/><ellipse class="key" cx="19" cy="46" rx="8" ry="12" fill="#7cc8f8" stroke="#1d6fb8" stroke-width="2"/></g><circle  cx="90" cy="140" r="20" fill="#ffe39a" stroke="#b58900" stroke-width="3"/><text x="90" y="178" font-size="14" style="fill:var(--ink)">花粉</text><path  d="M110 140 C230 150 330 175 430 165 C490 160 515 150 532 142" fill="none" stroke="#e0a400" stroke-width="9" stroke-linecap="round"/><text x="300" y="130" font-size="17" fill="#118a55">花粉管が、助細胞のほうへ曲がる！</text><line x1="600" y1="140" x2="640" y2="150" stroke="#8a968f" stroke-width="2"/><text x="645" y="155" font-size="14" fill="#1d6fb8" text-anchor="start">助細胞</text><line x1="575" y1="118" x2="640" y2="112" stroke="#8a968f" stroke-width="2"/><text x="645" y="117" font-size="14" style="fill:var(--ink)" text-anchor="start">卵細胞</text><line x1="582" y1="76" x2="640" y2="70" stroke="#8a968f" stroke-width="2"/><text x="645" y="75" font-size="14" style="fill:var(--ink)" text-anchor="start">中央細胞の極核</text></g></svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 数とDNA量の計算</a>
+ <a class="tab" href="#s2">2 胚乳の遺伝子型</a>
+ <a class="tab" href="#s3">3 花粉管の誘引</a>
+ <a class="tab" href="#s4">4 ABCの二重変異</a>
+ <a class="tab" href="#s5">5 細胞融合とやく培養</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>花粉・胚のうの数と、核のDNA量</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>まず、1個の母細胞から何個できるかを確かめましょう（基本は <a href="5-5_shokubutsu-hassei.html">5-5</a>）。</p>
+ <div class="fig"><svg viewBox="0 0 760 250" role="img" aria-label="花粉母細胞1個から花粉4個と精細胞8個、胚のう母細胞1個から胚のう1個ができる"><defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><g font-size="14" font-weight="700" text-anchor="middle"><text x="20" y="30" font-size="15" fill="#b8651a" text-anchor="start">おしべ</text><circle  cx="110" cy="62" r="22" fill="#ffe39a" stroke="#8a6d1a" stroke-width="2.5"/><text x="110" y="105" font-size="13" style="fill:var(--ink)">花粉母細胞 1</text><line x1="140" y1="62" x2="205" y2="62" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar2)"/><text x="172" y="50" font-size="12" style="fill:var(--ink)">減数分裂</text><circle  cx="236" cy="48" r="14" fill="#ffe39a" stroke="#8a6d1a" stroke-width="2.5"/><circle  cx="236" cy="76" r="14" fill="#ffe39a" stroke="#8a6d1a" stroke-width="2.5"/><circle  cx="264" cy="48" r="14" fill="#ffe39a" stroke="#8a6d1a" stroke-width="2.5"/><circle  cx="264" cy="76" r="14" fill="#ffe39a" stroke="#8a6d1a" stroke-width="2.5"/><text x="250" y="105" font-size="13" style="fill:var(--ink)">花粉 4</text><line x1="290" y1="62" x2="355" y2="62" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar2)"/><text x="322" y="50" font-size="12" style="fill:var(--ink)">分裂</text><circle  cx="385" cy="62" r="14" fill="#ffe39a" stroke="#8a6d1a" stroke-width="2.5"/><circle class="key" cx="379" cy="62" r="4" fill="#e4572e" stroke="#a33" stroke-width="1"/><circle class="key" cx="390" cy="62" r="4" fill="#e4572e" stroke="#a33" stroke-width="1"/><circle  cx="419" cy="62" r="14" fill="#ffe39a" stroke="#8a6d1a" stroke-width="2.5"/><circle class="key" cx="413" cy="62" r="4" fill="#e4572e" stroke="#a33" stroke-width="1"/><circle class="key" cx="424" cy="62" r="4" fill="#e4572e" stroke="#a33" stroke-width="1"/><circle  cx="453" cy="62" r="14" fill="#ffe39a" stroke="#8a6d1a" stroke-width="2.5"/><circle class="key" cx="447" cy="62" r="4" fill="#e4572e" stroke="#a33" stroke-width="1"/><circle class="key" cx="458" cy="62" r="4" fill="#e4572e" stroke="#a33" stroke-width="1"/><circle  cx="487" cy="62" r="14" fill="#ffe39a" stroke="#8a6d1a" stroke-width="2.5"/><circle class="key" cx="481" cy="62" r="4" fill="#e4572e" stroke="#a33" stroke-width="1"/><circle class="key" cx="492" cy="62" r="4" fill="#e4572e" stroke="#a33" stroke-width="1"/><text x="436" y="105" font-size="13" style="fill:var(--ink)">精細胞 8（1花粉に2）</text><text x="20" y="145" font-size="15" fill="#1f7a48" text-anchor="start">めしべ</text><circle  cx="110" cy="180" r="22" fill="#bfe8d0" stroke="#8a6d1a" stroke-width="2.5"/><text x="110" y="223" font-size="13" style="fill:var(--ink)">胚のう母細胞 1</text><line x1="140" y1="180" x2="205" y2="180" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar2)"/><text x="172" y="168" font-size="12" style="fill:var(--ink)">減数分裂</text><circle  cx="240" cy="195" r="18" fill="#bfe8d0" stroke="#8a6d1a" stroke-width="2.5"/><circle  cx="223" cy="163" r="7" fill="#e3e3e3" stroke="#aaa" stroke-width="1.5"/><circle  cx="240" cy="163" r="7" fill="#e3e3e3" stroke="#aaa" stroke-width="1.5"/><circle  cx="257" cy="163" r="7" fill="#e3e3e3" stroke="#aaa" stroke-width="1.5"/><text x="250" y="235" font-size="13" style="fill:var(--ink)">胚のう細胞 1（3個は退化）</text><line x1="290" y1="185" x2="355" y2="185" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar2)"/><text x="322" y="173" font-size="12" style="fill:var(--ink)">核分裂3回</text><ellipse  cx="436" cy="180" rx="62" ry="32" fill="#eafbf0" stroke="#1f9d63" stroke-width="3"/><circle  cx="388" cy="172" r="6" fill="#ddd" stroke="#666" stroke-width="1.5"/><circle  cx="388" cy="188" r="6" fill="#ddd" stroke="#666" stroke-width="1.5"/><circle  cx="400" cy="180" r="6" fill="#ddd" stroke="#666" stroke-width="1.5"/><circle  cx="430" cy="180" r="6" fill="#ffb347" stroke="#666" stroke-width="1.5"/><circle  cx="444" cy="180" r="6" fill="#ffb347" stroke="#666" stroke-width="1.5"/><circle  cx="474" cy="180" r="6" fill="#ffd93d" stroke="#666" stroke-width="1.5"/><circle  cx="483" cy="166" r="6" fill="#7cc8f8" stroke="#666" stroke-width="1.5"/><circle  cx="483" cy="194" r="6" fill="#7cc8f8" stroke="#666" stroke-width="1.5"/><text x="436" y="235" font-size="13" style="fill:var(--ink)">胚のう 1（核8・細胞7）</text><text x="645" y="60" font-size="15" fill="#118a55">種子1個に</text><text x="645" y="85" font-size="14" style="fill:var(--ink)">精細胞2個（＝花粉1個）</text><text x="645" y="170" font-size="15" fill="#118a55">種子1個に</text><text x="645" y="195" font-size="14" style="fill:var(--ink)">胚のう1個</text></g></svg><div class="cap">種子1個をつくるのに必要なのは、<span class="mk">花粉1個</span>（精細胞2個）と<span class="mk">胚のう1個</span></div></div>
+ <div class="card"><h3>計算：種子が100個できるには、最低いくつ必要？</h3><p>種子が100個＝花粉が100個、胚のうが100個。</p><p>花粉母細胞は、1個から花粉が4個できるので、100÷4＝<button class="bl" data-a="25個"></button>。</p><p>胚のう母細胞は、1個から胚のうが1個だけなので、<button class="bl" data-a="100個"></button>。</p></div>
+ <p>次は、核1個あたりのDNA量です。配偶子（n）の、複製していない核のDNA量を <span class="mk">1</span> とします。</p>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>核</th><th>核相</th><th>DNA量</th></tr></thead><tbody>
+  <tr><td>体細胞（複製の前）</td><td>2n</td><td>2</td></tr>
+  <tr><td>母細胞（減数分裂のためのDNA複製が終わったとき）</td><td>2n</td><td><span class="mk">4</span></td></tr>
+  <tr><td>第一分裂が終わった細胞の核</td><td>n</td><td>2</td></tr>
+  <tr><td>花粉四分子・胚のう細胞（できた直後）</td><td>n</td><td><span class="mk">1</span></td></tr>
+  <tr><td>中央細胞</td><td>n＋n</td><td>極核1個につき1（合わせて2）</td></tr>
+  <tr><td>受精卵（受精した直後）</td><td>2n</td><td>2</td></tr>
+  <tr><td>胚乳のもとになる核（受精した直後）</td><td><button class="bl" data-a="3n"></button></td><td><span class="mk">3</span></td></tr>
+ </tbody></table></div>
+ <div class="note">胚のう細胞から胚のうができるときは、「DNAの複製→核分裂」を3回くり返します。そのたびに核のDNA量は 1→2→1 と動き、核の数は 1→2→4→8 とふえます。</div>
+ <div class="point"><b class="lbl">必須ポイント</b>花粉母細胞1→<span class="mk">花粉4（精細胞8）</span>、胚のう母細胞1→<span class="mk">胚のう1</span>。種子100個には花粉母細胞25個と胚のう母細胞100個。</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>胚・胚乳・種皮の遺伝子型</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>種子は、部分によって遺伝子の「出どころ」がちがいます。</p>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>部分</th><th>もとになるもの</th><th>遺伝子型の決まり方</th></tr></thead><tbody>
+  <tr><td>胚</td><td>卵細胞＋精細胞</td><td>母から1つ＋父から1つ</td></tr>
+  <tr><td>胚乳</td><td>中央細胞（極核2個）＋精細胞</td><td><button class="bl" data-a="母から同じものを2つ"></button>＋父から1つ</td></tr>
+  <tr><td>種皮・果皮</td><td>めしべの組織（珠皮・子房壁）</td><td><span class="mk">母親とまったく同じ</span></td></tr>
+ </tbody></table></div>
+ <p>ポイントは、2個の極核の遺伝子型が <span class="mk">必ず同じ</span> ことです。1個の胚のう細胞の核が、体細胞分裂と同じしかたで分かれてできたからです。同じ胚のうの卵細胞とも同じです。</p>
+ <div class="card"><h3>例題：めしべが Aa、花粉も Aa（自家受精）</h3><p>母から来るのは AA か aa、父から来るのは A か a です。</p><p>組み合わせは AA＋A、AA＋a、aa＋A、aa＋a の4通り。胚乳は AAA：<button class="bl" data-a="AAa"></button>：Aaa：aaa＝<span class="mk">1：1：1：1</span> です。</p><p>胚は AA：Aa：aa＝1：2：1。胚と胚乳で比がちがうところに注意しましょう。</p></div>
+ <div class="fig"><svg viewBox="0 0 760 175" role="img" aria-label="めしべが同じでも、つく花粉によって胚乳の性質が変わる"><defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><g font-size="14" font-weight="700" text-anchor="middle"><text x="190" y="20" font-size="14" style="fill:var(--ink)">めしべ 糯（aa）× 花粉 粳（AA）</text><ellipse  cx="190" cy="85" rx="62" ry="50" fill="#e9cfa6" stroke="#8a6d3a" stroke-width="4"/><ellipse class="key" cx="198" cy="82" rx="46" ry="38" fill="#cfe3ff" stroke="#999" stroke-width="2"/><ellipse  cx="156" cy="98" rx="15" ry="20" fill="#9bd3a0" stroke="#2f7d46" stroke-width="2"/><text x="200" y="88" font-size="15" fill="#222">Aaa</text><text x="156" y="103" font-size="12" fill="#123">Aa</text><text x="190" y="160" font-size="14" fill="#1d6fb8">胚乳は粳（ふつうのデンプン）</text><text x="560" y="20" font-size="14" style="fill:var(--ink)">めしべ 糯（aa）× 花粉 糯（aa）</text><ellipse  cx="560" cy="85" rx="62" ry="50" fill="#e9cfa6" stroke="#8a6d3a" stroke-width="4"/><ellipse class="key" cx="568" cy="82" rx="46" ry="38" fill="#fff" stroke="#999" stroke-width="2"/><ellipse  cx="526" cy="98" rx="15" ry="20" fill="#9bd3a0" stroke="#2f7d46" stroke-width="2"/><text x="570" y="88" font-size="15" fill="#222">aaa</text><text x="526" y="103" font-size="12" fill="#123">aa</text><text x="560" y="160" font-size="14" style="fill:var(--ink)">胚乳は糯</text><text x="375" y="70" font-size="13" style="fill:var(--ink)">胚乳</text><line x1="355" y1="73" x2="255" y2="82" stroke="#8a968f" stroke-width="2"/><text x="375" y="115" font-size="13" style="fill:var(--ink)">胚</text><line x1="362" y1="110" x2="176" y2="106" stroke="#8a968f" stroke-width="2"/></g></svg><div class="cap">食べる部分（胚乳）には、花粉の遺伝子の性質がすぐに現れる</div></div>
+ <div class="note">イネのふつうの米（粳＝うるち）は、もち米（糯＝もち）に対して優性です。もち米の田のそばで粳を育てると、花粉がついて、もち米の中に粳の粒がまざることがあります。このように、花粉の遺伝子の性質がすぐその種子の胚乳に現れることを <span class="mk">キセニア</span> といいます。種皮や果皮は母親の組織なので、花粉の影響は受けません。</div>
+ <div class="point"><b class="lbl">必須ポイント</b>胚乳＝<span class="mk">母から同じものを2つ＋父から1つ</span>。種皮と果皮は<span class="mk">母親と同じ</span>。</div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>花粉管をよびよせるのは、どの細胞？</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>花粉はめしべの柱頭につくと <button class="bl" data-a="花粉管"></button> を伸ばします。寒天に糖（スクロース）をまぜたものの上に花粉をまいても、花粉管が伸びるようすを観察できます。では、花粉管はどうやって、小さな胚珠の入り口を見つけるのでしょう。</p>
+ <p><span class="mk">トレニア</span> という植物は、胚のうの一部が胚珠の外にとび出しているので、生きたまま観察できます。そこで、胚のうの細胞を1個ずつレーザーでこわし、花粉管が引きよせられるかを調べました。</p>
+ <div class="fig"><svg viewBox="0 0 760 230" role="img" aria-label="助細胞を2個ともこわしたときだけ、花粉管が引きよせられない"><defs><marker id="ar4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><g font-size="14" font-weight="700" text-anchor="middle"><g transform="translate(85,62) scale(0.8)"><ellipse  cx="0" cy="0" rx="46" ry="66" fill="#eafbf0" stroke="#1f9d63" stroke-width="3"/><circle  cx="-20" cy="-48" r="8" fill="#dfe6e2" stroke="#777" stroke-width="1.5"/><circle  cx="0" cy="-48" r="8" fill="#dfe6e2" stroke="#777" stroke-width="1.5"/><circle  cx="20" cy="-48" r="8" fill="#dfe6e2" stroke="#777" stroke-width="1.5"/><circle  cx="-8" cy="-8" r="9" fill="#ffb347" stroke="#a3601a" stroke-width="2"/><circle  cx="9" cy="-8" r="9" fill="#ffb347" stroke="#a3601a" stroke-width="2"/><ellipse  cx="0" cy="30" rx="11" ry="14" fill="#ffd93d" stroke="#b58900" stroke-width="2"/><ellipse  cx="-19" cy="46" rx="8" ry="12" fill="#7cc8f8" stroke="#1d6fb8" stroke-width="2"/><ellipse  cx="19" cy="46" rx="8" ry="12" fill="#7cc8f8" stroke="#1d6fb8" stroke-width="2"/></g><text x="85" y="142" font-size="13" style="fill:var(--ink)">こわさない</text><text x="85" y="159" font-size="13" style="fill:var(--ink)"></text><text x="85" y="192" font-size="20" fill="#118a55">約95％</text><rect  x="35" y="204" width="100" height="14" rx="5" fill="#dfe6e2" stroke="none" stroke-width="2"/><rect  x="35" y="204" width="95" height="14" rx="5" fill="#1fb070" stroke="none" stroke-width="2"/><g transform="translate(233,62) scale(0.8)"><ellipse  cx="0" cy="0" rx="46" ry="66" fill="#eafbf0" stroke="#1f9d63" stroke-width="3"/><circle  cx="-20" cy="-48" r="8" fill="#dfe6e2" stroke="#777" stroke-width="1.5"/><circle  cx="0" cy="-48" r="8" fill="#dfe6e2" stroke="#777" stroke-width="1.5"/><circle  cx="20" cy="-48" r="8" fill="#dfe6e2" stroke="#777" stroke-width="1.5"/><circle  cx="-8" cy="-8" r="9" fill="#ffb347" stroke="#a3601a" stroke-width="2"/><circle  cx="9" cy="-8" r="9" fill="#ffb347" stroke="#a3601a" stroke-width="2"/><ellipse  cx="0" cy="30" rx="11" ry="14" fill="#ffd93d" stroke="#b58900" stroke-width="2"/><g transform="translate(0,30)"><path d="M-9 -9 L9 9 M9 -9 L-9 9" stroke="#c0392b" stroke-width="4"/></g><ellipse  cx="-19" cy="46" rx="8" ry="12" fill="#7cc8f8" stroke="#1d6fb8" stroke-width="2"/><ellipse  cx="19" cy="46" rx="8" ry="12" fill="#7cc8f8" stroke="#1d6fb8" stroke-width="2"/></g><text x="233" y="142" font-size="13" style="fill:var(--ink)">卵細胞を</text><text x="233" y="159" font-size="13" style="fill:var(--ink)">こわす</text><text x="233" y="192" font-size="20" fill="#118a55">約95％</text><rect  x="183" y="204" width="100" height="14" rx="5" fill="#dfe6e2" stroke="none" stroke-width="2"/><rect  x="183" y="204" width="95" height="14" rx="5" fill="#1fb070" stroke="none" stroke-width="2"/><g transform="translate(381,62) scale(0.8)"><ellipse  cx="0" cy="0" rx="46" ry="66" fill="#eafbf0" stroke="#1f9d63" stroke-width="3"/><circle  cx="-20" cy="-48" r="8" fill="#dfe6e2" stroke="#777" stroke-width="1.5"/><circle  cx="0" cy="-48" r="8" fill="#dfe6e2" stroke="#777" stroke-width="1.5"/><circle  cx="20" cy="-48" r="8" fill="#dfe6e2" stroke="#777" stroke-width="1.5"/><circle  cx="-8" cy="-8" r="9" fill="#ffb347" stroke="#a3601a" stroke-width="2"/><circle  cx="9" cy="-8" r="9" fill="#ffb347" stroke="#a3601a" stroke-width="2"/><g transform="translate(0,-8)"><path d="M-9 -9 L9 9 M9 -9 L-9 9" stroke="#c0392b" stroke-width="4"/></g><ellipse  cx="0" cy="30" rx="11" ry="14" fill="#ffd93d" stroke="#b58900" stroke-width="2"/><ellipse  cx="-19" cy="46" rx="8" ry="12" fill="#7cc8f8" stroke="#1d6fb8" stroke-width="2"/><ellipse  cx="19" cy="46" rx="8" ry="12" fill="#7cc8f8" stroke="#1d6fb8" stroke-width="2"/></g><text x="381" y="142" font-size="13" style="fill:var(--ink)">中央細胞を</text><text x="381" y="159" font-size="13" style="fill:var(--ink)">こわす</text><text x="381" y="192" font-size="20" fill="#118a55">約95％</text><rect  x="331" y="204" width="100" height="14" rx="5" fill="#dfe6e2" stroke="none" stroke-width="2"/><rect  x="331" y="204" width="95" height="14" rx="5" fill="#1fb070" stroke="none" stroke-width="2"/><g transform="translate(529,62) scale(0.8)"><ellipse  cx="0" cy="0" rx="46" ry="66" fill="#eafbf0" stroke="#1f9d63" stroke-width="3"/><circle  cx="-20" cy="-48" r="8" fill="#dfe6e2" stroke="#777" stroke-width="1.5"/><circle  cx="0" cy="-48" r="8" fill="#dfe6e2" stroke="#777" stroke-width="1.5"/><circle  cx="20" cy="-48" r="8" fill="#dfe6e2" stroke="#777" stroke-width="1.5"/><circle  cx="-8" cy="-8" r="9" fill="#ffb347" stroke="#a3601a" stroke-width="2"/><circle  cx="9" cy="-8" r="9" fill="#ffb347" stroke="#a3601a" stroke-width="2"/><ellipse  cx="0" cy="30" rx="11" ry="14" fill="#ffd93d" stroke="#b58900" stroke-width="2"/><ellipse  cx="-19" cy="46" rx="8" ry="12" fill="#7cc8f8" stroke="#1d6fb8" stroke-width="2"/><ellipse  cx="19" cy="46" rx="8" ry="12" fill="#7cc8f8" stroke="#1d6fb8" stroke-width="2"/><g transform="translate(19,46)"><path d="M-9 -9 L9 9 M9 -9 L-9 9" stroke="#c0392b" stroke-width="4"/></g></g><text x="529" y="142" font-size="13" style="fill:var(--ink)">助細胞を</text><text x="529" y="159" font-size="13" style="fill:var(--ink)">1個こわす</text><text x="529" y="192" font-size="20" fill="#118a55">約70％</text><rect  x="479" y="204" width="100" height="14" rx="5" fill="#dfe6e2" stroke="none" stroke-width="2"/><rect  x="479" y="204" width="70" height="14" rx="5" fill="#1fb070" stroke="none" stroke-width="2"/><g transform="translate(677,62) scale(0.8)"><ellipse  cx="0" cy="0" rx="46" ry="66" fill="#eafbf0" stroke="#1f9d63" stroke-width="3"/><circle  cx="-20" cy="-48" r="8" fill="#dfe6e2" stroke="#777" stroke-width="1.5"/><circle  cx="0" cy="-48" r="8" fill="#dfe6e2" stroke="#777" stroke-width="1.5"/><circle  cx="20" cy="-48" r="8" fill="#dfe6e2" stroke="#777" stroke-width="1.5"/><circle  cx="-8" cy="-8" r="9" fill="#ffb347" stroke="#a3601a" stroke-width="2"/><circle  cx="9" cy="-8" r="9" fill="#ffb347" stroke="#a3601a" stroke-width="2"/><ellipse  cx="0" cy="30" rx="11" ry="14" fill="#ffd93d" stroke="#b58900" stroke-width="2"/><ellipse  cx="-19" cy="46" rx="8" ry="12" fill="#7cc8f8" stroke="#1d6fb8" stroke-width="2"/><ellipse  cx="19" cy="46" rx="8" ry="12" fill="#7cc8f8" stroke="#1d6fb8" stroke-width="2"/><g transform="translate(19,46)"><path d="M-9 -9 L9 9 M9 -9 L-9 9" stroke="#c0392b" stroke-width="4"/></g><g transform="translate(-19,46)"><path d="M-9 -9 L9 9 M9 -9 L-9 9" stroke="#c0392b" stroke-width="4"/></g></g><text x="677" y="142" font-size="13" style="fill:var(--ink)">助細胞を</text><text x="677" y="159" font-size="13" style="fill:var(--ink)">2個こわす</text><text x="677" y="192" font-size="20" fill="#c0392b">0％</text><rect  x="627" y="204" width="100" height="14" rx="5" fill="#dfe6e2" stroke="none" stroke-width="2"/></g></svg><div class="cap">％は、花粉管を引きよせた胚のうの、およその割合</div></div>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>くらべるところ</th><th>わかること</th></tr></thead><tbody>
+  <tr><td>卵細胞や中央細胞をこわしても、ほとんど変わらない</td><td>卵細胞や中央細胞は、引きよせるのに必要ない</td></tr>
+  <tr><td>助細胞を1個こわすと少しへり、2個ともこわすと <span class="mk">0</span> になる</td><td>引きよせているのは <button class="bl" data-a="助細胞"></button>。1個だけでもはたらける</td></tr>
+ </tbody></table></div>
+ <p>その後、助細胞から出ている物質が見つかり、<span class="mk">ルアー</span>（LURE）と名づけられました。小さなタンパク質です。花粉管はルアーの濃いほうへ伸びていきます。ルアーは植物の種類によって少しずつちがうので、ほかの種の花粉管は引きよせられにくくなっています。</p>
+ <div class="note">花粉管が胚のうに着くと、片方の助細胞がこわれ、そこに精細胞が放出されて重複受精が起こります。</div>
+ <div class="point"><b class="lbl">必須ポイント</b>花粉管を引きよせるのは<span class="mk">助細胞</span>が出す<span class="mk">ルアー</span>（タンパク質）。2個ともこわすと引きよせは0。</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>ABCモデルを使いこなす</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>ABCモデル（→ <a href="5-5_shokubutsu-hassei.html#s4">5-5</a>）は、遺伝子が2つ以上はたらかない場合も、同じルールで予想できます。</p>
+ <ol>
+  <li>A だけ＝<span class="mk">がく</span>、A＋B＝<span class="mk">花弁</span>、B＋C＝<span class="mk">おしべ</span>、C だけ＝<span class="mk">めしべ</span></li>
+  <li>A と C はおさえ合っている。A がなくなると C が全部の領域に、C がなくなると A が全部の領域に広がる</li>
+  <li>B がはたらくのは、いつも領域2と領域3</li>
+ </ol>
+ <div class="fig"><svg viewBox="0 0 760 290" role="img" aria-label="ABC遺伝子の変異体の花のつくりの表。二重変異体と三重変異体もふくむ"><defs><marker id="ar5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><g font-size="14" font-weight="700" text-anchor="middle"><text x="260" y="18" font-size="13" style="fill:var(--ink)">領域1（外側）</text><text x="385" y="18" font-size="13" style="fill:var(--ink)">領域2</text><text x="510" y="18" font-size="13" style="fill:var(--ink)">領域3</text><text x="635" y="18" font-size="13" style="fill:var(--ink)">領域4（中心）</text><text x="188" y="51" font-size="13" style="fill:var(--ink)" text-anchor="end">正常</text><rect  x="200" y="30" width="120" height="30" rx="6" fill="#8fd6a8" stroke="#666" stroke-width="1.5"/><text x="260" y="51" font-size="14" fill="#222">がく</text><rect  x="325" y="30" width="120" height="30" rx="6" fill="#ff9ec1" stroke="#666" stroke-width="1.5"/><text x="385" y="51" font-size="14" fill="#222">花弁</text><rect  x="450" y="30" width="120" height="30" rx="6" fill="#ffd93d" stroke="#666" stroke-width="1.5"/><text x="510" y="51" font-size="14" fill="#222">おしべ</text><rect  x="575" y="30" width="120" height="30" rx="6" fill="#b9a2f0" stroke="#666" stroke-width="1.5"/><text x="635" y="51" font-size="14" fill="#222">めしべ</text><text x="188" y="87" font-size="13" style="fill:var(--ink)" text-anchor="end">Aがはたらかない</text><rect  x="200" y="66" width="120" height="30" rx="6" fill="#b9a2f0" stroke="#666" stroke-width="1.5"/><text x="260" y="87" font-size="14" fill="#222">めしべ</text><rect  x="325" y="66" width="120" height="30" rx="6" fill="#ffd93d" stroke="#666" stroke-width="1.5"/><text x="385" y="87" font-size="14" fill="#222">おしべ</text><rect  x="450" y="66" width="120" height="30" rx="6" fill="#ffd93d" stroke="#666" stroke-width="1.5"/><text x="510" y="87" font-size="14" fill="#222">おしべ</text><rect  x="575" y="66" width="120" height="30" rx="6" fill="#b9a2f0" stroke="#666" stroke-width="1.5"/><text x="635" y="87" font-size="14" fill="#222">めしべ</text><text x="188" y="123" font-size="13" style="fill:var(--ink)" text-anchor="end">Bがはたらかない</text><rect  x="200" y="102" width="120" height="30" rx="6" fill="#8fd6a8" stroke="#666" stroke-width="1.5"/><text x="260" y="123" font-size="14" fill="#222">がく</text><rect  x="325" y="102" width="120" height="30" rx="6" fill="#8fd6a8" stroke="#666" stroke-width="1.5"/><text x="385" y="123" font-size="14" fill="#222">がく</text><rect  x="450" y="102" width="120" height="30" rx="6" fill="#b9a2f0" stroke="#666" stroke-width="1.5"/><text x="510" y="123" font-size="14" fill="#222">めしべ</text><rect  x="575" y="102" width="120" height="30" rx="6" fill="#b9a2f0" stroke="#666" stroke-width="1.5"/><text x="635" y="123" font-size="14" fill="#222">めしべ</text><text x="188" y="159" font-size="13" style="fill:var(--ink)" text-anchor="end">Cがはたらかない</text><rect  x="200" y="138" width="120" height="30" rx="6" fill="#8fd6a8" stroke="#666" stroke-width="1.5"/><text x="260" y="159" font-size="14" fill="#222">がく</text><rect  x="325" y="138" width="120" height="30" rx="6" fill="#ff9ec1" stroke="#666" stroke-width="1.5"/><text x="385" y="159" font-size="14" fill="#222">花弁</text><rect  x="450" y="138" width="120" height="30" rx="6" fill="#ff9ec1" stroke="#666" stroke-width="1.5"/><text x="510" y="159" font-size="14" fill="#222">花弁</text><rect  x="575" y="138" width="120" height="30" rx="6" fill="#8fd6a8" stroke="#666" stroke-width="1.5"/><text x="635" y="159" font-size="14" fill="#222">がく</text><text x="188" y="195" font-size="13" style="fill:var(--ink)" text-anchor="end">AとBが両方はたらかない</text><rect class="keybox" x="200" y="174" width="120" height="30" rx="6" fill="#b9a2f0" stroke="#666" stroke-width="1.5"/><text x="260" y="195" font-size="14" fill="#222">めしべ</text><rect class="keybox" x="325" y="174" width="120" height="30" rx="6" fill="#b9a2f0" stroke="#666" stroke-width="1.5"/><text x="385" y="195" font-size="14" fill="#222">めしべ</text><rect class="keybox" x="450" y="174" width="120" height="30" rx="6" fill="#b9a2f0" stroke="#666" stroke-width="1.5"/><text x="510" y="195" font-size="14" fill="#222">めしべ</text><rect class="keybox" x="575" y="174" width="120" height="30" rx="6" fill="#b9a2f0" stroke="#666" stroke-width="1.5"/><text x="635" y="195" font-size="14" fill="#222">めしべ</text><text x="188" y="231" font-size="13" style="fill:var(--ink)" text-anchor="end">BとCが両方はたらかない</text><rect class="keybox" x="200" y="210" width="120" height="30" rx="6" fill="#8fd6a8" stroke="#666" stroke-width="1.5"/><text x="260" y="231" font-size="14" fill="#222">がく</text><rect class="keybox" x="325" y="210" width="120" height="30" rx="6" fill="#8fd6a8" stroke="#666" stroke-width="1.5"/><text x="385" y="231" font-size="14" fill="#222">がく</text><rect class="keybox" x="450" y="210" width="120" height="30" rx="6" fill="#8fd6a8" stroke="#666" stroke-width="1.5"/><text x="510" y="231" font-size="14" fill="#222">がく</text><rect class="keybox" x="575" y="210" width="120" height="30" rx="6" fill="#8fd6a8" stroke="#666" stroke-width="1.5"/><text x="635" y="231" font-size="14" fill="#222">がく</text><text x="188" y="267" font-size="13" style="fill:var(--ink)" text-anchor="end">A・B・C全部はたらかない</text><rect class="keybox" x="200" y="246" width="120" height="30" rx="6" fill="#7fb37f" stroke="#666" stroke-width="1.5"/><text x="260" y="267" font-size="14" fill="#222">葉</text><rect class="keybox" x="325" y="246" width="120" height="30" rx="6" fill="#7fb37f" stroke="#666" stroke-width="1.5"/><text x="385" y="267" font-size="14" fill="#222">葉</text><rect class="keybox" x="450" y="246" width="120" height="30" rx="6" fill="#7fb37f" stroke="#666" stroke-width="1.5"/><text x="510" y="267" font-size="14" fill="#222">葉</text><rect class="keybox" x="575" y="246" width="120" height="30" rx="6" fill="#7fb37f" stroke="#666" stroke-width="1.5"/><text x="635" y="267" font-size="14" fill="#222">葉</text></g></svg><div class="cap">黄色くふちどった段が、2つ以上の遺伝子がはたらかない変異体</div></div>
+ <div class="card"><h3>考え方：AとBが両方はたらかないと？</h3><p>Aがないので、Cが領域1〜4の全部に広がります。Bもないので、どこも「Cだけ」。だから、4つの領域がすべて <button class="bl" data-a="めしべ"></button> になります。</p></div>
+ <p>A・B・C の全部がはたらかないと、どの領域も <button class="bl" data-a="葉"></button> のようなつくりになります。これは、花が <span class="mk">葉の変化したもの</span> であることを示しています。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>Aがない→<span class="mk">Cが広がる</span>、Cがない→<span class="mk">Aが広がる</span>。ABC全部がない→<span class="mk">葉</span>になる。</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s5" data-sec="s5">
+ <div class="sec-head"><h2><span class="no">5</span>細胞から新しい植物をつくる</h2><div class="abc" data-k="s5">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>植物の細胞は、1個からでも植物体全体をつくれる能力（全能性）をもっています（→ <a href="7-6_hormone-jikken.html#s4">7-6 組織培養</a>）。この力を利用した技術を見てみましょう。</p>
+ <div class="fig"><svg viewBox="0 0 760 195" role="img" aria-label="2種類の植物の細胞壁を分解してプロトプラストにし、融合させて雑種の植物を育てる"><defs><marker id="ar6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><g font-size="14" font-weight="700" text-anchor="middle"><rect  x="26" y="23" width="68" height="54" rx="8" fill="#d8f3c4" stroke="#2f7d46" stroke-width="6"/><circle  cx="60" cy="50" r="8" fill="#7a5cc4" stroke="#444" stroke-width="1.5"/><rect  x="26" y="103" width="68" height="54" rx="8" fill="#ffe39a" stroke="#2f7d46" stroke-width="6"/><circle  cx="60" cy="130" r="8" fill="#7a5cc4" stroke="#444" stroke-width="1.5"/><text x="60" y="182" font-size="12" style="fill:var(--ink)">2種類の植物の細胞</text><line x1="105" y1="90" x2="165" y2="90" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar6)"/><text x="137" y="60" font-size="12" style="fill:var(--ink)">細胞壁を</text><text x="137" y="76" font-size="12" style="fill:var(--ink)">分解</text><circle  cx="205" cy="50" r="26" fill="#d8f3c4" stroke="#c9a94a" stroke-width="2"/><circle  cx="205" cy="50" r="8" fill="#7a5cc4" stroke="#444" stroke-width="1.5"/><circle  cx="205" cy="130" r="26" fill="#ffe39a" stroke="#c9a94a" stroke-width="2"/><circle  cx="205" cy="130" r="8" fill="#7a5cc4" stroke="#444" stroke-width="1.5"/><text x="205" y="182" font-size="13" fill="#c0392b">プロトプラスト</text><line x1="245" y1="90" x2="305" y2="90" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar6)"/><text x="276" y="76" font-size="12" style="fill:var(--ink)">融合</text><ellipse class="key" cx="355" cy="90" rx="38" ry="30" fill="#ebeeb0" stroke="#c9a94a" stroke-width="3"/><circle  cx="343" cy="90" r="8" fill="#7a5cc4" stroke="#555" stroke-width="2"/><circle  cx="367" cy="90" r="8" fill="#7a5cc4" stroke="#555" stroke-width="2"/><text x="355" y="182" font-size="13" style="fill:var(--ink)">雑種細胞</text><line x1="405" y1="90" x2="465" y2="90" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar6)"/><text x="435" y="76" font-size="12" style="fill:var(--ink)">培養</text><circle  cx="490" cy="82" r="12" fill="#f3e3a3" stroke="#b58900" stroke-width="1.5"/><circle  cx="509" cy="75" r="12" fill="#f3e3a3" stroke="#b58900" stroke-width="1.5"/><circle  cx="523" cy="90" r="12" fill="#f3e3a3" stroke="#b58900" stroke-width="1.5"/><circle  cx="513" cy="104" r="12" fill="#f3e3a3" stroke="#b58900" stroke-width="1.5"/><circle  cx="495" cy="102" r="12" fill="#f3e3a3" stroke="#b58900" stroke-width="1.5"/><text x="507" y="182" font-size="13" style="fill:var(--ink)">カルス</text><line x1="545" y1="90" x2="605" y2="90" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar6)"/><rect  x="650" y="120" width="50" height="30" rx="4" fill="#c98b5a" stroke="#8a5a30" stroke-width="2"/><path  d="M675 120 V60" fill="none" stroke="#2f9e63" stroke-width="5" /><ellipse  cx="655" cy="75" rx="20" ry="9" fill="#8fd65a" stroke="#2f7d46" stroke-width="2"/><ellipse  cx="695" cy="65" rx="20" ry="9" fill="#8fd65a" stroke="#2f7d46" stroke-width="2"/><text x="675" y="182" font-size="13" style="fill:var(--ink)">雑種の植物</text></g></svg><div class="cap">かけ合わせでは雑種ができない植物どうしでも、雑種をつくれることがある</div></div>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>技術</th><th>やり方</th><th>できるもの</th></tr></thead><tbody>
+  <tr><td><span class="mk">細胞融合</span></td><td>ペクチナーゼで細胞をばらばらにし、セルラーゼで細胞壁を分解して <button class="bl" data-a="プロトプラスト"></button>（細胞壁のない細胞）にする。ポリエチレングリコールなどでくっつける</td><td>ジャガイモとトマトの雑種「ポマト」など</td></tr>
+  <tr><td><span class="mk">やく培養</span></td><td>花粉のもとになる細胞（n）を培養して植物体（n）にし、<button class="bl" data-a="コルヒチン"></button> で染色体を2倍にする</td><td>すべての遺伝子がホモの <span class="mk">純系</span>（2n）が、短い期間でできる</td></tr>
+  <tr><td><span class="mk">胚培養</span></td><td>ふつうは途中で育たなくなる雑種の胚を、取り出して培養する</td><td>ハクサイとキャベツの雑種「ハクラン」など</td></tr>
+ </tbody></table></div>
+ <div class="card"><h3>やく培養の計算</h3><p>遺伝子型 AaBb（2組は独立）の植物の花粉から、やく培養と染色体の倍加で植物をつくります。花粉は AB：Ab：aB：ab＝1：1：1：1。</p><p>それぞれが2倍になるので、AABB：AAbb：aaBB：aabb＝<span class="mk">1：1：1：1</span>。ヘテロは1つもありません。</p><p>自家受精なら AABB は 1/16 しかできませんが、この方法なら <button class="bl" data-a="1/4"></button> です。</p></div>
+ <div class="note">コルヒチンは、紡錘体ができるのをじゃまします。染色体は2倍になったのに細胞が分かれないので、染色体の数が倍になります。種なしスイカ（3n）をつくるときにも使われます。</div>
+ <div class="point"><b class="lbl">必須ポイント</b>細胞壁を除いた細胞＝<span class="mk">プロトプラスト</span>。やく培養＋<span class="mk">コルヒチン</span>→短期間で<span class="mk">純系</span>。</div>
+ <div class="tool"><button class="btn" data-all="s5">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第5章 発生 ／ 8. 植物の生殖の実験・計算</footer>
+
+<script>
+{
+const Q=[
+ {q:"種子を80個つくるのに必要な花粉母細胞は、最低何個？",c:["80個", "20個", "40個"],a:1,s:"s1"},
+ {q:"胚のう細胞から胚のうができるまでに、核分裂は何回起こる？",c:["3回", "2回", "8回"],a:0,s:"s1"},
+ {q:"配偶子の核のDNA量を1とすると、受精した直後の、胚乳のもとになる核のDNA量は？",c:["2", "4", "3"],a:2,s:"s1"},
+ {q:"めしべが aa、花粉が AA のとき、胚乳の遺伝子型は？",c:["AAa", "Aa", "Aaa"],a:2,s:"s2"},
+ {q:"めしべが AA、花粉が aa のとき、種皮の遺伝子型は？",c:["Aa", "AA", "AAa"],a:1,s:"s2"},
+ {q:"胚の遺伝子型が Aa、胚乳が AAa だった。母親からもらった遺伝子は？",c:["A", "a", "これだけでは決まらない"],a:0,s:"s2"},
+ {q:"胚のうの細胞をこわす実験で、花粉管がまったく引きよせられなくなるのは？",c:["卵細胞をこわしたとき", "助細胞を2個ともこわしたとき", "中央細胞をこわしたとき"],a:1,s:"s3"},
+ {q:"この実験で、トレニアが使われたのはなぜ？",c:["花粉をつくらない植物だから", "助細胞がない植物だから", "胚のうが胚珠からとび出していて観察しやすいから"],a:2,s:"s3"},
+ {q:"BとCが両方はたらかない変異体では、領域1〜4に何ができる？",c:["すべてがく", "すべてめしべ", "がく・花弁・花弁・がく"],a:0,s:"s4"},
+ {q:"外側から「めしべ・おしべ・おしべ・めしべ」になった。はたらいていないのは？",c:["A", "B", "C"],a:0,s:"s4"},
+ {q:"A・B・Cがすべてはたらかないと葉のようなつくりになる。ここからわかることは？",c:["葉は花が変化したものである", "葉にはABC遺伝子がない", "花は葉が変化したものである"],a:2,s:"s4"},
+ {q:"AaBb（独立）の植物からやく培養と倍加で得られる植物のうち、aaBB の割合は？",c:["1/16", "1/4", "3/16"],a:1,s:"s5"},
+ {q:"植物細胞をプロトプラストにするとき、セルラーゼで分解するのは？",c:["細胞膜", "核膜", "細胞壁"],a:2,s:"s5"}
+];
+const S=[
+ ["s1", "花粉母細胞1個→花粉{4}個（精細胞{8}個）／胚のう母細胞1個→胚のう{1}個"],
+ ["s1", "種子100個に必要な最少の数：花粉母細胞{25}個、胚のう母細胞{100}個"],
+ ["s1", "DNA量（配偶子＝1）：受精した直後の胚乳のもとの核は{3}"],
+ ["s2", "1つの胚のうの卵細胞と2個の極核の遺伝子型は{同じ}"],
+ ["s2", "めしべ AA×花粉 aa：胚は{Aa}、胚乳は{AAa}、種皮は{AA}"],
+ ["s2", "めしべ aa×花粉 AA：胚は{Aa}、胚乳は{Aaa}"],
+ ["s2", "Aa の自家受精の胚乳＝AAA：AAa：Aaa：aaa＝{1：1：1：1}"],
+ ["s3", "花粉管を引きよせるのは{助細胞}。出している物質は{ルアー}（LURE）というタンパク質"],
+ ["s3", "トレニアを使うのは、{胚のう}が胚珠の外にとび出していて観察しやすいから"],
+ ["s4", "AとBが両方はたらかない→全部{めしべ}／BとCが両方はたらかない→全部{がく}"],
+ ["s4", "A・B・C がすべてはたらかない→{葉}のようなつくり＝花は葉が変化したもの"],
+ ["s5", "細胞壁を{セルラーゼ}などで分解した細胞＝{プロトプラスト}"],
+ ["s5", "花粉（n）を育てて{コルヒチン}で2倍にすると、すべてホモの{純系}ができる"],
+ ["s5", "コルヒチンは{紡錘体}ができるのをじゃまして、染色体を倍にする"]
+];
+const names={"s1": "数とDNA量の計算", "s2": "胚乳の遺伝子型", "s3": "花粉管の誘引", "s4": "ABCの二重変異", "s5": "細胞融合とやく培養"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-5-8-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>
