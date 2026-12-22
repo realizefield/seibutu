@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>/* GAMBA体験版の見張り：体験版の入口を開いたブラウザだけで働きます */try{if(parseInt(localStorage.getItem("gamba_demo_start"),10)){var g=document.createElement("script");g.src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js";document.head.appendChild(g);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>発生の実験を読みとく｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第2編 遺伝情報の発現と発生 ／ 第5章 発生</div>
+  <h1>6. 発生の実験を読みとく</h1>
+  <p>発生の入試問題は、ほとんどが「こう実験したら、こうなった。なぜ？」という形です。1つ1つの実験で<span class="mk">「何を変えて、何が変わったか」</span>を整理すれば、知らない実験でも読めるようになります。</p>
+  <div class="hero">
+   <svg viewBox="0 0 760 180" role="img" aria-label="灰色三日月環をふくむように2つに分けた卵は、どちらも完全な幼生になる"><defs><marker id="u5h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><path d="M32 85 A58 58 0 0 1 148 85 z" fill="#b98a5a"/><path d="M32 85 A58 58 0 0 0 148 85 z" fill="#fff0c9"/><path class="key" d="M146.8 73.4 Q121.9 99.5 98.7 87 Q124.8 119.8 143.4 107.0 z" fill="#8f8f8f"/><circle cx="90" cy="85" r="58" fill="none" stroke="#8a6a44" stroke-width="3"/><text x="90" y="170" font-size="14" font-weight="700" text-anchor="middle" style="fill:var(--ink)">灰色三日月環（背側になる）</text><line x1="165" y1="85" x2="230" y2="85" stroke="#7d8f87" stroke-width="3" marker-end="url(#u5h)"/><text x="198" y="70" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--ink)">2つに分ける</text><path d="M250 85 A40 40 0 0 1 330 85 z" fill="#b98a5a"/><path d="M250 85 A40 40 0 0 0 330 85 z" fill="#fff0c9"/><path class="key" d="M329.2 77.0 Q312.0 95.0 296.0 87 Q314.0 109.0 326.8 100.2 z" fill="#8f8f8f"/><circle cx="290" cy="85" r="40" fill="none" stroke="#8a6a44" stroke-width="3"/><path d="M350 85 A40 40 0 0 1 430 85 z" fill="#b98a5a"/><path d="M350 85 A40 40 0 0 0 430 85 z" fill="#fff0c9"/><path class="key" d="M429.2 77.0 Q412.0 95.0 396.0 87 Q414.0 109.0 426.8 100.2 z" fill="#8f8f8f"/><circle cx="390" cy="85" r="40" fill="none" stroke="#8a6a44" stroke-width="3"/><line x1="445" y1="85" x2="510" y2="85" stroke="#7d8f87" stroke-width="3" marker-end="url(#u5h)"/><g transform="translate(570,55) scale(1)"><path d="M10 0 Q50 -26 78 0 Q50 26 10 0z" fill="#9bd3b4"/><ellipse cx="0" cy="0" rx="26" ry="17" fill="#1fb070"/><circle cx="-13" cy="-5" r="4" fill="#fff"/><circle cx="-14" cy="-5" r="2" fill="#222"/></g><g transform="translate(570,120) scale(1)"><path d="M10 0 Q50 -26 78 0 Q50 26 10 0z" fill="#9bd3b4"/><ellipse cx="0" cy="0" rx="26" ry="17" fill="#1fb070"/><circle cx="-13" cy="-5" r="4" fill="#fff"/><circle cx="-14" cy="-5" r="2" fill="#222"/></g><text x="700" y="92" font-size="20" font-weight="700" text-anchor="middle" fill="#118a55">2匹！</text></svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 灰色三日月環</a>
+ <a class="tab" href="#s2">2 中胚葉誘導と濃度</a>
+ <a class="tab" href="#s3">3 BMPと形成体</a>
+ <a class="tab" href="#s4">4 母性効果の遺伝</a>
+ <a class="tab" href="#s5">5 核移植と細胞の能力</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>灰色三日月環と背側</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>カエルの受精卵では、精子が入った反対側に <button class="bl" data-a="灰色三日月環"></button> ができます（→ <a href="5-2_shoki-hassei.html">初期発生</a>）。受精卵を細い毛でしばって、2つに分けてみます。</p>
+ <div class="fig"><svg viewBox="0 0 700 280" role="img" aria-label="灰色三日月環が両方に入るように分けた場合と、片方だけに入るように分けた場合の結果"><defs><marker id="u5a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><text x="20" y="30" font-size="15" font-weight="700" text-anchor="start" style="fill:var(--ink)">実験1　両方に灰色三日月環が入るようにしばる</text><path d="M34 85 A36 36 0 0 1 106 85 z" fill="#b98a5a"/><path d="M34 85 A36 36 0 0 0 106 85 z" fill="#fff0c9"/><path class="key" d="M105.3 77.8 Q89.8 94.0 75.4 87 Q91.6 106.6 103.1 98.7 z" fill="#8f8f8f"/><circle cx="70" cy="85" r="36" fill="none" stroke="#8a6a44" stroke-width="3"/><path d="M114 85 A36 36 0 0 1 186 85 z" fill="#b98a5a"/><path d="M114 85 A36 36 0 0 0 186 85 z" fill="#fff0c9"/><path class="key" d="M185.3 77.8 Q169.8 94.0 155.4 87 Q171.6 106.6 183.1 98.7 z" fill="#8f8f8f"/><circle cx="150" cy="85" r="36" fill="none" stroke="#8a6a44" stroke-width="3"/><line x1="200" y1="85" x2="260" y2="85" stroke="#7d8f87" stroke-width="3" marker-end="url(#u5a)"/><g transform="translate(315,85) scale(0.9)"><path d="M10 0 Q50 -26 78 0 Q50 26 10 0z" fill="#9bd3b4"/><ellipse cx="0" cy="0" rx="26" ry="17" fill="#1fb070"/><circle cx="-13" cy="-5" r="4" fill="#fff"/><circle cx="-14" cy="-5" r="2" fill="#222"/></g><g transform="translate(450,85) scale(0.9)"><path d="M10 0 Q50 -26 78 0 Q50 26 10 0z" fill="#9bd3b4"/><ellipse cx="0" cy="0" rx="26" ry="17" fill="#1fb070"/><circle cx="-13" cy="-5" r="4" fill="#fff"/><circle cx="-14" cy="-5" r="2" fill="#222"/></g><text x="610" y="90" font-size="14" font-weight="700" text-anchor="middle" fill="#118a55">両方とも完全な幼生</text><text x="20" y="165" font-size="15" font-weight="700" text-anchor="start" style="fill:var(--ink)">実験2　片方だけに灰色三日月環が入るようにしばる</text><path d="M34 220 A36 36 0 0 1 106 220 z" fill="#b98a5a"/><path d="M34 220 A36 36 0 0 0 106 220 z" fill="#fff0c9"/><path class="key" d="M105.3 212.8 Q89.8 229.0 75.4 222 Q91.6 241.6 103.1 233.7 z" fill="#8f8f8f"/><circle cx="70" cy="220" r="36" fill="none" stroke="#8a6a44" stroke-width="3"/><path d="M114 220 A36 36 0 0 1 186 220 z" fill="#b98a5a"/><path d="M114 220 A36 36 0 0 0 186 220 z" fill="#fff0c9"/><circle cx="150" cy="220" r="36" fill="none" stroke="#8a6a44" stroke-width="3"/><line x1="200" y1="220" x2="260" y2="220" stroke="#7d8f87" stroke-width="3" marker-end="url(#u5a)"/><g transform="translate(315,220) scale(0.9)"><path d="M10 0 Q50 -26 78 0 Q50 26 10 0z" fill="#9bd3b4"/><ellipse cx="0" cy="0" rx="26" ry="17" fill="#1fb070"/><circle cx="-13" cy="-5" r="4" fill="#fff"/><circle cx="-14" cy="-5" r="2" fill="#222"/></g><circle cx="460" cy="220" r="24" fill="#ffe6b0" stroke="#e0a030" stroke-width="3"/><text x="610" y="212" font-size="14" font-weight="700" text-anchor="middle" fill="#d32035">ある側だけ完全な幼生。</text><text x="610" y="234" font-size="13" font-weight="700" text-anchor="middle" fill="#d32035">ない側は腹側の細胞のかたまり</text></svg></div>
+ <div class="point"><b class="lbl">わかること</b>核の遺伝子はどちらにもあります。ちがいは<span class="mk">細胞質</span>。灰色三日月環のある側の細胞質に、背側をつくるのに必要なものがふくまれています。</div>
+ <h3>もう一歩：背側が決まるまで</h3>
+ <ol><li>精子が入ると、卵の表面の層が約30°回る（<button class="bl" data-a="表層回転"></button>）。</li><li>植物極にあった物質が、将来の背側へ動く。</li><li>背側では <button class="bl" data-a="β-カテニン"></button> というタンパク質が分解されにくくなり、細胞にたまる。</li><li>β-カテニンの多い所が、背側としてはたらく。</li></ol>
+ <p>受精のすぐあとに植物極側へ紫外線を当てると、表層回転が起こらず、<span class="mk">背側のない胚</span>になります。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>灰色三日月環のある側だけが完全な胚になる→決め手は<span class="mk">細胞質</span>。表層回転→背側に<span class="mk">β-カテニン</span>がたまる。</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>中胚葉誘導は濃さで決まる</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>胞胚の動物極側の細胞（アニマルキャップ）は、そのまま育てると <button class="bl" data-a="表皮"></button> にしかなりません。植物極側の細胞とくっつけると、中胚葉ができます。</p>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>くっつけた植物極側の部分</th><th>動物極側の細胞からできたもの</th></tr></thead><tbody><tr><td>背側</td><td><span class="mk">脊索</span>・筋肉など（背側の中胚葉）</td></tr><tr><td>腹側</td><td><span class="mk">血球</span>など（腹側の中胚葉）</td></tr></tbody></table></div>
+ <p>背側と腹側で結果がちがうのは、植物極側の細胞が出す <button class="bl" data-a="ノーダル"></button> タンパク質の濃さがちがうからです。β-カテニンの多い背側ほど、ノーダルが多く出ます。</p>
+ <p>ノーダルとよく似たはたらきをする <button class="bl" data-a="アクチビン"></button> を使うと、濃さと結果の関係がよくわかります。</p>
+ <div class="fig"><svg viewBox="0 0 700 270" role="img" aria-label="アクチビンの濃度が高いほど、背側の組織ができる"><rect x="20" y="60" width="210" height="130" rx="16" fill="#ffd1d6" stroke="none" stroke-width="2"/><circle cx="75" cy="125" r="30" fill="#fff" stroke="#8a6a44" stroke-width="3"/><text x="150" y="120" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink)">血球など</text><text x="125" y="45" font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--ink)">うすい</text><rect x="245" y="60" width="210" height="130" rx="16" fill="#ffe6b0" stroke="none" stroke-width="2"/><circle cx="300" cy="125" r="30" fill="#fff" stroke="#8a6a44" stroke-width="3"/><text x="375" y="120" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink)">筋肉</text><text x="350" y="45" font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--ink)">中くらい</text><rect x="470" y="60" width="210" height="130" rx="16" fill="#c9f2dd" stroke="none" stroke-width="2"/><circle cx="525" cy="125" r="30" fill="#fff" stroke="#8a6a44" stroke-width="3"/><text x="600" y="120" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink)">脊索</text><text x="575" y="45" font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--ink)">こい</text><path d="M20 215 L685 205 V228 L20 218 z" fill="#8b5cf6" stroke="none" stroke-width="0"/><text x="350" y="252" font-size="14" font-weight="700" text-anchor="middle" fill="#5b34b8">アクチビンの濃度 →</text></svg><div class="cap">動物極側の細胞のかたまり（アニマルキャップ）を、濃さを変えたアクチビン液で育てた結果</div></div>
+ <p>このように、濃さによって細胞の行き先を変える物質を <button class="bl" data-a="モルフォゲン"></button> といいます。ビコイド（→ <a href="5-4_keitai-keisei.html">形態形成を調節する遺伝子</a>）もその例です。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>植物極側→動物極側を中胚葉に誘導。<span class="mk">ノーダル</span>（アクチビン）が濃い→脊索、うすい→血球。濃さで行き先を決める物質＝モルフォゲン。</div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>BMPをじゃまするのが形成体</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>BMPは「表皮や腹側になりなさい」という命令です。<button class="bl" data-a="形成体"></button> は、その命令をじゃまする物質（ノギン・コーディン）を出します。</p>
+ <div class="fig"><svg viewBox="0 0 700 260" role="img" aria-label="形成体から出るBMP阻害タンパク質が多い順に、脊索・体節・腎節・側板ができる"><rect class="key" x="20" y="70" width="155" height="70" rx="10" fill="#ffd1d6" stroke="#ff5a6e" stroke-width="2"/><text x="97" y="112" font-size="17" font-weight="700" text-anchor="middle" fill="#b3172b">脊索</text><rect x="185" y="70" width="155" height="70" rx="10" fill="#ffe6b0" stroke="#ff9b3d" stroke-width="2"/><text x="262" y="112" font-size="17" font-weight="700" text-anchor="middle" fill="#c2610c">体節</text><rect x="350" y="70" width="155" height="70" rx="10" fill="#c9f2dd" stroke="#1fb070" stroke-width="2"/><text x="427" y="112" font-size="17" font-weight="700" text-anchor="middle" fill="#118a55">腎節</text><rect x="515" y="70" width="155" height="70" rx="10" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/><text x="592" y="112" font-size="17" font-weight="700" text-anchor="middle" fill="#2a5bb8">側板</text><text x="97" y="55" font-size="14" font-weight="700" text-anchor="middle" style="fill:var(--ink)">背側（形成体）</text><text x="592" y="55" font-size="14" font-weight="700" text-anchor="middle" style="fill:var(--ink)">腹側</text><path d="M20 160 H675 L20 190 z" fill="#8b5cf6" stroke="none" stroke-width="0"/><text x="150" y="212" font-size="13" font-weight="700" text-anchor="middle" fill="#5b34b8">ノギン・コーディン（じゃまする物質）</text><path d="M675 215 H20 L675 245 z" fill="#4d8dff" stroke="none" stroke-width="0"/><text x="560" y="236" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">BMPのはたらき</text></svg><div class="cap">形成体に近い（BMPがはたらけない）ほど背側の組織になる</div></div>
+ <p>外胚葉でも同じ考え方が使えます。</p>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>動物極側の細胞への処理</th><th>結果</th><th>理由</th></tr></thead><tbody><tr><td>かたまりのまま育てる</td><td>表皮</td><td>細胞どうしがBMPを受け取りあう</td></tr><tr><td>ばらばらにして育てる</td><td><span class="mk">神経</span></td><td><button class="bl" data-a="BMP"></button> がうすまって届かない</td></tr><tr><td>ばらばらにして、BMPを加える</td><td><span class="mk">表皮</span></td><td>BMPが届く</td></tr><tr><td>かたまりに、ノギンを加える</td><td><span class="mk">神経</span></td><td>BMPがじゃまされる</td></tr></tbody></table></div>
+ <div class="point"><b class="lbl">ここがポイント</b>外胚葉の細胞は、<span class="mk">何も言われなければ神経</span>になります。形成体は「神経になれ」と命令しているのではなく、「表皮になれ」という命令を止めています。</div>
+ <div class="point"><b class="lbl">必須ポイント</b>BMPあり→表皮・腹側。ノギン・コーディンがBMPをじゃま→神経・背側。BMPが<span class="mk">届かなければ神経</span>。</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>母性効果の遺伝を解く</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>ビコイドのように、母親の遺伝子型で子の形が決まる遺伝子を <button class="bl" data-a="母性効果遺伝子"></button> といいます。正常な遺伝子を＋、はたらかない遺伝子を b とします。</p>
+ <div class="fig"><svg viewBox="0 0 700 250" role="img" aria-label="ビコイド遺伝子がはたらかない母親の子は、父親に関係なく頭と胸がない"><defs><marker id="u5d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><text x="130" y="30" font-size="16" font-weight="700" text-anchor="middle" fill="#d32035">母親 bb × 父親 ++</text><text x="130" y="55" font-size="14" font-weight="700" text-anchor="middle" style="fill:var(--ink)">子の遺伝子型は +b</text><line x1="240" y1="45" x2="300" y2="45" stroke="#7d8f87" stroke-width="3" marker-end="url(#u5d)"/><rect x="330" y="28" width="23" height="34" rx="10" fill="#a8cdfb" stroke="#8a6a44" stroke-width="1.5"/><rect x="354" y="28" width="23" height="34" rx="4" fill="#a8cdfb" stroke="#8a6a44" stroke-width="1.5"/><rect x="378" y="28" width="23" height="34" rx="4" fill="#a8cdfb" stroke="#8a6a44" stroke-width="1.5"/><rect x="402" y="28" width="23" height="34" rx="4" fill="#a8cdfb" stroke="#8a6a44" stroke-width="1.5"/><rect x="426" y="28" width="23" height="34" rx="4" fill="#a8cdfb" stroke="#8a6a44" stroke-width="1.5"/><rect x="450" y="28" width="23" height="34" rx="4" fill="#a8cdfb" stroke="#8a6a44" stroke-width="1.5"/><rect x="474" y="28" width="23" height="34" rx="4" fill="#a8cdfb" stroke="#8a6a44" stroke-width="1.5"/><rect x="498" y="28" width="23" height="34" rx="10" fill="#a8cdfb" stroke="#8a6a44" stroke-width="1.5"/><text x="620" y="50" font-size="14" font-weight="700" text-anchor="middle" fill="#d32035">頭・胸ができない</text><text x="130" y="115" font-size="16" font-weight="700" text-anchor="middle" fill="#118a55">母親 +b × 父親 bb</text><text x="130" y="140" font-size="14" font-weight="700" text-anchor="middle" style="fill:var(--ink)">子は +b か bb</text><line x1="240" y1="130" x2="300" y2="130" stroke="#7d8f87" stroke-width="3" marker-end="url(#u5d)"/><rect x="330" y="113" width="23" height="34" rx="10" fill="#ff9aa8" stroke="#8a6a44" stroke-width="1.5"/><rect x="354" y="113" width="23" height="34" rx="4" fill="#ff9aa8" stroke="#8a6a44" stroke-width="1.5"/><rect x="378" y="113" width="23" height="34" rx="4" fill="#ffd98a" stroke="#8a6a44" stroke-width="1.5"/><rect x="402" y="113" width="23" height="34" rx="4" fill="#ffd98a" stroke="#8a6a44" stroke-width="1.5"/><rect x="426" y="113" width="23" height="34" rx="4" fill="#a8cdfb" stroke="#8a6a44" stroke-width="1.5"/><rect x="450" y="113" width="23" height="34" rx="4" fill="#a8cdfb" stroke="#8a6a44" stroke-width="1.5"/><rect x="474" y="113" width="23" height="34" rx="4" fill="#a8cdfb" stroke="#8a6a44" stroke-width="1.5"/><rect x="498" y="113" width="23" height="34" rx="10" fill="#a8cdfb" stroke="#8a6a44" stroke-width="1.5"/><text x="620" y="135" font-size="14" font-weight="700" text-anchor="middle" fill="#118a55">すべて正常</text><text x="350" y="200" font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--ink)">卵の中のビコイドmRNAは、受精の前に母親の遺伝子からつくられている</text></svg><div class="cap">赤＝頭、黄＝胸、青＝腹。決め手は母親の遺伝子型</div></div>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>母親</th><th>父親</th><th>子の遺伝子型</th><th>子の形</th></tr></thead><tbody><tr><td>++</td><td>bb</td><td>すべて +b</td><td>正常</td></tr><tr><td>+b</td><td>+b</td><td>++：+b：bb ＝ 1：2：1</td><td><span class="mk">すべて正常</span></td></tr><tr><td>bb</td><td>++</td><td>すべて +b</td><td><span class="mk">すべて頭と胸がない</span></td></tr><tr><td>bb</td><td>bb</td><td>すべて bb</td><td>すべて頭と胸がない</td></tr></tbody></table></div>
+ <p>子が bb でも、母親が＋を1つもっていれば <button class="bl" data-a="正常"></button> に育ちます。ただし、その bb の雌が母親になると、子はすべて頭と胸ができません。<span class="mk">影響は1世代おくれて現れます</span>。</p>
+ <h3>mRNAや細胞質を注射する実験</h3>
+ <ul><li>bb の母親の卵の<span class="mk">前の端</span>に、正常な卵の前の端の細胞質を注射 → 頭ができる。</li><li>正常な卵の<span class="mk">真ん中</span>に、ビコイドのmRNAを注射 → 真ん中あたりにも頭ができる。</li></ul>
+ <p>ビコイドタンパク質が <button class="bl" data-a="濃い"></button> 所が頭になることがわかります。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>子の形は<span class="mk">母親の遺伝子型</span>で決まる（父親・子の遺伝子型は関係ない）。母が bb→子はすべて異常。母が +b→子が bb でも正常。</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s5" data-sec="s5">
+ <div class="sec-head"><h2><span class="no">5</span>細胞の核は全部の情報をもっている</h2><div class="abc" data-k="s5">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>分化した細胞にも、からだ全体をつくる遺伝情報は残っているのでしょうか。ガードンは、アフリカツメガエルで <button class="bl" data-a="核移植"></button> の実験をしました。</p>
+ <div class="fig"><svg viewBox="0 0 700 230" role="img" aria-label="アフリカツメガエルの核移植実験。分化した細胞の核から正常な幼生が育つ"><defs><marker id="u5e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><path d="M42 70 A38 38 0 0 1 118 70 z" fill="#b98a5a"/><path d="M42 70 A38 38 0 0 0 118 70 z" fill="#fff0c9"/><circle cx="80" cy="70" r="38" fill="none" stroke="#8a6a44" stroke-width="3"/><text x="80" y="130" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--ink)">未受精卵の核を</text><text x="80" y="148" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--ink)">紫外線ではたらかなくする</text><g transform="translate(65,190) scale(0.8)"><path d="M10 0 Q50 -26 78 0 Q50 26 10 0z" fill="#9bd3b4"/><ellipse cx="0" cy="0" rx="26" ry="17" fill="#1fb070"/><circle cx="-13" cy="-5" r="4" fill="#fff"/><circle cx="-14" cy="-5" r="2" fill="#222"/></g><text x="180" y="195" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--ink)">腸の細胞の核</text><line x1="130" y1="75" x2="235" y2="95" stroke="#7d8f87" stroke-width="3" marker-end="url(#u5e)"/><line x1="235" y1="180" x2="285" y2="130" stroke="#7d8f87" stroke-width="3" marker-end="url(#u5e)"/><path d="M278 90 A42 42 0 0 1 362 90 z" fill="#b98a5a"/><path d="M278 90 A42 42 0 0 0 362 90 z" fill="#fff0c9"/><circle cx="320" cy="90" r="42" fill="none" stroke="#8a6a44" stroke-width="3"/><circle class="key" cx="320" cy="82" r="12" fill="#8b5cf6" stroke="#5b34b8" stroke-width="3"/><text x="320" y="155" font-size="14" font-weight="700" text-anchor="middle" style="fill:var(--ink)">核を移植</text><line x1="375" y1="90" x2="440" y2="90" stroke="#7d8f87" stroke-width="3" marker-end="url(#u5e)"/><g transform="translate(500,90) scale(1.1)"><path d="M10 0 Q50 -26 78 0 Q50 26 10 0z" fill="#9bd3b4"/><ellipse cx="0" cy="0" rx="26" ry="17" fill="#1fb070"/><circle cx="-13" cy="-5" r="4" fill="#fff"/><circle cx="-14" cy="-5" r="2" fill="#222"/></g><text x="530" y="140" font-size="14" font-weight="700" text-anchor="middle" fill="#118a55">一部は正常な幼生に育つ</text></svg></div>
+ <p>分化した細胞の核からも幼生が育ったので、<span class="mk">分化しても遺伝子は失われない</span>とわかりました。分化とは、<button class="bl" data-a="はたらく遺伝子"></button> が変わることなのです。哺乳類では、1996年に羊のドリーが、おとなの羊の乳腺の細胞の核から生まれました（クローン動物）。</p>
+ <p>ただし、発生が進んだ細胞の核ほど、幼生まで育つ割合は <button class="bl" data-a="低く"></button> なります。遺伝子は残っていても、はたらき方の「くせ」がついているからです。ガードンは山中伸弥とともに2012年にノーベル賞を受けました。</p>
+ <h3>ばらばらにした割球は1匹になれる？</h3>
+ <div class="two"><div class="card"><h3>調節卵（ウニ・カエルなど）</h3>
+ <p>ウニの4細胞期の割球をばらばらにすると、それぞれが <span class="mk">小さいけれど完全な幼生</span> になる。足りない部分をおぎなえる。</p></div>
+ <div class="card"><h3>モザイク卵（クシクラゲなど）</h3>
+ <p>2細胞期の割球を分けると、それぞれが <span class="mk">半分だけのからだ</span> になる（8列あるはずのくし板が4列ずつ）。早くから役割が決まっている。</p></div></div>
+ <p>ウニも、8細胞期に動物極側と植物極側に分けると、完全な幼生にはなりません。細胞質の中身が、上下でちがうからです。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>核移植→分化した細胞の核にも<span class="mk">全部の遺伝情報</span>がある。調節卵＝割球を分けても完全な幼生。モザイク卵＝分けると部分だけ。</div>
+ <div class="tool"><button class="btn" data-all="s5">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第5章 発生 ／ 6. 発生の実験を読みとく</footer>
+
+<script>
+{
+const Q=[
+ {q:"カエルの受精卵を、灰色三日月環が片方だけに入るように2つに分けた。結果は？",c:["灰色三日月環のある側だけが完全な幼生になる", "両方とも完全な幼生になる", "どちらも育たない"],a:0,s:"s1"},
+ {q:"この実験から、背側をつくるのに必要なものはどこにあるとわかる？",c:["精子の尾", "灰色三日月環の部分の細胞質", "受精膜"],a:1,s:"s1"},
+ {q:"背側の細胞にたまり、背側を決めるのにはたらくタンパク質は？",c:["BMP", "ナノス", "β-カテニン"],a:2,s:"s1"},
+ {q:"受精直後の植物極側に紫外線を当てて表層回転を止めると？",c:["2匹の幼生になる", "変化はない", "背側のない胚になる"],a:2,s:"s1"},
+ {q:"動物極側の細胞だけを育てると、何になる？",c:["脊索", "表皮", "腸"],a:1,s:"s2"},
+ {q:"アクチビンの濃度をもっとも高くしたとき、動物極側の細胞からできるものは？",c:["脊索", "表皮", "血球"],a:0,s:"s2"},
+ {q:"濃さによって細胞の行き先を変える物質を何という？",c:["モルフォゲン", "フェロモン", "セカンドメッセンジャー"],a:0,s:"s2"},
+ {q:"動物極側の細胞をばらばらにして育てると神経になるのはなぜ？",c:["ノギンがたくさんできるから", "核がこわれるから", "BMPがうすまって届かないから"],a:2,s:"s3"},
+ {q:"ばらばらにした細胞にBMPを加えて育てると？",c:["神経になる", "表皮になる", "脊索になる"],a:1,s:"s3"},
+ {q:"BMPのはたらきがもっともおさえられている所にできる中胚葉は？",c:["腎節", "脊索", "側板"],a:1,s:"s3"},
+ {q:"ビコイドがはたらかない母親（bb）と正常な父親（++）の子は？",c:["すべて正常", "半分だけ正常", "すべて頭と胸ができない"],a:2,s:"s4"},
+ {q:"母親+b、父親bbのとき、遺伝子型bbの子はどうなる？",c:["正常に育つ", "頭と胸ができない", "腹部ができない"],a:0,s:"s4"},
+ {q:"正常な卵の真ん中にビコイドのmRNAを注射すると？",c:["尾が2つできる", "真ん中あたりにも頭ができる", "変化はない"],a:1,s:"s4"},
+ {q:"ガードンの核移植の実験からわかることは？",c:["分化すると、使わない遺伝子は失われる", "核がなくても発生は進む", "分化した細胞の核にも、からだ全体の遺伝情報がある"],a:2,s:"s5"},
+ {q:"ウニの4細胞期の割球をばらばらにすると？",c:["それぞれが小さい完全な幼生になる", "それぞれが4分の1のからだになる", "すべて死ぬ"],a:0,s:"s5"}
+];
+const S=[
+ ["s1","灰色三日月環のある側だけが完全な胚に→決め手は{細胞質}"],
+ ["s1","{表層回転}→将来の背側に{β-カテニン}がたまる"],
+ ["s2","動物極側だけでは{表皮}。植物極側とくっつけると{中胚葉}ができる"],
+ ["s2","ノーダル・アクチビンが濃い→{脊索}／うすい→{血球}など"],
+ ["s2","濃さで細胞の行き先を決める物質＝{モルフォゲン}"],
+ ["s3","外胚葉：BMPが届く→{表皮}／届かない→{神経}"],
+ ["s3","形成体は{ノギン}・{コーディン}でBMPをじゃまする。背側から順に 脊索→{体節}→腎節→側板"],
+ ["s4","母性効果：子の形は{母親}の遺伝子型で決まる"],
+ ["s4","母bb→子は{すべて}頭と胸がない／母+b→子がbbでも{正常}"],
+ ["s5","核移植（{ガードン}）：分化した細胞の核も{全部}の遺伝情報をもつ"],
+ ["s5","割球を分けても完全な幼生＝{調節卵}（ウニ）／部分だけ＝{モザイク卵}（クシクラゲ）"]
+];
+const names={s1:"1 灰色三日月環と背側",s2:"2 中胚葉誘導は濃さで決まる",s3:"3 BMPをじゃまするのが形成体",s4:"4 母性効果の遺伝を解く",s5:"5 細胞の核は全部の情報をもっている"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-5-6-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>

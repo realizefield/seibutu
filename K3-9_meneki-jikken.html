@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>/* GAMBA体験版の見張り：体験版の入口を開いたブラウザだけで働きます */try{if(parseInt(localStorage.getItem("gamba_demo_start"),10)){var g=document.createElement("script");g.src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js";document.head.appendChild(g);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>免疫の実験と検査｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">生物基礎 ／ 第3章 ヒトのからだの調節</div>
+  <h1>9. 免疫の実験と検査</h1>
+  <p>「免疫」の単元で学んだことを使って、入試の定番の実験を読みといていきます。血液型、病院の検査、新しい薬も、<span class="mk">「決まった抗原にだけ結合する」</span>という同じ性質でわかります。</p>
+  <div class="hero">
+   <svg viewBox="0 0 760 170" role="img" aria-label="抗体が決まった形の抗原にだけ結合する性質を、実験・検査・薬に利用する"><g transform="translate(110,75) rotate(0) scale(1.7)"><path d="M0 26 V4 M0 4 L-14 -14 M0 4 L14 -14" stroke="#8b5cf6" stroke-width="7" stroke-linecap="round" fill="none"/></g><circle class="key" cx="82" cy="36" r="13" fill="#ff5a6e" stroke="none" stroke-width="2"/><circle class="key" cx="138" cy="36" r="13" fill="#ff5a6e" stroke="none" stroke-width="2"/><text x="110" y="150" font-size="14" font-weight="700" text-anchor="middle" style="fill:var(--ink)">決まった抗原にだけ結合</text><text x="250" y="85" font-size="30" font-weight="700" text-anchor="middle" style="fill:var(--ink)">→</text><rect x="300" y="30" width="130" height="100" rx="16" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/><text x="365" y="75" font-size="20" font-weight="700" text-anchor="middle" fill="#2a5bb8">実験</text><text x="365" y="102" font-size="14" font-weight="700" text-anchor="middle" fill="#2a5bb8">皮膚移植</text><rect x="450" y="30" width="130" height="100" rx="16" fill="#c9f2dd" stroke="#1fb070" stroke-width="2"/><text x="515" y="75" font-size="20" font-weight="700" text-anchor="middle" fill="#118a55">検査</text><text x="515" y="102" font-size="14" font-weight="700" text-anchor="middle" fill="#118a55">血液型・感染</text><rect x="600" y="30" width="130" height="100" rx="16" fill="#fff3a8" stroke="#e0b400" stroke-width="2"/><text x="665" y="75" font-size="20" font-weight="700" text-anchor="middle" fill="#8a6d00">薬</text><text x="665" y="102" font-size="14" font-weight="700" text-anchor="middle" fill="#8a6d00">抗体医薬</text></svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 皮膚移植</a>
+ <a class="tab" href="#s2">2 抗体の種類</a>
+ <a class="tab" href="#s3">3 血液型</a>
+ <a class="tab" href="#s4">4 感染の検査</a>
+ <a class="tab" href="#s5">5 抗体と薬</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>皮膚移植の実験</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>同じ系統のマウスは、遺伝的に同じなので皮膚を移植しても <button class="bl" data-a="生着"></button> します（くっついて生き続けます）。ちがう系統の皮膚は「自分ではない」と見なされ、<button class="bl" data-a="キラーT細胞"></button> などに攻撃されて脱落します（拒絶反応）。</p>
+ <div class="fig"><svg viewBox="0 0 700 190" role="img" aria-label="A系統のマウスにB系統の皮膚を移植すると、1回目は約10日、2回目は約5日で脱落する"><defs><marker id="k9a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><g transform="translate(110,85)"><path d="M46 6 q26 -4 30 -22" fill="none" stroke="#7d8f87" stroke-width="4"/><ellipse cx="0" cy="0" rx="50" ry="27" fill="#ffffff" stroke="#7d8f87" stroke-width="3"/><circle cx="-44" cy="-10" r="19" fill="#ffffff" stroke="#7d8f87" stroke-width="3"/><circle cx="-40" cy="-29" r="9" fill="#ffffff" stroke="#7d8f87" stroke-width="3"/><circle cx="-51" cy="-12" r="3" fill="#333"/><ellipse class="key" cx="10" cy="-10" rx="16" ry="10" fill="#ffd93d" stroke="#555" stroke-width="2"/></g><text x="110" y="145" font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--ink)">1回目</text><text x="110" y="170" font-size="14" font-weight="700" text-anchor="middle" fill="#d32035">約10日で脱落</text><line x1="200" y1="85" x2="265" y2="85" stroke="#7d8f87" stroke-width="3" marker-end="url(#k9a)"/><g transform="translate(350,85)"><path d="M46 6 q26 -4 30 -22" fill="none" stroke="#7d8f87" stroke-width="4"/><ellipse cx="0" cy="0" rx="50" ry="27" fill="#ffffff" stroke="#7d8f87" stroke-width="3"/><circle cx="-44" cy="-10" r="19" fill="#ffffff" stroke="#7d8f87" stroke-width="3"/><circle cx="-40" cy="-29" r="9" fill="#ffffff" stroke="#7d8f87" stroke-width="3"/><circle cx="-51" cy="-12" r="3" fill="#333"/><ellipse class="key" cx="10" cy="-10" rx="16" ry="10" fill="#ffd93d" stroke="#555" stroke-width="2"/></g><text x="350" y="145" font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--ink)">2回目（同じB系統）</text><text x="350" y="170" font-size="14" font-weight="700" text-anchor="middle" fill="#d32035">約5日で脱落（二次応答）</text><g transform="translate(590,85)"><path d="M46 6 q26 -4 30 -22" fill="none" stroke="#7d8f87" stroke-width="4"/><ellipse cx="0" cy="0" rx="50" ry="27" fill="#ffffff" stroke="#7d8f87" stroke-width="3"/><circle cx="-44" cy="-10" r="19" fill="#ffffff" stroke="#7d8f87" stroke-width="3"/><circle cx="-40" cy="-29" r="9" fill="#ffffff" stroke="#7d8f87" stroke-width="3"/><circle cx="-51" cy="-12" r="3" fill="#333"/><ellipse class="key" cx="10" cy="-10" rx="16" ry="10" fill="#8ab8ff" stroke="#555" stroke-width="2"/></g><text x="590" y="145" font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--ink)">2回目が別のC系統</text><text x="590" y="170" font-size="14" font-weight="700" text-anchor="middle" fill="#2a5bb8">約10日で脱落</text></svg><div class="cap">B系統の皮膚（黄色）をA系統のマウスに移植した結果</div></div>
+ <p>2回目が早いのは、1回目でできた <button class="bl" data-a="記憶細胞"></button> がすぐにはたらくからです。別のC系統の皮膚なら、記憶細胞がないので1回目と同じ日数がかかります。<span class="mk">記憶は、相手ごとにできる</span>のです。</p>
+ <h3>条件を変えるとどうなる？</h3>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>実験</th><th>結果</th><th>わかること</th></tr></thead><tbody><tr><td>胸腺のないマウス（ヌードマウス）に移植</td><td>脱落しない</td><td>T細胞は <button class="bl" data-a="胸腺"></button> で成熟する。拒絶反応にはT細胞が必要</td></tr><tr><td>B系統の皮膚を拒絶したA系統の<span class="mk">リンパ球</span>を、別のA系統に注射してから移植</td><td>約5日で脱落</td><td>記憶は細胞がもっている</td></tr><tr><td>B系統の皮膚を拒絶したA系統の<span class="mk">血清</span>を、別のA系統に注射してから移植</td><td>約10日で脱落</td><td>拒絶の中心は抗体ではない（<button class="bl" data-a="細胞性免疫"></button>）</td></tr><tr><td>A系統とB系統の子（F₁）に、A系統やB系統の皮膚を移植</td><td>生着する</td><td>F₁は両方の目印（MHC抗原）をもつので、どちらも「自分」</td></tr><tr><td>F₁の皮膚をA系統に移植</td><td>脱落する</td><td>A系統にとって、B系統の目印は「非自己」</td></tr></tbody></table></div>
+ <div class="point"><b class="lbl">必須ポイント</b>拒絶反応の主役は<span class="mk">T細胞</span>（細胞性免疫）。2回目が早い＝記憶細胞。記憶は相手ごと。F₁は両親の皮膚を受け入れるが、親はF₁の皮膚を拒絶する。</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>抗体の種類を計算する</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>抗体は、H鎖2本とL鎖2本でできています（→ <a href="1-6_meneki.html">生体防御に働くタンパク質</a>）。先のほうの <button class="bl" data-a="可変部"></button> の遺伝子は、いくつもの部品から1つずつ選んでつなぎ合わせてつくられます。</p>
+ <div class="point"><b class="lbl">計算してみよう</b>H鎖：Vが40種類、Dが23種類、Jが6種類 → 40 × 23 × 6 ＝ 5520通り<br>L鎖：1つ目の型 V40 × J5 ＝ 200通り、2つ目の型 V30 × J4 ＝ 120通り → 200 ＋ 120 ＝ 320通り<br>抗体の種類：5520 × 320 ＝ <span class="mk">1766400通り（約177万）</span></div>
+ <ul><li>同じ鎖の中の部品（V・D・J）は <span class="mk">かけ算</span>。</li><li>L鎖の2つの型は「どちらか一方」なので <span class="mk">たし算</span>。</li><li>最後に H鎖 と L鎖 を <span class="mk">かけ算</span>。</li></ul>
+ <p>遺伝子の数は約2万なのに、これほど多くの抗体をつくれるのは、この <button class="bl" data-a="遺伝子の再構成"></button> のおかげです。つなぎ目のずれや突然変異も加わるので、実際の種類はさらに多くなります。</p>
+ <p>1個のB細胞がつくる抗体は <button class="bl" data-a="1種類"></button> だけ。抗原に合う抗体をつくるB細胞だけが選ばれてふえます（クローン選択）。自分の成分に反応するリンパ球は、成熟するときに取りのぞかれるか、はたらきをおさえられます。これを <button class="bl" data-a="免疫寛容"></button> といいます。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>部品どうしは<span class="mk">かけ算</span>、L鎖の2つの型は<span class="mk">たし算</span>。1個のB細胞は1種類の抗体。自分を攻撃しないしくみ＝免疫寛容。</div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>血液型と抗体</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>赤血球の表面の目印（凝集原）と、血しょう中の抗体（凝集素）が合うと、赤血球どうしがくっついてかたまります。これを <button class="bl" data-a="凝集"></button> といいます。これも抗原抗体反応です。</p>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>血液型</th><th>赤血球の目印</th><th>血しょう中の抗体</th><th>抗A抗体を加えると</th><th>抗B抗体を加えると</th></tr></thead><tbody><tr><td>A型</td><td>A</td><td>抗B抗体（β）</td><td><span class="mk">固まる</span></td><td>固まらない</td></tr><tr><td>B型</td><td>B</td><td>抗A抗体（α）</td><td>固まらない</td><td><span class="mk">固まる</span></td></tr><tr><td>AB型</td><td>A と B</td><td>なし</td><td><span class="mk">固まる</span></td><td><span class="mk">固まる</span></td></tr><tr><td>O型</td><td>なし</td><td>抗A抗体と抗B抗体</td><td>固まらない</td><td>固まらない</td></tr></tbody></table></div>
+ <p>自分の赤血球の目印に対する抗体は、もっていません（もっていたら自分の血液が固まってしまいます）。</p>
+ <h3>Rh式血液型と赤ちゃん</h3>
+ <ol><li>Rh−の母がRh＋の子を産むとき、子の赤血球が母の体に入り、母に <button class="bl" data-a="抗Rh抗体"></button> ができることがある。</li><li>2人目の子もRh＋だと、母の抗体が胎盤を通って子に入り、子の赤血球をこわすことがある。</li><li>予防：1人目の出産のころに、母に <span class="mk">抗Rh抗体を注射</span> しておく。入ってきた赤血球を先に取りのぞくので、母の <button class="bl" data-a="記憶細胞"></button> ができない。</li></ol>
+ <p>ABO式の抗体は大きな型の抗体なので、ふつう胎盤を通りません。Rhの抗体は小さな型なので通ります。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>目印と抗体が合うと凝集。A型は目印A・抗B抗体。O型は目印なし、AB型は抗体なし。Rh−の母・Rh＋の子は<span class="mk">2人目</span>に注意。</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>感染を調べる検査</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>ウイルスの検査には、何を調べるかで3つの種類があります。</p>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>検査</th><th>調べるもの</th><th>わかること</th></tr></thead><tbody><tr><td>PCR検査</td><td>ウイルスの <button class="bl" data-a="核酸"></button>（遺伝子）をふやして調べる</td><td>今、ウイルスがいるか。ごくわずかでも見つかる</td></tr><tr><td>抗原検査</td><td>ウイルスの <button class="bl" data-a="タンパク質"></button></td><td>今、ウイルスがいるか。短い時間でわかる</td></tr><tr><td>抗体検査</td><td>ヒトがつくった <button class="bl" data-a="抗体"></button></td><td><span class="mk">過去に</span>感染したか、ワクチンが効いているか</td></tr></tbody></table></div>
+ <h3>抗原検査キットのしくみ</h3>
+ <div class="fig"><svg viewBox="0 0 700 250" role="img" aria-label="抗原検査キットのしくみ。検体が流れ、判定ラインと確認ラインで抗体につかまる"><defs><marker id="k9b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><rect x="20" y="120" width="660" height="50" rx="8" fill="#fbfbfb" stroke="#7d8f87" stroke-width="2"/><text x="70" y="150" font-size="14" font-weight="700" text-anchor="middle" fill="#555">検体</text><line x1="110" y1="145" x2="190" y2="145" stroke="#4d8dff" stroke-width="4" marker-end="url(#k9b)"/><text x="150" y="110" font-size="12" font-weight="700" text-anchor="middle" style="fill:var(--ink)">流れる向き →</text><g transform="translate(240,150) rotate(0) scale(0.8)"><path d="M0 26 V4 M0 4 L-14 -14 M0 4 L14 -14" stroke="#ff9b3d" stroke-width="7" stroke-linecap="round" fill="none"/></g><circle cx="240" cy="176" r="7" fill="#ff3b4e" stroke="none" stroke-width="2"/><text x="240" y="205" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--ink)">色の粒つき抗体</text><rect class="key" x="395" y="120" width="14" height="50" rx="2" fill="#ff5a6e" stroke="none" stroke-width="2"/><g transform="translate(402,112) rotate(0) scale(0.8)"><path d="M0 26 V4 M0 4 L-14 -14 M0 4 L14 -14" stroke="#8b5cf6" stroke-width="7" stroke-linecap="round" fill="none"/></g><circle cx="391" cy="92" r="7" fill="#1fb070" stroke="none" stroke-width="2"/><circle cx="413" cy="92" r="7" fill="#1fb070" stroke="none" stroke-width="2"/><g transform="translate(391,70) rotate(180) scale(0.7)"><path d="M0 26 V4 M0 4 L-14 -14 M0 4 L14 -14" stroke="#ff9b3d" stroke-width="7" stroke-linecap="round" fill="none"/></g><circle cx="391" cy="48" r="7" fill="#ff3b4e" stroke="none" stroke-width="2"/><text x="402" y="195" font-size="14" font-weight="700" text-anchor="middle" fill="#d32035">判定ライン</text><text x="402" y="216" font-size="12" font-weight="700" text-anchor="middle" style="fill:var(--ink)">抗原があるときだけ</text><text x="402" y="232" font-size="12" font-weight="700" text-anchor="middle" style="fill:var(--ink)">線が出る</text><rect x="565" y="120" width="14" height="50" rx="2" fill="#ff5a6e" stroke="none" stroke-width="2"/><g transform="translate(572,112) rotate(0) scale(0.8)"><path d="M0 26 V4 M0 4 L-14 -14 M0 4 L14 -14" stroke="#2a5bb8" stroke-width="7" stroke-linecap="round" fill="none"/></g><g transform="translate(572,72) rotate(0) scale(0.7)"><path d="M0 26 V4 M0 4 L-14 -14 M0 4 L14 -14" stroke="#ff9b3d" stroke-width="7" stroke-linecap="round" fill="none"/></g><circle cx="572" cy="92" r="7" fill="#ff3b4e" stroke="none" stroke-width="2"/><text x="572" y="195" font-size="14" font-weight="700" text-anchor="middle" fill="#2a5bb8">確認ライン</text><text x="572" y="216" font-size="12" font-weight="700" text-anchor="middle" style="fill:var(--ink)">正しく流れれば</text><text x="572" y="232" font-size="12" font-weight="700" text-anchor="middle" style="fill:var(--ink)">必ず線が出る</text></svg><div class="cap">赤い粒のついた抗体が、抗原をはさんで判定ラインの抗体につかまると線が見える</div></div>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>判定ライン</th><th>確認ライン</th><th>結果</th></tr></thead><tbody><tr><td>出た</td><td>出た</td><td>陽性（抗原がある）</td></tr><tr><td>出ない</td><td>出た</td><td>陰性（抗原が見つからない）</td></tr><tr><td>どちらでも</td><td>出ない</td><td><button class="bl" data-a="判定できない"></button>（正しく流れていない）</td></tr></tbody></table></div>
+ <p>RNAをもつウイルスをPCR検査で調べるときは、まず <button class="bl" data-a="逆転写酵素"></button> でRNAからDNAをつくります。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>PCR＝核酸、抗原検査＝ウイルスのタンパク質（どちらも<span class="mk">今</span>）、抗体検査＝ヒトの抗体（<span class="mk">過去</span>）。確認ラインが出なければやり直し。</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s5" data-sec="s5">
+ <div class="sec-head"><h2><span class="no">5</span>抗体を薬にする</h2><div class="abc" data-k="s5">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>1種類のB細胞からつくられた、すべて同じ形の抗体を <button class="bl" data-a="モノクローナル抗体"></button> といいます。B細胞は長く培養できないので、がん細胞と融合させます。</p>
+ <div class="fig"><svg viewBox="0 0 700 240" role="img" aria-label="B細胞とがん細胞を融合してハイブリドーマをつくり、1種類の抗体を大量に得る"><defs><marker id="k9c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><circle cx="80" cy="60" r="30" fill="#d6e6ff" stroke="#4d8dff" stroke-width="3"/><text x="80" y="65" font-size="13" font-weight="700" text-anchor="middle" fill="#2a5bb8">B細胞</text><text x="80" y="112" font-size="12" font-weight="700" text-anchor="middle" style="fill:var(--ink)">抗体をつくるが</text><text x="80" y="128" font-size="12" font-weight="700" text-anchor="middle" style="fill:var(--ink)">長生きできない</text><circle cx="80" cy="180" r="30" fill="#ffdfe3" stroke="#ff5a6e" stroke-width="3"/><text x="80" y="185" font-size="12" font-weight="700" text-anchor="middle" fill="#b3172b">がん細胞</text><text x="80" y="228" font-size="12" font-weight="700" text-anchor="middle" style="fill:var(--ink)">ずっと分裂できる</text><line x1="120" y1="65" x2="190" y2="105" stroke="#7d8f87" stroke-width="3" marker-end="url(#k9c)"/><line x1="120" y1="175" x2="190" y2="140" stroke="#7d8f87" stroke-width="3" marker-end="url(#k9c)"/><text x="178" y="60" font-size="14" font-weight="700" text-anchor="middle" style="fill:var(--ink)">融合</text><circle class="keybox" cx="255" cy="122" r="42" fill="#fff3a8" stroke="#ffc400" stroke-width="4"/><text x="255" y="118" font-size="14" font-weight="700" text-anchor="middle" fill="#8a6d00">ハイブリ</text><text x="255" y="136" font-size="14" font-weight="700" text-anchor="middle" fill="#8a6d00">ドーマ</text><text x="255" y="190" font-size="12" font-weight="700" text-anchor="middle" style="fill:var(--ink)">抗体をつくりながら</text><text x="255" y="206" font-size="12" font-weight="700" text-anchor="middle" style="fill:var(--ink)">ずっとふえる</text><line x1="310" y1="122" x2="375" y2="122" stroke="#7d8f87" stroke-width="3" marker-end="url(#k9c)"/><circle cx="400" cy="90" r="16" fill="#fff3a8" stroke="#ffc400" stroke-width="2"/><circle cx="400" cy="130" r="16" fill="#fff3a8" stroke="#ffc400" stroke-width="2"/><circle cx="440" cy="90" r="16" fill="#fff3a8" stroke="#ffc400" stroke-width="2"/><circle cx="440" cy="130" r="16" fill="#fff3a8" stroke="#ffc400" stroke-width="2"/><circle cx="480" cy="90" r="16" fill="#fff3a8" stroke="#ffc400" stroke-width="2"/><circle cx="480" cy="130" r="16" fill="#fff3a8" stroke="#ffc400" stroke-width="2"/><text x="440" y="175" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--ink)">1個の細胞からふやす</text><line x1="510" y1="112" x2="565" y2="112" stroke="#7d8f87" stroke-width="3" marker-end="url(#k9c)"/><g transform="translate(590,80) rotate(0) scale(0.8)"><path d="M0 26 V4 M0 4 L-14 -14 M0 4 L14 -14" stroke="#8b5cf6" stroke-width="7" stroke-linecap="round" fill="none"/></g><g transform="translate(590,130) rotate(0) scale(0.8)"><path d="M0 26 V4 M0 4 L-14 -14 M0 4 L14 -14" stroke="#8b5cf6" stroke-width="7" stroke-linecap="round" fill="none"/></g><g transform="translate(630,80) rotate(0) scale(0.8)"><path d="M0 26 V4 M0 4 L-14 -14 M0 4 L14 -14" stroke="#8b5cf6" stroke-width="7" stroke-linecap="round" fill="none"/></g><g transform="translate(630,130) rotate(0) scale(0.8)"><path d="M0 26 V4 M0 4 L-14 -14 M0 4 L14 -14" stroke="#8b5cf6" stroke-width="7" stroke-linecap="round" fill="none"/></g><g transform="translate(670,80) rotate(0) scale(0.8)"><path d="M0 26 V4 M0 4 L-14 -14 M0 4 L14 -14" stroke="#8b5cf6" stroke-width="7" stroke-linecap="round" fill="none"/></g><g transform="translate(670,130) rotate(0) scale(0.8)"><path d="M0 26 V4 M0 4 L-14 -14 M0 4 L14 -14" stroke="#8b5cf6" stroke-width="7" stroke-linecap="round" fill="none"/></g><text x="620" y="185" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--ink)">同じ形の抗体が大量に</text></svg></div>
+ <p>融合してできた、抗体をつくりながらふえ続ける細胞を <button class="bl" data-a="ハイブリドーマ"></button> といいます。検査キットや、がん・リウマチの薬に使われています。</p>
+ <p>マウスの抗体をそのままヒトに注射すると、ヒトの免疫が <button class="bl" data-a="異物"></button> とみなして攻撃します。そこで、抗原と結合する先の部分だけを残し、ほかをヒトの抗体に置きかえた抗体がつくられています。</p>
+ <div class="two"><div class="card"><h3>がんの免疫療法</h3>
+ <p>がん細胞の中には、T細胞の「ブレーキ」を押して攻撃をのがれるものがある。ブレーキの部分（PD-1）に抗体を結合させてじゃまをすると、T細胞が再びがん細胞を攻撃する。PD-1の研究で <span class="mk">本庶佑</span> が2018年にノーベル賞を受けた。</p></div>
+ <div class="card"><h3>mRNAワクチン</h3>
+ <p>ウイルスのタンパク質の設計図である <span class="mk">mRNA</span> を注射する。ヒトの細胞がそのタンパク質をつくり、それを抗原として記憶細胞ができる。mRNAはやがて分解される。</p></div></div>
+ <div class="point"><b class="lbl">必須ポイント</b>同じ形の抗体＝モノクローナル抗体。B細胞＋がん細胞＝<span class="mk">ハイブリドーマ</span>。動物の抗体はヒトには異物。mRNAワクチンは抗原を<span class="mk">自分の細胞</span>につくらせる。</div>
+ <div class="tool"><button class="btn" data-all="s5">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 生物基礎 第3章 ヒトのからだの調節 ／ 9. 免疫の実験と検査</footer>
+
+<script>
+{
+const Q=[
+ {q:"同じB系統の皮膚を2回目に移植すると、1回目より早く脱落する。理由は？",c:["皮膚が古くなっているから", "自然免疫が強くなったから", "記憶細胞がすぐにはたらくから"],a:2,s:"s1"},
+ {q:"B系統の皮膚を拒絶したA系統マウスに、はじめてC系統の皮膚を移植すると？",c:["1回目と同じ約10日で脱落する", "約5日で脱落する", "生着する"],a:0,s:"s1"},
+ {q:"胸腺のないマウスで拒絶反応が起こらないのは、何がないから？",c:["赤血球", "はたらくT細胞", "マクロファージ"],a:1,s:"s1"},
+ {q:"A系統とB系統の子（F₁）に、A系統の皮膚を移植すると？",c:["約10日で脱落する", "生着する", "約5日で脱落する"],a:1,s:"s1"},
+ {q:"F₁の皮膚をA系統に移植すると？",c:["脱落する", "生着する", "F₁が病気になる"],a:0,s:"s1"},
+ {q:"H鎖の部品がV50種類・D20種類・J6種類のとき、H鎖の種類は？",c:["76通り", "1000通り", "6000通り"],a:2,s:"s2"},
+ {q:"L鎖に2つの型があり、それぞれ200通りと120通り。L鎖は全部で何通り？",c:["24000通り", "80通り", "320通り"],a:2,s:"s2"},
+ {q:"自分の成分に対して免疫がはたらかない状態を何という？",c:["免疫寛容", "免疫記憶", "免疫不全"],a:0,s:"s2"},
+ {q:"抗A抗体でも抗B抗体でも固まる血液は何型？",c:["O型", "AB型", "A型"],a:1,s:"s3"},
+ {q:"O型の人の血しょうにふくまれる抗体は？",c:["なし", "抗A抗体と抗B抗体", "抗A抗体だけ"],a:1,s:"s3"},
+ {q:"Rh−の母がRh＋の子を産んだとき、とくに注意が必要なのは？",c:["1人目の子だけ", "2人目以降のRh−の子", "2人目以降のRh＋の子"],a:2,s:"s3"},
+ {q:"過去に感染したことがあるかを調べるのに向く検査は？",c:["抗体検査", "抗原検査", "PCR検査"],a:0,s:"s4"},
+ {q:"抗原検査で、判定ラインも確認ラインも出なかった。どう考える？",c:["陰性", "正しく検査できていないので判定できない", "陽性"],a:1,s:"s4"},
+ {q:"B細胞とがん細胞を融合させた細胞を何という？",c:["ハイブリドーマ", "iPS細胞", "形質細胞"],a:0,s:"s5"},
+ {q:"mRNAワクチンで、抗原のタンパク質をつくるのは？",c:["ウイルス", "ワクチンの中の細菌", "注射されたヒトの細胞"],a:2,s:"s5"}
+];
+const S=[
+ ["s1","移植した皮膚の拒絶は{T細胞}が中心（{細胞性}免疫）。2回目は{記憶細胞}で早く脱落"],
+ ["s1","T細胞は{胸腺}で成熟→胸腺のないマウスは拒絶しない"],
+ ["s1","F₁は両親の皮膚を{受け入れる}。親はF₁の皮膚を{拒絶}する"],
+ ["s2","抗体の種類＝（H鎖のV×D×J）×（L鎖の種類の{たし算}）"],
+ ["s2","1個のB細胞がつくる抗体は{1種類}。自分には反応しない＝{免疫寛容}"],
+ ["s3","A型：赤血球の目印{A}・血しょうに{抗B}抗体"],
+ ["s3","AB型は抗体が{ない}／O型は目印が{ない}"],
+ ["s3","Rh−の母×Rh＋の子→{2人目}に注意。予防は{抗Rh抗体}の注射"],
+ ["s4","PCR＝{核酸}／抗原検査＝ウイルスの{タンパク質}／抗体検査＝{過去}の感染"],
+ ["s4","{確認}ラインが出ないときは判定できない"],
+ ["s5","1種類のB細胞からの同じ形の抗体＝{モノクローナル}抗体"],
+ ["s5","B細胞＋{がん細胞}＝{ハイブリドーマ}"],
+ ["s5","{mRNA}ワクチン：ヒトの細胞が抗原のタンパク質をつくる"]
+];
+const names={s1:"1 皮膚移植の実験",s2:"2 抗体の種類を計算する",s3:"3 血液型と抗体",s4:"4 感染を調べる検査",s5:"5 抗体を薬にする"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-K3-9-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>
