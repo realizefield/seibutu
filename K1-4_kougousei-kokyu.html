@@ -125,6 +125,7 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
  <a class="tab" href="#s1">1 光合成</a>
  <a class="tab" href="#s2">2 呼吸</a>
  <a class="tab" href="#s3">3 ミトコンドリアと葉緑体の起源</a>
+ <a class="tab" href="#s4">4 道すじと発酵</a>
  <a class="tab" href="#renshu">練習問題</a>
  <a class="tab red" href="#akasheet">赤シートまとめ</a>
 </div></nav>
@@ -160,6 +161,28 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
  <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
 </section>
 
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>呼吸と光合成の道すじ・発酵（発展）</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>呼吸と光合成は、1回の反応ではなく、たくさんの酵素が順にはたらいて進みます。大きな流れだけつかんでおきましょう。</p>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>呼吸の段階</th><th>場所</th><th>起こること</th></tr></thead><tbody>
+  <tr><td>① <button class="bl" data-a="解糖系"></button></td><td>細胞質基質</td><td>グルコースを <span class="mk">ピルビン酸</span> に分解。ATPが少しできる。酸素は使わない</td></tr>
+  <tr><td>② <span class="mk">クエン酸回路</span></td><td>ミトコンドリア</td><td>ピルビン酸を分解し、<span class="mk">二酸化炭素</span> が出る。ATPが少しできる</td></tr>
+  <tr><td>③ <span class="mk">電子伝達系</span></td><td>ミトコンドリア</td><td><span class="mk">酸素</span> を使って水ができる。ATPが <span class="mk">いちばん多く</span> できる</td></tr>
+ </tbody></table></div>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>光合成の段階</th><th>場所</th><th>起こること</th></tr></thead><tbody>
+  <tr><td>① 光を吸収・水を分解</td><td>葉緑体のチラコイド</td><td>光エネルギーで水が分解され、<span class="mk">酸素</span> が出る。ATPができる</td></tr>
+  <tr><td>② 有機物をつくる</td><td>葉緑体のストロマ</td><td>①のATPなどを使って、<span class="mk">二酸化炭素</span> から有機物をつくる</td></tr>
+ </tbody></table></div>
+ <p>酸素を使わずに有機物を分解してATPをつくるはたらきを <button class="bl" data-a="発酵"></button> といいます。</p>
+ <div class="two">
+  <div class="card"><h3><button class="bl" data-a="アルコール発酵"></button>（酵母）</h3><p>グルコース → <span class="mk">エタノール</span> ＋ <span class="mk">二酸化炭素</span> ＋ ATP。パンがふくらむのは二酸化炭素、酒づくりはエタノールを利用。</p></div>
+  <div class="card"><h3><button class="bl" data-a="乳酸発酵"></button>（乳酸菌）</h3><p>グルコース → <span class="mk">乳酸</span> ＋ ATP。二酸化炭素は出ない。ヨーグルトや漬物づくりに利用。</p></div>
+ </div>
+ <div class="note">発酵でできるATPはグルコース1分子あたり <b>2分子</b> だけです。呼吸のほうがずっと多くのATPをつくれます。くわしくは生物の <a href="2-2_kokyu.html">2-2 呼吸</a>・<a href="2-3_hakkou.html">2-3 発酵</a>・<a href="2-4_kougousei.html">2-4 光合成</a> へ。</div>
+ <div class="point"><b class="lbl">必須ポイント</b>呼吸：<span class="mk">解糖系</span>（細胞質基質）→クエン酸回路→<span class="mk">電子伝達系</span>（ATPがいちばん多い）。酸素を使わない分解＝<span class="mk">発酵</span>。</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
 <section id="renshu">
  <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
  <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
@@ -189,15 +212,20 @@ const Q=[
  {q:"呼吸が燃焼とちがう点は？",c:["酸素を使わない","酵素で段階的に進む","有機物を分解しない"],a:1,s:"s2"},
  {q:"植物が呼吸をするのは？",c:["昼も夜も","夜だけ","光合成をしないとき"],a:0,s:"s2"},
  {q:"葉緑体のもとになったと考えられている生物は？",c:["大腸菌","酵母","シアノバクテリア"],a:2,s:"s3"},
- {q:"共生説の根拠にならないものは？",c:["独自のDNAをもつ","細胞膜をもつ細胞にある","分裂してふえる"],a:1,s:"s3"}
+ {q:"共生説の根拠にならないものは？",c:["独自のDNAをもつ","細胞膜をもつ細胞にある","分裂してふえる"],a:1,s:"s3"},
+ {q:"呼吸の中で、細胞質基質で進む段階は？",c:["クエン酸回路", "解糖系", "電子伝達系"],a:1,s:"s4"},
+ {q:"アルコール発酵ではできるが、乳酸発酵ではできないものは？",c:["二酸化炭素", "ATP", "熱"],a:0,s:"s4"}
 ];
 const S=[
  ["s1","光エネルギーでCO₂と水から有機物をつくる＝{光合成}（{葉緑体}）"],
  ["s1","光を吸収する緑色の色素＝{クロロフィル}"],
  ["s2","酸素で有機物を分解しATPをつくる＝{呼吸}（{ミトコンドリア}）"],
- ["s3","細菌やシアノバクテリアが細胞内で共生した＝{共生説}"]
+ ["s3","細菌やシアノバクテリアが細胞内で共生した＝{共生説}"],
+ ["s4","呼吸の3段階：{解糖系}（細胞質基質）→{クエン酸回路}→{電子伝達系}（ミトコンドリア）"],
+ ["s4","光合成で出る酸素は{水}が分解されてできる"],
+ ["s4","酸素を使わず有機物を分解＝{発酵}。酵母＝{アルコール発酵}、乳酸菌＝{乳酸発酵}"]
 ];
-const names={s1:"光合成",s2:"呼吸",s3:"ミトコンドリアと葉緑体の起源"};
+const names={s1:"光合成",s2:"呼吸",s3:"ミトコンドリアと葉緑体の起源",s4:"呼吸と光合成の道すじ・発酵（発展）"};
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
