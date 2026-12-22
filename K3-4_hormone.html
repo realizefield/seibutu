@@ -126,6 +126,7 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
  <a class="tab" href="#s2">2 おもな内分泌腺</a>
  <a class="tab" href="#s3">3 視床下部と脳下垂体</a>
  <a class="tab" href="#s4">4 フィードバック調節</a>
+ <a class="tab" href="#s5">5 変態の実験</a>
  <a class="tab" href="#renshu">練習問題</a>
  <a class="tab red" href="#akasheet">赤シートまとめ</a>
 </div></nav>
@@ -206,6 +207,24 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
  <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
 </section>
 
+<section id="s5" data-sec="s5">
+ <div class="sec-head"><h2><span class="no">5</span>カエルの変態とホルモンの実験</h2><div class="abc" data-k="s5">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>オタマジャクシがカエルになる <span class="mk">変態</span> は、甲状腺から出る <button class="bl" data-a="チロキシン"></button> によって進みます。チロキシンは、脳下垂体前葉から出る <button class="bl" data-a="甲状腺刺激ホルモン"></button> にうながされて分泌されます。では、次の実験の結果を予想してみましょう。</p>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>オタマジャクシにした手術</th><th>手術だけ</th><th>甲状腺のすりつぶし液を注射</th><th>脳下垂体のすりつぶし液を注射</th></tr></thead><tbody>
+  <tr><td>甲状腺を取りのぞく</td><td>変態しない</td><td><span class="mk">変態する</span></td><td>変態しない</td></tr>
+  <tr><td>脳下垂体を取りのぞく</td><td>変態しない</td><td><span class="mk">変態する</span></td><td><span class="mk">変態する</span></td></tr>
+  <tr><td>両方を取りのぞく</td><td>変態しない</td><td><span class="mk">変態する</span></td><td>変態しない</td></tr>
+ </tbody></table></div>
+ <ol>
+  <li>甲状腺の液には <span class="mk">チロキシン</span> がふくまれるので、どのオタマジャクシでも変態が進む。</li>
+  <li>脳下垂体の液には <span class="mk">甲状腺刺激ホルモン</span> がふくまれる。これは甲状腺にはたらくホルモンなので、<span class="mk">甲状腺が残っている</span> オタマジャクシだけが変態する。</li>
+  <li>甲状腺だけを取りのぞくと、チロキシンがなくなり、負のフィードバックがはたらかない。そのため脳下垂体は甲状腺刺激ホルモンを出しつづけ、<span class="mk">大きくなる</span>。</li>
+ </ol>
+ <div class="note">考え方のコツ：「視床下部 → 脳下垂体前葉 → 甲状腺 → チロキシン」の流れを書き、取りのぞいた器官に×をつける。注射したホルモンが、×より後ろにはたらけるかどうかで判断します。</div>
+ <div class="point"><b class="lbl">必須ポイント</b>変態を進める＝<span class="mk">チロキシン</span>。甲状腺がなければ、甲状腺刺激ホルモンを注射しても変態<span class="mk">しない</span>。甲状腺を取ると脳下垂体は<span class="mk">大きく</span>なる。</div>
+ <div class="tool"><button class="btn" data-all="s5">この節の答えをぜんぶ見る</button></div>
+</section>
+
 <section id="renshu">
  <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
  <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
@@ -238,7 +257,9 @@ const Q=[
  {q:"脳下垂体後葉から出るホルモンは？",c:["甲状腺刺激ホルモン","成長ホルモン","バソプレシン"],a:2,s:"s3"},
  {q:"チロキシンがふえすぎたとき、甲状腺刺激ホルモンの分泌はどうなる？",c:["ふえる","へる","変わらない"],a:1,s:"s4"},
  {q:"甲状腺を取りのぞくと、甲状腺刺激ホルモンの分泌はどうなる？",c:["ふえる","へる","なくなる"],a:0,s:"s4"},
- {q:"結果が前の段階にもどってはたらき、それをおさえるしくみは？",c:["正のフィードバック","拮抗作用","負のフィードバック"],a:2,s:"s4"}
+ {q:"結果が前の段階にもどってはたらき、それをおさえるしくみは？",c:["正のフィードバック","拮抗作用","負のフィードバック"],a:2,s:"s4"},
+ {q:"脳下垂体だけを取ったオタマジャクシを変態させるには？",c:["インスリンを注射する", "バソプレシンを注射する", "甲状腺刺激ホルモンを注射する"],a:2,s:"s5"},
+ {q:"甲状腺を取りのぞくと、甲状腺刺激ホルモンの分泌は？",c:["ふえる", "へる", "変わらない"],a:0,s:"s5"}
 ];
 const S=[
  ["s1","ホルモンを血液中に出す、排出管のない腺＝{内分泌腺}"],
@@ -251,9 +272,12 @@ const S=[
  ["s2","集合管で水の再吸収をふやす＝{バソプレシン}（脳下垂体後葉）"],
  ["s2","からだの成長をうながす＝{成長ホルモン}（脳下垂体前葉）"],
  ["s3","ホルモンを出す神経細胞＝{神経分泌細胞}"],
- ["s4","結果がもどってはたらく＝{フィードバック}。おさえる方向＝{負のフィードバック}"]
+ ["s4","結果がもどってはたらく＝{フィードバック}。おさえる方向＝{負のフィードバック}"],
+ ["s5","オタマジャクシの変態を進めるホルモン＝{チロキシン}"],
+ ["s5","甲状腺を取った個体に甲状腺刺激ホルモンを注射→変態{しない}"],
+ ["s5","甲状腺を取ると、負のフィードバックがはたらかず、甲状腺刺激ホルモンは{ふえる}"]
 ];
-const names={s1:"内分泌系とホルモン",s2:"おもな内分泌腺とホルモン",s3:"視床下部と脳下垂体",s4:"フィードバック調節"};
+const names={s1:"内分泌系とホルモン",s2:"おもな内分泌腺とホルモン",s3:"視床下部と脳下垂体",s4:"フィードバック調節",s5:"カエルの変態とホルモンの実験"};
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));

@@ -125,6 +125,7 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
  <a class="tab" href="#s3">3 心臓と血液の循環</a>
  <a class="tab" href="#s4">4 酸素の運搬</a>
  <a class="tab" href="#s5">5 血液凝固</a>
+ <a class="tab" href="#s6">6 血管のつくり</a>
  <a class="tab" href="#renshu">練習問題</a>
  <a class="tab red" href="#akasheet">赤シートまとめ</a>
 </div></nav>
@@ -201,6 +202,24 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
  <div class="tool"><button class="btn" data-all="s5">この節の答えをぜんぶ見る</button></div>
 </section>
 
+<section id="s6" data-sec="s6">
+ <div class="sec-head"><h2><span class="no">6</span>血管のつくりと二酸化炭素の運搬</h2><div class="abc" data-k="s6">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>血管</th><th>つくり</th><th>はたらき</th></tr></thead><tbody>
+  <tr><td><button class="bl" data-a="動脈"></button></td><td>筋肉の層が <span class="mk">厚い</span></td><td>心臓から出る、圧力の高い血液に耐える</td></tr>
+  <tr><td><button class="bl" data-a="静脈"></button></td><td>筋肉の層がうすく、<span class="mk">弁</span> がある</td><td>圧力が低いので、弁で逆流を防ぐ</td></tr>
+  <tr><td><button class="bl" data-a="毛細血管"></button></td><td><span class="mk">1層の細胞</span> だけでできている</td><td>血しょうがしみ出し、組織と物質をやりとりする</td></tr>
+ </tbody></table></div>
+ <p>毛細血管からしみ出した血しょうが <span class="mk">組織液</span> です。組織液の大部分は毛細血管にもどり、一部がリンパ管に入って <span class="mk">リンパ液</span> になります。リンパ管のところどころにある <span class="mk">リンパ節</span> には、リンパ球が多く集まっています。</p>
+ <div class="two">
+  <div class="card"><h3><button class="bl" data-a="閉鎖血管系"></button></h3><p>動脈と静脈が毛細血管でつながる。血液は血管の中だけを流れる。例：ヒトなどの脊椎動物、ミミズ</p></div>
+  <div class="card"><h3><button class="bl" data-a="開放血管系"></button></h3><p>毛細血管がなく、動脈の先から血液が組織の間に流れ出る。例：バッタ・エビなどの節足動物、アサリ</p></div>
+ </div>
+ <p>細胞の呼吸で出た <span class="mk">二酸化炭素</span> は、赤血球の中の酵素のはたらきで <span class="mk">炭酸水素イオン</span> に変わり、おもに <button class="bl" data-a="血しょう"></button> にとけて肺まで運ばれます。肺で二酸化炭素にもどり、息として出されます。酸素は赤血球、二酸化炭素はおもに血しょう、と区別して覚えましょう。</p>
+ <div class="note">血液凝固のくわしい流れ（発展）：血しょう中の<b>プロトロンビン</b>が、凝固因子とCa²⁺のはたらきで<b>トロンビン</b>という酵素に変わり、トロンビンが<b>フィブリノーゲン</b>を<b>フィブリン</b>に変えます。</div>
+ <div class="point"><b class="lbl">必須ポイント</b>動脈＝<span class="mk">筋肉が厚い</span>、静脈＝<span class="mk">弁</span>がある、毛細血管＝<span class="mk">1層の細胞</span>。毛細血管がない＝<span class="mk">開放血管系</span>（節足動物など）。CO₂はおもに<span class="mk">血しょう</span>で運ぶ。</div>
+ <div class="tool"><button class="btn" data-all="s6">この節の答えをぜんぶ見る</button></div>
+</section>
+
 <section id="renshu">
  <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
  <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
@@ -235,7 +254,9 @@ const Q=[
  {q:"肺で酸素ヘモグロビンが96％、組織で36％のとき、組織で酸素をはなしたのは酸素ヘモグロビンの何％？",c:["60％","37.5％","62.5％"],a:2,s:"s4"},
  {q:"血液凝固で、血球をからめとる繊維状のタンパク質は？",c:["フィブリン","ヘモグロビン","アクチン"],a:0,s:"s5"},
  {q:"試験管の血液を置いておくと分かれる、上のうすい黄色の液体は？",c:["血しょう","血清","組織液"],a:1,s:"s5"},
- {q:"傷が治ったあと、血ぺいのフィブリンを分解して取り除くことは？",c:["線溶","凝集","食作用"],a:0,s:"s5"}
+ {q:"傷が治ったあと、血ぺいのフィブリンを分解して取り除くことは？",c:["線溶","凝集","食作用"],a:0,s:"s5"},
+ {q:"血液の逆流を防ぐ弁がある血管は？",c:["静脈", "動脈", "毛細血管"],a:0,s:"s6"},
+ {q:"開放血管系をもつ動物は？",c:["ミミズ", "ヒト", "バッタ"],a:2,s:"s6"}
 ];
 const S=[
  ["s1","細胞をとりまく体液＝{体内環境}"],
@@ -249,9 +270,12 @@ const S=[
  ["s3","拍動のリズムをつくる＝{洞房結節}（右心房）"],
  ["s4","肺で酸素と結合したヘモグロビン＝{酸素ヘモグロビン}"],
  ["s5","血小板が集まる→{フィブリン}ができる→{血ぺい}が傷をふさぐ"],
- ["s5","血ぺいができたあとの上の液体＝{血清}。フィブリンを溶かす＝{線溶}"]
+ ["s5","血ぺいができたあとの上の液体＝{血清}。フィブリンを溶かす＝{線溶}"],
+ ["s6","筋肉の層が厚い＝{動脈}、逆流を防ぐ弁がある＝{静脈}、1層の細胞でできている＝{毛細血管}"],
+ ["s6","毛細血管がある＝{閉鎖血管系}（脊椎動物・ミミズ）、ない＝{開放血管系}（節足動物など）"],
+ ["s6","二酸化炭素は炭酸水素イオンになり、おもに{血しょう}にとけて運ばれる"]
 ];
-const names={s1:"体液と体内環境",s2:"血液の成分",s3:"心臓と血液の循環",s4:"酸素の運搬",s5:"血液凝固"};
+const names={s1:"体液と体内環境",s2:"血液の成分",s3:"心臓と血液の循環",s4:"酸素の運搬",s5:"血液凝固",s6:"血管のつくりと二酸化炭素の運搬"};
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));

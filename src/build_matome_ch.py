@@ -17,7 +17,8 @@ CH={
    ('3-4_hatsugen-chousetsu.html#s1','原核はオペロン単位で{リプレッサー}が調節／真核は{基本転写因子}と調節タンパク質')]),
  '4':dict(name='第4章 生殖',crumb='第2編 遺伝情報の発現と発生 ／ 第4章 生殖',
   units=[('4-1','4-1_senshokutai-idenshi.html','1 染色体と遺伝子'),('4-2','4-2_gensuu-bunretsu.html','2 減数分裂'),
-         ('4-3','4-3_idenshi-kumiawase.html','3 遺伝子の多様な組み合わせ'),('4-4','4-4_iroiro-iden.html','4 いろいろな遺伝')],
+         ('4-3','4-3_idenshi-kumiawase.html','3 遺伝子の多様な組み合わせ'),('4-4','4-4_iroiro-iden.html','4 いろいろな遺伝'),
+         ('4-5','4-5_iden-keisan.html','5 遺伝の計算と減数分裂の実験')],
   cross=[('4-1_senshokutai-idenshi.html#s5','一遺伝子雑種 F₂＝{3：1}　検定交雑（ヘテロ×劣性ホモ）＝{1：1}'),
    ('4-3_idenshi-kumiawase.html#s1','独立した二遺伝子雑種 F₂＝{9：3：3：1}　検定交雑＝{1：1：1：1}'),
    ('4-3_idenshi-kumiawase.html#s3','検定交雑の結果から：組換え価（％）＝組換えで生じた個体数÷{全体}×100'),
@@ -41,7 +42,8 @@ CH={
  '5':dict(name='第5章 発生',crumb='第2編 遺伝情報の発現と発生 ／ 第5章 発生',
   units=[('5-1','5-1_haigushi-jusei.html','1 動物の配偶子形成と受精'),('5-2','5-2_shoki-hassei.html','2 初期発生'),
          ('5-3','5-3_yudou-keiseitai.html','3 誘導と形成体'),('5-4','5-4_keitai-keisei.html','4 形態形成を調節する遺伝子'),
-         ('5-5','5-5_shokubutsu-hassei.html','5 植物の配偶子形成と発生'),('5-6','5-6_hassei-jikken.html','6 発生の実験を読みとく')],
+         ('5-5','5-5_shokubutsu-hassei.html','5 植物の配偶子形成と発生'),('5-6','5-6_hassei-jikken.html','6 発生の実験を読みとく'),
+         ('5-7','5-7_ishoku-chimera.html','7 移植・位置情報・キメラの実験'),('5-8','5-8_shokubutsu-jikken.html','8 植物の生殖の実験・計算')],
   cross=[('5-1_haigushi-jusei.html#s2','1個の母細胞からできる配偶子：動物の精子{4}個・卵{1}個／植物の花粉{4}個・胚のう{1}個'),
    ('5-5_shokubutsu-hassei.html#s2','受精卵は{2n}。被子植物の胚乳だけは{3n}'),
    ('5-2_shoki-hassei.html#s1','卵黄が多い側は卵割が{おそい}（植物極）。卵黄の量と分布で卵割のしかたが決まる'),
@@ -53,7 +55,7 @@ CH={
   units=[('6-1','6-1_neuron.html','1 ニューロンとその興奮'),('6-2','6-2_juyouki.html','2 刺激の受容（目と耳）'),
          ('6-3','6-3_shinkeikei.html','3 神経系と情報の統合'),('6-4','6-4_kinniku.html','4 筋肉と効果器'),
          ('6-5','6-5_koudou.html','5 動物の行動'),('6-6','6-6_shinkei-jikken.html','6 神経と感覚の実験・計算'),
-         ('6-7','6-7_kinniku-koudou-jikken.html','7 筋肉と行動の実験・計算')],
+         ('6-7','6-7_kinniku-koudou-jikken.html','7 筋肉と行動の実験・計算'),('6-8','6-8_kankaku-hansha-jikken.html','8 感覚・反射・行動の実験')],
   cross=[('6-3_shinkeikei.html#s4','情報の流れ：受容器→{感覚}神経→中枢→{運動}神経→効果器'),
    ('6-1_neuron.html#s4','伝導は{両方向}・伝達は{一方向}（シナプス小胞は軸索の末端だけ）'),
    ('6-1_neuron.html#s5','シナプスでも筋肉でも、興奮で{Ca²⁺}がふえて次の反応が始まる（伝達物質の放出／筋収縮）'),
@@ -63,7 +65,8 @@ CH={
  '7':dict(name='第7章 植物の環境応答',crumb='第3編 生物の環境応答 ／ 第7章 植物の環境応答',
   units=[('7-1','7-1_kankyou-outou.html','1 植物の環境応答と光受容体'),('7-2','7-2_hatsuga.html','2 発芽の調節'),
          ('7-3','7-3_seichou.html','3 成長の調節（オーキシンなど）'),('7-4','7-4_kaga-keisei.html','4 花芽形成の調節'),
-         ('7-5','7-5_stress-outou.html','5 環境の変化やストレスへの応答'),('7-6','7-6_hormone-jikken.html','6 植物ホルモンのしくみと実験')],
+         ('7-5','7-5_stress-outou.html','5 環境の変化やストレスへの応答'),('7-6','7-6_hormone-jikken.html','6 植物ホルモンのしくみと実験'),
+         ('7-7','7-7_auxin-kikou-jikken.html','7 オーキシン・気孔・季節の実験')],
   cross=[('7-1_kankyou-outou.html#s2','{フィトクロム}（赤色光・遠赤色光）：光発芽・光中断／{フォトトロピン}（青色光）：光屈性・気孔の開口'),
    ('7-1_kankyou-outou.html#s3','{アブシシン酸}：休眠を保つ・気孔を閉じる　{ジベレリン}：発芽・伸長を進める（たがいに逆）'),
    ('7-5_stress-outou.html#s2','{エチレン}：気体。果実の成熟・落葉・茎を太くする'),
@@ -99,7 +102,49 @@ CH={
    ('10-4_shokubutsu-keitou.html#s1','陸上植物の祖先に近い＝{シャジクモ類}（クロロフィルaと{b}をもつ）'),
    ('10-4_shokubutsu-keitou.html#s2','本体：コケ植物は{配偶体}（n）、シダ植物・種子植物は{胞子体}（2n）'),
    ('10-5_doubutsu-keitou.html#s1','旧口動物：原口が{口}（節足・軟体・環形）／新口動物：原口が{肛門}（棘皮・脊索）'),
-   ('10-3_genseiseibutsu-kinrui.html#s1','原生生物＝動物・植物・菌類の{どれにも入らない}真核生物')])}
+   ('10-3_genseiseibutsu-kinrui.html#s1','原生生物＝動物・植物・菌類の{どれにも入らない}真核生物')]),
+ 'K1':dict(name='生物基礎 第1章 生物の特徴',crumb='生物基礎 ／ 第1章 生物の特徴',
+  units=[('K1-1','K1-1_tayousei-kyoutsuusei.html','1 生物の多様性と共通性'),('K1-2','K1-2_saibou.html','2 細胞のつくり'),
+         ('K1-3','K1-3_taisha-kouso.html','3 代謝とATP・酵素'),('K1-4','K1-4_kougousei-kokyu.html','4 光合成と呼吸')],
+  cross=[('K1-2_saibou.html#s1','原核細胞にも真核細胞にもある：{DNA}・{細胞膜}・細胞質基質・リボソーム'),
+   ('K1-2_saibou.html#s2','植物細胞にあって動物細胞にない：{細胞壁}・{葉緑体}（発達した液胞）'),
+   ('K1-4_kougousei-kokyu.html#s1','光合成はエネルギーを取りこむ{同化}、呼吸はエネルギーを取り出す{異化}'),
+   ('K1-4_kougousei-kokyu.html#s3','独自の{DNA}をもつ細胞小器官：核のほかに{ミトコンドリア}と{葉緑体}'),
+   ('K1-3_taisha-kouso.html#s3','酵素と無機触媒の共通点：反応の前後で自分は{変化しない}。ちがい：酵素は{タンパク質}で熱に弱い'),
+   ('K1-1_tayousei-kyoutsuusei.html#s2','{ウイルス}は遺伝物質をもつが、細胞でできておらず代謝もしない→生物にはふくめない')]),
+ 'K2':dict(name='生物基礎 第2章 遺伝子とそのはたらき',crumb='生物基礎 ／ 第2章 遺伝子とそのはたらき',
+  units=[('K2-1','K2-1_idenshi-dna.html','1 遺伝子とDNA'),('K2-2','K2-2_fukusei-bunretsu.html','2 DNAの複製と細胞分裂'),
+         ('K2-3','K2-3_hatsugen-genome.html','3 遺伝情報の発現とゲノム')],
+  cross=[('K2-3_hatsugen-genome.html#s1','DNA：糖は{デオキシリボース}、塩基はT／RNA：糖は{リボース}、塩基は{U}'),
+   ('K2-2_fukusei-bunretsu.html#s1','同じDNAをつくる＝{複製}（S期）／RNAに写す＝{転写}／タンパク質をつくる＝{翻訳}'),
+   ('K2-1_idenshi-dna.html#s2','塩基の対：DNAどうしは A−{T}・G−C、DNAのAに対するRNAの塩基は{U}'),
+   ('K2-2_fukusei-bunretsu.html#s4','各時期の長さ＝細胞周期×（その時期の細胞数÷{全体の細胞数}）'),
+   ('K2-3_hatsugen-genome.html#s3','アミノ酸の数×{3}＝必要なmRNAの塩基の数'),
+   ('K2-3_hatsugen-genome.html#s4','どの体細胞も遺伝情報は{同じ}。ちがうのは{発現する遺伝子}')]),
+ 'K3':dict(name='生物基礎 第3章 ヒトのからだの調節',crumb='生物基礎 ／ 第3章 ヒトのからだの調節',
+  units=[('K3-1','K3-1_taieki-junkan.html','1 体液と血液の循環'),('K3-2','K3-2_kanzou-jinzou.html','2 肝臓と腎臓'),
+         ('K3-3','K3-3_jiritsu-shinkei.html','3 神経系と自律神経'),('K3-4','K3-4_hormone.html','4 ホルモンと内分泌系'),
+         ('K3-5','K3-5_kettou-taion.html','5 血糖値と体温の調節'),('K3-6','K3-6_meneki.html','6 免疫'),
+         ('K3-7','K3-7_keisan-graph.html','7 計算とグラフ'),('K3-8','K3-8_hormone-shikumi.html','8 ホルモンのしくみ（発展）'),
+         ('K3-9','K3-9_meneki-jikken.html','9 免疫の実験と検査')],
+  cross=[('K3-4_hormone.html#s1','自律神経は{速く}・短時間・決まった器官へ／ホルモンは{ゆっくり}・長く・血液で全身へ'),
+   ('K3-5_kettou-taion.html#s3','血糖値を下げるホルモンは{インスリン}だけ。上げるホルモンは{いくつもある}'),
+   ('K3-2_kanzou-jinzou.html#s4','集合管で水の再吸収＝{バソプレシン}（後葉）／細尿管などでNa⁺の再吸収＝{鉱質コルチコイド}（副腎皮質）'),
+   ('K3-4_hormone.html#s2','副腎{髄質}＝アドレナリン／副腎{皮質}＝糖質コルチコイド・鉱質コルチコイド'),
+   ('K3-2_kanzou-jinzou.html#s1','尿素を{つくる}のは肝臓、尿素を{こし出す}のは腎臓'),
+   ('K3-6_meneki.html#s2','自然免疫＝相手を選ばず{すぐ}はたらく／獲得免疫＝相手を見分け、{記憶}が残る'),
+   ('K3-6_meneki.html#s4','予防接種＝自分で{記憶細胞}をつくる（予防）／血清療法＝{抗体}を外からもらう（治療）'),
+   ('K3-1_taieki-junkan.html#s5','血しょう−フィブリノーゲンなど（凝固に使われるもの）≒{血清}')]),
+ 'K4':dict(name='生物基礎 第4章 生物の多様性と生態系',crumb='生物基礎 ／ 第4章 生物の多様性と生態系',
+  units=[('K4-1','K4-1_shokusei-seni.html','1 植生と遷移'),('K4-2','K4-2_biome.html','2 バイオーム'),
+         ('K4-3','K4-3_seitaikei.html','3 生態系と生物のつながり'),('K4-4','K4-4_hozen.html','4 生態系のバランスと保全')],
+  cross=[('K4-1_shokusei-seni.html#s2','陽樹：光補償点が{高い}・暗い林床で育たない／陰樹：光補償点が{低い}・暗い林床で育つ'),
+   ('K4-1_shokusei-seni.html#s4','一次遷移＝{土壌}がない所から／二次遷移＝{土壌}や種子が残る所から（速い）'),
+   ('K4-2_biome.html#s2','冬に葉を落とす＝{夏緑}樹林（冷温帯）／乾季に葉を落とす＝{雨緑}樹林（熱帯・亜熱帯）'),
+   ('K4-2_biome.html#s2','常緑で葉につや＝{照葉}樹林（夏に雨）／葉が小さくかたい＝{硬葉}樹林（夏に乾燥）'),
+   ('K4-2_biome.html#s4','本州中部の垂直分布：丘陵帯→{山地帯}→{亜高山帯}→高山帯。森林限界は亜高山帯の上'),
+   ('K4-3_seitaikei.html#s1','光や温度が生物に影響＝{作用}／生物が環境を変える＝{環境形成作用}'),
+   ('K4-4_hozen.html#s2','汚れが少量＝{自然浄化}でもどる／栄養塩類が多すぎる＝{富栄養化}')])}
 ch=sys.argv[1];C=CH[ch]
 base=open(os.path.join(here,'base.html'),encoding='utf-8').read()
 head=re.sub(r'<title>.*?</title>',f'<title>{C["name"]} 赤シートまとめ｜高校生物プログラム</title>',base.split('<body>',1)[0])
@@ -114,7 +159,7 @@ data.append({"t":f"{n} 単元をまたぐ比較（入試によく出る）","row
 body=open(os.path.join(here,'matome_body.html'),encoding='utf-8').read()
 body=body.replace('第1編 生命現象と物質 ／ 第2章 代謝とエネルギー',C['crumb']).replace('第2章 赤シートまとめ',C['name']+' 赤シートまとめ').replace('第2章 代謝とエネルギー ／ 赤シートまとめ',C['name']+' ／ 赤シートまとめ')
 body=body.replace('const KEY="matome2-got"',f'const KEY="matome{ch}-got"')
-assert '第2章' not in body, re.findall('.{20}第2章.{20}',body)
+assert ch=='K2' or '第2章' not in body, re.findall('.{20}第2章.{20}',body)
 body=body.replace('/*DATA*/',json.dumps(data,ensure_ascii=False))
 outp=os.path.join(here,'..',f'{ch}-0_akasheet-matome.html')
 open(outp,'w',encoding='utf-8').write(head+'<body>\n'+body)

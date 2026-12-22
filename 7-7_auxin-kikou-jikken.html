@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>/* GAMBA体験版の見張り：体験版の入口を開いたブラウザだけで働きます */try{if(parseInt(localStorage.getItem("gamba_demo_start"),10)){var g=document.createElement("script");g.src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js";document.head.appendChild(g);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>オーキシン・気孔・季節の実験｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第3編 生物の環境応答 ／ 第7章 植物の環境応答</div>
+  <h1>7. オーキシン・気孔・季節の実験</h1>
+  <p>オーキシンの発見は、「1つ調べたら、次の疑問がわく」という実験のリレーでした。順番に追いかけると、<span class="mk">結果から何が言えるか</span>を考える力がつきます。後半は、気孔のしくみと、花がさく季節を読みとります。</p>
+  <div class="hero">
+   <svg viewBox="0 0 760 170" role="img" aria-label="先端を片側にのせた幼葉鞘は、暗い所でものせた側と反対へ曲がる"><defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><g font-size="14" font-weight="700" text-anchor="middle"><line x1="30" y1="40" x2="52.0" y2="40.0" stroke="#ffb400" stroke-width="4"/><path d="M64 40 L52.0 46.8 L52.0 33.2z" fill="#ffb400"/><line x1="30" y1="62" x2="52.0" y2="62.0" stroke="#ffb400" stroke-width="4"/><path d="M64 62 L52.0 68.8 L52.0 55.2z" fill="#ffb400"/><line x1="30" y1="84" x2="52.0" y2="84.0" stroke="#ffb400" stroke-width="4"/><path d="M64 84 L52.0 90.8 L52.0 77.2z" fill="#ffb400"/><path  d="M119.0 135 C119.0 95 108.8 73 85.0 59 L110.4 51 C132.5 83 141.0 101 141.0 135z" fill="#bfe6a0" stroke="#4c8a2f" stroke-width="3" /><rect  x="100" y="135" width="60" height="14" rx="3" fill="#c98b5a" stroke="none" stroke-width="2"/><text x="130" y="165" font-size="14" style="fill:var(--ink)">光のほうへ曲がる</text><line x1="205" y1="85" x2="265" y2="85" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar1)"/><text x="235" y="70" font-size="14" style="fill:var(--ink)">なぜ？</text><path  d="M339.0 135 V73 H361.0 V135z" fill="#bfe6a0" stroke="#4c8a2f" stroke-width="3" /><rect  x="320" y="135" width="60" height="14" rx="3" fill="#c98b5a" stroke="none" stroke-width="2"/><rect class="key" x="352" y="42" width="20" height="24" rx="8" fill="#8fd65a" stroke="#4c8a2f" stroke-width="3"/><text x="350" y="165" font-size="14" style="fill:var(--ink)">先端を片側にのせる</text><line x1="420" y1="85" x2="475" y2="85" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar1)"/><path  d="M519.0 135 C519.0 95 508.8 73 485.0 59 L510.4 51 C532.5 83 541.0 101 541.0 135z" fill="#bfe6a0" stroke="#4c8a2f" stroke-width="3" /><rect  x="500" y="135" width="60" height="14" rx="3" fill="#c98b5a" stroke="none" stroke-width="2"/><rect  x="504" y="30" width="20" height="24" rx="8" fill="#8fd65a" stroke="#4c8a2f" stroke-width="3"/><text x="545" y="165" font-size="14" fill="#c0392b">暗くても曲がる！</text><text x="680" y="75" font-size="14" style="fill:var(--ink)">先端から</text><text x="680" y="95" font-size="14" style="fill:var(--ink)">何かが</text><text x="680" y="115" font-size="14" style="fill:var(--ink)">下りてくる</text></g></svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 オーキシンの発見</a>
+ <a class="tab" href="#s2">2 極性移動の計算</a>
+ <a class="tab" href="#s3">3 気孔のしくみ</a>
+ <a class="tab" href="#s4">4 緯度と花芽形成</a>
+ <a class="tab" href="#s5">5 寒さと接触</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>オーキシン発見までの実験リレー</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>光は左から当てているとして、それぞれの実験で「何がわかったか」を1行で言えるようにしましょう。</p>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>人（年）</th><th>実験</th><th>わかったこと</th></tr></thead><tbody>
+  <tr><td><button class="bl" data-a="ダーウィン"></button> 父子（1880）</td><td>幼葉鞘の先端を切る、または先端に光を通さないキャップをかぶせると曲がらない</td><td>光を感じるのは <span class="mk">先端</span>。曲がるのは、その下</td></tr>
+  <tr><td><button class="bl" data-a="ボイセン・イェンセン"></button>（1910年代）</td><td>先端の下に雲母片やゼラチンをはさむ（下の図）</td><td>先端から下へ、<span class="mk">物質</span> が <span class="mk">影側</span> を通って伝わる</td></tr>
+  <tr><td><span class="mk">パール</span>（1919）</td><td>切り取った先端を、暗いところで片側にずらしてのせると、のせた側と <span class="mk">反対</span> へ曲がる</td><td>光がなくても、物質が片側に多いだけで曲がる</td></tr>
+  <tr><td><button class="bl" data-a="ウェント"></button>（1928）</td><td>先端を寒天にのせておき、その寒天を先端のない幼葉鞘の片側にのせると、反対へ曲がる</td><td>物質は寒天に移る。量が多いほど大きく曲がる</td></tr>
+ </tbody></table></div>
+ <div class="fig"><svg viewBox="0 0 760 205" role="img" aria-label="光は左から。光側に雲母片を入れると曲がり、影側に入れると曲がらない。ゼラチンをはさんでも曲がる"><defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><g font-size="14" font-weight="700" text-anchor="middle"><line x1="35" y1="40" x2="57.0" y2="40.0" stroke="#ffb400" stroke-width="4"/><path d="M69 40 L57.0 46.8 L57.0 33.2z" fill="#ffb400"/><line x1="35" y1="62" x2="57.0" y2="62.0" stroke="#ffb400" stroke-width="4"/><path d="M69 62 L57.0 68.8 L57.0 55.2z" fill="#ffb400"/><line x1="35" y1="84" x2="57.0" y2="84.0" stroke="#ffb400" stroke-width="4"/><path d="M69 84 L57.0 90.8 L57.0 77.2z" fill="#ffb400"/><path  d="M119.0 140 C119.0 100 108.8 78 85.0 64 L110.4 56 C132.5 88 141.0 106 141.0 140z" fill="#bfe6a0" stroke="#4c8a2f" stroke-width="3" /><rect  x="100" y="140" width="60" height="14" rx="3" fill="#c98b5a" stroke="none" stroke-width="2"/><line x1="104" y1="96" x2="124" y2="96" stroke="#333" stroke-width="7"/><text x="130" y="172" font-size="14" style="fill:var(--ink)">光側に雲母片</text><text x="130" y="194" font-size="16" fill="#118a55">曲がる</text><line x1="280" y1="40" x2="302.0" y2="40.0" stroke="#ffb400" stroke-width="4"/><path d="M314 40 L302.0 46.8 L302.0 33.2z" fill="#ffb400"/><line x1="280" y1="62" x2="302.0" y2="62.0" stroke="#ffb400" stroke-width="4"/><path d="M314 62 L302.0 68.8 L302.0 55.2z" fill="#ffb400"/><line x1="280" y1="84" x2="302.0" y2="84.0" stroke="#ffb400" stroke-width="4"/><path d="M314 84 L302.0 90.8 L302.0 77.2z" fill="#ffb400"/><path  d="M364.0 140 V71 Q375 46 386.0 71 V140z" fill="#bfe6a0" stroke="#4c8a2f" stroke-width="3" /><rect  x="345" y="140" width="60" height="14" rx="3" fill="#c98b5a" stroke="none" stroke-width="2"/><line x1="375" y1="82" x2="395" y2="82" stroke="#333" stroke-width="7"/><text x="375" y="172" font-size="14" style="fill:var(--ink)">影側に雲母片</text><text x="375" y="194" font-size="16" fill="#c0392b">曲がらない</text><line x1="525" y1="40" x2="547.0" y2="40.0" stroke="#ffb400" stroke-width="4"/><path d="M559 40 L547.0 46.8 L547.0 33.2z" fill="#ffb400"/><line x1="525" y1="62" x2="547.0" y2="62.0" stroke="#ffb400" stroke-width="4"/><path d="M559 62 L547.0 68.8 L547.0 55.2z" fill="#ffb400"/><line x1="525" y1="84" x2="547.0" y2="84.0" stroke="#ffb400" stroke-width="4"/><path d="M559 84 L547.0 90.8 L547.0 77.2z" fill="#ffb400"/><path  d="M609.0 140 C609.0 100 598.8 78 575.0 64 L600.4 56 C622.5 88 631.0 106 631.0 140z" fill="#bfe6a0" stroke="#4c8a2f" stroke-width="3" /><rect  x="590" y="140" width="60" height="14" rx="3" fill="#c98b5a" stroke="none" stroke-width="2"/><path class="key" d="M593 90 L622 80" fill="none" stroke="#ffb347" stroke-width="9" /><text x="620" y="172" font-size="14" style="fill:var(--ink)">先端の下にゼラチン</text><text x="620" y="194" font-size="16" fill="#118a55">曲がる</text></g></svg><div class="cap">雲母片は物質を通さない。<span class="mk">影側</span>をふさいだときだけ曲がらない</div></div>
+ <p>その後、この物質は <button class="bl" data-a="オーキシン"></button> と名づけられ、天然のオーキシンの正体はインドール酢酸（IAA）だとわかりました。</p>
+ <div class="card"><h3>ウェントの方法で、オーキシンの量をはかる</h3><p>オーキシンがある範囲の濃さなら、曲がる角度は濃度に <span class="mk">比例</span> します。</p><p>例：濃度1の寒天で8°曲がった。調べたい寒天では20°曲がった。濃度は 20÷8＝<button class="bl" data-a="2.5"></button>。このように、生物の反応で物質の量をはかる方法を <span class="mk">生物検定</span> といいます。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>ダーウィン＝<span class="mk">先端で感じる</span>、ボイセン・イェンセン＝<span class="mk">物質が影側を下る</span>、パール＝<span class="mk">かたよりで曲がる</span>、ウェント＝<span class="mk">寒天に取り出せる</span>。</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>極性移動の速さを計算する</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>オーキシンは、茎の先端側から基部側へ、決まった向きに運ばれます（<button class="bl" data-a="極性移動"></button> → <a href="7-3_seichou.html#s2">7-3</a>）。その速さは、茎の切片を2枚の寒天ではさんで調べられます。上の寒天にはオーキシンを入れ、下の寒天にたまる量をはかります。</p>
+ <div class="fig"><svg viewBox="0 0 760 240" role="img" aria-label="10mmの切片では1時間後、20mmの切片では2時間後から、オーキシンが下の寒天に出てくる"><defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><g font-size="14" font-weight="700" text-anchor="middle"><line x1="70" y1="200" x2="700" y2="200" stroke="#555" stroke-width="2"/><line x1="70" y1="200" x2="70" y2="30" stroke="#555" stroke-width="2"/><text x="76" y="24" font-size="13" style="fill:var(--ink)" text-anchor="start">下の寒天にたまったオーキシンの量</text><text x="70" y="228" font-size="13" style="fill:var(--ink)">0</text><text x="210" y="228" font-size="13" style="fill:var(--ink)">1</text><text x="350" y="228" font-size="13" style="fill:var(--ink)">2</text><text x="490" y="228" font-size="13" style="fill:var(--ink)">3</text><text x="630" y="228" font-size="13" style="fill:var(--ink)">4</text><text x="690" y="228" font-size="13" style="fill:var(--ink)">時間</text><path  d="M70 199 H210 L630 56" fill="none" stroke="#1fb070" stroke-width="5" /><path  d="M70 199 H350 L630 103.88" fill="none" stroke="#3b82f6" stroke-width="5" /><circle class="key" cx="210" cy="200" r="8" fill="#ffd93d" stroke="#1f7a48" stroke-width="3"/><circle class="key" cx="350" cy="200" r="8" fill="#ffd93d" stroke="#1d4ed8" stroke-width="3"/><text x="413.0" y="108.2" font-size="14" fill="#1f7a48" text-anchor="end">切片の長さ 10 mm</text><text x="539.0" y="155.0" font-size="14" fill="#1d4ed8" text-anchor="start">切片の長さ 20 mm</text></g></svg><div class="cap">線が0から<span class="mk">立ち上がる時刻</span>が、オーキシンが着いた時刻</div></div>
+ <div class="card"><h3>計算してみよう</h3><p>10 mm の切片では1時間後、20 mm の切片では2時間後に出てきました。</p><p>長さの差は10 mm、時間の差は1時間。速さ＝10÷1＝<button class="bl" data-a="10 mm/時"></button>。</p><p>長さの <span class="mk">差</span> と時間の <span class="mk">差</span> で割れば、寒天から切片に入る時間などの影響を消すことができます。伝導速度の計算（→ <a href="6-6_shinkei-jikken.html#s3">6-6</a>）と同じ考え方です。</p></div>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>切片の向き</th><th>上の寒天→下の寒天</th></tr></thead><tbody>
+  <tr><td>もとの向き（上が先端側）</td><td>移動する</td></tr>
+  <tr><td><span class="mk">逆さま</span>（上が基部側）</td><td><button class="bl" data-a="移動しない"></button></td></tr>
+ </tbody></table></div>
+ <p>逆さまにすると下へ移動しないので、オーキシンは重力で落ちているのではありません。細胞の基部側にある <span class="mk">PINタンパク質</span>（排出輸送体）が、エネルギーを使ってつくった条件のもとで、決まった向きに送り出しているのです。</p>
+ <div class="note">呼吸を止める薬を加えると移動が弱まることも、ただの拡散ではないことを示しています。</div>
+ <div class="point"><b class="lbl">必須ポイント</b>速さ＝<span class="mk">長さの差÷時間の差</span>。切片を逆さにすると下へ動かない→<span class="mk">重力ではなく、細胞の向き</span>で決まる。</div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>気孔が開くしくみを実験でたしかめる</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>気孔の開閉は、孔辺細胞に水が入るか出るかで決まります。水を動かしているのは <button class="bl" data-a="K⁺"></button>（カリウムイオン）です。</p>
+ <div class="fig"><svg viewBox="0 0 760 195" role="img" aria-label="青色光でK+と水が入ると気孔が開き、アブシシン酸でK+と水が出ると閉じる"><defs><marker id="ar4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><g font-size="14" font-weight="700" text-anchor="middle"><path  d="M120 40 C59 40 59 150 120 150 C107 125 107 65 120 40z" fill="#9bdc7a" stroke="#3f7d2b" stroke-width="3" /><path  d="M120 40 C181 40 181 150 120 150 C133 125 133 65 120 40z" fill="#9bdc7a" stroke="#3f7d2b" stroke-width="3" /><line x1="120" y1="50" x2="120" y2="140" stroke="#2b3b33" stroke-width="4"/><text x="120" y="180" font-size="15" style="fill:var(--ink)">閉じている</text><line x1="200" y1="80" x2="548.0" y2="80.0" stroke="#3b82f6" stroke-width="4"/><path d="M560 80 L548.0 86.8 L548.0 73.2z" fill="#3b82f6"/><line x1="560" y1="115" x2="212.0" y2="115.0" stroke="#e4572e" stroke-width="4"/><path d="M200 115 L212.0 108.2 L212.0 121.8z" fill="#e4572e"/><path  d="M640 40 C566 40 566 150 640 150 C614 125 614 65 640 40z" fill="#9bdc7a" stroke="#3f7d2b" stroke-width="3" /><path  d="M640 40 C714 40 714 150 640 150 C666 125 666 65 640 40z" fill="#9bdc7a" stroke="#3f7d2b" stroke-width="3" /><ellipse  cx="640" cy="95" rx="16" ry="36" fill="#2b3b33" stroke="#2b3b33" stroke-width="2"/><text x="640" y="180" font-size="15" style="fill:var(--ink)">開いている</text><text x="380" y="30" font-size="14" fill="#1d4ed8">青色光 → フォトトロピン</text><text x="380" y="50" font-size="14" fill="#1d4ed8">→ K⁺が入る → 水が入る</text><text x="380" y="70" font-size="14" fill="#1d4ed8">→ 膨圧が上がる</text><text x="380" y="138" font-size="14" fill="#a33c1d">乾燥 → アブシシン酸</text><text x="380" y="158" font-size="14" fill="#a33c1d">→ K⁺が出る → 水が出る → 膨圧が下がる</text></g></svg><div class="cap">水は<span class="mk">浸透圧の高いほう</span>へ動く。K⁺が入ると浸透圧が上がり、水も入る</div></div>
+ <ol>
+  <li>青色光を <button class="bl" data-a="フォトトロピン"></button> が受けとると、孔辺細胞がH⁺をくみ出し、かわりにK⁺が入る。</li>
+  <li>細胞の中の浸透圧が上がり、水が入って <button class="bl" data-a="膨圧"></button> が上がる。</li>
+  <li>孔辺細胞は気孔側の細胞壁が厚いので、ふくらむと外側へ曲がり、すき間が開く。</li>
+ </ol>
+ <h3>葉の表皮をはがして、液にうかべる実験</h3>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>液と条件</th><th>気孔</th><th>考えられること</th></tr></thead><tbody>
+  <tr><td>K⁺をふくむ液＋青色光</td><td>開く</td><td>K⁺が入って水が入る</td></tr>
+  <tr><td>K⁺をふくまない液＋青色光</td><td>あまり開かない</td><td>開くにはK⁺が必要</td></tr>
+  <tr><td>K⁺をふくむ液＋青色光＋<button class="bl" data-a="アブシシン酸"></button></td><td>閉じる</td><td>アブシシン酸はK⁺を外へ出させる</td></tr>
+  <tr><td>とても濃いスクロース液</td><td>閉じる</td><td>外の浸透圧が高く、水が出ていく</td></tr>
+ </tbody></table></div>
+ <div class="note">気孔を開くと光合成に必要な二酸化炭素が入りますが、水も蒸散で失われます。乾燥したときにすばやく閉じられることは、植物にとって命にかかわる大切なしくみです。</div>
+ <div class="point"><b class="lbl">必須ポイント</b><span class="mk">K⁺が入る→浸透圧↑→水が入る→膨圧↑→開く</span>。アブシシン酸はその逆で閉じる。</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>緯度と季節：いつ花芽ができる？</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>夏は、北へ行くほど昼が長くなります。そのため、同じ種類の植物でも、育てる場所によって花芽のできる時期が変わります。</p>
+ <div class="fig"><svg viewBox="0 0 760 242" role="img" aria-label="北緯35度と45度の昼の長さの1年の変化。夏は北のほうが昼が長い"><defs><marker id="ar5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><g font-size="14" font-weight="700" text-anchor="middle"><line x1="70" y1="215" x2="700" y2="215" stroke="#555" stroke-width="2"/><line x1="70" y1="215" x2="70" y2="25" stroke="#555" stroke-width="2"/><text x="76" y="20" font-size="13" style="fill:var(--ink)" text-anchor="start">昼の長さ（時間）</text><line x1="66" y1="215" x2="692" y2="215" stroke="#b9c6bf" stroke-width="1"/><text x="58" y="220" font-size="12" style="fill:var(--ink)" text-anchor="end">8</text><line x1="66" y1="171" x2="692" y2="171" stroke="#b9c6bf" stroke-width="1"/><text x="58" y="176" font-size="12" style="fill:var(--ink)" text-anchor="end">10</text><line x1="66" y1="127" x2="692" y2="127" stroke="#b9c6bf" stroke-width="1"/><text x="58" y="132" font-size="12" style="fill:var(--ink)" text-anchor="end">12</text><line x1="66" y1="83" x2="692" y2="83" stroke="#b9c6bf" stroke-width="1"/><text x="58" y="88" font-size="12" style="fill:var(--ink)" text-anchor="end">14</text><line x1="66" y1="39" x2="692" y2="39" stroke="#b9c6bf" stroke-width="1"/><text x="58" y="44" font-size="12" style="fill:var(--ink)" text-anchor="end">16</text><text x="95.5" y="232" font-size="12" style="fill:var(--ink)">1月</text><text x="147.18" y="232" font-size="12" style="fill:var(--ink)">2月</text><text x="198.85999999999999" y="232" font-size="12" style="fill:var(--ink)">3月</text><text x="250.53999999999996" y="232" font-size="12" style="fill:var(--ink)">4月</text><text x="302.21999999999997" y="232" font-size="12" style="fill:var(--ink)">5月</text><text x="353.9" y="232" font-size="12" style="fill:var(--ink)">6月</text><text x="405.5799999999999" y="232" font-size="12" style="fill:var(--ink)">7月</text><text x="457.25999999999993" y="232" font-size="12" style="fill:var(--ink)">8月</text><text x="508.93999999999994" y="232" font-size="12" style="fill:var(--ink)">9月</text><text x="560.6199999999999" y="232" font-size="12" style="fill:var(--ink)">10月</text><text x="612.3" y="232" font-size="12" style="fill:var(--ink)">11月</text><text x="663.9799999999999" y="232" font-size="12" style="fill:var(--ink)">12月</text><path  d="M70 174.4 L78 173.2 L87 171.6 L96 169.7 L104 167.4 L112 164.7 L121 161.9 L130 158.7 L138 155.4 L146 151.8 L155 148.1 L164 144.3 L172 140.4 L180 136.4 L189 132.3 L198 128.2 L206 124.0 L214 119.9 L223 115.8 L232 111.7 L240 107.6 L248 103.6 L257 99.7 L266 96.0 L274 92.4 L282 89.0 L291 85.7 L300 82.8 L308 80.1 L316 77.7 L325 75.7 L334 74.1 L342 72.9 L350 72.1 L359 71.8 L368 71.9 L376 72.4 L384 73.4 L393 74.9 L402 76.7 L410 78.9 L418 81.4 L427 84.2 L436 87.3 L444 90.6 L452 94.2 L461 97.8 L470 101.7 L478 105.6 L486 109.6 L495 113.7 L504 117.8 L512 122.0 L520 126.1 L529 130.2 L538 134.3 L546 138.4 L554 142.3 L563 146.2 L572 150.0 L580 153.6 L588 157.1 L597 160.3 L606 163.3 L614 166.1 L622 168.5 L631 170.7 L640 172.4 L648 173.8 L656 174.8 L665 175.3 L674 175.4 L682 175.1 L690 174.4" fill="none" stroke="#e4572e" stroke-width="4" /><path  d="M70 196.6 L78 194.8 L87 192.5 L96 189.6 L104 186.1 L112 182.3 L121 178.0 L130 173.5 L138 168.6 L146 163.4 L155 158.1 L164 152.6 L172 146.9 L180 141.2 L189 135.3 L198 129.5 L206 123.6 L214 117.6 L223 111.7 L232 105.9 L240 100.1 L248 94.3 L257 88.7 L266 83.3 L274 78.0 L282 73.0 L291 68.3 L300 63.9 L308 60.0 L316 56.4 L325 53.4 L334 51.0 L342 49.2 L350 48.0 L359 47.5 L368 47.6 L376 48.5 L384 50.0 L393 52.1 L402 54.9 L410 58.1 L418 61.9 L427 66.1 L436 70.6 L444 75.5 L452 80.6 L461 86.0 L470 91.5 L478 97.2 L486 102.9 L495 108.8 L504 114.7 L512 120.6 L520 126.5 L529 132.4 L538 138.3 L546 144.1 L554 149.8 L563 155.3 L572 160.8 L580 166.0 L588 171.0 L597 175.8 L606 180.2 L614 184.3 L622 187.9 L631 191.1 L640 193.7 L648 195.8 L656 197.2 L665 198.0 L674 198.2 L682 197.7 L690 196.6" fill="none" stroke="#3b82f6" stroke-width="4" /><line x1="70" y1="83" x2="692" y2="83" stroke="#ffb400" stroke-width="4" stroke-dasharray="8 5"/><circle class="key" cx="420.2" cy="83" r="8" fill="#ffd93d" stroke="#a33c1d" stroke-width="3"/><circle class="key" cx="454.2" cy="83" r="8" fill="#ffd93d" stroke="#1d4ed8" stroke-width="3"/><text x="563.0" y="52" font-size="13" fill="#1d4ed8" text-anchor="start">北緯45°（札幌より少し北）</text><text x="563.0" y="72" font-size="13" fill="#a33c1d" text-anchor="start">北緯35°（東京・京都あたり）</text><text x="80" y="75" font-size="13" style="fill:var(--ink)" text-anchor="start">昼14時間（夜10時間）</text></g></svg><div class="cap">オレンジの点線より下になると、昼が14時間より短い（夜が10時間より長い）</div></div>
+ <div class="card"><h3>グラフを読む：限界暗期10時間の短日植物</h3><p>花芽ができるのは、夜が10時間より長いとき＝昼が <span class="mk">14時間より短い</span> ときです。</p><p>夏至をすぎて昼が14時間を下回るのは、北緯35°では7月の終わりごろ、北緯45°では8月の中ごろです。</p><p>つまり花芽ができるのは、<button class="bl" data-a="南（低緯度）"></button> のほうが早くなります。北では花芽ができるのがおそく、実る前に寒さが来てしまうことがあります。</p></div>
+ <p>だから北の地方では、限界暗期が <span class="mk">短い</span> 品種や、日の長さに関係なく花芽ができる品種が選ばれてきました。イネも、もとは短日植物ですが、北海道では日の長さの影響を受けにくい品種が育てられています。</p>
+ <h3>種まきの時期をずらしたら？</h3>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th></th><th>種まきを1か月おくらせると</th><th>花がさくまでの日数</th></tr></thead><tbody>
+  <tr><td>短日植物（秋にさく）</td><td>花のさく時期は <span class="mk">あまり変わらない</span></td><td><button class="bl" data-a="短くなる"></button>（草たけは低くなる）</td></tr>
+  <tr><td>中性植物</td><td>花のさく時期も <span class="mk">ずれる</span></td><td>あまり変わらない</td></tr>
+ </tbody></table></div>
+ <h3>人の手で花の時期を変える</h3>
+ <div class="two">
+  <div class="card"><h3>長日処理（電照）</h3><p>夜に照明をつけて、連続した暗い時間を短くする。短日植物のキクの花芽形成を <span class="mk">おくらせて</span>、冬から春に出荷する。</p></div>
+  <div class="card"><h3>短日処理（シェード）</h3><p>夕方や朝に暗い幕でおおい、夜を長くする。キクの花芽形成を <span class="mk">早めて</span>、夏に出荷する。</p></div>
+ </div>
+ <div class="point"><b class="lbl">必須ポイント</b>夏は<span class="mk">北ほど昼が長い</span>。短日植物の花芽は<span class="mk">南（低緯度）ほど早く</span>できる。電照＝おくらせる、シェード＝早める。</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s5" data-sec="s5">
+ <div class="sec-head"><h2><span class="no">5</span>寒さとふれる刺激への応答</h2><div class="abc" data-k="s5">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <h3>寒くなると、膜の成分が変わる</h3>
+ <p>細胞膜はリン脂質でできていて、ふだんはやわらかく動いています（流動性）。温度が下がると固まりやすくなり、膜のタンパク質がはたらきにくくなります。寒さになれた植物は、膜のリン脂質に <button class="bl" data-a="不飽和脂肪酸"></button>（折れ曲がった脂肪酸）をふやします。</p>
+ <div class="fig"><svg viewBox="0 0 760 220" role="img" aria-label="低温になれた植物の膜は、折れ曲がった不飽和脂肪酸がふえて流動性を保つ"><defs><marker id="ar6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><g font-size="14" font-weight="700" text-anchor="middle"><circle  cx="60" cy="52" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="55" y1="63" x2="55" y2="90" stroke="#777" stroke-width="3"/><line x1="65" y1="63" x2="65" y2="90" stroke="#777" stroke-width="3"/><circle  cx="60" cy="148" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="55" y1="137" x2="55" y2="110" stroke="#777" stroke-width="3"/><line x1="65" y1="137" x2="65" y2="110" stroke="#777" stroke-width="3"/><circle  cx="96" cy="52" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="91" y1="63" x2="91" y2="90" stroke="#777" stroke-width="3"/><line x1="101" y1="63" x2="101" y2="90" stroke="#777" stroke-width="3"/><circle  cx="96" cy="148" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="91" y1="137" x2="91" y2="110" stroke="#777" stroke-width="3"/><line x1="101" y1="137" x2="101" y2="110" stroke="#777" stroke-width="3"/><circle  cx="132" cy="52" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="127" y1="63" x2="127" y2="90" stroke="#777" stroke-width="3"/><line x1="137" y1="63" x2="137" y2="90" stroke="#777" stroke-width="3"/><circle  cx="132" cy="148" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="127" y1="137" x2="127" y2="110" stroke="#777" stroke-width="3"/><line x1="137" y1="137" x2="137" y2="110" stroke="#777" stroke-width="3"/><circle  cx="168" cy="52" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="163" y1="63" x2="163" y2="90" stroke="#777" stroke-width="3"/><line x1="173" y1="63" x2="173" y2="90" stroke="#777" stroke-width="3"/><circle  cx="168" cy="148" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="163" y1="137" x2="163" y2="110" stroke="#777" stroke-width="3"/><line x1="173" y1="137" x2="173" y2="110" stroke="#777" stroke-width="3"/><circle  cx="204" cy="52" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="199" y1="63" x2="199" y2="90" stroke="#777" stroke-width="3"/><line x1="209" y1="63" x2="209" y2="90" stroke="#777" stroke-width="3"/><circle  cx="204" cy="148" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="199" y1="137" x2="199" y2="110" stroke="#777" stroke-width="3"/><line x1="209" y1="137" x2="209" y2="110" stroke="#777" stroke-width="3"/><circle  cx="240" cy="52" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="235" y1="63" x2="235" y2="90" stroke="#777" stroke-width="3"/><line x1="245" y1="63" x2="245" y2="90" stroke="#777" stroke-width="3"/><circle  cx="240" cy="148" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="235" y1="137" x2="235" y2="110" stroke="#777" stroke-width="3"/><line x1="245" y1="137" x2="245" y2="110" stroke="#777" stroke-width="3"/><circle  cx="276" cy="52" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="271" y1="63" x2="271" y2="90" stroke="#777" stroke-width="3"/><line x1="281" y1="63" x2="281" y2="90" stroke="#777" stroke-width="3"/><circle  cx="276" cy="148" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="271" y1="137" x2="271" y2="110" stroke="#777" stroke-width="3"/><line x1="281" y1="137" x2="281" y2="110" stroke="#777" stroke-width="3"/><text x="168" y="185" font-size="14" style="fill:var(--ink)">まっすぐな脂肪酸だけ</text><text x="168" y="205" font-size="14" fill="#c0392b">→ 冷えるとすき間なく固まる</text><line x1="320" y1="100" x2="400" y2="100" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar6)"/><text x="360" y="80" font-size="13" style="fill:var(--ink)">寒さに</text><text x="360" y="130" font-size="13" style="fill:var(--ink)">なれる</text><circle  cx="450" cy="52" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="445" y1="63" x2="445" y2="90" stroke="#777" stroke-width="3"/><path  d="M455 63 v14 l8 14" fill="none" stroke="#777" stroke-width="3" /><circle  cx="450" cy="148" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="445" y1="137" x2="445" y2="110" stroke="#777" stroke-width="3"/><path  d="M455 137 v-14 l8 -14" fill="none" stroke="#777" stroke-width="3" /><circle  cx="486" cy="52" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="481" y1="63" x2="481" y2="90" stroke="#777" stroke-width="3"/><path  d="M491 63 v14 l8 14" fill="none" stroke="#777" stroke-width="3" /><circle  cx="486" cy="148" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="481" y1="137" x2="481" y2="110" stroke="#777" stroke-width="3"/><path  d="M491 137 v-14 l8 -14" fill="none" stroke="#777" stroke-width="3" /><circle  cx="522" cy="52" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="517" y1="63" x2="517" y2="90" stroke="#777" stroke-width="3"/><path  d="M527 63 v14 l8 14" fill="none" stroke="#777" stroke-width="3" /><circle  cx="522" cy="148" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="517" y1="137" x2="517" y2="110" stroke="#777" stroke-width="3"/><path  d="M527 137 v-14 l8 -14" fill="none" stroke="#777" stroke-width="3" /><circle  cx="558" cy="52" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="553" y1="63" x2="553" y2="90" stroke="#777" stroke-width="3"/><path  d="M563 63 v14 l8 14" fill="none" stroke="#777" stroke-width="3" /><circle  cx="558" cy="148" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="553" y1="137" x2="553" y2="110" stroke="#777" stroke-width="3"/><path  d="M563 137 v-14 l8 -14" fill="none" stroke="#777" stroke-width="3" /><circle  cx="594" cy="52" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="589" y1="63" x2="589" y2="90" stroke="#777" stroke-width="3"/><path  d="M599 63 v14 l8 14" fill="none" stroke="#777" stroke-width="3" /><circle  cx="594" cy="148" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="589" y1="137" x2="589" y2="110" stroke="#777" stroke-width="3"/><path  d="M599 137 v-14 l8 -14" fill="none" stroke="#777" stroke-width="3" /><circle  cx="630" cy="52" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="625" y1="63" x2="625" y2="90" stroke="#777" stroke-width="3"/><path  d="M635 63 v14 l8 14" fill="none" stroke="#777" stroke-width="3" /><circle  cx="630" cy="148" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="625" y1="137" x2="625" y2="110" stroke="#777" stroke-width="3"/><path  d="M635 137 v-14 l8 -14" fill="none" stroke="#777" stroke-width="3" /><circle  cx="666" cy="52" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="661" y1="63" x2="661" y2="90" stroke="#777" stroke-width="3"/><path  d="M671 63 v14 l8 14" fill="none" stroke="#777" stroke-width="3" /><circle  cx="666" cy="148" r="11" fill="#ffb347" stroke="#a3601a" stroke-width="1.5"/><line x1="661" y1="137" x2="661" y2="110" stroke="#777" stroke-width="3"/><path  d="M671 137 v-14 l8 -14" fill="none" stroke="#777" stroke-width="3" /><text x="560" y="185" font-size="14" style="fill:var(--ink)">折れ曲がった脂肪酸（不飽和）がふえる</text><text x="560" y="205" font-size="14" fill="#118a55">→ 冷えても動ける</text></g></svg><div class="cap">折れ曲がった脂肪酸があると、ぎっしり並べないので固まりにくい</div></div>
+ <p>さらに、糖などをためて細胞の中の水をこおりにくくします（低温馴化 → <a href="7-5_stress-outou.html#s4">7-5</a>）。</p>
+ <h3>ふれる刺激への応答は2種類</h3>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>例</th><th>動きの名前</th><th>しくみ</th></tr></thead><tbody>
+  <tr><td>キュウリの巻きひげが支柱に巻きつく</td><td>接触 <button class="bl" data-a="屈性"></button>（ふれた方向で曲がる向きが決まる）</td><td>ふれていない側がよく伸びる <span class="mk">成長運動</span></td></tr>
+  <tr><td>オジギソウの葉がとじる</td><td>接触 <button class="bl" data-a="傾性"></button>（どこにふれてもとじる向きは同じ）</td><td>葉のつけ根のふくらみ（葉枕）から水が動く <span class="mk">膨圧運動</span></td></tr>
+ </tbody></table></div>
+ <p>マメのなかまの多くは、夜になると葉をとじます。これを <button class="bl" data-a="就眠運動"></button> といい、これも葉枕の膨圧運動です。ずっと暗いところに置いても、しばらくは約1日の周期で続くので、体内時計がかかわっていることがわかります。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>低温では<span class="mk">不飽和脂肪酸</span>をふやして膜の流動性を保つ。巻きひげ＝<span class="mk">接触屈性（成長運動）</span>、オジギソウ＝<span class="mk">接触傾性（膨圧運動）</span>。</div>
+ <div class="tool"><button class="btn" data-all="s5">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第7章 植物の環境応答 ／ 7. オーキシン・気孔・季節の実験</footer>
+
+<script>
+{
+const Q=[
+ {q:"光の当たる側に雲母片をさしこんだ幼葉鞘は、光を当てるとどうなる？",c:["まっすぐ伸びる", "光のほうへ曲がる", "光と反対へ曲がる"],a:1,s:"s1"},
+ {q:"暗所で、切り取った先端を幼葉鞘の右半分にのせた。どちらへ曲がる？",c:["左", "右", "曲がらない"],a:0,s:"s1"},
+ {q:"先端の物質を寒天にうつして取り出したのはだれ？",c:["ダーウィン", "パール", "ウェント"],a:2,s:"s1"},
+ {q:"6 mmの切片では0.5時間後、18 mmの切片では1.5時間後にオーキシンが出てきた。速さは？",c:["18 mm/時", "6 mm/時", "12 mm/時"],a:2,s:"s2"},
+ {q:"茎の切片を逆さまにして、上（基部側）の寒天にオーキシンを入れた。下の寒天は？",c:["いつもの2倍出てくる", "オーキシンはほとんど出てこない", "いつもと同じだけ出てくる"],a:1,s:"s2"},
+ {q:"アブシシン酸をつくれない変異体は、乾燥するとどうなりやすい？",c:["気孔を閉じられず、しおれやすい", "気孔がすぐ閉じて、しおれにくい", "ふつうの植物と変わらない"],a:0,s:"s3"},
+ {q:"孔辺細胞にK⁺が入ると水も入るのはなぜ？",c:["細胞壁がうすくなるから", "細胞内の浸透圧が上がるから", "K⁺が水に変わるから"],a:1,s:"s3"},
+ {q:"限界暗期が10時間の短日植物。花芽ができるのは、昼の長さがどうなったとき？",c:["14時間より長くなったとき", "10時間より長くなったとき", "14時間より短くなったとき"],a:2,s:"s4"},
+ {q:"同じ短日植物の種を同じ日に、九州と北海道でまいた。先に花芽ができるのは？",c:["九州", "北海道", "必ず同時"],a:0,s:"s4"},
+ {q:"短日植物のキクを、ふつうより早くさかせたい。どうする？",c:["夕方から幕でおおって夜を長くする", "夜中に照明をつける", "一日中明るくする"],a:0,s:"s4"},
+ {q:"オジギソウの葉がとじる動きは？",c:["接触屈性で、成長運動", "光屈性で、成長運動", "接触傾性で、膨圧運動"],a:2,s:"s5"},
+ {q:"寒さになれた植物の細胞膜でふえるものは？",c:["飽和脂肪酸", "不飽和脂肪酸", "セルロース"],a:1,s:"s5"}
+];
+const S=[
+ ["s1", "先端が光を感じる＝{ダーウィン}／雲母片とゼラチン＝{ボイセン・イェンセン}／寒天に取り出した＝{ウェント}"],
+ ["s1", "光が左から：{影側}に雲母片を入れると曲がらない／光側に入れると曲がる"],
+ ["s1", "先端を片側にのせると、暗所でものせた側と{反対}へ曲がる（パール）"],
+ ["s2", "極性移動の速さ＝切片の長さの{差}÷出てきた時刻の{差}（約10 mm/時）"],
+ ["s2", "切片を逆さにすると、上から下へ{移動しない}→重力のせいではない"],
+ ["s3", "気孔が開く：青色光→{K⁺}が入る→{浸透圧}が上がる→水が入る→{膨圧}が上がる"],
+ ["s3", "アブシシン酸→K⁺が{出る}→水が出る→気孔が{閉じる}"],
+ ["s4", "夏の昼の長さは、緯度が{高い}ほど長い"],
+ ["s4", "秋にさく短日植物の花芽は、{低緯度}（南）のほうが早くできる"],
+ ["s4", "短日植物のキク：電照（長日処理）で開花を{おくらせる}／シェード（短日処理）で{早める}"],
+ ["s5", "低温になれると、膜の{不飽和脂肪酸}がふえて{流動性}が保たれる"],
+ ["s5", "巻きひげ＝接触{屈性}・成長運動／オジギソウ＝接触{傾性}・膨圧運動"],
+ ["s5", "夜に葉をとじる＝{就眠運動}。暗所でも続く→{体内時計}"]
+];
+const names={"s1": "オーキシンの発見", "s2": "極性移動の計算", "s3": "気孔のしくみ", "s4": "緯度と花芽形成", "s5": "寒さと接触"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-7-7-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>

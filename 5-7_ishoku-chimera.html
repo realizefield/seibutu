@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>/* GAMBA体験版の見張り：体験版の入口を開いたブラウザだけで働きます */try{if(parseInt(localStorage.getItem("gamba_demo_start"),10)){var g=document.createElement("script");g.src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js";document.head.appendChild(g);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>移植・位置情報・キメラの実験｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第2編 遺伝情報の発現と発生 ／ 第5章 発生</div>
+  <h1>7. 移植・位置情報・キメラの実験</h1>
+  <p>「この細胞は、いつ、何によって、何になると決まるのか」。それを確かめるために、研究者は細胞を移しかえたり、ばらばらにしたり、まぜたりしました。<span class="mk">「どこから取って、どこへ移し、何になったか」</span>を1つずつ書き出せば、必ず読みとれます。</p>
+  <div class="hero">
+   <svg viewBox="0 0 760 175" role="img" aria-label="肢芽の前側にも後ろ側の組織を移植すると、鏡に映したような指ができる"><defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><g font-size="14" font-weight="700" text-anchor="middle"><rect  x="56" y="23" width="14" height="124" rx="0" fill="#e9d8c0" stroke="none" stroke-width="2"/><path  d="M70 39 C140 35 170 53 170 85 C170 117 140 135 70 131" fill="#ffe9c9" stroke="#c9a94a" stroke-width="3" /><path  d="M142 43 C174 55 176 113 142 127" fill="none" stroke="#1fb070" stroke-width="8" stroke-linecap="round"/><ellipse class="key" cx="108" cy="120" rx="17" ry="10" fill="#e4572e" stroke="#a33c1d" stroke-width="2"/><ellipse class="key" cx="108" cy="50" rx="17" ry="10" fill="#e4572e" stroke="#a33c1d" stroke-width="2"/><text x="108" y="168" font-size="14" style="fill:var(--ink)">前側にもZPAを移植</text><line x1="200" y1="85" x2="270" y2="85" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar1)"/><rect  x="320" y="19.0" width="40" height="132" rx="8" fill="#ffe9c9" stroke="#c9a94a" stroke-width="2"/><rect  x="360" y="21.0" width="70" height="18" rx="8" fill="#ffb347" stroke="#666" stroke-width="1.5"/><text x="444" y="35.0" font-size="15" style="fill:var(--ink)">3</text><rect  x="360" y="43.0" width="85" height="18" rx="8" fill="#8fd6a8" stroke="#666" stroke-width="1.5"/><text x="459" y="57.0" font-size="15" style="fill:var(--ink)">2</text><rect  x="360" y="65.0" width="55" height="18" rx="8" fill="#7cc8f8" stroke="#666" stroke-width="1.5"/><text x="429" y="79.0" font-size="15" style="fill:var(--ink)">1</text><rect  x="360" y="87.0" width="55" height="18" rx="8" fill="#7cc8f8" stroke="#666" stroke-width="1.5"/><text x="429" y="101.0" font-size="15" style="fill:var(--ink)">1</text><rect  x="360" y="109.0" width="85" height="18" rx="8" fill="#8fd6a8" stroke="#666" stroke-width="1.5"/><text x="459" y="123.0" font-size="15" style="fill:var(--ink)">2</text><rect  x="360" y="131.0" width="70" height="18" rx="8" fill="#ffb347" stroke="#666" stroke-width="1.5"/><text x="444" y="145.0" font-size="15" style="fill:var(--ink)">3</text><text x="600" y="75" font-size="17" fill="#118a55">鏡に映したような</text><text x="600" y="100" font-size="20" fill="#118a55">6本の指！</text></g></svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 印つけと交換移植</a>
+ <a class="tab" href="#s2">2 ニワトリの皮膚</a>
+ <a class="tab" href="#s3">3 肢芽と位置情報</a>
+ <a class="tab" href="#s4">4 細胞接着と形づくり</a>
+ <a class="tab" href="#s5">5 ウニの実験</a>
+ <a class="tab" href="#s6">6 キメラとノックアウト</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>印をつける実験と、細胞を交換する実験</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>フォークトは、イモリの胚の表面に、害の少ない色素（中性赤やナイル青）をしみこませた寒天片を当てて、部分ごとに色をつけました。これを <button class="bl" data-a="局所生体染色"></button> といいます。色のついた部分が何になるかを追いかけると、胚のどこが将来何になるかの地図（原基分布図）がつくれます。</p>
+ <p>次にシュペーマンは、色のちがう2種類のイモリの胚を使い、神経になる予定の部分と、表皮になる予定の部分を <span class="mk">交換</span> しました。色がちがうので、移した細胞をあとから見分けられます。</p>
+ <div class="fig"><svg viewBox="0 0 760 285" role="img" aria-label="初期原腸胚では移植先に合わせて変わり、初期神経胚ではもとの予定どおりになる"><defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><g font-size="14" font-weight="700" text-anchor="middle"><text x="130" y="20" font-size="16" style="fill:var(--ink)">初期原腸胚で交換</text><text x="130" y="40" font-size="13" style="fill:var(--ink)">（運命はまだ決まっていない）</text><text x="510" y="20" font-size="16" style="fill:var(--ink)">初期神経胚で交換</text><text x="510" y="40" font-size="13" style="fill:var(--ink)">（もう決まっている）</text><circle  cx="70" cy="95" r="38" fill="#ffd9a0" stroke="#555" stroke-width="2"/><path  d="M32 95 A38 38 0 0 1 108 95z" fill="#8fb8ff" stroke="#555" stroke-width="2" /><circle class="key" cx="70" cy="114" r="10" fill="#8fb8ff" stroke="#a33c1d" stroke-width="3"/><line x1="118" y1="95" x2="165" y2="95" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar2)"/><text x="250" y="90" font-size="13" style="fill:var(--ink)">神経の細胞を</text><text x="250" y="108" font-size="13" style="fill:var(--ink)">表皮の場所へ</text><text x="250" y="132" font-size="17" fill="#c0392b">表皮になる</text><circle  cx="70" cy="195" r="38" fill="#ffd9a0" stroke="#555" stroke-width="2"/><path  d="M32 195 A38 38 0 0 1 108 195z" fill="#8fb8ff" stroke="#555" stroke-width="2" /><circle class="key" cx="70" cy="176" r="10" fill="#ffd9a0" stroke="#a33c1d" stroke-width="3"/><line x1="118" y1="195" x2="165" y2="195" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar2)"/><text x="250" y="190" font-size="13" style="fill:var(--ink)">表皮の細胞を</text><text x="250" y="208" font-size="13" style="fill:var(--ink)">神経の場所へ</text><text x="250" y="232" font-size="17" fill="#c0392b">神経になる</text><circle  cx="450" cy="95" r="38" fill="#ffd9a0" stroke="#555" stroke-width="2"/><path  d="M412 95 A38 38 0 0 1 488 95z" fill="#8fb8ff" stroke="#555" stroke-width="2" /><circle class="key" cx="450" cy="114" r="10" fill="#8fb8ff" stroke="#a33c1d" stroke-width="3"/><line x1="498" y1="95" x2="545" y2="95" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar2)"/><text x="630" y="90" font-size="13" style="fill:var(--ink)">神経の細胞を</text><text x="630" y="108" font-size="13" style="fill:var(--ink)">表皮の場所へ</text><text x="630" y="132" font-size="17" fill="#c0392b">神経になる</text><circle  cx="450" cy="195" r="38" fill="#ffd9a0" stroke="#555" stroke-width="2"/><path  d="M412 195 A38 38 0 0 1 488 195z" fill="#8fb8ff" stroke="#555" stroke-width="2" /><circle class="key" cx="450" cy="176" r="10" fill="#ffd9a0" stroke="#a33c1d" stroke-width="3"/><line x1="498" y1="195" x2="545" y2="195" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar2)"/><text x="630" y="190" font-size="13" style="fill:var(--ink)">表皮の細胞を</text><text x="630" y="208" font-size="13" style="fill:var(--ink)">神経の場所へ</text><text x="630" y="232" font-size="17" fill="#c0392b">表皮になる</text><line x1="368" y1="10" x2="368" y2="240" stroke="#bbb" stroke-width="2" stroke-dasharray="6 5"/><rect  x="210" y="256" width="18" height="18" rx="0" fill="#8fb8ff" stroke="#555" stroke-width="2"/><text x="234" y="270" font-size="13" style="fill:var(--ink)" text-anchor="start">神経になる予定</text><rect  x="400" y="256" width="18" height="18" rx="0" fill="#ffd9a0" stroke="#555" stroke-width="2"/><text x="424" y="270" font-size="13" style="fill:var(--ink)" text-anchor="start">表皮になる予定</text></g></svg><div class="cap">同じ交換でも、行う<span class="mk">時期</span>によって結果が反対になる</div></div>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>交換した時期</th><th>移した細胞は何になった？</th><th>わかること</th></tr></thead><tbody>
+  <tr><td>初期原腸胚</td><td><span class="mk">移した先</span> に合わせて変わる</td><td>運命はまだ決まっていない</td></tr>
+  <tr><td>初期神経胚</td><td><span class="mk">もとの予定</span> どおりになる</td><td>運命はもう決まっている（<button class="bl" data-a="決定"></button>）</td></tr>
+ </tbody></table></div>
+ <div class="note">つまり、イモリでは初期原腸胚から初期神経胚までの間に、神経になるか表皮になるかが決まります。</div>
+ <div class="point"><b class="lbl">必須ポイント</b>早い時期は<span class="mk">移した先</span>に、おそい時期は<span class="mk">もとの予定</span>にしたがう。結果が入れかわる間の時期に<span class="mk">決定</span>が起きた。</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>ニワトリの皮膚：誘導する側と、こたえる側</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>ニワトリの背中には <span class="mk">羽毛</span>、あしには <span class="mk">うろこ</span> ができます。皮膚は外側の表皮と、内側の <button class="bl" data-a="真皮"></button> からできています。どちらが「羽毛かうろこか」を決めているのでしょう。表皮と真皮をはがして、組み合わせを変えて育てました。</p>
+ <div class="fig"><svg viewBox="0 0 760 200" role="img" aria-label="できるものは、いつも真皮がどこから来たかで決まる"><defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><g font-size="14" font-weight="700" text-anchor="middle"><text x="100" y="20" font-size="13" style="fill:var(--ink)">背中の表皮</text><text x="100" y="38" font-size="13" style="fill:var(--ink)">＋背中の真皮</text><rect  x="35" y="52" width="130" height="26" rx="4" fill="#7cc8f8" stroke="#555" stroke-width="2"/><text x="100" y="70" font-size="14" fill="#123">表皮</text><rect class="key" x="35" y="82" width="130" height="40" rx="4" fill="#7cc8f8" stroke="#555" stroke-width="2"/><text x="100" y="107" font-size="14" fill="#123">真皮</text><line x1="100" y1="130" x2="100" y2="158" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar3)"/><text x="100" y="184" font-size="20" fill="#1d6fb8">羽毛</text><text x="285" y="20" font-size="13" style="fill:var(--ink)">あしの表皮</text><text x="285" y="38" font-size="13" style="fill:var(--ink)">＋あしの真皮</text><rect  x="220" y="52" width="130" height="26" rx="4" fill="#f7b267" stroke="#555" stroke-width="2"/><text x="285" y="70" font-size="14" fill="#123">表皮</text><rect class="key" x="220" y="82" width="130" height="40" rx="4" fill="#f7b267" stroke="#555" stroke-width="2"/><text x="285" y="107" font-size="14" fill="#123">真皮</text><line x1="285" y1="130" x2="285" y2="158" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar3)"/><text x="285" y="184" font-size="20" fill="#b8651a">うろこ</text><text x="470" y="20" font-size="13" style="fill:var(--ink)">背中の表皮</text><text x="470" y="38" font-size="13" style="fill:var(--ink)">＋あしの真皮</text><rect  x="405" y="52" width="130" height="26" rx="4" fill="#7cc8f8" stroke="#555" stroke-width="2"/><text x="470" y="70" font-size="14" fill="#123">表皮</text><rect class="key" x="405" y="82" width="130" height="40" rx="4" fill="#f7b267" stroke="#555" stroke-width="2"/><text x="470" y="107" font-size="14" fill="#123">真皮</text><line x1="470" y1="130" x2="470" y2="158" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar3)"/><text x="470" y="184" font-size="20" fill="#b8651a">うろこ</text><text x="655" y="20" font-size="13" style="fill:var(--ink)">あしの表皮</text><text x="655" y="38" font-size="13" style="fill:var(--ink)">＋背中の真皮</text><rect  x="590" y="52" width="130" height="26" rx="4" fill="#f7b267" stroke="#555" stroke-width="2"/><text x="655" y="70" font-size="14" fill="#123">表皮</text><rect class="key" x="590" y="82" width="130" height="40" rx="4" fill="#7cc8f8" stroke="#555" stroke-width="2"/><text x="655" y="107" font-size="14" fill="#123">真皮</text><line x1="655" y1="130" x2="655" y2="158" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar3)"/><text x="655" y="184" font-size="20" fill="#1d6fb8">羽毛</text></g></svg><div class="cap">表皮がどこのものでも、できるものは<span class="mk">真皮</span>の出どころで決まる</div></div>
+ <p>できるものは、真皮がどこのものかで決まっています。真皮が表皮に「羽毛になれ」「うろこになれ」とはたらきかけている、つまり <button class="bl" data-a="誘導"></button> しているのです。</p>
+ <h3>表皮には、こたえられる時期がある</h3>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>あしの真皮（とった時期）</th><th>背中の表皮（とった時期）</th><th>できたもの</th></tr></thead><tbody>
+  <tr><td>13日目</td><td>5日目</td><td><span class="mk">うろこ</span></td></tr>
+  <tr><td>13日目</td><td>8日目</td><td><span class="mk">羽毛</span></td></tr>
+  <tr><td>10日目</td><td>5日目</td><td>羽毛</td></tr>
+ </tbody></table></div>
+ <ul>
+  <li>上の2行をくらべる：真皮は同じなのに、8日目の表皮はうろこにならない。表皮が誘導に <span class="mk">こたえる力</span> をなくしている。この力を <button class="bl" data-a="反応能"></button>（応答能）という。</li>
+  <li>1行目と3行目をくらべる：表皮は同じなのに、10日目の真皮では、うろこにならない。真皮が誘導する力は、発生が進んでから身につく。</li>
+ </ul>
+ <div class="note">誘導が成り立つには、「はたらきかける力」と「こたえる力」の <span class="mk">両方</span> が、ちょうどよい時期にそろうことが必要です。</div>
+ <div class="point"><b class="lbl">必須ポイント</b>羽毛かうろこかを決めるのは<span class="mk">真皮</span>。表皮には、誘導にこたえられる時期がある＝<span class="mk">反応能</span>。</div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>肢芽と位置情報：指の順番はどう決まる？</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>ニワトリの翼は、胚の横にできる <button class="bl" data-a="肢芽"></button> というふくらみから育ちます。翼には3本の指があり、前から順に1・2・3とします。3本の形はそれぞれちがいます。</p>
+ <div class="fig"><svg viewBox="0 0 760 190" role="img" aria-label="肢芽の後ろ側にZPA、先端にAERがある。正常な肢芽からは前から1、2、3の指ができる"><defs><marker id="ar4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><g font-size="14" font-weight="700" text-anchor="middle"><rect  x="76" y="23" width="14" height="124" rx="0" fill="#e9d8c0" stroke="none" stroke-width="2"/><path  d="M90 39 C160 35 190 53 190 85 C190 117 160 135 90 131" fill="#ffe9c9" stroke="#c9a94a" stroke-width="3" /><path  d="M162 43 C194 55 196 113 162 127" fill="none" stroke="#1fb070" stroke-width="8" stroke-linecap="round"/><ellipse class="key" cx="128" cy="120" rx="17" ry="10" fill="#e4572e" stroke="#a33c1d" stroke-width="2"/><text x="50" y="30" font-size="15" style="fill:var(--ink)">前</text><text x="50" y="150" font-size="15" style="fill:var(--ink)">後</text><text x="230" y="60" font-size="14" fill="#118a55" text-anchor="start">AER（先端のふち）</text><text x="230" y="125" font-size="14" fill="#c0392b" text-anchor="start">ZPA（後ろ側）</text><line x1="196" y1="75" x2="226" y2="58" stroke="#8a968f" stroke-width="2"/><line x1="148" y1="120" x2="226" y2="121" stroke="#8a968f" stroke-width="2"/><line x1="385" y1="85" x2="445" y2="85" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar4)"/><rect  x="490" y="40.0" width="40" height="90" rx="8" fill="#ffe9c9" stroke="#c9a94a" stroke-width="2"/><rect  x="530" y="42.0" width="55" height="26" rx="8" fill="#7cc8f8" stroke="#666" stroke-width="1.5"/><text x="599" y="60.0" font-size="15" style="fill:var(--ink)">1</text><rect  x="530" y="72.0" width="85" height="26" rx="8" fill="#8fd6a8" stroke="#666" stroke-width="1.5"/><text x="629" y="90.0" font-size="15" style="fill:var(--ink)">2</text><rect  x="530" y="102.0" width="70" height="26" rx="8" fill="#ffb347" stroke="#666" stroke-width="1.5"/><text x="614" y="120.0" font-size="15" style="fill:var(--ink)">3</text><text x="540" y="170" font-size="14" style="fill:var(--ink)">正常な翼</text></g></svg><div class="cap">ZPA から出る物質の濃さが、指の種類を決める</div></div>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>実験</th><th>結果</th><th>わかること</th></tr></thead><tbody>
+  <tr><td>後ろ側の組織（<button class="bl" data-a="ZPA"></button>＝極性化活性帯）を、別の肢芽の前側に移植する</td><td>指が 3・2・1・1・2・3 と、<span class="mk">鏡に映したように</span> できる</td><td>ZPA が前後の向きを決めている</td></tr>
+  <tr><td>移植する ZPA の細胞を少なくする</td><td>前側にできる指が、3まで進まず1や2で止まる</td><td>物質の <span class="mk">濃さ</span> が指の種類を決める</td></tr>
+  <tr><td>ZPA のかわりに <span class="mk">Shh</span>（ソニックヘッジホッグ）というタンパク質をしみこませた小さな粒を置く</td><td>ZPA を移植したときと同じ</td><td>はたらいている物質は Shh</td></tr>
+  <tr><td>先端のふち（<button class="bl" data-a="AER"></button>＝外胚葉性頂堤）を取りのぞく</td><td>そこで伸びが止まり、<span class="mk">先のほう</span>（指）ができない</td><td>AER は根もと→先端の向きに伸ばす</td></tr>
+ </tbody></table></div>
+ <p>Shh は ZPA でつくられて前へ広がるので、後ろほど濃く、前ほどうすくなります。濃いところでは3、中くらいで2、うすいところで1の指になります。このように、細胞に「自分がどこにいるか」を教える情報を <button class="bl" data-a="位置情報"></button> といいます。ショウジョウバエのビコイド（→ <a href="5-4_keitai-keisei.html">5-4</a>）と同じ考え方です。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>後ろ側の<span class="mk">ZPA</span>から出る<span class="mk">Shh</span>の濃さ＝<span class="mk">位置情報</span>。ZPAを前にも置くと、<span class="mk">鏡に映した指</span>になる。</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>細胞どうしが集まるしくみ</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>ちがう種類の細胞をばらばらにしてまぜると、しばらくして <span class="mk">同じ種類どうし</span> で集まります。細胞の表面にある接着タンパク質 <button class="bl" data-a="カドヘリン"></button> が、同じ型どうしで結びつくからです（→ <a href="1-4_maku-hataraki.html">1-4</a>）。</p>
+ <div class="fig"><svg viewBox="0 0 760 200" role="img" aria-label="2種類のカドヘリンをもつ細胞をまぜると、同じ種類どうしで集まる"><defs><marker id="ar5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><g font-size="14" font-weight="700" text-anchor="middle"><circle  cx="56" cy="54" r="12" fill="#e4572e" stroke="#444" stroke-width="1.5"/><circle  cx="97" cy="47" r="12" fill="#e4572e" stroke="#444" stroke-width="1.5"/><circle  cx="130" cy="54" r="12" fill="#3b82f6" stroke="#444" stroke-width="1.5"/><circle  cx="168" cy="55" r="12" fill="#e4572e" stroke="#444" stroke-width="1.5"/><circle  cx="62" cy="78" r="12" fill="#3b82f6" stroke="#444" stroke-width="1.5"/><circle  cx="98" cy="77" r="12" fill="#e4572e" stroke="#444" stroke-width="1.5"/><circle  cx="139" cy="84" r="12" fill="#3b82f6" stroke="#444" stroke-width="1.5"/><circle  cx="165" cy="85" r="12" fill="#e4572e" stroke="#444" stroke-width="1.5"/><circle  cx="56" cy="112" r="12" fill="#3b82f6" stroke="#444" stroke-width="1.5"/><circle  cx="100" cy="116" r="12" fill="#3b82f6" stroke="#444" stroke-width="1.5"/><circle  cx="133" cy="117" r="12" fill="#e4572e" stroke="#444" stroke-width="1.5"/><circle  cx="168" cy="115" r="12" fill="#3b82f6" stroke="#444" stroke-width="1.5"/><circle  cx="63" cy="143" r="12" fill="#e4572e" stroke="#444" stroke-width="1.5"/><circle  cx="92" cy="151" r="12" fill="#3b82f6" stroke="#444" stroke-width="1.5"/><circle  cx="127" cy="149" r="12" fill="#e4572e" stroke="#444" stroke-width="1.5"/><circle  cx="167" cy="141" r="12" fill="#3b82f6" stroke="#444" stroke-width="1.5"/><text x="115" y="188" font-size="14" style="fill:var(--ink)">ばらばらにしてまぜる</text><line x1="215" y1="95" x2="285" y2="95" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar5)"/><circle class="key" cx="350" cy="75" r="13" fill="#e4572e" stroke="#444" stroke-width="1.5"/><circle  cx="375.0" cy="75.0" r="13" fill="#e4572e" stroke="#444" stroke-width="1.5"/><circle  cx="362.5" cy="96.65063509461096" r="13" fill="#e4572e" stroke="#444" stroke-width="1.5"/><circle  cx="337.5" cy="96.65063509461098" r="13" fill="#e4572e" stroke="#444" stroke-width="1.5"/><circle  cx="325.0" cy="75.0" r="13" fill="#e4572e" stroke="#444" stroke-width="1.5"/><circle  cx="337.5" cy="53.34936490538904" r="13" fill="#e4572e" stroke="#444" stroke-width="1.5"/><circle  cx="362.5" cy="53.34936490538904" r="13" fill="#e4572e" stroke="#444" stroke-width="1.5"/><circle class="key" cx="435" cy="115" r="13" fill="#3b82f6" stroke="#444" stroke-width="1.5"/><circle  cx="460.0" cy="115.0" r="13" fill="#3b82f6" stroke="#444" stroke-width="1.5"/><circle  cx="447.5" cy="136.65063509461098" r="13" fill="#3b82f6" stroke="#444" stroke-width="1.5"/><circle  cx="422.5" cy="136.65063509461098" r="13" fill="#3b82f6" stroke="#444" stroke-width="1.5"/><circle  cx="410.0" cy="115.0" r="13" fill="#3b82f6" stroke="#444" stroke-width="1.5"/><circle  cx="422.5" cy="93.34936490538904" r="13" fill="#3b82f6" stroke="#444" stroke-width="1.5"/><circle  cx="447.5" cy="93.34936490538904" r="13" fill="#3b82f6" stroke="#444" stroke-width="1.5"/><text x="392" y="188" font-size="14" style="fill:var(--ink)">同じ種類どうしで集まる</text><rect  x="530" y="40" width="24" height="24" rx="12" fill="#e4572e" stroke="#444" stroke-width="1.5"/><text x="562" y="57" font-size="14" style="fill:var(--ink)" text-anchor="start">E型カドヘリンをもつ</text><rect  x="530" y="80" width="24" height="24" rx="12" fill="#3b82f6" stroke="#444" stroke-width="1.5"/><text x="562" y="97" font-size="14" style="fill:var(--ink)" text-anchor="start">P型カドヘリンをもつ</text></g></svg><div class="cap">カドヘリンは、<span class="mk">同じ型どうし</span>でくっつく</div></div>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>実験</th><th>結果</th><th>わかること</th></tr></thead><tbody>
+  <tr><td>カドヘリンをもたない細胞に、カドヘリンの遺伝子を入れる</td><td>集まるようになる</td><td>カドヘリンが接着のもとになっている</td></tr>
+  <tr><td>培養液から <span class="mk">Ca²⁺</span> を取りのぞく</td><td>ばらばらになる</td><td>接着には <button class="bl" data-a="Ca²⁺"></button> が必要</td></tr>
+  <tr><td>Ca²⁺がある状態と、ない状態で、タンパク質分解酵素を加える</td><td>ないときだけ、カドヘリンがこわれる</td><td>Ca²⁺が結合すると、形がしっかりして分解されにくい</td></tr>
+  <tr><td>E型に結合する抗体を加える</td><td>E型の細胞が集まれない</td><td>抗体が、くっつく部分をふさぐ</td></tr>
+ </tbody></table></div>
+ <div class="card"><h3>神経管ができるときにも、カドヘリンが切りかわる</h3><p>はじめ、外胚葉の細胞はどれもE型カドヘリンをもっています。神経板の細胞は、神経管になるときに <span class="mk">N型</span> に切りかわります。すると、E型のままの表皮とはくっつかなくなり、神経管は表皮から <button class="bl" data-a="はなれて"></button> 内側に入ります。</p></div>
+ <div class="point"><b class="lbl">必須ポイント</b>カドヘリンは<span class="mk">同じ型どうし</span>で結合し、<span class="mk">Ca²⁺が必要</span>。型が切りかわる（E型→N型）と、神経管が表皮からはなれる。</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s5" data-sec="s5">
+ <div class="sec-head"><h2><span class="no">5</span>ウニの受精と、卵に入っていたmRNA</h2><div class="abc" data-k="s5">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>ウニは、体に塩化カリウム（KCl）の水溶液を注射すると、卵や精子を出します。卵がすき通って見やすく、たくさんとれるので、受精と発生の実験によく使われます。</p>
+ <h3>精子が1個しか入れないしくみは2段階</h3>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th></th><th>いつ</th><th>何が起こる</th></tr></thead><tbody>
+  <tr><td>① すばやい</td><td>受精して数秒以内</td><td>Na⁺が流れこみ、卵の <span class="mk">膜電位</span> が負から正に変わる。正の間は、ほかの精子は入れない</td></tr>
+  <tr><td>② しっかり</td><td>約1分</td><td>表層粒の中身が出て、<button class="bl" data-a="受精膜"></button> が上がる</td></tr>
+ </tbody></table></div>
+ <div class="note">海水のNa⁺を減らすと、①の変化が小さくなり、1つの卵に2個以上の精子が入る（多精）ことがふえます。これが①のしくみの証拠になりました。</div>
+ <h3>胚を分ける向きで、結果が変わる</h3>
+ <div class="fig"><svg viewBox="0 0 760 140" role="img" aria-label="ウニの8細胞期の胚を、たてに分けるとどちらも幼生になるが、よこに分けるとならない"><defs><marker id="ar6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><g font-size="14" font-weight="700" text-anchor="middle"><text x="150" y="22" font-size="14" style="fill:var(--ink)">たてに分ける（動物極と植物極の両方をもつ）</text><circle  cx="44" cy="63" r="16" fill="#ffe39a" stroke="#7a5a20" stroke-width="2"/><circle  cx="76" cy="63" r="16" fill="#ffe39a" stroke="#7a5a20" stroke-width="2"/><circle  cx="44" cy="97" r="16" fill="#f7b267" stroke="#7a5a20" stroke-width="2"/><circle  cx="76" cy="97" r="16" fill="#f7b267" stroke="#7a5a20" stroke-width="2"/><line x1="60" y1="38" x2="60" y2="122" stroke="#c0392b" stroke-width="3" stroke-dasharray="5 4"/><line x1="105" y1="80" x2="150" y2="80" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar6)"/><circle class="key" cx="185" cy="80" r="17" fill="#ffe39a" stroke="#7a5a20" stroke-width="2"/><path  d="M168 80 A17 17 0 0 0 202 80z" fill="#f7b267" stroke="#7a5a20" stroke-width="2" /><circle class="key" cx="247" cy="80" r="17" fill="#ffe39a" stroke="#7a5a20" stroke-width="2"/><path  d="M230 80 A17 17 0 0 0 264 80z" fill="#f7b267" stroke="#7a5a20" stroke-width="2" /><text x="216" y="122" font-size="14" fill="#118a55">どちらも小さな完全な幼生</text><text x="560" y="22" font-size="14" style="fill:var(--ink)">よこに分ける（上半分と下半分）</text><circle  cx="424" cy="63" r="16" fill="#ffe39a" stroke="#7a5a20" stroke-width="2"/><circle  cx="456" cy="63" r="16" fill="#ffe39a" stroke="#7a5a20" stroke-width="2"/><circle  cx="424" cy="97" r="16" fill="#f7b267" stroke="#7a5a20" stroke-width="2"/><circle  cx="456" cy="97" r="16" fill="#f7b267" stroke="#7a5a20" stroke-width="2"/><line x1="395" y1="80" x2="485" y2="80" stroke="#c0392b" stroke-width="3" stroke-dasharray="5 4"/><line x1="495" y1="80" x2="535" y2="80" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar6)"/><circle  cx="560" cy="55" r="14" fill="#ffe39a" stroke="#7a5a20" stroke-width="2"/><text x="582" y="50" font-size="13" style="fill:var(--ink)" text-anchor="start">動物極側だけ</text><text x="582" y="68" font-size="13" fill="#c0392b" text-anchor="start">→ 胞胚のまま止まる</text><circle  cx="560" cy="105" r="14" fill="#f7b267" stroke="#7a5a20" stroke-width="2"/><text x="582" y="100" font-size="13" style="fill:var(--ink)" text-anchor="start">植物極側だけ</text><text x="582" y="118" font-size="13" fill="#c0392b" text-anchor="start">→ 腸はできるが不完全</text></g></svg><div class="cap">たての割れ方では上下の成分が両方入る。よこの割れ方では片方しか入らない</div></div>
+ <p>ウニの卵の細胞質には、動物極から植物極へ向かって、成分のかたよりがあります。両方の成分がそろった割球だけが、完全な幼生になれます。</p>
+ <h3>はじめのうちは「お母さんのmRNA」で育つ</h3>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>受精卵に加えた薬</th><th>はたらき</th><th>結果</th></tr></thead><tbody>
+  <tr><td>アクチノマイシンD</td><td><button class="bl" data-a="転写"></button> を止める</td><td><span class="mk">胞胚までは進む</span> が、その先の原腸形成が進まない</td></tr>
+  <tr><td>ピューロマイシン</td><td>翻訳を止める</td><td>すぐに卵割が止まる</td></tr>
+ </tbody></table></div>
+ <p>転写を止めても胞胚までは進むのですから、必要な mRNA は受精の前から卵に入っていたことになります。これを <span class="mk">母性mRNA</span> といいます。卵割にも新しいタンパク質は必要なので、翻訳を止めるとすぐに止まります。その先は、胚が自分のDNAから転写した mRNA が必要です。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>転写を止めても胞胚まで進む→卵に<span class="mk">母性mRNA</span>がたくわえられていた。翻訳を止めるとすぐ止まる。</div>
+ <div class="tool"><button class="btn" data-all="s5">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s6" data-sec="s6">
+ <div class="sec-head"><h2><span class="no">6</span>キメラマウスとノックアウトマウス</h2><div class="abc" data-k="s6">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>哺乳類の発生では、胞胚にあたる時期の胚を <button class="bl" data-a="胚盤胞"></button> といいます。外側の細胞（栄養外胚葉）は胎盤の一部に、内側のかたまり（<button class="bl" data-a="内部細胞塊"></button>）はからだになります。内部細胞塊から取り出した細胞が <span class="mk">ES細胞</span> です。</p>
+ <p>黒い毛の系統（BB）と白い毛の系統（bb）の初期の胚をくっつけて1つにすると、2種類の細胞がまざったマウスが生まれます。このように、遺伝子型のちがう細胞がまざった個体を <button class="bl" data-a="キメラ"></button> といいます。</p>
+ <div class="fig"><svg viewBox="0 0 760 185" role="img" aria-label="白と黒の細胞がまざった胚盤胞から、まだらのキメラマウスが生まれる"><defs><marker id="ar7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7d8f87"/></marker></defs><g font-size="14" font-weight="700" text-anchor="middle"><circle  cx="75" cy="80" r="46" fill="#fdf3f7" stroke="#c98ba5" stroke-width="7"/><circle  cx="60" cy="102" r="9" fill="#333" stroke="#444" stroke-width="1.5"/><circle  cx="78" cy="108" r="9" fill="#fff" stroke="#444" stroke-width="1.5"/><circle  cx="94" cy="98" r="9" fill="#333" stroke="#444" stroke-width="1.5"/><circle  cx="70" cy="88" r="9" fill="#fff" stroke="#444" stroke-width="1.5"/><circle  cx="88" cy="82" r="9" fill="#333" stroke="#444" stroke-width="1.5"/><text x="75" y="150" font-size="14" style="fill:var(--ink)">胚盤胞</text><text x="75" y="170" font-size="12" style="fill:var(--ink)">（黒と白の細胞がまざる）</text><line x1="135" y1="80" x2="190" y2="80" stroke="#7d8f87" stroke-width="3" marker-end="url(#ar7)"/><ellipse  cx="290" cy="85" rx="66" ry="38" fill="#fff" stroke="#444" stroke-width="3"/><path class="key" d="M250 55 Q290 40 318 53 Q325 80 290 82 Q256 80 250 55z" fill="#444" stroke="none" stroke-width="0" /><circle  cx="362" cy="75" r="22" fill="#fff" stroke="#444" stroke-width="3"/><circle  cx="354" cy="54" r="9" fill="#444" stroke="#444" stroke-width="2"/><circle  cx="368" cy="72" r="3" fill="#222" stroke="#222" stroke-width="2"/><path  d="M225 95 Q195 105 205 75" fill="none" stroke="#444" stroke-width="3" /><text x="300" y="150" font-size="14" style="fill:var(--ink)">キメラマウス</text><text x="300" y="170" font-size="12" style="fill:var(--ink)">（黒い部分と白い部分）</text><text x="570" y="30" font-size="14" style="fill:var(--ink)">1匹が何個の細胞からできる？</text><text x="470" y="62" font-size="14" style="fill:var(--ink)" text-anchor="start">1個なら</text><text x="560" y="62" font-size="15" style="fill:var(--ink)" text-anchor="start">まだらは0</text><text x="470" y="90" font-size="14" style="fill:var(--ink)" text-anchor="start">2個なら</text><text x="560" y="90" font-size="15" style="fill:var(--ink)" text-anchor="start">まだらは 1/2</text><text x="470" y="118" font-size="14" style="fill:var(--ink)" text-anchor="start">3個なら</text><text x="560" y="118" font-size="15" style="fill:var(--ink)" text-anchor="start">まだらは 3/4</text><text x="470" y="146" font-size="14" style="fill:var(--ink)" text-anchor="start">4個なら</text><text x="560" y="146" font-size="15" fill="#c0392b" text-anchor="start">まだらは 7/8</text></g></svg><div class="cap">からだのもとになる細胞の数が多いほど、まだらになりやすい</div></div>
+ <div class="card"><h3>計算：1匹は何個の細胞からできた？</h3><p>黒と白の細胞が同じ数ずつあり、その中から <span class="mk">n個</span> がたまたま選ばれて1匹になるとします。全部が黒になる確率は (1/2)ⁿ、全部が白も (1/2)ⁿ です。</p><p>例：16匹のうち、黒1匹・白1匹・まだら14匹。黒だけの割合は 1/16＝(1/2)⁴ なので、n＝<button class="bl" data-a="4個"></button> と考えられます。</p></div>
+ <h3>ねらった遺伝子をはたらかなくする</h3>
+ <p>特定の遺伝子をはたらかなくしたマウスを <button class="bl" data-a="ノックアウトマウス"></button> といいます。そのマウスに何が起こるかを調べると、その遺伝子のはたらきがわかります。</p>
+ <ol>
+  <li>黒い毛の系統（BB）のES細胞で、遺伝子Gの <span class="mk">片方だけ</span> をこわす（GG → Gg。こわれたほうをgと書く）。</li>
+  <li>このES細胞を、白い毛の系統（bb・GG）の胚盤胞に入れて、キメラをつくる。</li>
+  <li>キメラを白い毛のマウス（bb・GG）と交配する。<span class="mk">黒い毛の子</span> は、ES細胞からできた配偶子を受けついだ子。</li>
+  <li>黒い毛の子の <span class="mk">半分</span> がGg。Ggの雌と雄を交配すると、子の <button class="bl" data-a="1/4"></button> が gg（ノックアウトマウス）になる。</li>
+ </ol>
+ <div class="note">例：③で黒い毛の子が20匹生まれたら、g をもつのは約10匹。④で40匹生まれたら、gg は約10匹と予想できます。</div>
+ <div class="note">キメラは配偶子をつくる細胞もまざっていますが、1つの配偶子は B か b のどちらかだけをもちます。だから、キメラの子はキメラになりません。</div>
+ <div class="point"><b class="lbl">必須ポイント</b>全部黒になる確率は<span class="mk">(1/2)ⁿ</span>。黒い毛の子の半分が Gg、<span class="mk">Gg どうしの子の1/4</span>がノックアウト（gg）。</div>
+ <div class="tool"><button class="btn" data-all="s6">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第5章 発生 ／ 7. 移植・位置情報・キメラの実験</footer>
+
+<script>
+{
+const Q=[
+ {q:"初期原腸胚で、神経になる予定の部分を、表皮になる予定の場所へ移植した。移植片は何になる？",c:["神経", "表皮", "脊索"],a:1,s:"s1"},
+ {q:"色のちがう2種類のイモリの胚を使うのはなぜ？",c:["移植した細胞をあとで見分けるため", "成長を速くするため", "拒絶反応を防ぐため"],a:0,s:"s1"},
+ {q:"発生の早い時期の、あしの表皮と背中の真皮を組み合わせて育てた。できるものは？",c:["うろこ", "何もできない", "羽毛"],a:2,s:"s2"},
+ {q:"13日目のあしの真皮に、5日目の背中の表皮を合わせるとうろこ、8日目の表皮だと羽毛ができた。8日目の表皮が失ったものは？",c:["遺伝子", "細胞膜", "反応能"],a:2,s:"s2"},
+ {q:"肢芽の前側に、もう1つZPAを移植した。できる指は、前からどんな順？",c:["1・2・3・1・2・3", "3・2・1・1・2・3", "1・2・3・3・2・1"],a:1,s:"s3"},
+ {q:"肢芽の先端のAERを早い時期に取りのぞくとどうなる？",c:["先のほうの指などができない", "指が前後逆になる", "指の数がふえる"],a:0,s:"s3"},
+ {q:"ZPAのかわりに置いても同じ結果になったタンパク質は？",c:["BMP", "Shh", "インスリン"],a:1,s:"s3"},
+ {q:"カドヘリンでくっついた細胞をばらばらにするには、培養液から何を除けばよい？",c:["Na⁺", "O₂", "Ca²⁺"],a:2,s:"s4"},
+ {q:"神経管が表皮からはなれるのはなぜ？",c:["カドヘリンの型が変わり、表皮とくっつかなくなるから", "表皮の細胞がすべて死ぬから", "神経管の細胞がカドヘリンの遺伝子を失うから"],a:0,s:"s4"},
+ {q:"ウニの受精卵に転写を止める薬を加えると？",c:["胞胚まで進み、その先が進まない", "卵割がまったく起こらない", "ふつうの幼生になる"],a:0,s:"s5"},
+ {q:"海水のNa⁺を減らして受精させると、多精がふえた。何がうまくいかなくなった？",c:["卵割", "精子の核の運動", "膜電位のすばやい変化"],a:2,s:"s5"},
+ {q:"黒と白の胚をまぜて生まれた32匹のうち、黒が4匹、白が4匹、まだらが24匹だった。1匹は何個の細胞からできたと考えられる？",c:["4個", "3個", "8個"],a:1,s:"s6"},
+ {q:"Ggどうしを交配して36匹の子が生まれた。gg（ノックアウト）は何匹と予想できる？",c:["約18匹", "約27匹", "約9匹"],a:2,s:"s6"},
+ {q:"からだ（胎児）になるのは、胚盤胞のどの部分？",c:["内部細胞塊", "栄養外胚葉", "透明帯"],a:0,s:"s6"}
+];
+const S=[
+ ["s1", "胚の表面を色素で染めて追う方法＝{局所生体染色}（フォークト）"],
+ ["s1", "交換移植：初期原腸胚では{移した先}に合わせる／初期神経胚では{もとの予定}どおり"],
+ ["s1", "色のちがうイモリを使うのは、移した細胞を{見分ける}ため"],
+ ["s2", "羽毛かうろこかを決めるのは{真皮}（表皮を{誘導}する）"],
+ ["s2", "誘導にこたえる能力＝{反応能}。時期がすぎると{失われる}"],
+ ["s2", "誘導には、{はたらきかける力}とこたえる力の両方が必要"],
+ ["s3", "肢芽の後ろ側の{ZPA}が{Shh}を出し、濃いほうから3→2→1の指になる"],
+ ["s3", "ZPA を前側にも移植→指は{3・2・1・1・2・3}と鏡に映したようになる"],
+ ["s3", "物質の濃度などで自分の場所を知る情報＝{位置情報}"],
+ ["s3", "先端の{AER}を取る→先のほう（指）ができない"],
+ ["s4", "カドヘリンは{同じ}型どうしで結合し、{Ca²⁺}が必要"],
+ ["s4", "神経管の細胞は E型→{N型}に切りかわり、表皮から{はなれる}"],
+ ["s5", "多精を防ぐ：①{膜電位}の変化（数秒）→②{受精膜}ができる（約1分）"],
+ ["s5", "ウニの8細胞期を{たて}に分けると両方とも幼生、{よこ}に分けると不完全"],
+ ["s5", "転写を止めても胞胚まで進む→卵に{母性mRNA}がたくわえられている"],
+ ["s6", "胚盤胞の{内部細胞塊}→からだ・ES細胞／外側の細胞→{胎盤}"],
+ ["s6", "遺伝子型のちがう細胞がまざった個体＝{キメラ}。その子は{キメラにならない}"],
+ ["s6", "特定の遺伝子をはたらかなくしたマウス＝{ノックアウトマウス}。Gg×Gg の子の{1/4}"]
+];
+const names={"s1": "印つけと交換移植", "s2": "ニワトリの皮膚", "s3": "肢芽と位置情報", "s4": "細胞接着と形づくり", "s5": "ウニの実験", "s6": "キメラとノックアウト"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-5-7-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>
