@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>/* GAMBA体験版の見張り：体験版の入口を開いたブラウザだけで働きます */try{if(parseInt(localStorage.getItem("gamba_demo_start"),10)){var g=document.createElement("script");g.src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js";document.head.appendChild(g);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生物基礎 第2章 遺伝子とそのはたらき 入試問題（類題）｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="crumb"><a href="index.html" style="color:inherit">目次</a> ／ 生物基礎 ／ 第2章 遺伝子とそのはたらき</div>
+<h1>生物基礎 第2章 遺伝子とそのはたらき 入試問題（類題）</h1>
+<p>共通テストや入試によく出るテーマをもとに作った練習問題です。例題1題と問題8題があります。計算問題は、手順を分ければ中学校の割合の計算で解けます。答えは最初から入っています。まず問題と答えを読んで解き方をつかみ、次に「はがす」で答えを隠して自分で解いてみよう。</p>
+</div></header>
+<nav class="tabs" aria-label="分野"><div class="wrap" id="chips"></div></nav>
+<main class="wrap">
+<style>
+.tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.tb th,.tb td{border:1px solid var(--line);padding:6px 8px;text-align:left}.tb thead th{background:var(--paper)}
+.pq{border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0;background:var(--bg)}
+.pqh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.pqh h2{font-size:clamp(19px,3.4vw,24px);margin:0;flex:1 1 260px}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}.tag.k{color:var(--sub)}
+.src{font-size:13px;color:var(--sub);width:100%}
+.pbody p{margin:8px 0}.pbody p.sq{font-weight:700;margin-top:12px}.pbody p.opt{padding-left:1.2em;color:var(--ink)}
+.ul{text-decoration:underline;font-size:.85em}
+.pf{margin:10px 0;text-align:center}.pf img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:6px}
+.pans{margin-top:14px;background:var(--paper);border-radius:12px;padding:12px 14px}
+.pah{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.btn.sm{min-height:40px;font-size:14px;padding:6px 12px}
+.al{margin:8px 0;padding-left:0;list-style:none}.al li{margin:6px 0;line-height:1.9}
+.al .bl{min-width:3em;text-align:left;white-space:normal}
+.pq .go{flex:0 1 auto;white-space:normal}
+.kai{font-size:15px}.links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chipb{cursor:pointer;background:var(--bg)}.chipb[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.pq[hidden]{display:none}
+.flow{background:var(--paper);border:2px dashed var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;line-height:2}
+.pf svg .key{filter:drop-shadow(0 0 4px #ffd93d)}
+</style>
+<div class="tool" style="margin-top:16px"><button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">答えの部分をタップすると、1つずつはがしたり、もどしたりできます。</span></div>
+<article class="pq" id="qe1" data-unit="DNAのつくり" data-kind="計算例題">
+<div class="pqh"><h2>例題1　塩基の割合の計算</h2><span class="tag">DNAのつくり</span><span class="tag k">計算例題</span></div>
+<div class="pbody"><p class="">ある生物の2本鎖DNAを調べると、全部の塩基のうちAが28％だった。</p><p class="sq">(1) T、G、Cの割合をそれぞれ求めよ。</p><p class="sq">(2) このDNAの片方の鎖（1本目）だけを調べると、Aが30％、Gが24％だった。もう1本の鎖のTとCの割合を求めよ。</p><p class="sq">(3) (2)の1本目の鎖のTの割合を求めよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qe1">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="T 28％、G 22％、C 22％"></button></li><li><b>(2)</b> <button class="bl" data-a="T 30％、C 24％"></button></li><li><b>(3)</b> <button class="bl" data-a="26％"></button></li></ul>
+<p class="kai"><b>解説</b>　(1) A＝T なので合わせて56％。残り44％をGとCで半分ずつ。(2) 1本目のAの相手が2本目のT、Gの相手がC。(3) 2本鎖全体のA（28％）は、1本目のAと2本目のAの平均。2本目のA＝28×2−30＝26％で、これは1本目のTと同じ。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K2-1_idenshi-dna.html#s2">K2-1 DNAのつくり →</a></div></div>
+</article><article class="pq" id="qp1" data-unit="DNAのつくり" data-kind="知識">
+<div class="pqh"><h2>問題1　DNAのつくり</h2><span class="tag">DNAのつくり</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="sq">(1) DNAをつくる基本の単位を何というか。また、それは何という3つの部分からできているか。</p><p class="sq">(2) DNAの4種類の塩基を、記号と名前で答えよ。</p><p class="sq">(3) 塩基どうしの決まった組み合わせを何というか。</p><p class="sq">(4) 次の塩基配列をもつ鎖と向かい合う鎖の塩基配列を答えよ。</p><p class="opt">A T G C C A T G A</p><p class="sq">(5) 1953年に、DNAの二重らせん構造のモデルを発表した2人の名前を答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp1">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="ヌクレオチド・糖（デオキシリボース）、リン酸、塩基"></button></li><li><b>(2)</b> <button class="bl" data-a="A アデニン、T チミン、G グアニン、C シトシン"></button></li><li><b>(3)</b> <button class="bl" data-a="相補性（塩基の相補的な結合）"></button></li><li><b>(4)</b> <button class="bl" data-a="T A C G G T A C T"></button></li><li><b>(5)</b> <button class="bl" data-a="ワトソンとクリック"></button></li></ul>
+<p class="kai"><b>解説</b>　AとT、GとCが必ず組になる。だから、片方の鎖の配列が決まれば、もう片方も決まる。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K2-1_idenshi-dna.html#s2">K2-1 DNAのつくり →</a><a class="go" href="K2-1_idenshi-dna.html#s5">K2-1 遺伝子とDNAの研究の歴史 →</a></div></div>
+</article><article class="pq" id="qp2" data-unit="DNAのつくり" data-kind="実験考察">
+<div class="pqh"><h2>問題2　遺伝子の本体をつきとめた実験</h2><span class="tag">DNAのつくり</span><span class="tag k">実験考察</span></div>
+<div class="pbody"><p class="">肺炎球菌には、病気を起こすS型菌と、起こさないR型菌がある。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>実験</th><th>ネズミに注射したもの</th><th>結果</th></tr></thead><tbody><tr><td>1</td><td>S型菌</td><td>病気になった</td></tr><tr><td>2</td><td>R型菌</td><td>ならなかった</td></tr><tr><td>3</td><td>加熱して殺したS型菌</td><td>ならなかった</td></tr><tr><td>4</td><td>加熱して殺したS型菌と、生きたR型菌</td><td>病気になった</td></tr></tbody></table></div><p class="sq">(1) 実験4のネズミの体内から見つかった、生きている菌はR型菌と何型菌か。</p><p class="sq">(2) この現象を何というか。発見した人の名前も答えよ。</p><p class="">T₂ファージは、タンパク質の殻とDNAでできている。大腸菌に感染させると、一方だけが大腸菌の中に入り、新しいファージがたくさんできた。</p><p class="sq">(3) 大腸菌の中に入ったのはどちらか。</p><p class="sq">(4) (3)から、遺伝子の本体についてどのようなことがいえるか。この実験を行った2人の名前も答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp2">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="S型菌"></button></li><li><b>(2)</b> <button class="bl" data-a="形質転換・グリフィス"></button></li><li><b>(3)</b> <button class="bl" data-a="DNA"></button></li><li><b>(4)</b> <button class="bl" data-a="遺伝子の本体はDNAである・ハーシーとチェイス"></button></li></ul>
+<p class="kai"><b>解説</b>　実験4の結果をさらに調べ、形質転換を起こす物質がDNAらしいことを示したのがエイブリーたちである。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K2-1_idenshi-dna.html#s3">K2-1 DNAが遺伝子の本体だとわかった実験 →</a><a class="go" href="K2-1_idenshi-dna.html#s5">K2-1 遺伝子とDNAの研究の歴史 →</a></div></div>
+</article><article class="pq" id="qp3" data-unit="複製と細胞周期" data-kind="計算">
+<div class="pqh"><h2>問題3　細胞周期の計算</h2><span class="tag">複製と細胞周期</span><span class="tag k">計算</span></div>
+<div class="pbody"><p class="">さかんに分裂している細胞の集まりから400個を観察すると、分裂期の細胞が24個あった。別の実験から、細胞周期の長さは25時間とわかっている。どの細胞も同じ速さで、ばらばらの時期に分裂しているものとする。</p><p class="sq">(1) 分裂期の長さは何時間か。</p><p class="sq">(2) 間期の長さは何時間か。</p><p class="sq">(3) 分裂期の24個のうち、前期14個、中期4個、後期2個、終期4個だった。中期の長さは何分か。</p><p class="sq">(4) この細胞1000個は、50時間後に何個になるか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp3">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="1.5時間"></button></li><li><b>(2)</b> <button class="bl" data-a="23.5時間"></button></li><li><b>(3)</b> <button class="bl" data-a="15分"></button></li><li><b>(4)</b> <button class="bl" data-a="4000個"></button></li></ul>
+<p class="kai"><b>解説</b>　(1) 25×24÷400＝1.5。(3) 25時間×4÷400＝0.25時間＝15分。(4) 50時間で2回分裂するので 1000×2×2＝4000。観察した数の割合が、そのまま時間の割合になる。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K2-2_fukusei-bunretsu.html#s4">K2-2 細胞周期の計算 →</a><a class="go" href="K2-2_fukusei-bunretsu.html#s2">K2-2 細胞周期 →</a></div></div>
+</article><article class="pq" id="qp4" data-unit="複製と細胞周期" data-kind="グラフ・考察">
+<div class="pqh"><h2>問題4　分裂とDNA量</h2><span class="tag">複製と細胞周期</span><span class="tag k">グラフ・考察</span></div>
+<div class="pbody"><p class="">体細胞分裂をくり返す細胞で、1個あたりのDNA量（相対値）を調べた。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>時期</th><th>G₁期</th><th>S期</th><th>G₂期</th><th>分裂期（終わる直前まで）</th><th>分裂直後の娘細胞</th></tr></thead><tbody><tr><td>DNA量</td><td>2</td><td>2から4へふえる</td><td>［ ① ］</td><td>［ ② ］</td><td>［ ③ ］</td></tr></tbody></table></div><p class="sq">(1) ①～③に入る数を答えよ。</p><p class="sq">(2) S期に起こることを答えよ。</p><p class="sq">(3) 新しくできた2本鎖DNAは、もとの鎖1本と新しい鎖1本からできている。このような複製のしかたを何というか。</p><p class="sq">(4) 娘細胞の遺伝情報が、もとの細胞と同じになるのはなぜか。「複製」「分配」という語を使って答えよ。</p><p class="sq">(5) 分裂をやめ、特定のはたらきをもつようになった細胞は、G₁期からはなれた何期にあるというか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp4">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="① 4　② 4　③ 2"></button></li><li><b>(2)</b> <button class="bl" data-a="DNAの複製"></button></li><li><b>(3)</b> <button class="bl" data-a="半保存的複製"></button></li><li><b>(4)</b> <button class="bl" data-a="DNAが正確に複製され、2つの娘細胞に等しく分配されるから"></button></li><li><b>(5)</b> <button class="bl" data-a="G₀期"></button></li></ul>
+<p class="kai"><b>解説</b>　染色体は分裂期に急にできるのではなく、間期に複製されたDNAが、分裂期に太く短くまとまって見えるようになったもの。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K2-2_fukusei-bunretsu.html#s1">K2-2 DNAの複製 →</a><a class="go" href="K2-2_fukusei-bunretsu.html#s2">K2-2 細胞周期 →</a><a class="go" href="K2-2_fukusei-bunretsu.html#s3">K2-2 体細胞分裂のようす →</a></div></div>
+</article><article class="pq" id="qp5" data-unit="タンパク質の合成" data-kind="読み取り">
+<div class="pqh"><h2>問題5　転写と翻訳</h2><span class="tag">タンパク質の合成</span><span class="tag k">読み取り</span></div>
+<div class="pbody"><p class="">あるDNAの、転写のもとになる鎖（鋳型鎖）の塩基配列の一部は次のとおりである。左から順に3つずつ読まれるものとする。</p><p class="opt">T A C ｜ A A A ｜ C C G ｜ A C C ｜ A T T</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>mRNAの3つの塩基</th><th>アミノ酸</th></tr></thead><tbody><tr><td>AUG</td><td>メチオニン（開始）</td></tr><tr><td>UUU</td><td>フェニルアラニン</td></tr><tr><td>GGC</td><td>グリシン</td></tr><tr><td>UGG</td><td>トリプトファン</td></tr><tr><td>UAA</td><td>なし（終わりの合図）</td></tr><tr><td>UGU</td><td>システイン</td></tr><tr><td>GAC</td><td>アスパラギン酸</td></tr></tbody></table></div><p class="sq">(1) できるmRNAの塩基配列を答えよ。</p><p class="sq">(2) できるアミノ酸の並びを答えよ。</p><p class="sq">(3) mRNAの3つ組の塩基を何というか。</p><p class="sq">(4) アミノ酸を運んでくるRNAを何というか。</p><p class="sq">(5) RNAがDNAとちがう点を3つ答えよ。</p><p class="sq">(6) アミノ酸180個からなるタンパク質の情報をもつには、mRNAの塩基は少なくとも何個必要か。終わりの合図は考えない。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp5">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="AUG UUU GGC UGG UAA"></button></li><li><b>(2)</b> <button class="bl" data-a="メチオニン−フェニルアラニン−グリシン−トリプトファン"></button></li><li><b>(3)</b> <button class="bl" data-a="コドン"></button></li><li><b>(4)</b> <button class="bl" data-a="tRNA（転移RNA）"></button></li><li><b>(5)</b> <button class="bl" data-a="糖がリボースである／TのかわりにU（ウラシル）をもつ／ふつう1本鎖である"></button></li><li><b>(6)</b> <button class="bl" data-a="540個"></button></li></ul>
+<p class="kai"><b>解説</b>　鋳型鎖のAにはUが向かい合う（Tではない）。UAAに対応するアミノ酸はないので、そこで終わる。180×3＝540。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K2-3_hatsugen-genome.html#s2">K2-3 転写 →</a><a class="go" href="K2-3_hatsugen-genome.html#s3">K2-3 翻訳 →</a></div></div>
+</article><article class="pq" id="qp6" data-unit="ゲノムと分化" data-kind="計算">
+<div class="pqh"><h2>問題6　ヒトのゲノムの大きさ</h2><span class="tag">ゲノムと分化</span><span class="tag k">計算</span></div>
+<div class="pbody"><p class="">ヒトのゲノムは約30億塩基対、遺伝子は約2万個、アミノ酸の情報をもつ部分はゲノム全体の約1.5％である。となり合う塩基対の間かくは 0.34 nm（1 nm ＝ 10億分の1 m）とする。</p><p class="sq">(1) ゲノムとは何か。簡単に答えよ。</p><p class="sq">(2) ヒトの体細胞1個には、ゲノムが何組あるか。</p><p class="sq">(3) アミノ酸の情報をもつ部分は、合わせて何塩基対か。</p><p class="sq">(4) 遺伝子1個では、平均して何塩基対か。また、何個のアミノ酸の情報にあたるか。</p><p class="sq">(5) 体細胞1個のDNAを全部つなぐと、約何mか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp6">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="その生物が生きるのに必要な、1組の遺伝情報（DNAの全体）"></button></li><li><b>(2)</b> <button class="bl" data-a="2組"></button></li><li><b>(3)</b> <button class="bl" data-a="4500万塩基対"></button></li><li><b>(4)</b> <button class="bl" data-a="2250塩基対、750個"></button></li><li><b>(5)</b> <button class="bl" data-a="約2 m"></button></li></ul>
+<p class="kai"><b>解説</b>　(3) 30億×0.015＝4500万。(4) 4500万÷2万＝2250。3塩基で1アミノ酸なので 2250÷3＝750。(5) 30億×2×0.34 nm＝20.4億 nm＝約2.0 m。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K2-3_hatsugen-genome.html#s5">K2-3 ゲノム →</a></div></div>
+</article><article class="pq" id="qp7" data-unit="ゲノムと分化" data-kind="考察">
+<div class="pqh"><h2>問題7　分化した細胞の遺伝子</h2><span class="tag">ゲノムと分化</span><span class="tag k">考察</span></div>
+<div class="pbody"><div style="overflow-x:auto"><table class="tb"><thead><tr><th>遺伝子</th><th>肝臓の細胞</th><th>すい臓のB細胞</th><th>水晶体の細胞</th></tr></thead><tbody><tr><td>アルブミン（血しょうのタンパク質）</td><td>○</td><td>×</td><td>×</td></tr><tr><td>インスリン</td><td>×</td><td>○</td><td>×</td></tr><tr><td>クリスタリン（レンズのタンパク質）</td><td>×</td><td>×</td><td>○</td></tr><tr><td>呼吸の酵素</td><td>○</td><td>○</td><td>○</td></tr></tbody></table></div><p class="">○はmRNAがあったこと、×はなかったことを表す。</p><p class="sq">(1) 水晶体の細胞に、インスリンの遺伝子のDNAはあるか。</p><p class="sq">(2) 細胞の種類によって、○のつき方がちがうのはなぜか。</p><p class="sq">(3) 呼吸の酵素の遺伝子が、どの細胞でも○なのはなぜか。</p><p class="sq">(4) おたまじゃくしの腸の細胞の核を、核をはたらかなくした卵に移植すると、カエルに育つものがあった。このことからわかることを答えよ。</p><p class="sq">(5) ユスリカのだ腺染色体で、ふくらんで見える部分を何というか。そこでは何がさかんか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp7">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="ある"></button></li><li><b>(2)</b> <button class="bl" data-a="細胞の種類によって、はたらく（発現する）遺伝子がちがうから"></button></li><li><b>(3)</b> <button class="bl" data-a="どの細胞も生きるためにエネルギーが必要だから"></button></li><li><b>(4)</b> <button class="bl" data-a="分化した細胞の核にも、体全体をつくるすべての遺伝情報が残っている"></button></li><li><b>(5)</b> <button class="bl" data-a="パフ・転写（RNAの合成）"></button></li></ul>
+<p class="kai"><b>解説</b>　ヒトの体の細胞は、ふつうどれも同じDNAをもつ。ちがうのは「どの遺伝子を使っているか」。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K2-3_hatsugen-genome.html#s4">K2-3 分化と遺伝子の発現 →</a><a class="go" href="K2-3_hatsugen-genome.html#s6">K2-3 だ腺染色体とパフ →</a><a class="go" href="K2-3_hatsugen-genome.html#s7">K2-3 分化した細胞の遺伝情報：核移植とiPS細胞 →</a></div></div>
+</article><article class="pq" id="qp8" data-unit="DNAのつくり" data-kind="実験・技能">
+<div class="pqh"><h2>問題8　DNAを取り出す実験</h2><span class="tag">DNAのつくり</span><span class="tag k">実験・技能</span></div>
+<div class="pbody"><p class="">ブロッコリーの花芽をすりつぶし、食塩と中性洗剤を入れた水を加えて静かに混ぜた。ガーゼでこし、その液に冷たいエタノールを静かに注ぐと、白い糸のようなものが出てきた。</p><p class="sq">(1) 茎ではなく花芽を使うのはなぜか。</p><p class="sq">(2) 中性洗剤を加えるのは何のためか。</p><p class="sq">(3) 冷たいエタノールを加えると白い糸が出てくるのは、DNAのどんな性質によるか。</p><p class="sq">(4) 白い糸がDNAをふくむことを確かめるには、どうすればよいか。</p><p class="sq">(5) ニワトリの肉、肝臓、卵白のうち、DNAを取り出しにくいものはどれか。理由も答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp8">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="小さな細胞がたくさん集まっていて、同じ重さにふくまれる核（DNA）が多いから"></button></li><li><b>(2)</b> <button class="bl" data-a="細胞膜や核膜をこわして、DNAを外に出すため"></button></li><li><b>(3)</b> <button class="bl" data-a="エタノールにとけにくい性質"></button></li><li><b>(4)</b> <button class="bl" data-a="酢酸オルセイン液などの染色液をかけ、赤く染まるかを見る"></button></li><li><b>(5)</b> <button class="bl" data-a="卵白。細胞がほとんどふくまれていないから"></button></li></ul>
+<p class="kai"><b>解説</b>　強くかき混ぜるとDNAの長い鎖が切れてしまうので、静かに混ぜるのもポイント。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K2-1_idenshi-dna.html#s4">K2-1 DNAを取り出す実験 →</a></div></div>
+</article>
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 生物基礎 第2章 遺伝子とそのはたらき 入試問題（類題）　※入試頻出テーマをもとに本教材で作成したオリジナルの類題です。</footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const U=["すべて", "DNAのつくり", "複製と細胞周期", "タンパク質の合成", "ゲノムと分化"];
+$("#chips").innerHTML=U.map((u,i)=>`<button class="tab chipb" data-u="${i}" aria-pressed="${i===0}">${u}</button>`).join("");
+$$(".chipb").forEach(b=>b.addEventListener("click",()=>{$$(".chipb").forEach(x=>x.setAttribute("aria-pressed",x===b));const u=U[+b.dataset.u];$$(".pq").forEach(q=>q.hidden=!(u==="すべて"||q.dataset.unit===u))}));
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.addEventListener("click",()=>{b.classList.toggle("open");sync()})});
+const lbl=(bs,s)=>bs.some(b=>b.classList.contains("open"))?s+"答えをはがす":s+"答えをもどす";
+function sync(){$$("[data-peel]").forEach(btn=>btn.textContent=lbl($$("#"+btn.dataset.peel+" .bl"),"この問題の"));$("#peelAll").textContent=lbl($$(".bl"),"ぜんぶの")+($$(".bl").some(b=>b.classList.contains("open"))?"（隠す）":"")}
+$$("[data-peel]").forEach(btn=>btn.addEventListener("click",()=>{const bs=$$("#"+btn.dataset.peel+" .bl");const hide=bs.some(b=>b.classList.contains("open"));bs.forEach(b=>b.classList.toggle("open",!hide));sync()}));
+$("#peelAll").addEventListener("click",()=>{const hide=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!hide));sync()});
+}
+</script>
+</body>
+</html>

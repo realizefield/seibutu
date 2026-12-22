@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>/* GAMBA体験版の見張り：体験版の入口を開いたブラウザだけで働きます */try{if(parseInt(localStorage.getItem("gamba_demo_start"),10)){var g=document.createElement("script");g.src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js";document.head.appendChild(g);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>遺伝情報の計算と実験を読みとく｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第2編 遺伝情報の発現と発生 ／ 第3章 遺伝情報の発現</div>
+  <h1>6. 遺伝情報の計算と実験を読みとく</h1>
+  <p>DNAの計算は、「何個」「何倍」を1つずつ書き出せば、かけ算とわり算だけで解けます。実験は、結果のちがいがどこで生まれたかを探しましょう。</p>
+  <div class="hero"><svg viewBox="0 0 760 150" role="img" aria-label="細胞のDNA量、DNAの長さ、電気泳動"><g font-weight="700"><path d="M40 125 L70 125 C85 125 88 25 100 25 C112 25 115 100 130 108 L190 108 C200 108 203 75 212 75 C221 75 224 125 240 125z" fill="#bfe3ff" stroke="#2d7fb5" stroke-width="3" stroke-linejoin="round"/><text x="140" y="146" font-size="15" style="fill:var(--ink)" text-anchor="middle">細胞ごとのDNA量</text><line x1="300" y1="70.0" x2="300" y2="70.0" stroke="#c9a95a" stroke-width="3"/><line x1="320" y1="91.93315346956953" x2="320" y2="48.06684653043047" stroke="#c9a95a" stroke-width="3"/><line x1="340" y1="97.26773366458946" x2="340" y2="42.732266335410536" stroke="#c9a95a" stroke-width="3"/><line x1="360" y1="81.96663664654723" x2="360" y2="58.03336335345277" stroke="#c9a95a" stroke-width="3"/><line x1="380" y1="57.60942758774413" x2="380" y2="82.39057241225586" stroke="#c9a95a" stroke-width="3"/><line x1="400" y1="42.629156705377284" x2="400" y2="97.37084329462272" stroke="#c9a95a" stroke-width="3"/><line x1="420" y1="48.36259434843236" x2="420" y2="91.63740565156763" stroke="#c9a95a" stroke-width="3"/><line x1="440" y1="70.47078921356179" x2="440" y2="69.52921078643821" stroke="#c9a95a" stroke-width="3"/><line x1="460" y1="92.22270018777628" x2="460" y2="47.77729981222372" stroke="#c9a95a" stroke-width="3"/><path d="M300.0 70.0 L302.0 72.5 L304.0 75.0 L306.0 77.5 L308.0 79.9 L310.0 82.2 L312.0 84.4 L314.0 86.5 L316.0 88.5 L318.0 90.3 L320.0 91.9 L322.0 93.4 L324.0 94.7 L326.0 95.8 L328.0 96.7 L330.0 97.3 L332.0 97.8 L334.0 98.0 L336.0 98.0 L338.0 97.7 L340.0 97.3 L342.0 96.6 L344.0 95.7 L346.0 94.6 L348.0 93.3 L350.0 91.8 L352.0 90.1 L354.0 88.3 L356.0 86.3 L358.0 84.2 L360.0 82.0 L362.0 79.6 L364.0 77.2 L366.0 74.8 L368.0 72.3 L370.0 69.8 L372.0 67.2 L374.0 64.8 L376.0 62.3 L378.0 59.9 L380.0 57.6 L382.0 55.4 L384.0 53.3 L386.0 51.4 L388.0 49.6 L390.0 47.9 L392.0 46.5 L394.0 45.2 L396.0 44.1 L398.0 43.3 L400.0 42.6 L402.0 42.2 L404.0 42.0 L406.0 42.0 L408.0 42.3 L410.0 42.8 L412.0 43.5 L414.0 44.4 L416.0 45.5 L418.0 46.9 L420.0 48.4 L422.0 50.0 L424.0 51.9 L426.0 53.9 L428.0 56.0 L430.0 58.2 L432.0 60.6 L434.0 63.0 L436.0 65.5 L438.0 68.0 L440.0 70.5 L442.0 73.0 L444.0 75.5 L446.0 77.9 L448.0 80.3 L450.0 82.6 L452.0 84.8 L454.0 86.9 L456.0 88.8 L458.0 90.6 L460.0 92.2" fill="none" stroke="#e4572e" stroke-width="5" stroke-linejoin="round"/><path d="M300.0 70.0 L302.0 67.5 L304.0 65.0 L306.0 62.5 L308.0 60.1 L310.0 57.8 L312.0 55.6 L314.0 53.5 L316.0 51.5 L318.0 49.7 L320.0 48.1 L322.0 46.6 L324.0 45.3 L326.0 44.2 L328.0 43.3 L330.0 42.7 L332.0 42.2 L334.0 42.0 L336.0 42.0 L338.0 42.3 L340.0 42.7 L342.0 43.4 L344.0 44.3 L346.0 45.4 L348.0 46.7 L350.0 48.2 L352.0 49.9 L354.0 51.7 L356.0 53.7 L358.0 55.8 L360.0 58.0 L362.0 60.4 L364.0 62.8 L366.0 65.2 L368.0 67.7 L370.0 70.2 L372.0 72.8 L374.0 75.2 L376.0 77.7 L378.0 80.1 L380.0 82.4 L382.0 84.6 L384.0 86.7 L386.0 88.6 L388.0 90.4 L390.0 92.1 L392.0 93.5 L394.0 94.8 L396.0 95.9 L398.0 96.7 L400.0 97.4 L402.0 97.8 L404.0 98.0 L406.0 98.0 L408.0 97.7 L410.0 97.2 L412.0 96.5 L414.0 95.6 L416.0 94.5 L418.0 93.1 L420.0 91.6 L422.0 90.0 L424.0 88.1 L426.0 86.1 L428.0 84.0 L430.0 81.8 L432.0 79.4 L434.0 77.0 L436.0 74.5 L438.0 72.0 L440.0 69.5 L442.0 67.0 L444.0 64.5 L446.0 62.1 L448.0 59.7 L450.0 57.4 L452.0 55.2 L454.0 53.1 L456.0 51.2 L458.0 49.4 L460.0 47.8" fill="none" stroke="#3b82f6" stroke-width="5" stroke-linejoin="round"/><text x="380" y="146" font-size="15" style="fill:var(--ink)" text-anchor="middle">長さと塩基の数</text><rect x="530" y="15" width="200" height="110" rx="8" fill="#22384d" stroke="#22384d" stroke-width="2"/><rect class="key" x="552" y="30" width="40" height="7" rx="2" fill="#ffe66b" stroke="#ffe66b" stroke-width="0"/><rect class="key" x="552" y="70" width="40" height="7" rx="2" fill="#ffe66b" stroke="#ffe66b" stroke-width="0"/><rect class="key" x="610" y="45" width="40" height="7" rx="2" fill="#ffe66b" stroke="#ffe66b" stroke-width="0"/><rect class="key" x="610" y="88" width="40" height="7" rx="2" fill="#ffe66b" stroke="#ffe66b" stroke-width="0"/><rect class="key" x="668" y="60" width="40" height="7" rx="2" fill="#ffe66b" stroke="#ffe66b" stroke-width="0"/><rect class="key" x="668" y="75" width="40" height="7" rx="2" fill="#ffe66b" stroke="#ffe66b" stroke-width="0"/><rect class="key" x="668" y="100" width="40" height="7" rx="2" fill="#ffe66b" stroke="#ffe66b" stroke-width="0"/><text x="630" y="146" font-size="15" style="fill:var(--ink)" text-anchor="middle">DNAを切って並べる</text></g></svg></div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 細胞周期とDNA量</a>
+ <a class="tab" href="#s2">2 DNAの長さ</a>
+ <a class="tab" href="#s3">3 こわれたオペロン</a>
+ <a class="tab" href="#s4">4 制限酵素の地図</a>
+ <a class="tab" href="#s5">5 PCRの計算</a>
+ <a class="tab" href="#s6">6 イントロンの輪</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>DNA量から細胞周期の時間を求める</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+<p>増えている細胞を集めて、1個ずつDNA量をはかると、細胞周期のどこにいるかがわかります。DNAは <button class="bl" data-a="S期"></button> に2倍になり、分裂が終わると半分にもどります。</p><div class="fig"><svg viewBox="0 0 760 250" role="img" aria-label="DNA量1の細胞が60%、1と2の間が25%、2の細胞が15%のグラフ"><g font-weight="700"><line x1="80" y1="195" x2="560" y2="195" stroke="#7d8f87" stroke-width="2"/><line x1="80" y1="195" x2="80" y2="30" stroke="#7d8f87" stroke-width="2"/><text x="560" y="229" font-size="13" style="fill:var(--ink)" text-anchor="end">細胞1個あたりのDNA量</text><text x="84" y="22" font-size="13" style="fill:var(--ink)" text-anchor="start">細胞の数</text><path d="M110 194 C150 190 155 45 180 45 C205 45 205 160 235 163 L375 163 C395 163 400 110 420 110 C440 110 445 190 475 194z" fill="#bfe3ff" stroke="#2d7fb5" stroke-width="4" stroke-linejoin="round"/><line x1="225" y1="40" x2="225" y2="195" stroke="#ffb400" stroke-width="2" stroke-dasharray="6 5"/><line x1="385" y1="40" x2="385" y2="195" stroke="#ffb400" stroke-width="2" stroke-dasharray="6 5"/><text x="180" y="214" font-size="16" style="fill:var(--ink)" text-anchor="middle">1</text><text x="420" y="214" font-size="16" style="fill:var(--ink)" text-anchor="middle">2</text><text x="150" y="40" font-size="15" style="fill:var(--ink)" text-anchor="middle">A 60％</text><text x="305" y="120" font-size="15" style="fill:var(--ink)" text-anchor="middle">B 25％</text><text x="450" y="80" font-size="15" style="fill:var(--ink)" text-anchor="middle">C 15％</text><text x="305" y="142" font-size="13" style="fill:var(--ink)" text-anchor="middle">（合成の途中）</text><text x="600" y="80" font-size="16" style="fill:var(--ink)" text-anchor="start">A＝G₁期</text><text x="600" y="110" font-size="16" style="fill:var(--ink)" text-anchor="start">B＝S期</text><text x="600" y="140" font-size="16" style="fill:var(--ink)" text-anchor="start">C＝G₂期とM期</text></g></svg><div class="cap">DNA量が1と2の間にある細胞は、DNAを合成している途中</div></div><div class="card"><h3>例題：細胞周期が20時間のとき</h3><p>細胞がばらばらの時期にいるとき、<span class="mk">時間の長さ≒細胞の割合</span> と考えます。</p><p>G₁期：20×0.60＝<button class="bl" data-a="12時間"></button>　S期：20×0.25＝<button class="bl" data-a="5時間"></button></p><p>G₂期とM期：20×0.15＝<span class="mk">3時間</span></p><p>顕微鏡で見ると、分裂している細胞（M期）は全体の5％。M期：20×0.05＝1時間。だからG₂期は 3−1＝<button class="bl" data-a="2時間"></button>。</p></div><div style="overflow-x:auto"><table class="tb"><thead><tr><th>加える薬</th><th>どこで止まる？</th><th>グラフの山</th></tr></thead><tbody><tr><td>DNAの合成を止める薬</td><td>S期に進めない</td><td>DNA量 <span class="mk">1 付近</span> に集まる</td></tr><tr><td>紡錘体をこわす薬</td><td>M期が終わらない</td><td>DNA量 <button class="bl" data-a="2"></button> に集まる</td></tr></tbody></table></div><div class="point"><b class="lbl">必須ポイント</b>DNA量 <span class="mk">1＝G₁期</span>、<span class="mk">1〜2＝S期</span>、<span class="mk">2＝G₂期とM期</span>。時間＝細胞周期×割合。</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>DNAの長さと、複製の速さを計算する</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+<p>DNAの長さは、とても小さな数と、とても大きな数のかけ算です。<span class="mk">単位をそろえて</span>、順番に計算しましょう。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>覚えておく数</th><th>値</th></tr></thead><tbody><tr><td>となり合う塩基対の間</td><td>0.34 nm（10塩基対で1回転＝3.4 nm）</td></tr><tr><td>1 nm</td><td>1 mm の100万分の1（10⁻⁹ m）</td></tr><tr><td>アミノ酸1個に必要な塩基</td><td><button class="bl" data-a="3"></button> 個</td></tr></tbody></table></div><div class="card"><h3>例題1：大腸菌のDNAの長さ</h3><p>大腸菌のDNAは 4.6×10⁶ 塩基対。</p><p>4.6×10⁶×0.34 nm＝約1.56×10⁶ nm＝約 <button class="bl" data-a="1.6 mm"></button></p><p>体の長さ約2 μm の菌の中に、その約800倍の長さのDNAが折りたたまれています。</p></div><div class="card"><h3>例題2：ヒトの細胞1個のDNAの長さ</h3><p>ヒトのゲノムは約30億（3.0×10⁹）塩基対。体細胞にはその <button class="bl" data-a="2"></button> 組分があります。</p><p>6.0×10⁹×0.34 nm＝2.04×10⁹ nm＝約 <button class="bl" data-a="2 m"></button></p></div><div class="card"><h3>例題3：複製の速さ</h3><p>大腸菌は、1か所の複製起点から <span class="mk">両方向</span> へ、約40分で全部を複製します。</p><p>片側が進む長さは 4.6×10⁶÷2＝2.3×10⁶ 塩基対。40分＝2400秒。</p><p>2.3×10⁶÷2400＝1秒に約 <button class="bl" data-a="960"></button> 塩基対</p></div><div class="card"><h3>例題4：タンパク質の大きさ</h3><p>mRNAのうち、アミノ酸を指定する部分が1200塩基（終止コドンはふくまない）。アミノ酸は 1200÷3＝400個。アミノ酸1個の平均の分子量を110とすると、分子量は約 400×110＝<button class="bl" data-a="44000"></button>。</p><p>終止コドンもふくめて1200塩基なら、最後の1コドンはアミノ酸にならないので399個です。</p></div><div class="note">真核生物の複製起点は、1本の染色体にたくさんあります。だから大腸菌の約1000倍の長さのDNAでも、数時間で複製できます。</div><div class="point"><b class="lbl">必須ポイント</b>長さ＝塩基対の数×<span class="mk">0.34 nm</span>。両方向に複製するので、片側は<span class="mk">÷2</span>。塩基の数÷<span class="mk">3</span>＝アミノ酸の数。</div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>こわれたオペロンを調べる</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+<p>ラクトースオペロン（→ <a href="3-4_hatsugen-chousetsu.html#s2">3-4</a>）の、どこか1か所がこわれた大腸菌を調べます。グルコースはない条件とします。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>こわれた所</th><th>ラクトースなし</th><th>ラクトースあり</th><th>理由</th></tr></thead><tbody><tr><td>なし（野生型）</td><td>つくらない</td><td>つくる</td><td>ふつうに調節される</td></tr><tr><td><span class="mk">リプレッサー</span> の遺伝子</td><td><button class="bl" data-a="つくる"></button></td><td>つくる</td><td>ブレーキがない</td></tr><tr><td><span class="mk">オペレーター</span></td><td><button class="bl" data-a="つくる"></button></td><td>つくる</td><td>ブレーキがかかる場所がない</td></tr><tr><td><span class="mk">プロモーター</span></td><td>つくらない</td><td><button class="bl" data-a="つくらない"></button></td><td>RNAポリメラーゼが結合できない</td></tr></tbody></table></div><h3>正常なDNAをもう1本入れると？</h3><p>リプレッサーの故障と、オペレーターの故障は、結果が同じで区別できません。そこで、正常な部分をもつDNAをもう1本入れて比べます。</p><div class="fig"><svg viewBox="0 0 760 250" role="img" aria-label="リプレッサーは細胞の中を動いて別のDNAにも結合できる。オペレーターは同じDNAの遺伝子だけに影響する"><g font-weight="700"><line x1="60" y1="70" x2="560" y2="70" stroke="#7d8f87" stroke-width="6"/><rect x="74" y="50" width="142" height="40" rx="5" fill="#c9b6f2" stroke="#6b5a3a" stroke-width="2"/><text x="145.0" y="75.04" font-size="14" fill="#1b2622" text-anchor="middle">リプレッサー遺伝子</text><rect x="250" y="50" width="110" height="40" rx="5" fill="#ffd93d" stroke="#6b5a3a" stroke-width="2"/><text x="305.0" y="75.04" font-size="14" fill="#1b2622" text-anchor="middle">オペレーター</text><rect x="380" y="50" width="150" height="40" rx="5" fill="#a9e08d" stroke="#6b5a3a" stroke-width="2"/><text x="455.0" y="75.04" font-size="14" fill="#1b2622" text-anchor="middle">分解酵素の遺伝子</text><line x1="60" y1="185" x2="560" y2="185" stroke="#7d8f87" stroke-width="6"/><rect x="74" y="165" width="142" height="40" rx="5" fill="#dfe5e2" stroke="#6b5a3a" stroke-width="2"/><text x="145.0" y="190.04" font-size="14" fill="#1b2622" text-anchor="middle">こわれている</text><rect x="250" y="165" width="110" height="40" rx="5" fill="#ffd93d" stroke="#6b5a3a" stroke-width="2"/><text x="305.0" y="190.04" font-size="14" fill="#1b2622" text-anchor="middle">オペレーター</text><rect x="380" y="165" width="150" height="40" rx="5" fill="#a9e08d" stroke="#6b5a3a" stroke-width="2"/><text x="455.0" y="190.04" font-size="14" fill="#1b2622" text-anchor="middle">分解酵素の遺伝子</text><path d="M145 92 C150 130 250 130 295 165" fill="none" stroke="#7a5cc0" stroke-width="4" stroke-linejoin="round" stroke-dasharray="7 5"/><ellipse class="key" cx="205" cy="127" rx="52" ry="18" fill="#b79be8" stroke="#7a5cc0" stroke-width="2"/><text x="205" y="132.04" font-size="14" fill="#1b2622" text-anchor="middle">リプレッサー</text><text x="660" y="76" font-size="15" style="fill:var(--ink)" text-anchor="middle">自分のDNA</text><text x="660" y="191" font-size="15" style="fill:var(--ink)" text-anchor="middle">もう1本のDNA</text><text x="425" y="132" font-size="15" style="fill:var(--ink)" text-anchor="middle">リプレッサーは、もう1本のDNAにもとどく</text><text x="320" y="238" font-size="15" style="fill:var(--ink)" text-anchor="middle">オペレーターは動けない。となりの遺伝子だけを調節する</text></g></svg><div class="cap">リプレッサーはタンパク質なので、細胞の中を動ける</div></div><div style="overflow-x:auto"><table class="tb"><thead><tr><th>こわれた所</th><th>正常な「その部分」をもう1本のDNAで入れると</th></tr></thead><tbody><tr><td>リプレッサーの遺伝子</td><td>正常なリプレッサーがとどくので、調節が <button class="bl" data-a="もどる"></button></td></tr><tr><td>オペレーター</td><td>こわれたオペレーターのとなりの遺伝子は、つくり続ける（<button class="bl" data-a="もどらない"></button>）</td></tr></tbody></table></div><div class="point"><b class="lbl">必須ポイント</b><span class="mk">つくられて動くもの</span>（タンパク質）の故障は、もう1本で直る。<span class="mk">DNAの上の目印</span>の故障は、直らない。</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>制限酵素で切って地図をつくる</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+<p>制限酵素は、決まった塩基配列の所でDNAを切ります。できた断片の大きさから、切れる場所の <button class="bl" data-a="地図"></button> をつくれます。</p><div class="fig"><svg viewBox="0 0 760 270" role="img" aria-label="EcoRIでは7と3、BamHIでは8と2、両方では5と3と2のバンドになる"><g font-weight="700"><rect x="20" y="20" width="330" height="235" rx="8" fill="#22384d" stroke="#22384d" stroke-width="2"/><text x="120" y="44" font-size="14" fill="#ffffff" text-anchor="middle">EcoRⅠ</text><rect class="key" x="95" y="117" width="50" height="8" rx="2" fill="#ffe66b" stroke="#ffe66b" stroke-width="0"/><text x="157" y="126" font-size="14" fill="#ffffff" text-anchor="middle">7</text><rect class="key" x="95" y="193" width="50" height="8" rx="2" fill="#ffe66b" stroke="#ffe66b" stroke-width="0"/><text x="157" y="202" font-size="14" fill="#ffffff" text-anchor="middle">3</text><text x="208" y="44" font-size="14" fill="#ffffff" text-anchor="middle">BamHⅠ</text><rect class="key" x="183" y="98" width="50" height="8" rx="2" fill="#ffe66b" stroke="#ffe66b" stroke-width="0"/><text x="245" y="107" font-size="14" fill="#ffffff" text-anchor="middle">8</text><rect class="key" x="183" y="212" width="50" height="8" rx="2" fill="#ffe66b" stroke="#ffe66b" stroke-width="0"/><text x="245" y="221" font-size="14" fill="#ffffff" text-anchor="middle">2</text><text x="296" y="44" font-size="14" fill="#ffffff" text-anchor="middle">両方</text><rect class="key" x="271" y="155" width="50" height="8" rx="2" fill="#ffe66b" stroke="#ffe66b" stroke-width="0"/><text x="333" y="164" font-size="14" fill="#ffffff" text-anchor="middle">5</text><rect class="key" x="271" y="193" width="50" height="8" rx="2" fill="#ffe66b" stroke="#ffe66b" stroke-width="0"/><text x="333" y="202" font-size="14" fill="#ffffff" text-anchor="middle">3</text><rect class="key" x="271" y="212" width="50" height="8" rx="2" fill="#ffe66b" stroke="#ffe66b" stroke-width="0"/><text x="333" y="221" font-size="14" fill="#ffffff" text-anchor="middle">2</text><line x1="48" y1="75" x2="48.0" y2="225.0" stroke="#9fd0ff" stroke-width="3"/><path d="M48 235 L42.0 225.0 L54.0 225.0z" fill="#9fd0ff"/><text x="48" y="64" font-size="14" fill="#fff" text-anchor="middle">大</text><text x="48" y="252" font-size="14" fill="#fff" text-anchor="middle">小</text><line x1="400" y1="120" x2="720" y2="120" stroke="#3b82f6" stroke-width="10"/><text x="560" y="60" font-size="15" style="fill:var(--ink)" text-anchor="middle">10 kb（10000塩基対）のDNA</text><line x1="496" y1="100" x2="496" y2="140" stroke="#e4572e" stroke-width="5"/><text x="496" y="92" font-size="14" fill="#b93a16" text-anchor="middle">EcoRⅠ</text><line x1="656" y1="100" x2="656" y2="140" stroke="#118a55" stroke-width="5"/><text x="656" y="92" font-size="14" fill="#118a55" text-anchor="middle">BamHⅠ</text><text x="448" y="160" font-size="17" style="fill:var(--ink)" text-anchor="middle">3</text><text x="576" y="160" font-size="17" style="fill:var(--ink)" text-anchor="middle">5</text><text x="688" y="160" font-size="17" style="fill:var(--ink)" text-anchor="middle">2</text><text x="560" y="205" font-size="15" style="fill:var(--ink)" text-anchor="middle">3＋5＋2＝10。合計はいつも10になる</text></g></svg><div class="cap">断片の大きさの単位は kb（1000塩基対）</div></div><ol><li>EcoRⅠだけ：7と3。端から3の所で切れる。</li><li>BamHⅠだけ：8と2。端から2の所で切れる。</li><li>両方で切ると5と3と2。<button class="bl" data-a="7"></button> のバンドが消えて5と2になったので、BamHⅠが切るのは7の断片の中。</li><li>だから、EcoRⅠは左端から3、BamHⅠは右端から2の所にある。</li></ol><div class="card"><h3>切れる回数の目安</h3><p>6塩基の配列を見分ける酵素は、4種類の塩基が6つ並ぶので、4⁶＝<button class="bl" data-a="4096"></button> 塩基対に1回くらいの割合で切ると考えられます。</p></div><div style="overflow-x:auto"><table class="tb"><thead><tr><th>DNAの形</th><th>n か所で切ると</th></tr></thead><tbody><tr><td>線状（ひも）</td><td>n＋1 本</td></tr><tr><td>環状（輪。プラスミドなど）</td><td><button class="bl" data-a="n"></button> 本</td></tr></tbody></table></div><div class="point"><b class="lbl">必須ポイント</b>断片の<span class="mk">合計はもとの長さ</span>。2つの酵素で切って<span class="mk">消えたバンド</span>に注目する。</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s5" data-sec="s5">
+ <div class="sec-head"><h2><span class="no">5</span>PCRの計算とプライマー</h2><div class="abc" data-k="s5">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+<p>PCR法（→ <a href="3-5_biotech.html#s3">3-5</a>）では、1サイクルごとにDNAが2倍になります。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>サイクル</th><th>2本鎖DNAの総数</th><th>ちょうど目的の長さの2本鎖</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>0</td></tr><tr><td>2</td><td>4</td><td>0</td></tr><tr><td><span class="mk">3</span></td><td>8</td><td><button class="bl" data-a="2"></button></td></tr><tr><td>4</td><td>16</td><td>8</td></tr><tr><td>n</td><td><button class="bl" data-a="2ⁿ"></button></td><td>2ⁿ−2n</td></tr></tbody></table></div><p>はじめの2サイクルでは、目的の部分より長いDNAしかできません。くり返すうちに、ほとんどが目的の長さになります。10サイクルでは1024本のうち、2¹⁰−20＝<span class="mk">1004本</span> です。</p><div class="card"><h3>プライマーを選ぶ</h3><p>ふやしたい部分の片方の鎖が、次の配列だとします。</p><p>5′−ATGCCT ……（中略）…… GGATCA−3′</p><p>左のプライマーは、この鎖と同じ 5′−<button class="bl" data-a="ATGCCT"></button>−3′。相手の鎖に結合します。</p><p>右のプライマーは、GGATCA に結合する相補的な鎖を <span class="mk">5′から</span> 読んで、5′−<button class="bl" data-a="TGATCC"></button>−3′。</p></div><div class="note">プライマーは、かならず「3′の端がふやす部分の内側を向く」ように選びます。DNAポリメラーゼは5′→3′の向きにしかのばせないからです。</div><div class="point"><b class="lbl">必須ポイント</b>n サイクルで<span class="mk">2ⁿ本</span>。目的の長さの2本鎖は<span class="mk">3サイクル目</span>から。右のプライマーは<span class="mk">相補的にして、逆から読む</span>。</div>
+ <div class="tool"><button class="btn" data-all="s5">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s6" data-sec="s6">
+ <div class="sec-head"><h2><span class="no">6</span>イントロンを目で見る実験</h2><div class="abc" data-k="s6">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+<p>真核生物の遺伝子のDNA（1本鎖）と、完成したmRNAを混ぜると、相補的な部分どうしが結合します。電子顕微鏡で見ると、輪のようにあまった部分が見えます。</p><div class="fig"><svg viewBox="0 0 760 210" role="img" aria-label="mRNAと鋳型DNAを結合させると、イントロンの部分だけがあまって輪になる"><g font-weight="700"><path d="M60 130 H220 C190 20 330 20 300 130 H440 C410 30 540 30 510 130 H700" fill="none" stroke="#3b82f6" stroke-width="6" stroke-linejoin="round"/><path class="key" d="M60 142 H700" fill="none" stroke="#e4572e" stroke-width="5" stroke-linejoin="round"/><text x="140" y="170" font-size="15" style="fill:var(--ink)" text-anchor="middle">エキソン1</text><text x="370" y="170" font-size="15" style="fill:var(--ink)" text-anchor="middle">エキソン2</text><text x="605" y="170" font-size="15" style="fill:var(--ink)" text-anchor="middle">エキソン3</text><text x="260" y="30" font-size="15" style="fill:var(--ink)" text-anchor="middle">イントロン</text><text x="475" y="40" font-size="15" style="fill:var(--ink)" text-anchor="middle">イントロン</text><text x="640" y="112" font-size="14" fill="#1d5fd0" text-anchor="middle">DNA（鋳型）</text><text x="640" y="196" font-size="14" fill="#b93a16" text-anchor="middle">mRNA</text></g></svg><div class="cap">mRNAに相手がいない部分が、輪（ループ）になる</div></div><p>あまった部分は、<button class="bl" data-a="スプライシング"></button> で取りのぞかれた <button class="bl" data-a="イントロン"></button> です。<span class="mk">輪の数＝イントロンの数</span>。この図では2つなので、エキソンは3つあります。</p><div class="card"><h3>選択的スプライシングの数え方</h3><p>エキソンが1〜4まであり、1と4はかならず使い、2と3はそれぞれ「使う・使わない」を選べるとします。</p><p>できるmRNAは 2×2＝<button class="bl" data-a="4種類"></button>。1-2-3-4、1-2-4、1-3-4、1-4 です。</p></div><p>ヒトの遺伝子は約2万個なのに、タンパク質が10万種類ほどもあるといわれるのは、このしくみがあるからです。</p><div class="point"><b class="lbl">必須ポイント</b>輪になるのは<span class="mk">DNAのイントロン</span>。選べるエキソンがn個なら、mRNAは最大<span class="mk">2ⁿ種類</span>。</div>
+ <div class="tool"><button class="btn" data-all="s6">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第3章 遺伝情報の発現 ／ 6. 遺伝情報の計算と実験を読みとく</footer>
+
+<script>
+{
+const Q=[
+ {q:"細胞周期24時間。DNA量が1と2の間の細胞は25％だった。S期の長さは？",c:["12時間", "18時間", "6時間"],a:2,s:"s1"},
+ {q:"紡錘体をこわす薬を加えて待つと、細胞1個のDNA量はどこに集まる？",c:["G₁期と同じ所", "G₁期の2倍の所", "G₁期の半分の所"],a:1,s:"s1"},
+ {q:"1000塩基対のDNAの長さは？",c:["3400 nm", "34 nm", "340 nm"],a:2,s:"s2"},
+ {q:"翻訳される部分が900塩基のmRNA。終止コドンもふくむとき、アミノ酸の数は？",c:["300個", "900個", "299個"],a:2,s:"s2"},
+ {q:"ラクトースがなくても分解酵素をつくり続ける大腸菌。こわれている可能性があるのは？",c:["分解酵素の遺伝子", "リプレッサーの遺伝子", "プロモーター"],a:1,s:"s3"},
+ {q:"正常なDNAをもう1本入れても、調節がもどらなかった。こわれていたのは？",c:["リプレッサーの遺伝子", "オペレーター", "ラクトース"],a:1,s:"s3"},
+ {q:"環状のプラスミドを、2か所で切る酵素で切った。断片は何本？",c:["2本", "3本", "1本"],a:0,s:"s4"},
+ {q:"10 kbの線状DNA。酵素Xで4と6、酵素Yで1と9、両方で1と3と6になった。Yが切ったのはXの断片のどれ？",c:["両方", "4", "6"],a:1,s:"s4"},
+ {q:"PCRを5サイクル行った。1本の2本鎖DNAは何本になる？",c:["32本", "10本", "25本"],a:0,s:"s5"},
+ {q:"5′−AAGCTC−3′ の部分に結合するプライマーは？",c:["5′−GAGCTT−3′", "5′−TTCGAG−3′", "5′−AAGCTC−3′"],a:0,s:"s5"},
+ {q:"DNAとmRNAを結合させると、輪が3つ見えた。イントロンはいくつ？",c:["4つ", "2つ", "3つ"],a:2,s:"s6"},
+ {q:"5つのエキソンのうち、両端は必ず使い、間の3つは自由に選べる。mRNAは最大何種類？",c:["8種類", "6種類", "3種類"],a:0,s:"s6"}
+];
+const S=[
+ ["s1", "DNA量：1＝{G₁期}／1と2の間＝{S期}／2＝{G₂期とM期}"],
+ ["s1", "各時期の時間＝細胞周期×{細胞の割合}"],
+ ["s2", "DNAの長さ＝塩基対の数×{0.34} nm。ヒトの体細胞1個で約{2 m}"],
+ ["s2", "両方向に複製→片側が進むのは全体の{半分}"],
+ ["s3", "{リプレッサー}の故障は正常なDNAを入れると直る／{オペレーター}の故障は直らない"],
+ ["s3", "プロモーターがこわれると、ラクトースがあっても{つくらない}"],
+ ["s4", "n か所で切ると、線状DNAは{n＋1}本、環状DNAは{n}本"],
+ ["s4", "6塩基を見分ける酵素は、約{4096}塩基対に1回切る"],
+ ["s5", "PCR：nサイクルで{2ⁿ}倍。目的の長さの2本鎖は{3}サイクル目からできる"],
+ ["s5", "右のプライマー＝相補的な配列にして{逆}から読む（5′→3′）"],
+ ["s6", "DNA−mRNAの輪＝{イントロン}。輪の数＝イントロンの数"]
+];
+const names={"s1": "細胞周期とDNA量", "s2": "DNAの長さ", "s3": "こわれたオペロン", "s4": "制限酵素の地図", "s5": "PCRの計算", "s6": "イントロンの輪"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-3-6-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>
