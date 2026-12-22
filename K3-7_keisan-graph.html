@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>/* GAMBA体験版の見張り：体験版の入口を開いたブラウザだけで働きます */try{if(parseInt(localStorage.getItem("gamba_demo_start"),10)){var g=document.createElement("script");g.src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js";document.head.appendChild(g);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>計算とグラフで解く体内環境｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">生物基礎 ／ 第3章 ヒトのからだの調節</div>
+  <h1>7. 計算とグラフで解く体内環境</h1>
+  <p>「体液と血液の循環」「肝臓と腎臓」で学んだことを、入試でよく出る計算とグラフの形で練習します。使うのは引き算・かけ算・わり算だけ。<span class="mk">「何を何でわるか」</span>がわかれば必ず解けます。</p>
+  <div class="hero">
+   <svg viewBox="0 0 760 170" role="img" aria-label="体内環境を数字で読む3つのテーマ：心臓・ヘモグロビン・腎臓"><rect x="20" y="25" width="225" height="120" rx="16" fill="#ffdfe3" stroke="#ff5a6e" stroke-width="2"/><text x="132" y="65" font-size="20" font-weight="700" text-anchor="middle" fill="#b3172b">心臓</text><text x="132" y="95" font-size="14" font-weight="700" text-anchor="middle" fill="#b3172b">1分に何 L 送り出す？</text><text x="132" y="122" font-size="17" font-weight="700" text-anchor="middle" fill="#b3172b">約 5 L</text><rect x="267" y="25" width="225" height="120" rx="16" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/><text x="380" y="65" font-size="20" font-weight="700" text-anchor="middle" fill="#2a5bb8">ヘモグロビン</text><text x="380" y="95" font-size="14" font-weight="700" text-anchor="middle" fill="#2a5bb8">酸素を何％はなす？</text><text x="380" y="122" font-size="17" font-weight="700" text-anchor="middle" fill="#2a5bb8">グラフを読む</text><rect class="keybox" x="515" y="25" width="225" height="120" rx="16" fill="#fff3a8" stroke="#e0b400" stroke-width="2"/><text x="627" y="65" font-size="20" font-weight="700" text-anchor="middle" fill="#8a6d00">腎臓</text><text x="627" y="95" font-size="14" font-weight="700" text-anchor="middle" fill="#8a6d00">原尿は1日に何 L？</text><text x="627" y="122" font-size="17" font-weight="700" text-anchor="middle" fill="#8a6d00">約 180 L</text></svg>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 心臓の計算</a>
+ <a class="tab" href="#s2">2 酸素解離曲線</a>
+ <a class="tab" href="#s3">3 腎臓の計算</a>
+ <a class="tab" href="#s4">4 糖が尿に出る</a>
+ <a class="tab" href="#s5">5 水と食塩水</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>心臓が送り出す血液の量</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>心室が1回の収縮で送り出す血液の量を <button class="bl" data-a="1回拍出量"></button>、1分間に送り出す量を <button class="bl" data-a="心拍出量"></button> といいます。</p>
+ <div class="point"><b class="lbl">公式</b><span class="mk">心拍出量 ＝ 1回拍出量 × 1分間の拍動数</span><br>例：70 mL × 70回 ＝ 4900 mL ＝ <span class="mk">4.9 L</span></div>
+ <div class="fig"><svg viewBox="0 0 700 310" role="img" aria-label="左心室の容量と圧力の関係を示す輪のグラフ"><defs><marker id="k7a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#d32035"/></marker></defs><path d="M80 40 V240 H330" fill="none" stroke="#7d8f87" stroke-width="2"/><line x1="163.33333333333331" y1="240.0" x2="163.33333333333331" y2="245.0" stroke="#7d8f87" stroke-width="2"/><text x="163.3" y="260.0" font-size="12" font-weight="400" text-anchor="middle" style="fill:var(--ink)">50</text><line x1="280.0" y1="240.0" x2="280.0" y2="245.0" stroke="#7d8f87" stroke-width="2"/><text x="280.0" y="260.0" font-size="12" font-weight="400" text-anchor="middle" style="fill:var(--ink)">120</text><line x1="75.0" y1="240.0" x2="80.0" y2="240.0" stroke="#7d8f87" stroke-width="2"/><text x="71.0" y="244.0" font-size="12" font-weight="400" text-anchor="end" style="fill:var(--ink)">0</text><line x1="75.0" y1="182.9" x2="80.0" y2="182.9" stroke="#7d8f87" stroke-width="2"/><text x="71.0" y="186.9" font-size="12" font-weight="400" text-anchor="end" style="fill:var(--ink)">40</text><line x1="75.0" y1="125.7" x2="80.0" y2="125.7" stroke="#7d8f87" stroke-width="2"/><text x="71.0" y="129.7" font-size="12" font-weight="400" text-anchor="end" style="fill:var(--ink)">80</text><line x1="75.0" y1="68.6" x2="80.0" y2="68.6" stroke="#7d8f87" stroke-width="2"/><text x="71.0" y="72.6" font-size="12" font-weight="400" text-anchor="end" style="fill:var(--ink)">120</text><text x="205.0" y="282" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--ink)">左心室の容量（mL）</text><text x="74" y="28" font-size="13" font-weight="700" text-anchor="start" style="fill:var(--ink)">左心室の圧力（mmHg）</text><polyline class="key" points="163.3,228.6 280.0,220.0 280.0,125.7 238.3,68.6 163.3,97.1 163.3,228.6" fill="none" stroke="#ff5a6e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><text x="207" y="212" font-size="16" font-weight="700" text-anchor="middle" fill="#118a55">①</text><text x="300" y="185" font-size="16" font-weight="700" text-anchor="middle" fill="#d32035">②</text><text x="235" y="58" font-size="16" font-weight="700" text-anchor="middle" fill="#d32035">③</text><text x="148" y="160" font-size="16" font-weight="700" text-anchor="middle" fill="#2a5bb8">④</text><text x="380" y="70" font-size="14" font-weight="700" text-anchor="start" fill="#118a55">① 血液が入る（房室弁が開いている）</text><text x="380" y="110" font-size="14" font-weight="700" text-anchor="start" fill="#d32035">② 弁が全部閉じたまま圧力が上がる</text><text x="380" y="150" font-size="14" font-weight="700" text-anchor="start" fill="#d32035">③ 大動脈弁が開き、血液を送り出す</text><text x="380" y="190" font-size="14" font-weight="700" text-anchor="start" fill="#2a5bb8">④ 弁が全部閉じたまま圧力が下がる</text><text x="380" y="235" font-size="15" font-weight="700" text-anchor="start" style="fill:var(--ink)">1回の拍出量 ＝ 120 − 50 ＝ 70 mL</text></svg><div class="cap">心臓が1回拍動すると、グラフを反時計回りに1周する。横はば＝1回に送り出す量</div></div>
+ <p>②と④は、どちらの弁も <button class="bl" data-a="閉じている"></button> ので、容量は変わらず圧力だけが変わります。弁は、圧力の高い側から低い側へだけ開くドアです。心室の圧力が大動脈より高くなると <button class="bl" data-a="大動脈弁"></button> が開き、血液が送り出されます。</p>
+ <div class="point"><b class="lbl">計算してみよう：血液が1周する時間</b>体重 65 kg の人の血液は、体重の約 1/13 なので 65 ÷ 13 ＝ 5 kg、およそ 5 L です。心拍出量が 5 L／分なら、<span class="mk">血液は約1分でからだを1周</span>します。</div>
+ <div class="point"><b class="lbl">必須ポイント</b>1回拍出量＝最大の容量−最小の容量。心拍出量＝1回拍出量×拍動数（安静時 約5 L／分）。弁が全部閉じている間は容量が<span class="mk">変わらない</span>。</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>酸素解離曲線の読み方</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>酸素濃度と、酸素ヘモグロビンの割合の関係を示したグラフを <button class="bl" data-a="酸素解離曲線"></button> といいます。S字形になるのが特徴です。</p>
+ <div class="fig"><svg viewBox="0 0 700 320" role="img" aria-label="酸素解離曲線。二酸化炭素が多いと曲線は右にずれる"><path d="M80 40 V250 H410" fill="none" stroke="#7d8f87" stroke-width="2"/><line x1="80.0" y1="250.0" x2="80.0" y2="255.0" stroke="#7d8f87" stroke-width="2"/><text x="80.0" y="270.0" font-size="12" font-weight="400" text-anchor="middle" style="fill:var(--ink)">0</text><line x1="179.0" y1="250.0" x2="179.0" y2="255.0" stroke="#7d8f87" stroke-width="2"/><text x="179.0" y="270.0" font-size="12" font-weight="400" text-anchor="middle" style="fill:var(--ink)">30</text><line x1="410.0" y1="250.0" x2="410.0" y2="255.0" stroke="#7d8f87" stroke-width="2"/><text x="410.0" y="270.0" font-size="12" font-weight="400" text-anchor="middle" style="fill:var(--ink)">100</text><line x1="75.0" y1="250.0" x2="80.0" y2="250.0" stroke="#7d8f87" stroke-width="2"/><text x="71.0" y="254.0" font-size="12" font-weight="400" text-anchor="end" style="fill:var(--ink)">0</text><line x1="75.0" y1="187.0" x2="80.0" y2="187.0" stroke="#7d8f87" stroke-width="2"/><text x="71.0" y="191.0" font-size="12" font-weight="400" text-anchor="end" style="fill:var(--ink)">30</text><line x1="75.0" y1="145.0" x2="80.0" y2="145.0" stroke="#7d8f87" stroke-width="2"/><text x="71.0" y="149.0" font-size="12" font-weight="400" text-anchor="end" style="fill:var(--ink)">50</text><line x1="75.0" y1="50.5" x2="80.0" y2="50.5" stroke="#7d8f87" stroke-width="2"/><text x="71.0" y="54.5" font-size="12" font-weight="400" text-anchor="end" style="fill:var(--ink)">95</text><text x="245.0" y="292" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--ink)">酸素濃度（相対値）</text><text x="74" y="28" font-size="13" font-weight="700" text-anchor="start" style="fill:var(--ink)">酸素ヘモグロビンの割合（％）</text><line x1="179.0" y1="250.0" x2="179.0" y2="187.0" stroke="#4d8dff" stroke-width="2" stroke-dasharray="5 4"/><line x1="80.0" y1="187.0" x2="179.0" y2="187.0" stroke="#4d8dff" stroke-width="2" stroke-dasharray="5 4"/><line x1="80.0" y1="50.5" x2="410.0" y2="50.5" stroke="#ff5a6e" stroke-width="2" stroke-dasharray="5 4"/><polyline points="80.0,250.0 85.5,249.9 91.0,249.6 96.5,248.8 102.0,247.4 107.5,245.2 113.0,242.3 118.5,238.6 124.0,234.0 129.5,228.6 135.0,222.5 140.5,215.8 146.0,208.5 151.5,200.8 157.0,192.9 162.5,184.8 168.0,176.7 173.5,168.7 179.0,160.9 184.5,153.4 190.0,146.1 195.5,139.2 201.0,132.7 206.5,126.5 212.0,120.7 217.5,115.3 223.0,110.3 228.5,105.6 234.0,101.3 239.5,97.2 245.0,93.5 250.5,90.1 256.0,86.9 261.5,83.9 267.0,81.2 272.5,78.6 278.0,76.3 283.5,74.1 289.0,72.1 294.5,70.3 300.0,68.5 305.5,66.9 311.0,65.4 316.5,64.1 322.0,62.8 327.5,61.6 333.0,60.4 338.5,59.4 344.0,58.4 349.5,57.5 355.0,56.6 360.5,55.8 366.0,55.1 371.5,54.4 377.0,53.7 382.5,53.1 388.0,52.5 393.5,52.0 399.0,51.4 404.5,51.0 410.0,50.5" fill="none" stroke="#ff5a6e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><polyline points="80.0,250.0 85.5,250.0 91.0,249.8 96.5,249.3 102.0,248.5 107.5,247.2 113.0,245.4 118.5,243.2 124.0,240.3 129.5,237.0 135.0,233.0 140.5,228.5 146.0,223.6 151.5,218.2 157.0,212.4 162.5,206.3 168.0,199.9 173.5,193.4 179.0,186.8 184.5,180.2 190.0,173.6 195.5,167.1 201.0,160.7 206.5,154.5 212.0,148.5 217.5,142.7 223.0,137.2 228.5,131.9 234.0,126.8 239.5,122.1 245.0,117.5 250.5,113.2 256.0,109.2 261.5,105.4 267.0,101.8 272.5,98.5 278.0,95.3 283.5,92.4 289.0,89.6 294.5,87.0 300.0,84.5 305.5,82.2 311.0,80.1 316.5,78.1 322.0,76.2 327.5,74.4 333.0,72.7 338.5,71.1 344.0,69.7 349.5,68.3 355.0,67.0 360.5,65.7 366.0,64.6 371.5,63.5 377.0,62.4 382.5,61.5 388.0,60.6 393.5,59.7 399.0,58.9 404.5,58.1 410.0,57.3" fill="none" stroke="#4d8dff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle class="key" cx="410.0" cy="50.5" r="8" fill="#ff5a6e" stroke="none" stroke-width="2"/><circle class="key" cx="179.0" cy="187.0" r="8" fill="#4d8dff" stroke="none" stroke-width="2"/><text x="440" y="75" font-size="14" font-weight="700" text-anchor="start" fill="#d32035">● 肺：酸素100・CO₂少ない → 95％</text><text x="440" y="115" font-size="14" font-weight="700" text-anchor="start" fill="#2a5bb8">● 組織：酸素30・CO₂多い → 30％</text><text x="440" y="170" font-size="14" font-weight="700" text-anchor="start" style="fill:var(--ink)">組織ではなした分</text><text x="440" y="195" font-size="16" font-weight="700" text-anchor="start" style="fill:var(--ink)">95 − 30 ＝ 65（％）</text></svg><div class="cap">肺は赤い曲線の右はし、組織は青い曲線の左のほうを読む</div></div>
+ <ol><li>肺の値を読む：酸素が多く、二酸化炭素が少ない曲線で読む → 95％</li><li>組織の値を読む：酸素が少なく、二酸化炭素が <button class="bl" data-a="多い"></button> 曲線で読む → 30％</li><li>「全ヘモグロビンのうち何％がはなしたか」→ 95 − 30 ＝ <span class="mk">65％</span></li><li>「酸素ヘモグロビンのうち何％がはなしたか」→ 65 ÷ 95 × 100 ≒ <span class="mk">68％</span></li></ol>
+ <div class="point"><b class="lbl">酸素の量を求める</b>血液 100 mL のヘモグロビンが<span class="mk">全部</span>酸素と結合すると、20 mL の酸素を運べるとします。組織にわたす酸素は 20 × 0.65 ＝ <span class="mk">13 mL</span> です。</div>
+ <h3>曲線が右にずれるのはどんなとき？</h3>
+ <p>二酸化炭素が多い、pHが <button class="bl" data-a="低い"></button>（酸性に近い）、温度が高い。どれも<span class="mk">さかんに活動している組織</span>の条件です。右にずれると同じ酸素濃度でも酸素をはなしやすくなるので、がんばっている組織ほど酸素をたくさんもらえます。</p>
+ <div class="two"><div class="card"><h3>胎児のヘモグロビン</h3>
+ <p>曲線は母親より <span class="mk">左</span> にある。同じ酸素濃度でも酸素と結合しやすいので、胎盤で母親の血液から酸素を <button class="bl" data-a="受け取れる"></button>。</p></div>
+ <div class="card"><h3>一酸化炭素中毒</h3>
+ <p>一酸化炭素は、酸素よりずっと強くヘモグロビンに結合する。そのため酸素を運べるヘモグロビンが減ってしまう。</p></div></div>
+ <div class="point"><b class="lbl">必須ポイント</b>肺と組織で<span class="mk">ちがう曲線</span>を読む。「全体のうち」は引き算だけ、「酸素ヘモグロビンのうち」は肺の値でわる。CO₂が多い・pHが低い・温度が高い→<span class="mk">右</span>にずれる。</div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>腎臓の計算（濃縮率・原尿量・再吸収量）</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>次の表は、ある人の血しょう・原尿・尿にふくまれる成分の濃度（質量％）です。1日の尿量は 1.5 L とします。</p>
+ <div style="overflow-x:auto"><table class="tb"><thead><tr><th>成分</th><th>血しょう</th><th>原尿</th><th>尿</th><th>濃縮率</th></tr></thead><tbody><tr><td>タンパク質</td><td>7.5</td><td>0</td><td>0</td><td>0</td></tr><tr><td>グルコース</td><td>0.1</td><td>0.1</td><td>0</td><td>0</td></tr><tr><td>ナトリウムイオン</td><td>0.3</td><td>0.3</td><td>0.33</td><td>1.1</td></tr><tr><td>尿素</td><td>0.03</td><td>0.03</td><td>1.8</td><td><span class="mk">60</span></td></tr><tr><td>クレアチニン</td><td>0.001</td><td>0.001</td><td>0.075</td><td>75</td></tr><tr><td>イヌリン（注射）</td><td>0.1</td><td>0.1</td><td>12</td><td><span class="mk">120</span></td></tr></tbody></table></div>
+ <ol><li>濃縮率 ＝ <button class="bl" data-a="尿"></button> の濃度 ÷ <button class="bl" data-a="血しょう"></button> の濃度。尿素なら 1.8 ÷ 0.03 ＝ 60倍。</li><li>原尿量 ＝ 尿量 × イヌリンの濃縮率 ＝ 1.5 × 120 ＝ <span class="mk">180 L</span></li><li>水の再吸収率 ＝（180 − 1.5）÷ 180 × 100 ≒ <span class="mk">99.2％</span></li></ol>
+ <div class="point"><b class="lbl">計算してみよう：尿素の再吸収量</b>1％の液は、1 L に約 10 g とけています。<br>原尿中：0.3 g／L × 180 L ＝ 54 g<br>尿中：18 g／L × 1.5 L ＝ 27 g<br>再吸収された量：54 − 27 ＝ <span class="mk">27 g</span>（ろ過された量の半分）<br><b>再吸収量 ＝（原尿中の量）−（尿中の量）</b></div>
+ <p>濃縮率が大きい物質ほど、<span class="mk">再吸収されにくい</span>物質です。タンパク質は大きくて <button class="bl" data-a="ろ過されない"></button> ので、尿に出ません。グルコースは、ろ過されるけれど <button class="bl" data-a="すべて再吸収される"></button> ので尿に出ません。同じ「0」でも理由がちがいます。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>濃縮率＝尿÷血しょう。原尿量＝尿量×<span class="mk">イヌリンの濃縮率</span>。再吸収量＝原尿中の量−尿中の量。濃縮率が大きい＝再吸収されにくい。</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>グルコースが尿に出るとき</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>グルコースは、細尿管の細胞の膜にある輸送体で再吸収されます。輸送体の数にはかぎりがあるので、再吸収できる量には <button class="bl" data-a="上限"></button> があります。</p>
+ <div class="fig"><svg viewBox="0 0 700 320" role="img" aria-label="血糖値とグルコースのろ過量・再吸収量・排出量のグラフ"><path d="M90 40 V250 H420" fill="none" stroke="#7d8f87" stroke-width="2"/><line x1="90.0" y1="250.0" x2="90.0" y2="255.0" stroke="#7d8f87" stroke-width="2"/><text x="90.0" y="270.0" font-size="12" font-weight="400" text-anchor="middle" style="fill:var(--ink)">0</text><line x1="145.0" y1="250.0" x2="145.0" y2="255.0" stroke="#7d8f87" stroke-width="2"/><text x="145.0" y="270.0" font-size="12" font-weight="400" text-anchor="middle" style="fill:var(--ink)">100</text><line x1="255.0" y1="250.0" x2="255.0" y2="255.0" stroke="#7d8f87" stroke-width="2"/><text x="255.0" y="270.0" font-size="12" font-weight="400" text-anchor="middle" style="fill:var(--ink)">300</text><line x1="420.0" y1="250.0" x2="420.0" y2="255.0" stroke="#7d8f87" stroke-width="2"/><text x="420.0" y="270.0" font-size="12" font-weight="400" text-anchor="middle" style="fill:var(--ink)">600</text><line x1="85.0" y1="250.0" x2="90.0" y2="250.0" stroke="#7d8f87" stroke-width="2"/><text x="81.0" y="254.0" font-size="12" font-weight="400" text-anchor="end" style="fill:var(--ink)">0</text><line x1="85.0" y1="145.0" x2="90.0" y2="145.0" stroke="#7d8f87" stroke-width="2"/><text x="81.0" y="149.0" font-size="12" font-weight="400" text-anchor="end" style="fill:var(--ink)">375</text><line x1="85.0" y1="40.0" x2="90.0" y2="40.0" stroke="#7d8f87" stroke-width="2"/><text x="81.0" y="44.0" font-size="12" font-weight="400" text-anchor="end" style="fill:var(--ink)">750</text><text x="255.0" y="292" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--ink)">血しょう中のグルコース濃度（mg／100 mL）</text><text x="84" y="28" font-size="13" font-weight="700" text-anchor="start" style="fill:var(--ink)">量（mg／分）</text><polyline points="90.0,250.0 420.0,40.0" fill="none" stroke="#ff9b3d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><polyline class="key" points="90.0,250.0 255.0,145.0 420.0,145.0" fill="none" stroke="#1fb070" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><polyline points="90.0,250.0 255.0,250.0 420.0,145.0" fill="none" stroke="#ff5a6e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/><line x1="255.0" y1="250.0" x2="255.0" y2="145.0" stroke="#7d8f87" stroke-width="2" stroke-dasharray="4 4"/><text x="440" y="60" font-size="14" font-weight="700" text-anchor="start" fill="#c2610c">― ろ過される量</text><text x="440" y="95" font-size="14" font-weight="700" text-anchor="start" fill="#118a55">― 再吸収される量</text><text x="440" y="130" font-size="14" font-weight="700" text-anchor="start" fill="#d32035">┅ 尿に出る量</text><text x="440" y="175" font-size="13" font-weight="700" text-anchor="start" style="fill:var(--ink)">ろ過量 − 再吸収量 ＝ 尿に出る量</text></svg><div class="cap">再吸収の量には上限がある。ろ過量が上限をこえた分が尿に出る</div></div>
+ <div class="point"><b class="lbl">グラフから計算しよう</b>1分間の原尿量を 125 mL とすると、血糖値が 400 mg／100 mL のとき<br>ろ過量：400 × 1.25 ＝ 500 mg／分<br>再吸収量：上限の 375 mg／分<br>尿に出る量：500 − 375 ＝ <span class="mk">125 mg／分</span></div>
+ <p>血糖値が正常（約100 mg／100 mL）なら、ろ過量は上限よりずっと少ないので、尿にグルコースは出ません。<button class="bl" data-a="糖尿病"></button> で血糖値がとても高くなると、上限をこえた分が尿に出ます。</p>
+ <p>実際には、ネフロンごとに上限が少しずつちがうため、グラフより低い血糖値（約 160〜180 mg／100 mL）から尿に出はじめます。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>再吸収には<span class="mk">上限</span>がある。ろ過量−再吸収量＝尿に出る量。糖尿病で尿に糖が出るのは、上限をこえるから。</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s5" data-sec="s5">
+ <div class="sec-head"><h2><span class="no">5</span>水を飲んだとき・食塩水を飲んだとき</h2><div class="abc" data-k="s5">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+ <p>同じ人が、日を変えて「水 1 L」と「体液と同じ濃さの食塩水 1 L」を飲み、尿量を調べました。</p>
+ <div class="fig"><svg viewBox="0 0 700 300" role="img" aria-label="水と食塩水を1リットル飲んだあとの尿量"><path d="M80 40 V230 H410" fill="none" stroke="#7d8f87" stroke-width="2"/><line x1="80.0" y1="230.0" x2="80.0" y2="235.0" stroke="#7d8f87" stroke-width="2"/><text x="80.0" y="250.0" font-size="12" font-weight="400" text-anchor="middle" style="fill:var(--ink)">0</text><line x1="190.0" y1="230.0" x2="190.0" y2="235.0" stroke="#7d8f87" stroke-width="2"/><text x="190.0" y="250.0" font-size="12" font-weight="400" text-anchor="middle" style="fill:var(--ink)">60</text><line x1="300.0" y1="230.0" x2="300.0" y2="235.0" stroke="#7d8f87" stroke-width="2"/><text x="300.0" y="250.0" font-size="12" font-weight="400" text-anchor="middle" style="fill:var(--ink)">120</text><line x1="410.0" y1="230.0" x2="410.0" y2="235.0" stroke="#7d8f87" stroke-width="2"/><text x="410.0" y="250.0" font-size="12" font-weight="400" text-anchor="middle" style="fill:var(--ink)">180</text><line x1="75.0" y1="230.0" x2="80.0" y2="230.0" stroke="#7d8f87" stroke-width="2"/><text x="71.0" y="234.0" font-size="12" font-weight="400" text-anchor="end" style="fill:var(--ink)">0</text><line x1="75.0" y1="218.1" x2="80.0" y2="218.1" stroke="#7d8f87" stroke-width="2"/><text x="71.0" y="222.1" font-size="12" font-weight="400" text-anchor="end" style="fill:var(--ink)">1</text><line x1="75.0" y1="40.0" x2="80.0" y2="40.0" stroke="#7d8f87" stroke-width="2"/><text x="71.0" y="44.0" font-size="12" font-weight="400" text-anchor="end" style="fill:var(--ink)"></text><text x="245.0" y="272" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--ink)">飲んでからの時間（分）</text><text x="74" y="28" font-size="13" font-weight="700" text-anchor="start" style="fill:var(--ink)">尿量（mL／分）</text><polyline class="key" points="80.0,213.9 85.5,212.2 91.0,209.9 96.5,206.9 102.0,203.1 107.5,198.4 113.0,192.7 118.5,185.9 124.0,177.9 129.5,168.9 135.0,159.0 140.5,148.2 146.0,136.9 151.5,125.5 157.0,114.3 162.5,103.7 168.0,94.3 173.5,86.5 179.0,80.5 184.5,76.9 190.0,75.6 195.5,76.9 201.0,80.5 206.5,86.5 212.0,94.3 217.5,103.7 223.0,114.3 228.5,125.5 234.0,136.9 239.5,148.2 245.0,159.0 250.5,168.9 256.0,177.9 261.5,185.9 267.0,192.7 272.5,198.4 278.0,203.1 283.5,206.9 289.0,209.9 294.5,212.2 300.0,213.9 305.5,215.2 311.0,216.1 316.5,216.8 322.0,217.2 327.5,217.5 333.0,217.8 338.5,217.9 344.0,218.0 349.5,218.0 355.0,218.1 360.5,218.1 366.0,218.1 371.5,218.1 377.0,218.1 382.5,218.1 388.0,218.1 393.5,218.1 399.0,218.1 404.5,218.1 410.0,218.1" fill="none" stroke="#4d8dff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><polyline points="80.0,215.4 85.5,215.1 91.0,214.7 96.5,214.4 102.0,214.0 107.5,213.6 113.0,213.2 118.5,212.7 124.0,212.3 129.5,211.8 135.0,211.3 140.5,210.8 146.0,210.3 151.5,209.7 157.0,209.2 162.5,208.7 168.0,208.2 173.5,207.7 179.0,207.2 184.5,206.7 190.0,206.3 195.5,205.8 201.0,205.5 206.5,205.1 212.0,204.8 217.5,204.5 223.0,204.3 228.5,204.1 234.0,204.0 239.5,203.9 245.0,203.9 250.5,203.9 256.0,204.0 261.5,204.1 267.0,204.3 272.5,204.5 278.0,204.8 283.5,205.1 289.0,205.5 294.5,205.8 300.0,206.3 305.5,206.7 311.0,207.2 316.5,207.7 322.0,208.2 327.5,208.7 333.0,209.2 338.5,209.7 344.0,210.3 349.5,210.8 355.0,211.3 360.5,211.8 366.0,212.3 371.5,212.7 377.0,213.2 382.5,213.6 388.0,214.0 393.5,214.4 399.0,214.7 404.5,215.1 410.0,215.4" fill="none" stroke="#ff9b3d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="440" y="80" font-size="15" font-weight="700" text-anchor="start" fill="#2a5bb8">― 水 1 L</text><text x="440" y="115" font-size="15" font-weight="700" text-anchor="start" fill="#c2610c">― 0.9％食塩水 1 L</text></svg><div class="cap">同じ1 Lでも、水を飲んだときだけ尿がどっと出る</div></div>
+ <div class="two"><div class="card"><h3>水を飲んだ</h3>
+ <p>体液が <span class="mk">うすくなる</span> → 脳下垂体後葉から出る <button class="bl" data-a="バソプレシン"></button> が減る → 集合管での水の再吸収が減る → うすい尿がたくさん出る。</p></div>
+ <div class="card"><h3>0.9％食塩水を飲んだ</h3>
+ <p>体液の <span class="mk">濃さは変わらない</span> → バソプレシンの量はほとんど変わらない → 尿量はあまりふえない。体液の量は、しばらくふえたままになる。</p></div></div>
+ <p>汗をたくさんかいたときに水だけを飲むと、体液がうすまって尿がふえ、せっかくの水分が出てしまいます。スポーツドリンクに塩分が入っているのは、このためです。塩分が足りないときは、副腎皮質から出る <button class="bl" data-a="鉱質コルチコイド"></button> が、細尿管などでの Na⁺ の再吸収をふやします。</p>
+ <div class="point"><b class="lbl">必須ポイント</b>バソプレシンの量を決めるのは、体液の「量」よりもまず<span class="mk">「濃さ」</span>。水→うすまる→バソプレシン減→尿がふえる。</div>
+ <div class="tool"><button class="btn" data-all="s5">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 生物基礎 第3章 ヒトのからだの調節 ／ 7. 計算とグラフで解く体内環境</footer>
+
+<script>
+{
+const Q=[
+ {q:"左心室の最大の容量が130 mL、最小の容量が60 mLのとき、1回拍出量は？",c:["70 mL", "190 mL", "130 mL"],a:0,s:"s1"},
+ {q:"1回拍出量80 mL、拍動数が1分間に75回のとき、心拍出量は？",c:["0.6 L／分", "6.0 L／分", "4.8 L／分"],a:1,s:"s1"},
+ {q:"心室の弁がすべて閉じている間、変わらないものは？",c:["心室の圧力", "大動脈の圧力", "心室の容量"],a:2,s:"s1"},
+ {q:"肺で96％、組織で40％が酸素ヘモグロビンだった。全ヘモグロビンのうち、組織で酸素をはなした割合は？",c:["56％", "58％", "42％"],a:0,s:"s2"},
+ {q:"同じ条件（肺96％・組織40％）で、酸素ヘモグロビンのうち酸素をはなした割合は約何％？",c:["56％", "40％", "58％"],a:2,s:"s2"},
+ {q:"酸素解離曲線が右にずれるのは？",c:["温度が下がったとき", "二酸化炭素がふえたとき", "pHが上がったとき"],a:1,s:"s2"},
+ {q:"胎児のヘモグロビンの酸素解離曲線は、母親の曲線とくらべてどちらにある？",c:["左", "右", "まったく同じ"],a:0,s:"s2"},
+ {q:"血しょう中0.03％、尿中2.1％の物質の濃縮率は？",c:["0.014倍", "63倍", "70倍"],a:2,s:"s3"},
+ {q:"尿量が1分間に1 mL、イヌリンの濃縮率が120のとき、1分間の原尿量は？",c:["0.83 mL", "120 mL", "12 mL"],a:1,s:"s3"},
+ {q:"再吸収された量を求める式は？",c:["原尿中の量 − 尿中の量", "尿中の量 − 血しょう中の量", "原尿中の量 ＋ 尿中の量"],a:0,s:"s3"},
+ {q:"タンパク質が尿に出ない理由は？",c:["すべて再吸収されるから", "ろ過されないから", "肝臓で分解されるから"],a:1,s:"s3"},
+ {q:"血糖値がとても高いとき、尿にグルコースが出るのはなぜ？",c:["グルコースがろ過されなくなるから", "集合管が水を再吸収しなくなるから", "再吸収できる量の上限をこえるから"],a:2,s:"s4"},
+ {q:"ろ過量600 mg／分、再吸収の上限375 mg／分のとき、尿に出るグルコースは？",c:["225 mg／分", "375 mg／分", "975 mg／分"],a:0,s:"s4"},
+ {q:"水を大量に飲んだあと、尿がふえる理由は？",c:["バソプレシンの分泌がふえるから", "鉱質コルチコイドが水をろ過するから", "バソプレシンの分泌が減るから"],a:2,s:"s5"},
+ {q:"体液と同じ濃さの食塩水を飲んだとき、尿量があまりふえないのは？",c:["食塩水は吸収されないから", "体液の濃さが変わらないから", "腎臓がはたらかなくなるから"],a:1,s:"s5"}
+];
+const S=[
+ ["s1","{1回拍出量}＝最大の容量−最小の容量。心拍出量＝1回拍出量×{拍動数}"],
+ ["s1","弁がすべて閉じている間は、容量は変わらず{圧力}だけが変わる"],
+ ["s2","肺は{CO₂が少ない}曲線、組織は{CO₂が多い}曲線で読む"],
+ ["s2","酸素ヘモグロビンのうちはなした割合＝（肺−組織）÷{肺}×100"],
+ ["s2","曲線が右にずれる条件：CO₂が{多い}・pHが{低い}・温度が{高い}"],
+ ["s2","胎児のヘモグロビンは母親より曲線が{左}→胎盤で酸素を受け取れる"],
+ ["s3","濃縮率＝{尿}中の濃度÷{血しょう}中の濃度"],
+ ["s3","原尿量＝尿量×{イヌリン}の濃縮率（ろ過されるが再吸収されない）"],
+ ["s3","再吸収量＝{原尿}中の量−{尿}中の量"],
+ ["s3","尿に出ない理由：タンパク質は{ろ過されない}／グルコースは{すべて再吸収}される"],
+ ["s4","グルコースの再吸収には{上限}があり、こえた分が尿に出る（糖尿病）"],
+ ["s5","水を飲む→体液が{うすくなる}→{バソプレシン}が減る→尿がふえる"],
+ ["s5","体液と同じ濃さの食塩水→濃さが{変わらない}→尿量はあまりふえない"]
+];
+const names={s1:"1 心臓が送り出す血液の量",s2:"2 酸素解離曲線の読み方",s3:"3 腎臓の計算（濃縮率・原尿量・再吸収量）",s4:"4 グルコースが尿に出るとき",s5:"5 水を飲んだとき・食塩水を飲んだとき"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-K3-7-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>
