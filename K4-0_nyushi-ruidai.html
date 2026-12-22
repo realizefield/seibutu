@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>/* GAMBA体験版の見張り：体験版の入口を開いたブラウザだけで働きます */try{if(parseInt(localStorage.getItem("gamba_demo_start"),10)){var g=document.createElement("script");g.src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js";document.head.appendChild(g);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生物基礎 第4章 生物の多様性と生態系 入試問題（類題）｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="crumb"><a href="index.html" style="color:inherit">目次</a> ／ 生物基礎 ／ 第4章 生物の多様性と生態系</div>
+<h1>生物基礎 第4章 生物の多様性と生態系 入試問題（類題）</h1>
+<p>共通テストや入試によく出るテーマをもとに作った練習問題です。例題1題と問題8題があります。表やグラフを読む問題が多い章ですが、落ち着いて1つずつ読めば解けます。答えは最初から入っています。まず問題と答えを読んで解き方をつかみ、次に「はがす」で答えを隠して自分で解いてみよう。</p>
+</div></header>
+<nav class="tabs" aria-label="分野"><div class="wrap" id="chips"></div></nav>
+<main class="wrap">
+<style>
+.tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.tb th,.tb td{border:1px solid var(--line);padding:6px 8px;text-align:left}.tb thead th{background:var(--paper)}
+.pq{border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0;background:var(--bg)}
+.pqh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.pqh h2{font-size:clamp(19px,3.4vw,24px);margin:0;flex:1 1 260px}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}.tag.k{color:var(--sub)}
+.src{font-size:13px;color:var(--sub);width:100%}
+.pbody p{margin:8px 0}.pbody p.sq{font-weight:700;margin-top:12px}.pbody p.opt{padding-left:1.2em;color:var(--ink)}
+.ul{text-decoration:underline;font-size:.85em}
+.pf{margin:10px 0;text-align:center}.pf img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:6px}
+.pans{margin-top:14px;background:var(--paper);border-radius:12px;padding:12px 14px}
+.pah{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.btn.sm{min-height:40px;font-size:14px;padding:6px 12px}
+.al{margin:8px 0;padding-left:0;list-style:none}.al li{margin:6px 0;line-height:1.9}
+.al .bl{min-width:3em;text-align:left;white-space:normal}
+.pq .go{flex:0 1 auto;white-space:normal}
+.kai{font-size:15px}.links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chipb{cursor:pointer;background:var(--bg)}.chipb[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.pq[hidden]{display:none}
+.flow{background:var(--paper);border:2px dashed var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;line-height:2}
+.pf svg .key{filter:drop-shadow(0 0 4px #ffd93d)}
+</style>
+<div class="tool" style="margin-top:16px"><button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">答えの部分をタップすると、1つずつはがしたり、もどしたりできます。</span></div>
+<article class="pq" id="qe1" data-unit="バイオーム" data-kind="計算例題">
+<div class="pqh"><h2>例題1　暖かさの指数</h2><span class="tag">バイオーム</span><span class="tag k">計算例題</span></div>
+<div class="pbody"><p class="">ある都市の月平均気温（℃）は次のとおりで、雨は十分に降る。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>1月</th><th>2月</th><th>3月</th><th>4月</th><th>5月</th><th>6月</th><th>7月</th><th>8月</th><th>9月</th><th>10月</th><th>11月</th><th>12月</th></tr></thead><tbody><tr><td>−4</td><td>−3</td><td>1</td><td>7</td><td>13</td><td>17</td><td>21</td><td>22</td><td>18</td><td>11</td><td>5</td><td>−1</td></tr></tbody></table></div><p class="sq">(1) この都市の暖かさの指数を求めよ。</p><p class="sq">(2) ここに成り立つバイオームは何か。代表的な樹木を1つ答えよ。</p><p class="sq">(3) 地球温暖化で、どの月も3℃ずつ高くなったとする。暖かさの指数はいくつになるか。また、バイオームはどうなると考えられるか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qe1">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="74"></button></li><li><b>(2)</b> <button class="bl" data-a="夏緑樹林・ブナ（ミズナラ、カエデなども可）"></button></li><li><b>(3)</b> <button class="bl" data-a="98・照葉樹林"></button></li></ul>
+<p class="kai"><b>解説</b>　(1) 5℃以上の月だけで、2＋8＋12＋16＋17＋13＋6＋0＝74。(3) 8か月は3ずつふえるので 74＋24＝98。3月は4℃、12月は2℃で、まだ5℃より低いので数えない。85をこえるので照葉樹林の条件になる。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K4-2_biome.html#s5">K4-2 暖かさの指数 →</a><a class="go" href="K4-2_biome.html#s4">K4-2 日本のバイオーム →</a></div></div>
+</article><article class="pq" id="qp1" data-unit="植生と遷移" data-kind="知識・考察">
+<div class="pqh"><h2>問題1　遷移の順番</h2><span class="tag">植生と遷移</span><span class="tag k">知識・考察</span></div>
+<div class="pbody"><p class="">溶岩の流れた年代がちがう4つの場所で、植生を調べた。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>場所</th><th>おもな植物</th><th>地面の明るさ</th><th>土の厚さ</th></tr></thead><tbody><tr><td>ア</td><td>アカマツの高い木</td><td>やや暗い</td><td>中くらい</td></tr><tr><td>イ</td><td>地衣類・コケ植物</td><td>明るい</td><td>ほとんどない</td></tr><tr><td>ウ</td><td>シイ・カシの高い木</td><td>とても暗い</td><td>厚い</td></tr><tr><td>エ</td><td>ススキ・イタドリ</td><td>明るい</td><td>うすい</td></tr></tbody></table></div><p class="sq">(1) 溶岩が流れてからの年数が短い順に並べよ。</p><p class="sq">(2) ウのように、植生の種類があまり変わらなくなった状態を何というか。</p><p class="sq">(3) アの森林の中で、アカマツの芽ばえが育ちにくいのはなぜか。</p><p class="sq">(4) 山火事のあとに始まる遷移は、溶岩の上の遷移より速く進む。なぜか。</p><p class="sq">(5) 遷移のはじめに現れる植物の種子には、どのような特徴があるものが多いか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp1">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="イ → エ → ア → ウ"></button></li><li><b>(2)</b> <button class="bl" data-a="極相（クライマックス）"></button></li><li><b>(3)</b> <button class="bl" data-a="アカマツは陽樹で、暗い林床では光が足りないから"></button></li><li><b>(4)</b> <button class="bl" data-a="土があり、土の中に種子や根が残っているから"></button></li><li><b>(5)</b> <button class="bl" data-a="小さくて軽く、風で遠くまで運ばれやすい"></button></li></ul>
+<p class="kai"><b>解説</b>　場所によって年代がちがう所をくらべると、長い時間の変化を一度に見ることができる。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K4-1_shokusei-seni.html#s3">K4-1 一次遷移 →</a><a class="go" href="K4-1_shokusei-seni.html#s4">K4-1 二次遷移と湿性遷移 →</a><a class="go" href="K4-1_shokusei-seni.html#s7">K4-1 先に来る植物・後から来る植物と植生の調べ方 →</a></div></div>
+</article><article class="pq" id="qp2" data-unit="植生と遷移" data-kind="グラフ・計算">
+<div class="pqh"><h2>問題2　光合成のグラフを読む</h2><span class="tag">植生と遷移</span><span class="tag k">グラフ・計算</span></div>
+<div class="pbody"><p class="">2種類の植物の葉で、光の強さとCO₂の吸収速度の関係を調べた。マイナスはCO₂を出していることを表す。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>光の強さ（相対値）</th><th>0</th><th>1</th><th>2</th><th>5</th><th>10</th><th>20</th></tr></thead><tbody><tr><td>植物ア</td><td>−3</td><td>−1.5</td><td>0</td><td>4.5</td><td>10</td><td>15</td></tr><tr><td>植物イ</td><td>−1</td><td>0</td><td>1</td><td>3</td><td>3</td><td>3</td></tr></tbody></table></div><p class="sq">(1) 植物アと植物イの、光補償点をそれぞれ答えよ。</p><p class="sq">(2) 光の強さ10のとき、植物アの光合成速度はいくつか。</p><p class="sq">(3) 陽生植物はどちらか。</p><p class="sq">(4) 光の強さ1.5の林床で育つことができるのはどちらか。理由も答えよ。</p><p class="sq">(5) 光の強さ5で10時間、そのあと暗い所に14時間置いた。植物アのCO₂の収支を求めよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp2">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="ア 2、イ 1"></button></li><li><b>(2)</b> <button class="bl" data-a="13"></button></li><li><b>(3)</b> <button class="bl" data-a="ア"></button></li><li><b>(4)</b> <button class="bl" data-a="イ。光補償点より強い光なので、光合成が呼吸を上回るから"></button></li><li><b>(5)</b> <button class="bl" data-a="＋3"></button></li></ul>
+<p class="kai"><b>解説</b>　(2) 光合成速度＝見かけの光合成速度＋呼吸速度＝10＋3＝13。(5) 4.5×10−3×14＝45−42＝＋3。夜の呼吸の分も入れて考えよう。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K4-1_shokusei-seni.html#s6">K4-1 光合成のグラフを読む →</a><a class="go" href="K4-1_shokusei-seni.html#s2">K4-1 森林の構造と光 →</a></div></div>
+</article><article class="pq" id="qp3" data-unit="バイオーム" data-kind="データ読み取り">
+<div class="pqh"><h2>問題3　気温・雨とバイオーム</h2><span class="tag">バイオーム</span><span class="tag k">データ読み取り</span></div>
+<div class="pbody"><div style="overflow-x:auto"><table class="tb"><thead><tr><th>場所</th><th>年平均気温（℃）</th><th>年降水量（mm）</th><th>特徴</th></tr></thead><tbody><tr><td>ア</td><td>26</td><td>2600</td><td>1年中雨が多い</td></tr><tr><td>イ</td><td>27</td><td>1500</td><td>雨季と乾季がある</td></tr><tr><td>ウ</td><td>25</td><td>700</td><td>長い乾季がある</td></tr><tr><td>エ</td><td>−2</td><td>450</td><td>冬が長く寒い</td></tr><tr><td>オ</td><td>16</td><td>1700</td><td>夏に雨が多い</td></tr><tr><td>カ</td><td>17</td><td>550</td><td>夏に雨が少なく、冬に雨が多い</td></tr><tr><td>キ</td><td>−9</td><td>200</td><td>地下に1年中とけない氷がある</td></tr></tbody></table></div><p class="sq">(1) ア～キに当てはまるバイオームを、次から選べ。</p><p class="opt">① ツンドラ　② 照葉樹林　③ サバンナ　④ 熱帯多雨林　⑤ 針葉樹林　⑥ 雨緑樹林　⑦ 硬葉樹林</p><p class="sq">(2) イの森林の木が乾季に葉を落とすのは、どのような利点があるか。</p><p class="sq">(3) カの植物の葉は小さくて硬い。これは何に適しているか。</p><p class="sq">(4) 同じくらいの気温のアとウで、植生が大きくちがうのはなぜか。</p><p class="sq">(5) 日本の高い山で、標高が上がるとバイオームが変わる。このような分布を何というか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp3">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="ア④　イ⑥　ウ③　エ⑤　オ②　カ⑦　キ①"></button></li><li><b>(2)</b> <button class="bl" data-a="葉から水が失われるのを防ぐ"></button></li><li><b>(3)</b> <button class="bl" data-a="夏の乾燥"></button></li><li><b>(4)</b> <button class="bl" data-a="雨の量がちがい、ウでは森林ができるだけの水がないから"></button></li><li><b>(5)</b> <button class="bl" data-a="垂直分布"></button></li></ul>
+<p class="kai"><b>解説</b>　森林ができるかどうかは、まず「雨の量」、次に「気温」で考えると整理しやすい。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K4-2_biome.html#s1">K4-2 気候とバイオーム →</a><a class="go" href="K4-2_biome.html#s2">K4-2 森林のバイオーム →</a><a class="go" href="K4-2_biome.html#s3">K4-2 草原と荒原 →</a><a class="go" href="K4-2_biome.html#s4">K4-2 日本のバイオーム →</a></div></div>
+</article><article class="pq" id="qp4" data-unit="生態系" data-kind="実験考察">
+<div class="pqh"><h2>問題4　食物網とキーストーン種</h2><span class="tag">生態系</span><span class="tag k">実験考察</span></div>
+<div class="pbody"><p class="">ある岩場には、ヒトデ、フジツボ、イガイ、カメノテ、ヒザラガイ、カサガイ、海藻がいる。ヒトデは、イガイなどの動物をよく食べる。ヒトデを取り除き続けると、1年後にはイガイが岩の大部分をおおい、海藻とほかの多くの動物が見られなくなった。</p><p class="sq">(1) 生態系の中で、海藻、ヒザラガイ（海藻を食べる）、ヒトデは、それぞれ生産者・一次消費者・二次以上の消費者のどれか。</p><p class="sq">(2) イガイが岩をおおうようになったのはなぜか。</p><p class="sq">(3) ヒトデは海藻をほとんど食べないのに、ヒトデがいなくなると海藻がへった。このような影響を何というか。</p><p class="sq">(4) ヒトデのように、数は多くないが生態系に大きな影響をあたえる生物を何というか。</p><p class="sq">(5) この実験から、生物の種類の多さを保つために大切なことを答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp4">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="海藻：生産者、ヒザラガイ：一次消費者、ヒトデ：二次以上の消費者"></button></li><li><b>(2)</b> <button class="bl" data-a="イガイを食べるヒトデがいなくなり、イガイが場所の取り合いに勝ったから"></button></li><li><b>(3)</b> <button class="bl" data-a="間接効果"></button></li><li><b>(4)</b> <button class="bl" data-a="キーストーン種"></button></li><li><b>(5)</b> <button class="bl" data-a="捕食者がいて、競争に強い種がふえすぎないこと"></button></li></ul>
+<p class="kai"><b>解説</b>　捕食者は「生き物をへらす悪役」に見えるが、競争に強い種をおさえて、いろいろな種がすめる場所をつくっている。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K4-3_seitaikei.html#s4">K4-3 キーストーン種と間接効果 →</a><a class="go" href="K4-3_seitaikei.html#s2">K4-3 食物連鎖と食物網 →</a></div></div>
+</article><article class="pq" id="qp5" data-unit="生態系" data-kind="計算">
+<div class="pqh"><h2>問題5　生態ピラミッドとエネルギー</h2><span class="tag">生態系</span><span class="tag k">計算</span></div>
+<div class="pbody"><p class="">ある草原で、1年間に各段階の生物が取り入れたエネルギーを調べた（相対値）。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>太陽の光</th><th>生産者</th><th>一次消費者</th><th>二次消費者</th></tr></thead><tbody><tr><td>500000</td><td>5000</td><td>600</td><td>90</td></tr></tbody></table></div><p class="sq">(1) 生産者が使ったのは、太陽の光のエネルギーの何％か。</p><p class="sq">(2) 一次消費者から二次消費者へ伝わったエネルギーは何％か。</p><p class="sq">(3) 上の段階ほどエネルギーが少なくなるのはなぜか。</p><p class="sq">(4) 炭素とエネルギーは、生態系の中での動き方がどうちがうか。</p><p class="sq">(5) 1本の大きなサクラの木に、たくさんの毛虫がついている。個体数と生物量のピラミッドは、それぞれどのような形になるか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp5">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="1％"></button></li><li><b>(2)</b> <button class="bl" data-a="15％"></button></li><li><b>(3)</b> <button class="bl" data-a="呼吸で熱として失われる分や、食べ残し・ふんなどになる分があるから"></button></li><li><b>(4)</b> <button class="bl" data-a="炭素は循環するが、エネルギーは循環せず、最後は熱となって生態系の外へ出ていく"></button></li><li><b>(5)</b> <button class="bl" data-a="個体数は生産者のほうが小さい逆の形、生物量は生産者が大きいふつうのピラミッド"></button></li></ul>
+<p class="kai"><b>解説</b>　5000÷500000×100＝1。90÷600×100＝15。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K4-3_seitaikei.html#s3">K4-3 生態ピラミッド →</a><a class="go" href="K4-3_seitaikei.html#s1">K4-3 生態系のなりたち →</a><a class="go" href="8-4_busshitsu-seisan.html#s3">8-4 生態ピラミッドとエネルギー効率 →</a></div></div>
+</article><article class="pq" id="qp6" data-unit="環境と保全" data-kind="グラフ・考察">
+<div class="pqh"><h2>問題6　川の自然浄化</h2><span class="tag">環境と保全</span><span class="tag k">グラフ・考察</span></div>
+<div class="pbody"><p class="">川に生活排水が流れこむ所から下流へ向かって、水のようすを調べた。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th></th><th>流れこむ直前</th><th>すぐ下</th><th>中くらい</th><th>ずっと下流</th></tr></thead><tbody><tr><td>有機物</td><td>少ない</td><td>とても多い</td><td>へっていく</td><td>少ない</td></tr><tr><td>酸素</td><td>多い</td><td>とても少ない</td><td>ふえていく</td><td>多い</td></tr><tr><td>細菌</td><td>少ない</td><td>とても多い</td><td>へっていく</td><td>少ない</td></tr><tr><td>藻類</td><td>ふつう</td><td>少ない</td><td>多い</td><td>ふつう</td></tr></tbody></table></div><p class="sq">(1) すぐ下の場所で酸素がへるのはなぜか。</p><p class="sq">(2) 中くらいの場所で藻類がふえるのはなぜか。</p><p class="sq">(3) 藻類がふえると酸素がふえるのはなぜか。</p><p class="sq">(4) BODとは何か。この値が大きい水は、きれいかよごれているか。</p><p class="sq">(5) 流れこむ量が多すぎると、下流でも水がきれいにならない。このことから、生態系の復元力についてどのようなことがいえるか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp6">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="細菌が有機物を分解するときに、酸素をたくさん使うから"></button></li><li><b>(2)</b> <button class="bl" data-a="有機物が分解されてできたアンモニウムイオンなどの栄養塩類がふえるから"></button></li><li><b>(3)</b> <button class="bl" data-a="光合成で酸素を出すから"></button></li><li><b>(4)</b> <button class="bl" data-a="水の中の有機物を微生物が分解するときに使う酸素の量・よごれている"></button></li><li><b>(5)</b> <button class="bl" data-a="復元力には限度があり、それをこえると、もとの状態にもどりにくくなる"></button></li></ul>
+<p class="kai"><b>解説</b>　有機物→細菌がふえる→酸素がへる→栄養塩類がふえる→藻類がふえる→酸素がもどる、という流れで考えよう。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K4-4_hozen.html#s2">K4-4 水の汚れと自然浄化 →</a><a class="go" href="K4-4_hozen.html#s1">K4-4 かく乱と復元力 →</a></div></div>
+</article><article class="pq" id="qp7" data-unit="環境と保全" data-kind="グラフ・考察">
+<div class="pqh"><h2>問題7　二酸化炭素の変化</h2><span class="tag">環境と保全</span><span class="tag k">グラフ・考察</span></div>
+<div class="pbody"><p class="">日本のある観測所のCO₂濃度は、毎年、春に最も高く、夏の終わりに最も低くなる。1年の平均は、毎年少しずつ上がっている。</p><p class="sq">(1) 夏にCO₂濃度が下がるのはなぜか。</p><p class="sq">(2) 1年の平均が上がり続けている、おもな原因を2つ答えよ。</p><p class="sq">(3) CO₂のように、地表から出る熱（赤外線）を吸収して、一部を地表にもどす気体を何というか。CO₂以外の例も1つ答えよ。</p><p class="sq">(4) 赤道に近い場所では、1年の中での上がり下がりが日本より小さい。なぜか。</p><p class="sq">(5) ある年の平均が400 ppm、10年後の平均が424 ppmだった。同じ割合でふえ続けると、400 ppmの年から25年後には何ppmになるか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp7">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="植物の光合成がさかんになり、CO₂をたくさん吸収するから"></button></li><li><b>(2)</b> <button class="bl" data-a="石油・石炭などの化石燃料を燃やすこと／森林をへらすこと"></button></li><li><b>(3)</b> <button class="bl" data-a="温室効果ガス・メタン（水蒸気、フロンなども可）"></button></li><li><b>(4)</b> <button class="bl" data-a="1年を通して気温の変化が小さく、光合成の量があまり変わらないから"></button></li><li><b>(5)</b> <button class="bl" data-a="460 ppm"></button></li></ul>
+<p class="kai"><b>解説</b>　10年で24 ppm、つまり1年に2.4 ppm。25年で60 ppm ふえるので 400＋60＝460。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K4-4_hozen.html#s5">K4-4 地球温暖化と生態系の保全 →</a></div></div>
+</article><article class="pq" id="qp8" data-unit="環境と保全" data-kind="考察">
+<div class="pqh"><h2>問題8　外来生物と生態系の恵み</h2><span class="tag">環境と保全</span><span class="tag k">考察</span></div>
+<div class="pbody"><p class="">ある池に、外国から持ちこまれた肉食の魚Pがはなされた。10年後、小さな魚と水生昆虫がへり、小さな魚が食べていた動物プランクトンがふえた。</p><p class="sq">(1) 魚Pのように、人間の活動で本来いなかった場所に入った生物を何というか。</p><p class="sq">(2) 小さな魚が、もとからいる肉食の魚には食べつくされなかったのに、魚Pには大きくへらされたのはなぜと考えられるか。</p><p class="sq">(3) この池の植物プランクトンの量は、どう変わると考えられるか。理由も答えよ。</p><p class="sq">(4) 日本で、生態系への影響がとくに大きいとして、飼うことや運ぶことなどが法律で規制されている生物を何というか。</p><p class="sq">(5) 生態系から人間が受ける恵みを生態系サービスという。池や湿地の例を2つ答えよ。</p><p class="sq">(6) 外来生物の被害を防ぐための「3つの原則」を答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp8">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="外来生物"></button></li><li><b>(2)</b> <button class="bl" data-a="長い間いっしょにくらしてきた相手ではなく、魚Pからにげる性質をもっていないから"></button></li><li><b>(3)</b> <button class="bl" data-a="へる。植物プランクトンを食べる動物プランクトンがふえたから"></button></li><li><b>(4)</b> <button class="bl" data-a="特定外来生物"></button></li><li><b>(5)</b> <button class="bl" data-a="魚などの食べ物がとれる、水をきれいにする（洪水をやわらげる、遊びや学びの場になる、なども可）"></button></li><li><b>(6)</b> <button class="bl" data-a="入れない・捨てない・広げない"></button></li></ul>
+<p class="kai"><b>解説</b>　外来生物そのものが「悪い生き物」なのではなく、人間が運んでしまったことが問題。飼っている生き物は最後まで責任をもって飼うことが大切。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K4-4_hozen.html#s4">K4-4 外来生物 →</a><a class="go" href="K4-4_hozen.html#s5">K4-4 地球温暖化と生態系の保全 →</a><a class="go" href="8-5_tayousei-hozen.html#s2">8-5 生態系サービス →</a><a class="go" href="8-5_tayousei-hozen.html#s3">8-5 生物多様性をおびやかすもの →</a></div></div>
+</article>
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 生物基礎 第4章 生物の多様性と生態系 入試問題（類題）　※入試頻出テーマをもとに本教材で作成したオリジナルの類題です。</footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const U=["すべて", "植生と遷移", "バイオーム", "生態系", "環境と保全"];
+$("#chips").innerHTML=U.map((u,i)=>`<button class="tab chipb" data-u="${i}" aria-pressed="${i===0}">${u}</button>`).join("");
+$$(".chipb").forEach(b=>b.addEventListener("click",()=>{$$(".chipb").forEach(x=>x.setAttribute("aria-pressed",x===b));const u=U[+b.dataset.u];$$(".pq").forEach(q=>q.hidden=!(u==="すべて"||q.dataset.unit===u))}));
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.addEventListener("click",()=>{b.classList.toggle("open");sync()})});
+const lbl=(bs,s)=>bs.some(b=>b.classList.contains("open"))?s+"答えをはがす":s+"答えをもどす";
+function sync(){$$("[data-peel]").forEach(btn=>btn.textContent=lbl($$("#"+btn.dataset.peel+" .bl"),"この問題の"));$("#peelAll").textContent=lbl($$(".bl"),"ぜんぶの")+($$(".bl").some(b=>b.classList.contains("open"))?"（隠す）":"")}
+$$("[data-peel]").forEach(btn=>btn.addEventListener("click",()=>{const bs=$$("#"+btn.dataset.peel+" .bl");const hide=bs.some(b=>b.classList.contains("open"));bs.forEach(b=>b.classList.toggle("open",!hide));sync()}));
+$("#peelAll").addEventListener("click",()=>{const hide=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!hide));sync()});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>/* GAMBA体験版の見張り：体験版の入口を開いたブラウザだけで働きます */try{if(parseInt(localStorage.getItem("gamba_demo_start"),10)){var g=document.createElement("script");g.src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js";document.head.appendChild(g);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>細胞と膜の実験を読みとく｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第1編 生命現象と物質 ／ 第1章 細胞と分子</div>
+  <h1>8. 細胞と膜の実験を読みとく</h1>
+  <p>細胞の実験問題は、「何を止めたら、何ができなくなったか」を考えると解けます。5つの代表的な実験を、図と表でいっしょに読んでいきましょう。</p>
+  <div class="hero"><svg viewBox="0 0 760 150" role="img" aria-label="細胞をすりつぶし、遠心機にかけると、重いものから順に沈む"><g font-weight="700"><path d="M70 20 V95 Q70 118 95 118 Q120 118 120 95 V20" fill="#eaf6ff" stroke="#6c8ea3" stroke-width="3" stroke-linejoin="round"/><path class="key" d="M72 98 Q74 116 95 116 Q116 116 118 98z" fill="#b79be8" stroke="#b79be8" stroke-width="1" stroke-linejoin="round"/><text x="95" y="140" font-size="15" style="fill:var(--ink)" text-anchor="middle">核</text><line x1="140" y1="65" x2="209.0" y2="65.0" stroke="#e4572e" stroke-width="4"/><path d="M220 65 L209.0 71.6 L209.0 58.4z" fill="#e4572e"/><text x="180" y="50" font-size="13" style="fill:var(--ink)" text-anchor="middle">もっと強く</text><path d="M240 20 V95 Q240 118 265 118 Q290 118 290 95 V20" fill="#eaf6ff" stroke="#6c8ea3" stroke-width="3" stroke-linejoin="round"/><path class="key" d="M242 98 Q244 116 265 116 Q286 116 288 98z" fill="#7fce6a" stroke="#7fce6a" stroke-width="1" stroke-linejoin="round"/><text x="265" y="140" font-size="15" style="fill:var(--ink)" text-anchor="middle">葉緑体</text><line x1="310" y1="65" x2="379.0" y2="65.0" stroke="#e4572e" stroke-width="4"/><path d="M390 65 L379.0 71.6 L379.0 58.4z" fill="#e4572e"/><text x="350" y="50" font-size="13" style="fill:var(--ink)" text-anchor="middle">もっと強く</text><path d="M410 20 V95 Q410 118 435 118 Q460 118 460 95 V20" fill="#eaf6ff" stroke="#6c8ea3" stroke-width="3" stroke-linejoin="round"/><path class="key" d="M412 98 Q414 116 435 116 Q456 116 458 98z" fill="#ff9f7a" stroke="#ff9f7a" stroke-width="1" stroke-linejoin="round"/><text x="435" y="140" font-size="15" style="fill:var(--ink)" text-anchor="middle">ミトコンドリア</text><line x1="480" y1="65" x2="549.0" y2="65.0" stroke="#e4572e" stroke-width="4"/><path d="M560 65 L549.0 71.6 L549.0 58.4z" fill="#e4572e"/><text x="520" y="50" font-size="13" style="fill:var(--ink)" text-anchor="middle">もっと強く</text><path d="M580 20 V95 Q580 118 605 118 Q630 118 630 95 V20" fill="#eaf6ff" stroke="#6c8ea3" stroke-width="3" stroke-linejoin="round"/><path class="key" d="M582 98 Q584 116 605 116 Q626 116 628 98z" fill="#ffd93d" stroke="#ffd93d" stroke-width="1" stroke-linejoin="round"/><text x="605" y="140" font-size="15" style="fill:var(--ink)" text-anchor="middle">リボソーム</text></g></svg></div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 細胞分画法</a>
+ <a class="tab" href="#s2">2 膜を通る物質</a>
+ <a class="tab" href="#s3">3 軸索輸送</a>
+ <a class="tab" href="#s4">4 骨格と接着</a>
+ <a class="tab" href="#s5">5 小腸の吸収</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>細胞の中身を分ける（細胞分画法）</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+<p>細胞の中身を、大きさや重さのちがいで分ける方法を <button class="bl" data-a="細胞分画法"></button> といいます。遠心機で回す力を少しずつ強くすると、<span class="mk">大きくて重いもの</span> から順に沈みます。</p><div class="fig"><svg viewBox="0 0 760 250" role="img" aria-label="細胞分画法の流れ。遠心力を強くするごとに、核、葉緑体、ミトコンドリア、リボソームの順に沈む"><g font-weight="700"><rect x="20" y="20" width="165" height="62" rx="8" fill="#eaf6ff" stroke="#6c8ea3" stroke-width="2"/><text x="102.5" y="46.9" font-size="15" fill="#1b2622" text-anchor="middle">弱い遠心</text><text x="102.5" y="65.9" font-size="15" fill="#1b2622" text-anchor="middle">約1000g・10分</text><line x1="102" y1="86" x2="102.0" y2="119.0" stroke="#e4572e" stroke-width="4"/><path d="M102 130 L95.4 119.0 L108.6 119.0z" fill="#e4572e"/><text x="112" y="114" font-size="13" style="fill:var(--ink)" text-anchor="start">沈殿</text><rect class="key" x="20" y="134" width="165" height="58" rx="8" fill="#d9c9f5" stroke="#8a7a55" stroke-width="2"/><text x="102.5" y="168.4" font-size="15" fill="#1b2622" text-anchor="middle">核</text><rect x="205" y="20" width="165" height="62" rx="8" fill="#eaf6ff" stroke="#6c8ea3" stroke-width="2"/><text x="287.5" y="46.9" font-size="15" fill="#1b2622" text-anchor="middle">少し強く</text><text x="287.5" y="65.9" font-size="15" fill="#1b2622" text-anchor="middle">約3000g・10分</text><line x1="287" y1="86" x2="287.0" y2="119.0" stroke="#e4572e" stroke-width="4"/><path d="M287 130 L280.4 119.0 L293.6 119.0z" fill="#e4572e"/><text x="297" y="114" font-size="13" style="fill:var(--ink)" text-anchor="start">沈殿</text><rect class="key" x="205" y="134" width="165" height="58" rx="8" fill="#c9efb9" stroke="#8a7a55" stroke-width="2"/><text x="287.5" y="168.4" font-size="15" fill="#1b2622" text-anchor="middle">葉緑体</text><rect x="390" y="20" width="165" height="62" rx="8" fill="#eaf6ff" stroke="#6c8ea3" stroke-width="2"/><text x="472.5" y="46.9" font-size="15" fill="#1b2622" text-anchor="middle">さらに強く</text><text x="472.5" y="65.9" font-size="15" fill="#1b2622" text-anchor="middle">約8000g・20分</text><line x1="472" y1="86" x2="472.0" y2="119.0" stroke="#e4572e" stroke-width="4"/><path d="M472 130 L465.4 119.0 L478.6 119.0z" fill="#e4572e"/><text x="482" y="114" font-size="13" style="fill:var(--ink)" text-anchor="start">沈殿</text><rect class="key" x="390" y="134" width="165" height="58" rx="8" fill="#ffd3c2" stroke="#8a7a55" stroke-width="2"/><text x="472.5" y="168.4" font-size="15" fill="#1b2622" text-anchor="middle">ミトコンドリア</text><rect x="575" y="20" width="165" height="62" rx="8" fill="#eaf6ff" stroke="#6c8ea3" stroke-width="2"/><text x="657.5" y="46.9" font-size="15" fill="#1b2622" text-anchor="middle">とても強く</text><text x="657.5" y="65.9" font-size="15" fill="#1b2622" text-anchor="middle">約10万g・60分</text><line x1="657" y1="86" x2="657.0" y2="119.0" stroke="#e4572e" stroke-width="4"/><path d="M657 130 L650.4 119.0 L663.6 119.0z" fill="#e4572e"/><text x="667" y="114" font-size="13" style="fill:var(--ink)" text-anchor="start">沈殿</text><rect class="key" x="575" y="134" width="165" height="58" rx="8" fill="#fff0a8" stroke="#8a7a55" stroke-width="2"/><text x="657.5" y="158.9" font-size="15" fill="#1b2622" text-anchor="middle">リボソーム</text><text x="657.5" y="177.9" font-size="15" fill="#1b2622" text-anchor="middle">小胞体の破片</text><line x1="187" y1="51" x2="196" y2="51" stroke="#3b82f6" stroke-width="4"/><line x1="190" y1="51" x2="195.0" y2="51.0" stroke="#3b82f6" stroke-width="3"/><path d="M205 51 L195.0 57.0 L195.0 45.0z" fill="#3b82f6"/><line x1="372" y1="51" x2="381" y2="51" stroke="#3b82f6" stroke-width="4"/><line x1="375" y1="51" x2="380.0" y2="51.0" stroke="#3b82f6" stroke-width="3"/><path d="M390 51 L380.0 57.0 L380.0 45.0z" fill="#3b82f6"/><line x1="557" y1="51" x2="566" y2="51" stroke="#3b82f6" stroke-width="4"/><line x1="560" y1="51" x2="565.0" y2="51.0" stroke="#3b82f6" stroke-width="3"/><path d="M575 51 L565.0 57.0 L565.0 45.0z" fill="#3b82f6"/><text x="380" y="226" font-size="15" style="fill:var(--ink)" text-anchor="middle">青い矢印：沈まなかった「上澄み」だけを、次の遠心にかける</text></g></svg><div class="cap">植物の葉の場合。g は重力の何倍の力かを表す</div></div><div style="overflow-x:auto"><table class="tb"><thead><tr><th>準備で気をつけること</th><th>その理由</th></tr></thead><tbody><tr><td><span class="mk">低温</span> で行う</td><td>すりつぶすと出てくる <button class="bl" data-a="分解酵素"></button> のはたらきをおさえるため</td></tr><tr><td><span class="mk">等張</span> の液を使う</td><td>うすい液だと、細胞小器官が水を吸って <button class="bl" data-a="破裂"></button> してしまうため</td></tr><tr><td>緩衝液を使う</td><td>pHが変わって、酵素などのタンパク質が変性するのをふせぐため</td></tr></tbody></table></div><div class="card"><h3>表を読む：どの沈殿に何がある？</h3><p>クエン酸回路の酵素（コハク酸脱水素酵素）の強さを、全体を100としてはかると、核の沈殿8、葉緑体の沈殿9、次の沈殿78、最後の沈殿3、上澄み2でした。</p><p>78がずばぬけて大きい沈殿が、<button class="bl" data-a="ミトコンドリア"></button> をふくむ沈殿です。ほかの沈殿に少しあるのは、こわれなかった細胞やまざりこみのためです。</p></div><div class="point"><b class="lbl">必須ポイント</b>重い順に <span class="mk">核→葉緑体→ミトコンドリア→リボソーム</span>。最後の上澄みは細胞質基質。低温・等張で行う。</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>縮んでもどる？ 膜を通る物質</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+<p>植物細胞を濃い液に入れると、水が外へ出て、細胞膜が細胞壁からはなれます。これが <button class="bl" data-a="原形質分離"></button> です。溶けている物質が細胞膜を通れるかどうかで、そのあとのようすが変わります。</p><div class="fig"><svg viewBox="0 0 760 240" role="img" aria-label="スクロース液では細胞の中身が縮んだまま。尿素液ではいったん縮んだあと、もとにもどる"><g font-weight="700"><line x1="70" y1="195" x2="520" y2="195" stroke="#7d8f87" stroke-width="2"/><line x1="70" y1="195" x2="70" y2="30" stroke="#7d8f87" stroke-width="2"/><text x="520" y="229" font-size="13" style="fill:var(--ink)" text-anchor="end">時間 →</text><text x="74" y="22" font-size="13" style="fill:var(--ink)" text-anchor="start">細胞膜の内側の体積</text><path d="M70 60 C110 60 120 150 170 155 L510 156" fill="none" stroke="#3b82f6" stroke-width="5" stroke-linejoin="round"/><path class="key" d="M70 60 C105 60 115 140 165 146 C250 142 320 66 510 62" fill="none" stroke="#e4572e" stroke-width="5" stroke-linejoin="round"/><text x="535" y="162" font-size="15" fill="#1d5fd0" text-anchor="start">スクロース（通れない）</text><text x="535" y="68" font-size="15" fill="#b93a16" text-anchor="start">尿素（ゆっくり通る）</text></g></svg><div class="cap">尿素も最初は縮む。水のほうが尿素より速く動くから</div></div><ol><li>はじめは、どちらも外の浸透圧が高いので、<span class="mk">水が出て</span> 縮む。</li><li>尿素は細胞膜を少しずつ通って、細胞の中に入る。</li><li>細胞の中の浸透圧が上がり、<button class="bl" data-a="水が中にもどる"></button>。そのため、もとの形にもどる。</li></ol><div style="overflow-x:auto"><table class="tb"><thead><tr><th>赤血球を入れる液</th><th>起こること</th></tr></thead><tbody><tr><td>蒸留水・うすい食塩水（低張）</td><td>水が入ってふくらみ、破裂する＝<button class="bl" data-a="溶血"></button></td></tr><tr><td>約0.9％の食塩水（<span class="mk">等張</span>）</td><td>変わらない</td></tr><tr><td>濃い食塩水（高張）</td><td>水が出て縮む</td></tr></tbody></table></div><div class="note">赤血球には細胞壁がないので破裂します。植物細胞は細胞壁がささえるので、水が入っても破裂しません。</div><div class="point"><b class="lbl">必須ポイント</b>濃い液で縮んだあと<span class="mk">もどる</span>→その物質は細胞膜を通れる。<span class="mk">もどらない</span>→通れない。</div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>軸索をしばる実験</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+<p>ニューロンのタンパク質は、おもに <span class="mk">細胞体</span> でつくられます。長い軸索の中では、微小管をレールにしたモータータンパク質が荷物を運びます（→ <a href="1-2_saibou-kokkaku.html#s4">1-2</a>）。軸索をしばると、運ばれていたものが手前にたまります。</p><div class="fig"><svg viewBox="0 0 760 235" role="img" aria-label="軸索を糸でしばると、細胞体から来るものは細胞体側に、末端から来るものは末端側にたまる"><g font-weight="700"><path d="M150 100 H640 V130 H150z" fill="#fff6d6" stroke="#c9a95a" stroke-width="3" stroke-linejoin="round"/><ellipse cx="95" cy="115" rx="70" ry="56" fill="#ffe3a8" stroke="#c9a95a" stroke-width="3"/><ellipse cx="95" cy="115" rx="22" ry="22" fill="#b79be8" stroke="#7a5cc0" stroke-width="2"/><text x="95" y="195" font-size="16" style="fill:var(--ink)" text-anchor="middle">細胞体</text><path d="M640 90 L710 60 V170 L640 140z" fill="#ffe3a8" stroke="#c9a95a" stroke-width="3" stroke-linejoin="round"/><text x="680" y="195" font-size="16" style="fill:var(--ink)" text-anchor="middle">神経終末</text><rect x="388" y="86" width="14" height="58" rx="3" fill="#c0392b" stroke="#8a1f14" stroke-width="2"/><text x="395" y="72" font-size="15" fill="#c0392b" text-anchor="middle">糸でしばる</text><ellipse class="key" cx="340" cy="109" rx="6" ry="6" fill="#ff7a59" stroke="#b93a16" stroke-width="1"/><ellipse class="key" cx="355" cy="109" rx="6" ry="6" fill="#ff7a59" stroke="#b93a16" stroke-width="1"/><ellipse class="key" cx="370" cy="109" rx="6" ry="6" fill="#ff7a59" stroke="#b93a16" stroke-width="1"/><ellipse class="key" cx="340" cy="122" rx="6" ry="6" fill="#ff7a59" stroke="#b93a16" stroke-width="1"/><ellipse class="key" cx="355" cy="122" rx="6" ry="6" fill="#ff7a59" stroke="#b93a16" stroke-width="1"/><ellipse class="key" cx="415" cy="109" rx="6" ry="6" fill="#5aa2ff" stroke="#1d5fd0" stroke-width="1"/><ellipse class="key" cx="430" cy="109" rx="6" ry="6" fill="#5aa2ff" stroke="#1d5fd0" stroke-width="1"/><ellipse class="key" cx="445" cy="109" rx="6" ry="6" fill="#5aa2ff" stroke="#1d5fd0" stroke-width="1"/><ellipse class="key" cx="415" cy="122" rx="6" ry="6" fill="#5aa2ff" stroke="#1d5fd0" stroke-width="1"/><ellipse class="key" cx="430" cy="122" rx="6" ry="6" fill="#5aa2ff" stroke="#1d5fd0" stroke-width="1"/><line x1="190" y1="158" x2="364.0" y2="158.0" stroke="#e4572e" stroke-width="4"/><path d="M375 158 L364.0 164.6 L364.0 151.4z" fill="#e4572e"/><text x="280" y="182" font-size="15" fill="#b93a16" text-anchor="middle">順行（末端へ）キネシン</text><line x1="600" y1="158" x2="431.0" y2="158.0" stroke="#3b82f6" stroke-width="4"/><path d="M420 158 L431.0 151.4 L431.0 164.6z" fill="#3b82f6"/><text x="515" y="182" font-size="15" fill="#1d5fd0" text-anchor="middle">逆行（細胞体へ）ダイニン</text><text x="355" y="220" font-size="18" style="fill:var(--ink)" text-anchor="middle">A</text><text x="430" y="220" font-size="18" style="fill:var(--ink)" text-anchor="middle">B</text></g></svg><div class="cap">Aにたまる＝細胞体から来たもの。Bにたまる＝末端から来たもの</div></div><div style="overflow-x:auto"><table class="tb"><thead><tr><th>調べたもの</th><th>多くたまった所</th><th>考えられること</th></tr></thead><tbody><tr><td>キネシン</td><td>A</td><td><button class="bl" data-a="順行"></button>輸送ではたらく。末端へ向かう</td></tr><tr><td>リソソームのなかま</td><td>おもにB</td><td>古くなった物質を取りこみ、<span class="mk">細胞体へもどる</span> 途中</td></tr><tr><td>ミトコンドリア</td><td>AとBの両方</td><td><button class="bl" data-a="両方向"></button> に運ばれている</td></tr><tr><td>ダイニン</td><td>AとBの両方</td><td>細胞体でつくられて末端へ運ばれ、帰りは <span class="mk">自分が</span> 荷物を運ぶ</td></tr></tbody></table></div><div class="card"><h3>まちがえやすい所</h3><p>ダイニンは逆行輸送のモーターなのに、Aにもたまります。「つくられるのは細胞体」なので、まず末端まで運んでもらう必要があるからです。</p></div><div class="point"><b class="lbl">必須ポイント</b>微小管の＋端（末端）へ＝<span class="mk">キネシン</span>、−端（細胞体）へ＝<span class="mk">ダイニン</span>。しばった所のどちら側にたまるかで、向きがわかる。</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>細胞骨格と接着をじゃまする実験</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+<p>細胞骨格のはたらきをじゃまする薬を加えて、細胞分裂を1回分待つと、役割のちがいが見えてきます。</p><div class="fig"><svg viewBox="0 0 760 225" role="img" aria-label="正常なら2個の細胞、微小管をこわすと核1個で染色体が2倍、アクチンをこわすと核が2個の細胞になる"><g font-weight="700"><text x="130" y="26" font-size="16" style="fill:var(--ink)" text-anchor="middle">薬なし</text><text x="380" y="26" font-size="16" style="fill:var(--ink)" text-anchor="middle">微小管をこわす薬</text><text x="630" y="26" font-size="16" style="fill:var(--ink)" text-anchor="middle">アクチンをこわす薬</text><ellipse cx="85" cy="105" rx="42" ry="42" fill="#dff3e6" stroke="#3f8f63" stroke-width="2"/><ellipse cx="85" cy="105" rx="17" ry="17" fill="#b79be8" stroke="#7a5cc0" stroke-width="2"/><text x="85" y="110.04" font-size="14" fill="#1b2622" text-anchor="middle">2n</text><ellipse cx="175" cy="105" rx="42" ry="42" fill="#dff3e6" stroke="#3f8f63" stroke-width="2"/><ellipse cx="175" cy="105" rx="17" ry="17" fill="#b79be8" stroke="#7a5cc0" stroke-width="2"/><text x="175" y="110.04" font-size="14" fill="#1b2622" text-anchor="middle">2n</text><ellipse cx="380" cy="105" rx="62" ry="58" fill="#dff3e6" stroke="#3f8f63" stroke-width="2"/><ellipse class="key" cx="380" cy="105" rx="30" ry="30" fill="#b79be8" stroke="#7a5cc0" stroke-width="3"/><text x="380" y="111.12" font-size="17" fill="#1b2622" text-anchor="middle">4n</text><ellipse cx="630" cy="105" rx="84" ry="54" fill="#dff3e6" stroke="#3f8f63" stroke-width="2"/><ellipse class="key" cx="598" cy="105" rx="19" ry="19" fill="#b79be8" stroke="#7a5cc0" stroke-width="3"/><text x="598" y="110.04" font-size="14" fill="#1b2622" text-anchor="middle">2n</text><ellipse class="key" cx="662" cy="105" rx="19" ry="19" fill="#b79be8" stroke="#7a5cc0" stroke-width="3"/><text x="662" y="110.04" font-size="14" fill="#1b2622" text-anchor="middle">2n</text><text x="130" y="190" font-size="15" style="fill:var(--ink)" text-anchor="middle">ふつうに2つに分かれる</text><text x="380" y="190" font-size="15" style="fill:var(--ink)" text-anchor="middle">染色体が分かれない</text><text x="630" y="190" font-size="15" style="fill:var(--ink)" text-anchor="middle">細胞質がくびれない</text><text x="380" y="212" font-size="14" style="fill:var(--ink)" text-anchor="middle">→核1個・染色体は2倍</text><text x="630" y="212" font-size="14" style="fill:var(--ink)" text-anchor="middle">→核が2個の細胞</text></g></svg><div class="cap">動物細胞の場合</div></div><div style="overflow-x:auto"><table class="tb"><thead><tr><th>細胞骨格</th><th>細胞分裂での役割</th><th>こわすと</th></tr></thead><tbody><tr><td><button class="bl" data-a="微小管"></button></td><td><span class="mk">紡錘糸</span> になって染色体を引っぱる</td><td>染色体が両極に分かれない</td></tr><tr><td><button class="bl" data-a="アクチンフィラメント"></button></td><td><span class="mk">収縮環</span> になって細胞質をくびり切る</td><td>核は2個できるが、細胞は1個のまま</td></tr></tbody></table></div><h3>細胞をばらばらにする実験</h3><p>くっついている動物細胞から <button class="bl" data-a="Ca²⁺"></button> を取りのぞくと、すき間ができ、やがて丸い細胞にばらばらになります。細胞どうしをつなぐ <span class="mk">カドヘリン</span> は、Ca²⁺があるときだけ正しい形になってくっつくからです。Ca²⁺をもどすと、また集まります。</p><div class="point"><b class="lbl">必須ポイント</b>染色体を分けるのは<span class="mk">微小管</span>、細胞質を分けるのは<span class="mk">アクチン</span>。カドヘリンの接着には<span class="mk">Ca²⁺</span>が必要。</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s5" data-sec="s5">
+ <div class="sec-head"><h2><span class="no">5</span>小腸がグルコースを吸収するしくみ</h2><div class="abc" data-k="s5">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+<p>食事のあと、小腸はグルコースを <span class="mk">うすい所から濃い所へ</span> でも吸収できます。3種類の膜タンパク質が協力しているからです。</p><div class="fig"><svg viewBox="0 0 760 270" role="img" aria-label="小腸の上皮細胞。管腔側でナトリウムイオンと一緒にグルコースを取りこみ、血管側へ出す"><g font-weight="700"><rect x="20" y="20" width="170" height="230" rx="8" fill="#fff6d6" stroke="#c9a95a" stroke-width="2"/><text x="105" y="48" font-size="15" fill="#1b2622" text-anchor="middle">小腸の中（管腔）</text><rect x="230" y="20" width="300" height="230" rx="8" fill="#dff3e6" stroke="#3f8f63" stroke-width="3"/><text x="380" y="48" font-size="16" fill="#1b2622" text-anchor="middle">上皮細胞</text><rect x="570" y="20" width="170" height="230" rx="8" fill="#ffe1e1" stroke="#c96b6b" stroke-width="2"/><text x="655" y="48" font-size="16" fill="#1b2622" text-anchor="middle">血管側</text><rect x="205" y="95" width="50" height="56" rx="10" fill="#ffb347" stroke="#b9731c" stroke-width="2"/><text x="230.0" y="128.04" font-size="14" fill="#1b2622" text-anchor="middle">①</text><line x1="120" y1="110" x2="189.0" y2="110.0" stroke="#1d5fd0" stroke-width="4"/><path d="M200 110 L189.0 116.6 L189.0 103.4z" fill="#1d5fd0"/><text x="105" y="98" font-size="14" fill="#1d5fd0" text-anchor="middle">Na⁺（多い）</text><line x1="120" y1="138" x2="189.0" y2="138.0" stroke="#b93a16" stroke-width="4"/><path d="M200 138 L189.0 144.6 L189.0 131.4z" fill="#b93a16"/><text x="100" y="165" font-size="14" fill="#b93a16" text-anchor="middle">グルコース</text><line x1="258" y1="113" x2="289.0" y2="113.0" stroke="#1d5fd0" stroke-width="4"/><path d="M300 113 L289.0 119.6 L289.0 106.4z" fill="#1d5fd0"/><line x1="258" y1="135" x2="289.0" y2="135.0" stroke="#b93a16" stroke-width="4"/><path d="M300 135 L289.0 141.6 L289.0 128.4z" fill="#b93a16"/><rect x="505" y="80" width="50" height="50" rx="10" fill="#8fd3ff" stroke="#2d7fb5" stroke-width="2"/><text x="530.0" y="110.04" font-size="14" fill="#1b2622" text-anchor="middle">②</text><line x1="420" y1="105" x2="489.0" y2="105.0" stroke="#b93a16" stroke-width="4"/><path d="M500 105 L489.0 111.6 L489.0 98.4z" fill="#b93a16"/><line x1="560" y1="105" x2="619.0" y2="105.0" stroke="#b93a16" stroke-width="4"/><path d="M630 105 L619.0 111.6 L619.0 98.4z" fill="#b93a16"/><text x="655" y="128" font-size="14" fill="#b93a16" text-anchor="middle">グルコース</text><text x="365" y="98" font-size="14" fill="#b93a16" text-anchor="middle">グルコース</text><text x="365" y="117" font-size="13" fill="#b93a16" text-anchor="middle">（いちばん濃い）</text><rect class="key" x="505" y="175" width="50" height="56" rx="10" fill="#ffd93d" stroke="#a88400" stroke-width="3"/><text x="530.0" y="208.04" font-size="14" fill="#1b2622" text-anchor="middle">③</text><line x1="420" y1="195" x2="489.0" y2="195.0" stroke="#1d5fd0" stroke-width="4"/><path d="M500 195 L489.0 201.6 L489.0 188.4z" fill="#1d5fd0"/><line x1="560" y1="195" x2="619.0" y2="195.0" stroke="#1d5fd0" stroke-width="4"/><path d="M630 195 L619.0 201.6 L619.0 188.4z" fill="#1d5fd0"/><text x="655" y="218" font-size="14" fill="#1d5fd0" text-anchor="middle">Na⁺をくみ出す</text><text x="365" y="190" font-size="14" fill="#1d5fd0" text-anchor="middle">Na⁺（少ない）</text><text x="430" y="238" font-size="14" fill="#1b2622" text-anchor="middle">ATPを使う</text></g></svg><div class="cap">①共輸送体　②グルコース輸送体（濃い→うすい）　③ナトリウムポンプ</div></div><ol><li>③の <button class="bl" data-a="ナトリウムポンプ"></button> がATPを使ってNa⁺をくみ出し、細胞の中のNa⁺を少なくする。</li><li>①では、Na⁺が <span class="mk">濃いほうからうすいほうへ</span> 入る勢いを使って、グルコースもいっしょに取りこむ。</li><li>細胞の中にたまったグルコースは、②を通って <button class="bl" data-a="受動輸送"></button> で血管側へ出る。</li></ol><div style="overflow-x:auto"><table class="tb"><thead><tr><th>条件</th><th>細胞の中のグルコース</th><th>理由</th></tr></thead><tbody><tr><td>ふつう</td><td><span class="mk">外より濃くなる</span></td><td>①がはたらく</td></tr><tr><td>酸素をなくす</td><td>外と同じくらい</td><td><button class="bl" data-a="ATP"></button> がつくれず、③が止まる→Na⁺の濃度差がなくなる</td></tr><tr><td>ポンプを止める薬（ウワバイン）を血管側に加える</td><td>外と同じくらい</td><td>③が止まる</td></tr><tr><td>酸素はないが、管腔側のNa⁺だけをとても濃くする</td><td>外より濃くなる</td><td>Na⁺の濃度差があれば、①は動く</td></tr></tbody></table></div><div class="note">このしくみは、水分補給の飲み物に少しの塩と糖が入っている理由でもあります。Na⁺と糖がいっしょに吸収されると、水も吸収されやすくなります。</div><div class="point"><b class="lbl">必須ポイント</b>ATPを直接使うのは<span class="mk">ナトリウムポンプ</span>。グルコースは、Na⁺の<span class="mk">濃度差</span>を利用して取りこまれる。</div>
+ <div class="tool"><button class="btn" data-all="s5">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第1章 細胞と分子 ／ 8. 細胞と膜の実験を読みとく</footer>
+
+<script>
+{
+const Q=[
+ {q:"葉の細胞をすりつぶして弱い遠心から順にかけた。最初に沈むのは？",c:["核", "リボソーム", "ミトコンドリア"],a:0,s:"s1"},
+ {q:"細胞分画法を低温で行うのはなぜ？",c:["分解酵素のはたらきをおさえるため", "細胞小器官を軽くするため", "細胞小器官を大きくするため"],a:0,s:"s1"},
+ {q:"細胞分画で、蒸留水ではなく等張の液を使うのはなぜ？",c:["細胞壁をとかすため", "酵素のはたらきを強めるため", "細胞小器官が水を吸って破裂するのをふせぐため"],a:2,s:"s1"},
+ {q:"濃いX液に入れた植物細胞が、いったん縮んだあと、もとにもどった。X は？",c:["細胞膜をまったく通れない物質", "細胞膜を少しずつ通る物質", "細胞壁をこわす物質"],a:1,s:"s2"},
+ {q:"赤血球を蒸留水に入れるとどうなる？",c:["変わらない", "水が入って破裂する", "水が出て縮む"],a:1,s:"s2"},
+ {q:"軸索をしばったとき、細胞体側にだけ多くたまる物質は、どちらへ運ばれている？",c:["両方向へ", "細胞体から末端へ", "末端から細胞体へ"],a:1,s:"s3"},
+ {q:"逆行輸送のダイニンが、しばった所の細胞体側にもたまるのはなぜ？",c:["順行輸送をするモーターだから", "末端でつくられるから", "細胞体でつくられ、末端へ運ばれる途中だから"],a:2,s:"s3"},
+ {q:"アクチンフィラメントをこわす薬を加えて1回分裂する時間を待った。できる細胞は？",c:["核が2個ある細胞", "染色体数が半分の細胞", "核がない細胞"],a:0,s:"s4"},
+ {q:"動物細胞のかたまりからCa²⁺を取りのぞくとばらばらになる。はたらかなくなったのは？",c:["ミオシン", "カドヘリン", "チューブリン"],a:1,s:"s4"},
+ {q:"小腸の細胞で、ATPを直接使うのは？",c:["Na⁺をくみ出すポンプ", "Na⁺とグルコースの共輸送体", "グルコースを血管側へ出す輸送体"],a:0,s:"s5"},
+ {q:"酸素をなくすと、小腸の細胞がグルコースをためられなくなる。いちばん初めに起こることは？",c:["細胞膜がとける", "グルコースが分解される", "ATPがつくれなくなる"],a:2,s:"s5"}
+];
+const S=[
+ ["s1", "細胞分画法：重い順に{核}→葉緑体→{ミトコンドリア}→リボソーム"],
+ ["s1", "{低温}…分解酵素をおさえる／{等張}…細胞小器官の破裂をふせぐ"],
+ ["s2", "濃い尿素液：いったん縮む→尿素が中に入る→{水}も入って{もとにもどる}"],
+ ["s2", "赤血球：低張液で{溶血}／高張液で縮む／約0.9％食塩水は{等張}"],
+ ["s3", "軸索をしばる：細胞体側にたまる＝{順行}（キネシン）／末端側にたまる＝{逆行}（ダイニン）"],
+ ["s4", "{微小管}をこわすと染色体が分かれない／{アクチン}をこわすと細胞質が分かれず核が2個"],
+ ["s4", "カドヘリンの接着には{Ca²⁺}が必要"],
+ ["s5", "小腸：{Na⁺}の濃度差を使ってグルコースを取りこむ。濃度差をつくるのは{ナトリウムポンプ}（ATPを使う）"],
+ ["s5", "酸素なし・ウワバイン→ポンプが止まり、グルコースを{ためられない}"]
+];
+const names={"s1": "細胞分画法", "s2": "膜を通る物質", "s3": "軸索輸送", "s4": "骨格と接着", "s5": "小腸の吸収"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-1-8-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>

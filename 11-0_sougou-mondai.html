@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>/* GAMBA体験版の見張り：体験版の入口を開いたブラウザだけで働きます */try{if(parseInt(localStorage.getItem("gamba_demo_start"),10)){var g=document.createElement("script");g.src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js";document.head.appendChild(g);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>総合問題（章をまたぐ問題）｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="crumb"><a href="index.html" style="color:inherit">目次</a> ／ 総仕上げ ／ 第1章〜第10章</div>
+<h1>総合問題（章をまたぐ問題）</h1>
+<p>いくつかの章の知識を組み合わせて解く、12題の練習問題です。長い文章に見えても、1問ずつは今まで学んだことの組み合わせです。答えは最初から入っています。まず問題と答えを読んで考え方をつかみ、次に「はがす」で答えを隠して自分で解いてみよう。わからないときは、各問の下のボタンで解説へもどれます。</p>
+</div></header>
+<nav class="tabs" aria-label="分野"><div class="wrap" id="chips"></div></nav>
+<main class="wrap">
+<style>
+.tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.tb th,.tb td{border:1px solid var(--line);padding:6px 8px;text-align:left}.tb thead th{background:var(--paper)}
+.pq{border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0;background:var(--bg)}
+.pqh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.pqh h2{font-size:clamp(19px,3.4vw,24px);margin:0;flex:1 1 260px}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}.tag.k{color:var(--sub)}
+.src{font-size:13px;color:var(--sub);width:100%}
+.pbody p{margin:8px 0}.pbody p.sq{font-weight:700;margin-top:12px}.pbody p.opt{padding-left:1.2em;color:var(--ink)}
+.ul{text-decoration:underline;font-size:.85em}
+.pf{margin:10px 0;text-align:center}.pf img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:6px}
+.pans{margin-top:14px;background:var(--paper);border-radius:12px;padding:12px 14px}
+.pah{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.btn.sm{min-height:40px;font-size:14px;padding:6px 12px}
+.al{margin:8px 0;padding-left:0;list-style:none}.al li{margin:6px 0;line-height:1.9}
+.al .bl{min-width:3em;text-align:left;white-space:normal}
+.pq .go{flex:0 1 auto;white-space:normal}
+.kai{font-size:15px}.links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chipb{cursor:pointer;background:var(--bg)}.chipb[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.pq[hidden]{display:none}
+.flow{background:var(--paper);border:2px dashed var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;line-height:2}
+.pf svg .key{filter:drop-shadow(0 0 4px #ffd93d)}
+</style>
+<div class="tool" style="margin-top:16px"><button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">答えの部分をタップすると、1つずつはがしたり、もどしたりできます。</span></div>
+<article class="pq" id="qp1" data-unit="細胞・代謝" data-kind="知識">
+<div class="pqh"><h2>問題1　実験の目的に合う材料を選ぶ</h2><span class="tag">細胞・代謝</span><span class="tag k">知識</span></div>
+<div class="pbody"><p class="">次の①～⑥の観察や実験をしたい。</p><p class="opt">① 体細胞分裂のいろいろな時期　② だ腺染色体のしま模様とパフ　③ 原形質分離のようす　④ 1本の軸索の内側と外側の電位差　⑤ 受精から胞胚・原腸胚までの変化　⑥ 花粉管がのびるようす</p><p class="sq">(1) それぞれに適した材料を、次のア～カから選べ。</p><p class="opt">ア ヤリイカの神経　イ タマネギの根の先端　ウ ホウセンカの花粉　エ ユスリカの幼虫　オ ウニの卵と精子　カ ムラサキツユクサの葉の裏の表皮</p><p class="sq">(2) ①の観察で、材料を約60℃のうすい塩酸に入れるのはなぜか。</p><p class="sq">(3) ③の観察で、無色の細胞より色のついた細胞のほうがよいのはなぜか。</p><p class="sq">(4) ④の実験で、ほかの動物の神経よりアの神経がよく使われるのはなぜか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp1">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="①イ　②エ　③カ　④ア　⑤オ　⑥ウ"></button></li><li><b>(2)</b> <button class="bl" data-a="細胞どうしのつながりをゆるめ、細胞をばらばらにしやすくするため（解離）"></button></li><li><b>(3)</b> <button class="bl" data-a="液胞に色があると、細胞膜が細胞壁からはなれたようすが見えやすいから"></button></li><li><b>(4)</b> <button class="bl" data-a="軸索がとても太く、中に電極を入れやすいから"></button></li></ul>
+<p class="kai"><b>解説</b>　材料を選ぶ問題は「見たいものが、よく見える（大きい・数が多い・色がある・透明である）のはどれか」と考えるとよい。ウニの胚は透明なので、切らなくても中のようすが見える。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K2-2_fukusei-bunretsu.html#s3">K2-2 体細胞分裂のようす →</a><a class="go" href="3-4_hatsugen-chousetsu.html#s4">3-4 真核生物の転写調節 →</a><a class="go" href="1-3_saibou-maku.html#s3">1-3 細胞膜を通じた物質の移動 →</a><a class="go" href="6-1_neuron.html#s2">6-1 静止電位と活動電位 →</a><a class="go" href="5-2_shoki-hassei.html#s2">5-2 ウニの発生 →</a><a class="go" href="5-8_shokubutsu-jikken.html#s3">5-8 花粉管をよびよせるのは、どの細胞？ →</a></div></div>
+</article><article class="pq" id="qp2" data-unit="細胞・代謝" data-kind="計算・記述">
+<div class="pqh"><h2>問題2　タンパク質の計算と、膜ではたらくタンパク質</h2><span class="tag">細胞・代謝</span><span class="tag k">計算・記述</span></div>
+<div class="pbody"><p class="">アミノ酸どうしがペプチド結合で1か所つながるごとに、水（分子量18）が1分子とれる。</p><p class="sq">(1) 分子量が 89、121、75、147 の4個のアミノ酸が1本につながったペプチドの分子量を求めよ。</p><p class="sq">(2) 20種類のアミノ酸が5個つながるとき、並び方は何通りあるか。</p><p class="sq">(3) 細胞膜のナトリウムポンプは、ATP 1分子の分解で、Na⁺ を3個くみ出し、K⁺ を2個取りこむ。1200個の Na⁺ をくみ出すのに必要な ATP は何分子か。また、取りこまれる K⁺ は何個か。</p><p class="sq">(4) ある細胞に、呼吸を止める薬を加えた。細胞の中の Na⁺ の濃度はどう変わるか。理由も答えよ。</p><p class="sq">(5) ステロイドホルモンの受容体は細胞の中にあり、インスリンの受容体は細胞膜の表面にある。このちがいは、ホルモンのどんな性質によるか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp2">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="378"></button></li><li><b>(2)</b> <button class="bl" data-a="320万通り（20⁵＝3200000）"></button></li><li><b>(3)</b> <button class="bl" data-a="ATP 400分子、K⁺ 800個"></button></li><li><b>(4)</b> <button class="bl" data-a="高くなる。ATPがつくれなくなってポンプが止まり、濃度の高い外側からNa⁺が入ってくるだけになるから"></button></li><li><b>(5)</b> <button class="bl" data-a="ステロイドホルモンは脂質にとけやすく細胞膜を通れるが、インスリンは水にとけやすいタンパク質で、細胞膜を通れない"></button></li></ul>
+<p class="kai"><b>解説</b>　(1) 結合は4−1＝3か所。(89＋121＋75＋147)−18×3＝432−54＝378。(3) 1200÷3＝400。400×2＝800。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="1-5_tanpakushitsu.html#s2">1-5 タンパク質はアミノ酸からなる →</a><a class="go" href="1-4_maku-hataraki.html#s1">1-4 細胞膜にはまっている輸送タンパク質 →</a><a class="go" href="1-8_saibou-jikken.html#s5">1-8 小腸がグルコースを吸収するしくみ →</a><a class="go" href="1-4_maku-hataraki.html#s4">1-4 ホルモンによる代謝の調節 →</a></div></div>
+</article><article class="pq" id="qp3" data-unit="細胞・代謝" data-kind="考察">
+<div class="pqh"><h2>問題3　2つの細胞を合体させて細胞周期を調べる</h2><span class="tag">細胞・代謝</span><span class="tag k">考察</span></div>
+<div class="pbody"><p class="">時期のちがう2つの細胞を融合（合体）させ、2つの核がどうなるかを調べた。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>融合した細胞</th><th>結果</th></tr></thead><tbody><tr><td>ア　S期 ＋ G₁期</td><td>G₁期だった核が、すぐにDNAの複製を始めた</td></tr><tr><td>イ　S期 ＋ G₂期</td><td>G₂期だった核は、DNAの複製を始めなかった</td></tr><tr><td>ウ　M期 ＋ G₁期</td><td>G₁期だった核の染色体が、複製をしないまま太く短くなり始めた</td></tr><tr><td>エ　G₁期 ＋ G₁期</td><td>どちらの核も、融合しない細胞と同じ時間がたってからS期に入った</td></tr></tbody></table></div><p class="sq">(1) アから、S期の細胞の細胞質には、どのようなはたらきの物質があると考えられるか。</p><p class="sq">(2) イから、G₂期の核についてどのようなことがわかるか。</p><p class="sq">(3) エの実験は何のために行ったか。</p><p class="sq">(4) G₁期の核1個のDNA量を 1 とする。アの核と、ウの染色体が太くなり始めた G₁期だった核について、DNA量はそれぞれどうなるか。</p><p class="sq">(5) M期の細胞は、すべての染色体が赤道面に並ぶまで先へ進まない。これは娘細胞にとってどのような意味があるか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp3">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="核にDNAの複製を始めさせるはたらき"></button></li><li><b>(2)</b> <button class="bl" data-a="一度複製を終えた核は、同じ細胞周期の中ではもう一度複製をしない"></button></li><li><b>(3)</b> <button class="bl" data-a="融合の操作そのものが、細胞周期を早めるのではないことを確かめるため（対照実験）"></button></li><li><b>(4)</b> <button class="bl" data-a="ア：1から2へふえていく　ウ：1のまま"></button></li><li><b>(5)</b> <button class="bl" data-a="染色体が2つの娘細胞に正しく同じ数ずつ分かれる"></button></li></ul>
+<p class="kai"><b>解説</b>　「細胞質にある物質が、核に合図を送っている」と考えると、すべての結果が説明できる。イのしくみがあるので、DNAが2倍、4倍とふえすぎることがない。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K2-2_fukusei-bunretsu.html#s5">K2-2 細胞周期の点検と合図（発展） →</a><a class="go" href="K2-2_fukusei-bunretsu.html#s2">K2-2 細胞周期 →</a><a class="go" href="3-6_idenshi-jikken.html#s1">3-6 DNA量から細胞周期の時間を求める →</a><a class="go" href="4-2_gensuu-bunretsu.html#s3">4-2 細胞1個あたりのDNA量の変化 →</a></div></div>
+</article><article class="pq" id="qp4" data-unit="遺伝情報・免疫" data-kind="実験考察">
+<div class="pqh"><h2>問題4　色が変わった細菌のなぞ</h2><span class="tag">遺伝情報・免疫</span><span class="tag k">実験考察</span></div>
+<div class="pbody"><p class="">赤い色素をつくる細菌（赤）と、つくれない細菌（白）がある。赤を加熱して殺し、すりつぶした液をXとする。Xを白に混ぜて育てると、一部が赤になり、その子孫もずっと赤かった。</p><p class="sq">(1) Xの中に、生き残った赤がいただけかもしれない。これを否定するには、どのような実験で、どのような結果になればよいか。</p><p class="sq">(2) 白が、育てるあいだに自然に赤に変わっただけかもしれない。これを否定するには、どのような実験で、どのような結果になればよいか。</p><p class="">次に、Xをいろいろな酵素で処理してから白に混ぜた。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>Xの処理</th><th>赤い細菌</th></tr></thead><tbody><tr><td>タンパク質分解酵素</td><td>現れた</td></tr><tr><td>RNA分解酵素</td><td>現れた</td></tr><tr><td>DNA分解酵素</td><td>現れなかった</td></tr></tbody></table></div><p class="sq">(3) 白を赤に変えた物質は何か。この現象を何というか。</p><p class="sq">(4) 赤い色素は、無色の物質Pから酵素E1で物質Qに、Qから酵素E2で色素になる。白に物質Qをあたえると赤くなった。白でこわれているのは、どちらの酵素の遺伝子か。</p><p class="sq">(5) 子孫もずっと赤かったことから、白に入った物質についてどのようなことがいえるか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp4">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="Xだけを育て、赤い細菌がまったく現れなければよい"></button></li><li><b>(2)</b> <button class="bl" data-a="白だけを同じ条件で育て、赤い細菌がまったく現れなければよい"></button></li><li><b>(3)</b> <button class="bl" data-a="DNA・形質転換"></button></li><li><b>(4)</b> <button class="bl" data-a="E1"></button></li><li><b>(5)</b> <button class="bl" data-a="細胞の中で複製され、分裂のたびに子孫へ伝わる"></button></li></ul>
+<p class="kai"><b>解説</b>　「Xだけ」「白だけ」という2つの対照実験で、ほかの可能性を消していく。(4)はQがあれば色素ができるので、Qを色素にするE2は正常。Qをつくる手前のE1がはたらいていない。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K2-1_idenshi-dna.html#s3">K2-1 DNAが遺伝子の本体だとわかった実験 →</a><a class="go" href="3-3_totsuzen-hen-i.html#s5">3-3 遺伝子と酵素（一遺伝子一酵素説） →</a><a class="go" href="3-5_biotech.html#s1">3-5 遺伝子組換え →</a></div></div>
+</article><article class="pq" id="qp5" data-unit="からだの調節" data-kind="グラフ・考察">
+<div class="pqh"><h2>問題5　腸の動きと薬</h2><span class="tag">からだの調節</span><span class="tag k">グラフ・考察</span></div>
+<div class="pbody"><p class="">ウサギの腸の一部を、体液に似た液の中につるし、いろいろな物質を加えて縮む力を測った。何も加えないときを0とし、＋は縮む向き、−はゆるむ向きを表す。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>加えたもの</th><th>縮む力</th></tr></thead><tbody><tr><td>アセチルコリン</td><td>＋10</td></tr><tr><td>薬P → アセチルコリン</td><td>＋18（長く続いた）</td></tr><tr><td>薬Q → アセチルコリン</td><td>0</td></tr><tr><td>アドレナリン</td><td>−4</td></tr><tr><td>薬Q → 高い濃度のK⁺（筋肉の膜を直接、脱分極させる）</td><td>＋12</td></tr><tr><td>高い濃度のK⁺</td><td>＋12</td></tr></tbody></table></div><p class="sq">(1) 腸の運動をさかんにするのは、交感神経と副交感神経のどちらか。</p><p class="sq">(2) 薬Pは、どのようなはたらきをもつと考えられるか。次から選べ。</p><p class="opt">ア アセチルコリンを分解する酵素をじゃまする　イ アセチルコリンの受容体をふさぐ　ウ 筋肉の中のATPをなくす</p><p class="sq">(3) 薬Qは、上のア～ウのどれか。</p><p class="sq">(4) 「薬Qは筋肉そのものをこわしてしまう」という考えは正しいか。表のどの結果からいえるか。</p><p class="sq">(5) 薬Qを注射すると、心臓の拍動とひとみの大きさはどうなると考えられるか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp5">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="副交感神経"></button></li><li><b>(2)</b> <button class="bl" data-a="ア"></button></li><li><b>(3)</b> <button class="bl" data-a="イ"></button></li><li><b>(4)</b> <button class="bl" data-a="正しくない。薬Qを加えたあとでも、高い濃度のK⁺で筋肉がふつうに縮んだから"></button></li><li><b>(5)</b> <button class="bl" data-a="拍動は速くなり、ひとみは大きくなる"></button></li></ul>
+<p class="kai"><b>解説</b>　副交感神経の末端からはアセチルコリン、交感神経の末端からはノルアドレナリンが出る。薬Qは副交感神経の命令をとどかなくするので、相対的に交感神経のはたらきが強く出る。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K3-3_jiritsu-shinkei.html#s5">K3-3 薬で調べる自律神経のはたらき →</a><a class="go" href="K3-3_jiritsu-shinkei.html#s3">K3-3 交感神経と副交感神経 →</a><a class="go" href="K3-3_jiritsu-shinkei.html#s4">K3-3 心臓の拍動の調節 →</a><a class="go" href="6-1_neuron.html#s5">6-1 シナプスでの伝達 →</a></div></div>
+</article><article class="pq" id="qp6" data-unit="遺伝情報・免疫" data-kind="計算・考察">
+<div class="pqh"><h2>問題6　抗体の多様性とHLA</h2><span class="tag">遺伝情報・免疫</span><span class="tag k">計算・考察</span></div>
+<div class="pbody"><p class="">ある動物の抗体の遺伝子には、H鎖にV 40個・D 20個・J 6個、L鎖にV 30個・J 5個の断片がある。1つの細胞では、それぞれ1個ずつが選ばれてつながる。L鎖は1種類だけとする。</p><p class="sq">(1) H鎖の可変部は何通りできるか。</p><p class="sq">(2) H鎖とL鎖の組み合わせで、抗体は何通りできるか。</p><p class="sq">(3) 成熟したB細胞の核を、核をとった卵に移植してクローン動物をつくった。この動物の体内でつくられる抗体には、どのような特徴があるか。</p><p class="">HLA（ヒトのMHC）の遺伝子は、1本の染色体の近い場所に並んでいて、組換えは起こらないものとする。</p><p class="sq">(4) 兄弟2人のHLAがすべて一致する確率を求めよ。両親がもつ4本の染色体は、すべてちがう型とする。</p><p class="sq">(5) 患者に兄弟が2人いるとき、少なくとも1人とHLAが一致する確率を求めよ。</p><p class="sq">(6) ある1つの遺伝子座に8種類の対立遺伝子があるとき、遺伝子型は何通りあるか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp6">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="4800通り"></button></li><li><b>(2)</b> <button class="bl" data-a="72万通り"></button></li><li><b>(3)</b> <button class="bl" data-a="B細胞の遺伝子は組みかわったあとなので、ほぼ1種類の抗原に対する抗体しかつくれない"></button></li><li><b>(4)</b> <button class="bl" data-a="1/4"></button></li><li><b>(5)</b> <button class="bl" data-a="7/16"></button></li><li><b>(6)</b> <button class="bl" data-a="36通り"></button></li></ul>
+<p class="kai"><b>解説</b>　(1) 40×20×6＝4800。(2) L鎖は30×5＝150通り。4800×150＝720000。(5) 2人とも一致しない確率は 3/4×3/4＝9/16 なので、1−9/16＝7/16。(6) 同じものの組8通り＋ちがうものの組 8×7÷2＝28通り。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="1-6_meneki.html#s3">1-6 どうやって多様な抗原に対応するのか？ →</a><a class="go" href="1-6_meneki.html#s5">1-6 自分でない細胞を見分ける →</a><a class="go" href="K3-9_meneki-jikken.html#s2">K3-9 抗体の種類を計算する →</a><a class="go" href="5-6_hassei-jikken.html#s5">5-6 細胞の核は全部の情報をもっている →</a></div></div>
+</article><article class="pq" id="qp7" data-unit="進化・系統" data-kind="計算">
+<div class="pqh"><h2>問題7　2つの形質と遺伝子頻度</h2><span class="tag">進化・系統</span><span class="tag k">計算</span></div>
+<div class="pbody"><p class="">500人の集団で、ある苦い物質の味を感じない人（潜性・遺伝子型 aa）が80人、別の形質で潜性の型（遺伝子型 bb）の人が125人いた。2つの遺伝子は別の染色体にあり、この集団ではハーディ・ワインベルグの法則が成り立っている。</p><p class="sq">(1) 遺伝子 a と b の頻度を、それぞれ求めよ。</p><p class="sq">(2) 遺伝子型 Aa の人は何人と考えられるか。</p><p class="sq">(3) 苦い味を感じ、しかも bb の人は何人と考えられるか。</p><p class="sq">(4) 苦い味を感じる父と、感じない母から、感じない子が生まれる確率を求めよ。</p><p class="sq">(5) (4)の夫婦の第1子が「感じない子」だった。第2子も「感じない子」である確率を求めよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp7">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="a 0.4、b 0.5"></button></li><li><b>(2)</b> <button class="bl" data-a="240人"></button></li><li><b>(3)</b> <button class="bl" data-a="105人"></button></li><li><b>(4)</b> <button class="bl" data-a="2/7"></button></li><li><b>(5)</b> <button class="bl" data-a="1/2"></button></li></ul>
+<p class="kai"><b>解説</b>　(1) aaの割合は80÷500＝0.16、bbは0.25。(2) 2×0.6×0.4×500＝240。(3) 0.84×0.25×500＝105。(4) 感じる人のうちAaの割合は 0.48÷0.84＝4/7。Aaの父から a が伝わる確率1/2をかける。(5) 第1子がaaなので、父はAaだと決まる。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="9-4_idenshi-hindo.html#s3">9-4 計算のしかた →</a><a class="go" href="9-6_shinka-jikken.html#s3">9-6 血液型とX染色体の遺伝子頻度 →</a><a class="go" href="4-3_idenshi-kumiawase.html#s1">4-3 独立の法則 →</a><a class="go" href="4-1_senshokutai-idenshi.html#s5">4-1 一遺伝子雑種と検定交雑 →</a></div></div>
+</article><article class="pq" id="qp8" data-unit="植物・発生" data-kind="実験考察">
+<div class="pqh"><h2>問題8　花を咲かせるしくみ</h2><span class="tag">植物・発生</span><span class="tag k">実験考察</span></div>
+<div class="pbody"><p class="">限界暗期が11時間の短日植物を使って、暗期14時間・明期10時間で育てる実験をした。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>暗期の途中（7時間目）の処理</th><th>花芽</th></tr></thead><tbody><tr><td>何もしない</td><td>できた</td></tr><tr><td>赤色光を短く当てる</td><td>できない</td></tr><tr><td>赤色光を当て、すぐに遠赤色光を当てる</td><td>できた</td></tr><tr><td>赤色光→遠赤色光→赤色光</td><td>［ ① ］</td></tr></tbody></table></div><p class="sq">(1) ①に入る結果を答えよ。また、この光を受けとる物質は何か。</p><p class="sq">(2) この植物の葉1枚だけに短日処理をしたところ、処理していない枝にも花芽ができた。ところが、葉と枝の間の茎を環状除皮すると、その枝には花芽ができなかった。ここからわかることを答えよ。</p><p class="">この植物の花は、外側からがく・花弁・おしべ・めしべの順に並び、ABCモデルにしたがう。</p><p class="sq">(3) 外側から「めしべ・おしべ・おしべ・めしべ」となった突然変異体では、A・B・Cのどの遺伝子がはたらいていないか。</p><p class="sq">(4) B と C の両方がはたらかない突然変異体の花は、外側からどうなるか。</p><p class="sq">(5) この植物の体細胞の染色体は 2n＝30 である。胚と胚乳の細胞の染色体数を答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp8">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="できない・フィトクロム"></button></li><li><b>(2)</b> <button class="bl" data-a="葉でつくられた花成ホルモン（フロリゲン）が、師管を通って枝へ運ばれる"></button></li><li><b>(3)</b> <button class="bl" data-a="A"></button></li><li><b>(4)</b> <button class="bl" data-a="がく・がく・がく・がく"></button></li><li><b>(5)</b> <button class="bl" data-a="胚 30本、胚乳 45本"></button></li></ul>
+<p class="kai"><b>解説</b>　光中断では、最後に当てた光が結果を決める。(4) Bがなければ花弁とおしべはできず、CがないとAが全体ではたらくので、すべてがくになる。(5) 胚乳は 3n＝45。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="7-4_kaga-keisei.html#s2">7-4 限界暗期と光中断 →</a><a class="go" href="7-4_kaga-keisei.html#s3">7-4 フロリゲン（花成ホルモン） →</a><a class="go" href="7-6_hormone-jikken.html#s5">7-6 花芽形成の実験を読む →</a><a class="go" href="5-8_shokubutsu-jikken.html#s4">5-8 ABCモデルを使いこなす →</a><a class="go" href="5-5_shokubutsu-hassei.html#s2">5-5 重複受精 →</a></div></div>
+</article><article class="pq" id="qp9" data-unit="生態" data-kind="計算・考察">
+<div class="pqh"><h2>問題9　気温とバイオーム、葉の光合成</h2><span class="tag">生態</span><span class="tag k">計算・考察</span></div>
+<div class="pbody"><p class="">ある町の月平均気温（℃）は次のとおりで、雨は1年中十分に降る。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>1月</th><th>2月</th><th>3月</th><th>4月</th><th>5月</th><th>6月</th><th>7月</th><th>8月</th><th>9月</th><th>10月</th><th>11月</th><th>12月</th></tr></thead><tbody><tr><td>−1</td><td>0</td><td>4</td><td>10</td><td>15</td><td>19</td><td>23</td><td>24</td><td>20</td><td>13</td><td>7</td><td>2</td></tr></tbody></table></div><p class="sq">(1) この町の暖かさの指数を求め、成り立つバイオームを答えよ。</p><p class="sq">(2) この町の近くの、どの月も1℃ずつ低い場所では、暖かさの指数はいくつか。また、そのバイオームは何か。</p><p class="sq">(3) (1)と(2)の森林で、多くの樹木の葉のつき方は、冬にどうちがうか。</p><p class="">この森林でとった2種類の葉X・Yについて、CO₂の出入りを調べた（単位は 100 cm² の葉・1時間あたりの mg）。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th></th><th>真っ暗なとき</th><th>2キロルクス</th><th>10キロルクス</th><th>20キロルクス</th></tr></thead><tbody><tr><td>葉X</td><td>−2</td><td>−0.5</td><td>8</td><td>14</td></tr><tr><td>葉Y</td><td>−0.5</td><td>1</td><td>5</td><td>5</td></tr></tbody></table></div><p class="sq">(4) 葉Xと葉Yの、10キロルクスでの光合成速度（真の光合成速度）をそれぞれ求めよ。</p><p class="sq">(5) 10キロルクスの光を12時間当て、12時間暗くした。葉X 100 cm² が、1日にさし引きで取り入れたCO₂は何mgか。</p><p class="sq">(6) 林床の明るさが2キロルクスのとき、そこで育っていけるのはどちらの葉をもつ植物の芽ばえか。理由も答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp9">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="91・照葉樹林"></button></li><li><b>(2)</b> <button class="bl" data-a="83・夏緑樹林"></button></li><li><b>(3)</b> <button class="bl" data-a="照葉樹林では冬も葉をつけたままだが、夏緑樹林では葉を落とす"></button></li><li><b>(4)</b> <button class="bl" data-a="葉X 10 mg、葉Y 5.5 mg"></button></li><li><b>(5)</b> <button class="bl" data-a="72 mg"></button></li><li><b>(6)</b> <button class="bl" data-a="葉Y。2キロルクスでも、取り入れるCO₂が呼吸で出すCO₂より多いから"></button></li></ul>
+<p class="kai"><b>解説</b>　(1) 5℃以上の月だけで 5＋10＋14＋18＋19＋15＋8＋2＝91。85以上なので照葉樹林。(2) 8か月とも1ずつへるので 91−8＝83。(5) 8×12−2×12＝72。(6) Yも夜の分を入れて考えると 1×12−0.5×12＝＋6 で、プラスになる。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K4-2_biome.html#s5">K4-2 暖かさの指数 →</a><a class="go" href="K4-2_biome.html#s4">K4-2 日本のバイオーム →</a><a class="go" href="K4-1_shokusei-seni.html#s6">K4-1 光合成のグラフを読む →</a><a class="go" href="8-7_seitaikei-jikken.html#s2">8-7 水の中の光合成（補償深度と明暗びん） →</a></div></div>
+</article><article class="pq" id="qp10" data-unit="進化・系統" data-kind="計算・考察">
+<div class="pqh"><h2>問題10　海の生物と、体にたまる物質</h2><span class="tag">進化・系統</span><span class="tag k">計算・考察</span></div>
+<div class="pbody"><p class="">ある海で、分解されにくい物質Zの濃度（ppm）を調べた。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>海水</th><th>プランクトン</th><th>小型の魚</th><th>大型の魚</th><th>海鳥</th></tr></thead><tbody><tr><td>0.00002</td><td>0.01</td><td>0.2</td><td>1</td><td>12</td></tr></tbody></table></div><p class="sq">(1) 海鳥の体内の濃度は、海水の何倍か。また、プランクトンの何倍か。</p><p class="sq">(2) 物質Zの濃度が、食物連鎖の上の生物ほど高くなる理由を2つの性質から答えよ。</p><p class="sq">(3) 物質Zを使ったことのない南極の海鳥からも、物質Zが見つかった。考えられる理由を答えよ。</p><p class="sq">(4) ペンギン・イルカ・マグロは、どれも流線形の体をしている。このように、ちがう祖先から似た形になることを何というか。</p><p class="sq">(5) イルカの胸びれとコウモリの翼は、骨の並び方が基本的に同じである。このような器官を何というか。</p><p class="sq">(6) 窒素を含む不要物を、海鳥とイルカはそれぞれおもに何の形で捨てるか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp10">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="海水の60万倍、プランクトンの1200倍"></button></li><li><b>(2)</b> <button class="bl" data-a="分解されにくい・体の外に出されにくい（脂肪にたまりやすい）"></button></li><li><b>(3)</b> <button class="bl" data-a="海流や大気、回遊する魚などによって遠くまで運ばれたから"></button></li><li><b>(4)</b> <button class="bl" data-a="収束進化（収れん）"></button></li><li><b>(5)</b> <button class="bl" data-a="相同器官"></button></li><li><b>(6)</b> <button class="bl" data-a="海鳥：尿酸、イルカ：尿素"></button></li></ul>
+<p class="kai"><b>解説</b>　12÷0.00002＝600000。12÷0.01＝1200。生物濃縮は、濃度がとてもうすくても、食物連鎖を通じて大きな影響が出ることがある、という点が大切。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K4-4_hozen.html#s3">K4-4 生物濃縮 →</a><a class="go" href="9-5_shinka-shikumi.html#s4">9-5 分子時計と進化の証拠 →</a><a class="go" href="10-6_keitou-jikken.html#s2">10-6 特徴の表から系統樹をつくる →</a><a class="go" href="10-5_doubutsu-keitou.html#s6">10-5 脊椎動物を比べる →</a></div></div>
+</article><article class="pq" id="qp11" data-unit="生態" data-kind="計算・考察">
+<div class="pqh"><h2>問題11　雑木林の手入れと花の種類</h2><span class="tag">生態</span><span class="tag k">計算・考察</span></div>
+<div class="pbody"><p class="">雑木林の下草を刈る回数を変えた3つの区画で、5年後に草の花A～Dの株数を調べた。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>区画</th><th>A</th><th>B</th><th>C</th><th>D</th><th>合計</th></tr></thead><tbody><tr><td>刈らない</td><td>18</td><td>1</td><td>1</td><td>0</td><td>20</td></tr><tr><td>年に1回刈る</td><td>6</td><td>5</td><td>5</td><td>4</td><td>20</td></tr><tr><td>年に6回刈る</td><td>0</td><td>0</td><td>2</td><td>18</td><td>20</td></tr></tbody></table></div><p class="">多様度指数＝1−（それぞれの種の割合の2乗の合計）とする。</p><p class="sq">(1) 3つの区画の多様度指数を、小数第2位まで求めよ。</p><p class="sq">(2) 刈らない区画でAだけがふえたのはなぜか。「光」という語を使って答えよ。</p><p class="sq">(3) 中くらいの強さのかく乱があるとき、最も多くの種が共存できるという考えを何というか。</p><p class="sq">(4) Aをとくに好んで食べる昆虫がふえると、刈らない区画の多様度指数はどう変わると考えられるか。</p><p class="sq">(5) 里山の雑木林が使われなくなると、生物の多様性がへることがある。この結果をもとに理由を答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp11">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="刈らない 0.19、年1回 0.75、年6回 0.18"></button></li><li><b>(2)</b> <button class="bl" data-a="背の高くなるAが光を独りじめし、ほかの草が育ちにくくなったから"></button></li><li><b>(3)</b> <button class="bl" data-a="中規模かく乱説"></button></li><li><b>(4)</b> <button class="bl" data-a="大きくなる"></button></li><li><b>(5)</b> <button class="bl" data-a="人の手入れという適度なかく乱がなくなり、競争に強い少しの種だけが場所をしめるから"></button></li></ul>
+<p class="kai"><b>解説</b>　刈らない：0.9²＋0.05²＋0.05²＝0.815 → 0.185。年1回：0.3²＋0.25²＋0.25²＋0.2²＝0.255 → 0.745。年6回：0.1²＋0.9²＝0.82 → 0.18。強い競争者をへらす捕食者は、キーストーン種と似たはたらきをする。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="8-6_kotaigun-jikken.html#s6">8-6 多様さを数字で表す →</a><a class="go" href="8-3_seibutsu-gunshuu.html#s4">8-3 群集の多様性を保つしくみ →</a><a class="go" href="8-5_tayousei-hozen.html#s5">8-5 小さな集団の危機と、外来生物がふえるわけ →</a></div></div>
+</article><article class="pq" id="qp12" data-unit="生態" data-kind="データ考察">
+<div class="pqh"><h2>問題12　森のすき間（ギャップ）の歴史を読む</h2><span class="tag">生態</span><span class="tag k">データ考察</span></div>
+<div class="pbody"><p class="">古い森林で、大きな木がたおれてできたすき間（ギャップ）を調べた。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>調べた木</th><th>木の年齢</th><th>年輪のようす</th></tr></thead><tbody><tr><td>陽樹アの中でいちばん古い木</td><td>33年</td><td>中心から外まで、はばが広い</td></tr><tr><td>陰樹イの木</td><td>90年</td><td>内側の55年分はせまく、そのあと急に広くなる</td></tr><tr><td>陰樹ウの木</td><td>70年</td><td>内側の35年分はせまく、そのあと急に広くなる</td></tr></tbody></table></div><p class="sq">(1) このギャップは約何年前にできたと考えられるか。根拠も答えよ。</p><p class="sq">(2) 陽樹アの年齢が、(1)の年数より少し若いのはなぜか。</p><p class="sq">(3) 陰樹イやウは、ギャップができる前、暗い林床で何十年も生きていた。これができるのはなぜか。「光補償点」という語を使って答えよ。</p><p class="sq">(4) この森林では、1年に面積の1％がギャップになる。同じ場所がギャップになるのは、平均して何年に1回か。</p><p class="sq">(5) 別の森林では、林冠の木がほとんど全部、約120年前に育ち始めていた。この森林で過去に何が起きたと考えられるか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp12">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="約35年前。陰樹イとウの年輪が、どちらも35年前から急に広くなっているから"></button></li><li><b>(2)</b> <button class="bl" data-a="ギャップができて明るくなったあとに、種子が発芽して育ち始めたから"></button></li><li><b>(3)</b> <button class="bl" data-a="光補償点が低く、弱い光でも呼吸より光合成が上回るから"></button></li><li><b>(4)</b> <button class="bl" data-a="100年に1回"></button></li><li><b>(5)</b> <button class="bl" data-a="山火事や大きな台風などで森林の広い範囲が一度に失われ、いっせいに再生した"></button></li></ul>
+<p class="kai"><b>解説</b>　90−55＝35、70−35＝35 で、2本の木が同じ年数を示す。光が当たるようになると、おさえられていた陰樹の成長が急によくなる。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K4-1_shokusei-seni.html#s5">K4-1 ギャップ更新 →</a><a class="go" href="K4-1_shokusei-seni.html#s8">K4-1 種子の旅と、森の更新を読む →</a><a class="go" href="K4-1_shokusei-seni.html#s4">K4-1 二次遷移と湿性遷移 →</a><a class="go" href="K4-1_shokusei-seni.html#s2">K4-1 森林の構造と光 →</a></div></div>
+</article>
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 総合問題（章をまたぐ問題）　※入試頻出テーマをもとに本教材で作成したオリジナルの類題です。</footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const U=["すべて", "細胞・代謝", "遺伝情報・免疫", "からだの調節", "植物・発生", "生態", "進化・系統"];
+$("#chips").innerHTML=U.map((u,i)=>`<button class="tab chipb" data-u="${i}" aria-pressed="${i===0}">${u}</button>`).join("");
+$$(".chipb").forEach(b=>b.addEventListener("click",()=>{$$(".chipb").forEach(x=>x.setAttribute("aria-pressed",x===b));const u=U[+b.dataset.u];$$(".pq").forEach(q=>q.hidden=!(u==="すべて"||q.dataset.unit===u))}));
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.addEventListener("click",()=>{b.classList.toggle("open");sync()})});
+const lbl=(bs,s)=>bs.some(b=>b.classList.contains("open"))?s+"答えをはがす":s+"答えをもどす";
+function sync(){$$("[data-peel]").forEach(btn=>btn.textContent=lbl($$("#"+btn.dataset.peel+" .bl"),"この問題の"));$("#peelAll").textContent=lbl($$(".bl"),"ぜんぶの")+($$(".bl").some(b=>b.classList.contains("open"))?"（隠す）":"")}
+$$("[data-peel]").forEach(btn=>btn.addEventListener("click",()=>{const bs=$$("#"+btn.dataset.peel+" .bl");const hide=bs.some(b=>b.classList.contains("open"));bs.forEach(b=>b.classList.toggle("open",!hide));sync()}));
+$("#peelAll").addEventListener("click",()=>{const hide=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!hide));sync()});
+}
+</script>
+</body>
+</html>

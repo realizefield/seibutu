@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>/* GAMBA体験版の見張り：体験版の入口を開いたブラウザだけで働きます */try{if(parseInt(localStorage.getItem("gamba_demo_start"),10)){var g=document.createElement("script");g.src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js";document.head.appendChild(g);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生態系の計算と実験を読みとく｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="crumb">第4編 生態と環境 ／ 第8章 生物群集と生態系</div>
+  <h1>7. 生態系の計算と実験を読みとく</h1>
+  <p>有機物とエネルギーの計算は、「入った分」から「使った分」を引くだけです。葉のつき方、水の中、食物連鎖を、図と表で読みとっていきましょう。</p>
+  <div class="hero"><svg viewBox="0 0 760 150" role="img" aria-label="森林、水の中、食物連鎖"><g font-weight="700"><rect x="54" y="75" width="12" height="45" rx="2" fill="#a9764a" stroke="#7b5230" stroke-width="2"/><ellipse cx="60" cy="55" rx="32" ry="34" fill="#8fd65a" stroke="#4c8a2f" stroke-width="3"/><rect x="109" y="75" width="12" height="45" rx="2" fill="#a9764a" stroke="#7b5230" stroke-width="2"/><ellipse cx="115" cy="55" rx="32" ry="34" fill="#8fd65a" stroke="#4c8a2f" stroke-width="3"/><rect x="164" y="75" width="12" height="45" rx="2" fill="#a9764a" stroke="#7b5230" stroke-width="2"/><ellipse cx="170" cy="55" rx="32" ry="34" fill="#8fd65a" stroke="#4c8a2f" stroke-width="3"/><text x="115" y="143" font-size="15" style="fill:var(--ink)" text-anchor="middle">葉のつき方</text><rect x="290" y="20" width="190" height="100" rx="8" fill="#bfe3ff" stroke="#2d7fb5" stroke-width="2"/><rect x="290" y="75" width="190" height="45" rx="8" fill="#3f6f9e" stroke="#2d7fb5" stroke-width="2"/><line x1="290" y1="75" x2="480" y2="75" stroke="#ffd93d" stroke-width="5"/><text x="385" y="55" font-size="15" fill="#1b2622" text-anchor="middle">光がとどく</text><text x="385" y="105" font-size="15" fill="#fff" text-anchor="middle">光が足りない</text><text x="385" y="143" font-size="15" style="fill:var(--ink)" text-anchor="middle">補償深度</text><rect x="550.0" y="90" width="180" height="30" rx="4" fill="#8fd65a" stroke="#6b5a3a" stroke-width="2"/><rect x="585.0" y="57" width="110" height="30" rx="4" fill="#ffd3a0" stroke="#6b5a3a" stroke-width="2"/><rect class="key" x="615.0" y="24" width="50" height="30" rx="4" fill="#ff9f7a" stroke="#6b5a3a" stroke-width="2"/><text x="640" y="143" font-size="15" style="fill:var(--ink)" text-anchor="middle">エネルギーの流れ</text></g></svg></div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="この単元の中"><div class="wrap">
+ <a class="tab" href="#s1">1 生産構造図</a>
+ <a class="tab" href="#s2">2 補償深度</a>
+ <a class="tab" href="#s3">3 効率の計算</a>
+ <a class="tab" href="#s4">4 森林と海</a>
+ <a class="tab" href="#s5">5 つながりを読む</a>
+ <a class="tab" href="#renshu">練習問題</a>
+ <a class="tab red" href="#akasheet">赤シートまとめ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s1" data-sec="s1">
+ <div class="sec-head"><h2><span class="no">1</span>葉のつき方と光（生産構造図）</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+<p>植物の集まりを、上から決まった厚さで切り分け、葉と茎の重さをはかる方法を <button class="bl" data-a="層別刈取法"></button> といいます。結果をかいた図が <button class="bl" data-a="生産構造図"></button> です。</p><div class="fig"><svg viewBox="0 0 760 310" role="img" aria-label="生産構造図。広葉型は葉が上に集まり光が急にへる。イネ科型は葉が下に多く光が下までとどく"><g font-weight="700"><text x="185" y="24" font-size="17" style="fill:var(--ink)" text-anchor="middle">広葉型</text><line x1="185" y1="45" x2="185" y2="255" stroke="#7d8f87" stroke-width="3"/><line x1="20" y1="255" x2="350" y2="255" stroke="#7d8f87" stroke-width="2"/><rect class="key" x="90" y="50" width="95" height="30" rx="2" fill="#8fd65a" stroke="#4c8a2f" stroke-width="2"/><rect x="185" y="50" width="12" height="30" rx="2" fill="#e0b98a" stroke="#8a6440" stroke-width="2"/><rect x="105" y="84" width="80" height="30" rx="2" fill="#8fd65a" stroke="#4c8a2f" stroke-width="2"/><rect x="185" y="84" width="25" height="30" rx="2" fill="#e0b98a" stroke="#8a6440" stroke-width="2"/><rect x="150" y="118" width="35" height="30" rx="2" fill="#8fd65a" stroke="#4c8a2f" stroke-width="2"/><rect x="185" y="118" width="42" height="30" rx="2" fill="#e0b98a" stroke="#8a6440" stroke-width="2"/><rect x="175" y="152" width="10" height="30" rx="2" fill="#8fd65a" stroke="#4c8a2f" stroke-width="2"/><rect x="185" y="152" width="60" height="30" rx="2" fill="#e0b98a" stroke="#8a6440" stroke-width="2"/><rect x="185" y="186" width="75" height="30" rx="2" fill="#e0b98a" stroke="#8a6440" stroke-width="2"/><rect x="185" y="220" width="90" height="30" rx="2" fill="#e0b98a" stroke="#8a6440" stroke-width="2"/><path d="M35.0 48.0 L117.5 82.0 L158.0 116.0 L173.0 150.0 L177.5 184.0 L179.0 218.0 L180.5 252.0" fill="none" stroke="#ff9f1c" stroke-width="4" stroke-linejoin="round" stroke-dasharray="7 5"/><text x="100" y="276" font-size="14" style="fill:var(--ink)" text-anchor="middle">同化器官（葉）</text><text x="270" y="276" font-size="14" style="fill:var(--ink)" text-anchor="middle">非同化器官（茎など）</text><text x="565" y="24" font-size="17" style="fill:var(--ink)" text-anchor="middle">イネ科型</text><line x1="565" y1="45" x2="565" y2="255" stroke="#7d8f87" stroke-width="3"/><line x1="400" y1="255" x2="730" y2="255" stroke="#7d8f87" stroke-width="2"/><rect x="557" y="50" width="8" height="30" rx="2" fill="#8fd65a" stroke="#4c8a2f" stroke-width="2"/><rect x="565" y="50" width="4" height="30" rx="2" fill="#e0b98a" stroke="#8a6440" stroke-width="2"/><rect x="545" y="84" width="20" height="30" rx="2" fill="#8fd65a" stroke="#4c8a2f" stroke-width="2"/><rect x="565" y="84" width="8" height="30" rx="2" fill="#e0b98a" stroke="#8a6440" stroke-width="2"/><rect x="527" y="118" width="38" height="30" rx="2" fill="#8fd65a" stroke="#4c8a2f" stroke-width="2"/><rect x="565" y="118" width="14" height="30" rx="2" fill="#e0b98a" stroke="#8a6440" stroke-width="2"/><rect x="505" y="152" width="60" height="30" rx="2" fill="#8fd65a" stroke="#4c8a2f" stroke-width="2"/><rect x="565" y="152" width="22" height="30" rx="2" fill="#e0b98a" stroke="#8a6440" stroke-width="2"/><rect class="key" x="480" y="186" width="85" height="30" rx="2" fill="#8fd65a" stroke="#4c8a2f" stroke-width="2"/><rect x="565" y="186" width="34" height="30" rx="2" fill="#e0b98a" stroke="#8a6440" stroke-width="2"/><rect x="495" y="220" width="70" height="30" rx="2" fill="#8fd65a" stroke="#4c8a2f" stroke-width="2"/><rect x="565" y="220" width="48" height="30" rx="2" fill="#e0b98a" stroke="#8a6440" stroke-width="2"/><path d="M415.0 48.0 L422.5 82.0 L436.0 116.0 L460.0 150.0 L490.0 184.0 L523.0 218.0 L544.0 252.0" fill="none" stroke="#ff9f1c" stroke-width="4" stroke-linejoin="round" stroke-dasharray="7 5"/><text x="480" y="276" font-size="14" style="fill:var(--ink)" text-anchor="middle">同化器官（葉）</text><text x="650" y="276" font-size="14" style="fill:var(--ink)" text-anchor="middle">非同化器官（茎など）</text><text x="380" y="300" font-size="14" style="fill:var(--ink)" text-anchor="middle">オレンジの点線：その高さの明るさ（左へ行くほど明るい）</text></g></svg><div class="cap">左右の長さが、その高さにある葉と茎の重さ</div></div><div style="overflow-x:auto"><table class="tb"><thead><tr><th></th><th><button class="bl" data-a="広葉型"></button></th><th><button class="bl" data-a="イネ科型"></button></th></tr></thead><tbody><tr><td>葉</td><td>上のほうに集まり、<span class="mk">水平</span> に広がる</td><td>下のほうに多く、<span class="mk">ななめに細長い</span></td></tr><tr><td>光</td><td>上の葉でさえぎられ、急に暗くなる</td><td><span class="mk">下までとどく</span></td></tr><tr><td>茎など</td><td>多く必要（高い所の葉をささえる）</td><td>少なくてすむ</td></tr><tr><td>例</td><td>アカザ・ミゾソバ・ダイズ</td><td>チカラシバ・ススキ・イネ</td></tr></tbody></table></div><div class="card"><h3>葉面積指数</h3><p>葉面積指数＝葉の面積の合計÷土地の面積</p><p>例：土地2 m²の上にある葉の合計が9 m²なら、9÷2＝<button class="bl" data-a="4.5"></button>。土地の4.5倍の葉が重なっていることを表します。</p></div><div class="note">下の葉が暗くなりすぎると、光合成でつくる量より呼吸で使う量が多くなります。そのような葉は、枯らしたほうが植物全体では得です。</div><div class="point"><b class="lbl">必須ポイント</b>葉が<span class="mk">上に集中＝広葉型</span>、<span class="mk">下に多い＝イネ科型</span>。イネ科型のほうが光が下までとどき、茎も少なくてすむ。</div>
+ <div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s2" data-sec="s2">
+ <div class="sec-head"><h2><span class="no">2</span>水の中の光合成（補償深度と明暗びん）</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+<p>水の中は、深くなるほど暗くなります。植物プランクトンの光合成の量と呼吸の量がちょうど等しくなる深さを <button class="bl" data-a="補償深度"></button> といいます。</p><div class="fig"><svg viewBox="0 0 760 280" role="img" aria-label="深くなるほど総生産量はへり、呼吸量はほぼ一定。2つが等しい深さ10mが補償深度"><g font-weight="700"><line x1="120" y1="40" x2="560" y2="40" stroke="#7d8f87" stroke-width="2"/><line x1="120" y1="40" x2="120" y2="250" stroke="#7d8f87" stroke-width="2"/><text x="300" y="26" font-size="14" style="fill:var(--ink)" text-anchor="middle">1日の量（mg/L）→</text><text x="108" y="250" font-size="14" style="fill:var(--ink)" text-anchor="end">20 m</text><text x="108" y="150" font-size="14" style="fill:var(--ink)" text-anchor="end">10 m</text><text x="108" y="50" font-size="14" style="fill:var(--ink)" text-anchor="end">0 m</text><rect x="121" y="41" width="435" height="104" rx="0" fill="#e8f7ff" stroke="none" stroke-width="0"/><rect x="121" y="145" width="435" height="105" rx="0" fill="#c4d7e8" stroke="none" stroke-width="0"/><path d="M420 41 C290 75 248 110 240 145 C210 200 170 230 150 250" fill="none" stroke="#1fb070" stroke-width="5" stroke-linejoin="round"/><line x1="240" y1="41" x2="240" y2="250" stroke="#e4572e" stroke-width="5"/><line x1="121" y1="145" x2="556" y2="145" stroke="#ffb400" stroke-width="3" stroke-dasharray="8 5"/><ellipse class="key" cx="240" cy="145" rx="9" ry="9" fill="#ffd93d" stroke="#a88400" stroke-width="3"/><text x="425" y="85" font-size="16" fill="#0d6b41" text-anchor="middle">総生産量</text><text x="250" y="240" font-size="16" fill="#b93a16" text-anchor="start">呼吸量</text><text x="575" y="100" font-size="16" style="fill:var(--ink)" text-anchor="start">生産層</text><text x="575" y="150" font-size="16" fill="#a86f00" text-anchor="start">← 補償深度</text><text x="575" y="205" font-size="16" style="fill:var(--ink)" text-anchor="start">分解層</text></g></svg><div class="cap">補償深度より浅い所が生産層。ここだけで有機物がふえる</div></div><h3>明びん・暗びんの実験</h3><p>同じ深さの水を2本のびんに入れます。1本は透明（<span class="mk">明びん</span>）、1本は光を通さない（<span class="mk">暗びん</span>）。もとの深さに1日つるして、酸素の量をはかります。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>びん</th><th>酸素の量</th><th>起こったこと</th></tr></thead><tbody><tr><td>はじめ</td><td>8.0 mg/L</td><td>—</td></tr><tr><td>明びん</td><td>9.5 mg/L</td><td>光合成と呼吸</td></tr><tr><td>暗びん</td><td>7.2 mg/L</td><td><span class="mk">呼吸だけ</span></td></tr></tbody></table></div><ol><li>純生産量＝明びん−はじめ＝9.5−8.0＝<button class="bl" data-a="1.5"></button></li><li>呼吸量＝はじめ−暗びん＝8.0−7.2＝<button class="bl" data-a="0.8"></button></li><li>総生産量＝明びん−暗びん＝9.5−7.2＝<button class="bl" data-a="2.3"></button>（1.5＋0.8と同じ）</li></ol><div class="card"><h3>補償深度を読む</h3><p>明びんの酸素の変化が、0 mで＋1.5、5 mで＋0.7、10 mで0、20 mで−0.5 だったとします。</p><p>変化が <span class="mk">0</span> になる深さが補償深度なので、答えは <button class="bl" data-a="10 m"></button> です。</p></div><div class="note">湖や海の植物プランクトンは、春に急にふえます。冬の間に深い所から栄養塩類が上がってきて、春に光と水温の条件がよくなるからです。夏は、栄養塩類が使われて足りなくなります。</div><div class="point"><b class="lbl">必須ポイント</b>純生産＝<span class="mk">明−はじめ</span>、呼吸＝<span class="mk">はじめ−暗</span>、総生産＝<span class="mk">明−暗</span>。純生産が0の深さが補償深度。</div>
+ <div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s3" data-sec="s3">
+ <div class="sec-head"><h2><span class="no">3</span>物質収支の表とエネルギー効率</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+<p>下の表は、ある湖の1年間のエネルギーの流れです（単位は J/cm²。計算しやすくしたモデルの数字）。赤い数字を求めましょう。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th></th><th>生産者</th><th>一次消費者</th><th>二次消費者</th></tr></thead><tbody><tr><td>総生産量・摂食量</td><td>5000</td><td>800</td><td>120</td></tr><tr><td>不消化排出量</td><td>—</td><td>200</td><td>30</td></tr><tr><td><span class="mk">総生産量・同化量</span></td><td>5000</td><td><button class="bl" data-a="600"></button></td><td><button class="bl" data-a="90"></button></td></tr><tr><td>呼吸量</td><td>1500</td><td>350</td><td>55</td></tr><tr><td>被食量</td><td>800</td><td>120</td><td>0</td></tr><tr><td>枯死量・死滅量</td><td>500</td><td>30</td><td>5</td></tr><tr><td><span class="mk">成長量</span></td><td><button class="bl" data-a="2200"></button></td><td><button class="bl" data-a="100"></button></td><td><button class="bl" data-a="30"></button></td></tr></tbody></table></div><ol><li>一次消費者の摂食量は、生産者の <span class="mk">被食量</span> と同じ。表のななめの数字がつながる。</li><li>同化量＝摂食量−不消化排出量。800−200＝600。</li><li>成長量＝同化量−（呼吸量＋被食量＋死滅量）。600−（350＋120＋30）＝100。</li></ol><div class="card"><h3>エネルギー効率を求める</h3><p>この湖に1年間にとどいた太陽の光は 500000 とします。</p><p>生産者：5000÷500000×100＝<button class="bl" data-a="1％"></button></p><p>一次消費者：600÷5000×100＝<button class="bl" data-a="12％"></button></p><p>二次消費者：90÷600×100＝<button class="bl" data-a="15％"></button></p></div><div class="note">わる数は「1つ下の段階の総生産量（同化量）」です。純生産量や摂食量でわらないように注意しましょう。問題文に別の決め方が書いてあるときは、それに従います。</div><div class="point"><b class="lbl">必須ポイント</b><span class="mk">下の段階の被食量＝上の段階の摂食量</span>。効率はふつう、上の段階ほど<span class="mk">大きく</span>なる。</div>
+ <div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s4" data-sec="s4">
+ <div class="sec-head"><h2><span class="no">4</span>森林の年齢、森林と海のちがい</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+<p>木が育つと葉はふえますが、ある程度で重なりあって一定になります。一方、幹や根はふえ続けるので、<button class="bl" data-a="呼吸量"></button> がふえていきます。</p><div class="fig"><svg viewBox="0 0 760 250" role="img" aria-label="森林の年齢と、総生産量、呼吸量、純生産量の変化。古い森では純生産量が小さくなる"><g font-weight="700"><line x1="80" y1="205" x2="560" y2="205" stroke="#7d8f87" stroke-width="2"/><line x1="80" y1="205" x2="80" y2="30" stroke="#7d8f87" stroke-width="2"/><text x="560" y="239" font-size="13" style="fill:var(--ink)" text-anchor="end">森林の年齢 →</text><text x="84" y="22" font-size="13" style="fill:var(--ink)" text-anchor="start">有機物の量</text><path d="M80.0 204.0 L89.4 174.2 L98.8 150.5 L108.2 131.8 L117.6 116.9 L127.0 105.1 L136.4 95.8 L145.8 88.5 L155.2 82.7 L164.6 78.3 L174.0 74.8 L183.4 72.1 L192.8 70.1 L202.2 68.6 L211.6 67.5 L221.0 66.7 L230.4 66.2 L239.8 65.9 L249.2 65.8 L258.6 65.7 L268.0 65.8 L277.4 66.0 L286.8 66.3 L296.2 66.6 L305.6 66.9 L315.0 67.3 L324.4 67.7 L333.8 68.1 L343.2 68.5 L352.6 69.0 L362.0 69.5 L371.4 69.9 L380.8 70.4 L390.2 70.9 L399.6 71.4 L409.0 71.9 L418.4 72.4 L427.8 72.9 L437.2 73.4 L446.6 73.9 L456.0 74.4 L465.4 74.9 L474.8 75.4 L484.2 75.9 L493.6 76.4 L503.0 77.0 L512.4 77.5 L521.8 78.0 L531.2 78.5 L540.6 79.0 L550.0 79.5" fill="none" stroke="#1fb070" stroke-width="5" stroke-linejoin="round"/><path d="M80.0 204.0 L89.4 197.7 L98.8 191.8 L108.2 186.2 L117.6 180.8 L127.0 175.8 L136.4 171.0 L145.8 166.4 L155.2 162.1 L164.6 158.0 L174.0 154.1 L183.4 150.4 L192.8 146.9 L202.2 143.5 L211.6 140.4 L221.0 137.4 L230.4 134.6 L239.8 131.9 L249.2 129.3 L258.6 126.9 L268.0 124.6 L277.4 122.4 L286.8 120.3 L296.2 118.4 L305.6 116.5 L315.0 114.7 L324.4 113.1 L333.8 111.5 L343.2 109.9 L352.6 108.5 L362.0 107.2 L371.4 105.9 L380.8 104.6 L390.2 103.5 L399.6 102.4 L409.0 101.3 L418.4 100.3 L427.8 99.4 L437.2 98.5 L446.6 97.7 L456.0 96.9 L465.4 96.1 L474.8 95.4 L484.2 94.7 L493.6 94.0 L503.0 93.4 L512.4 92.8 L521.8 92.3 L531.2 91.8 L540.6 91.3 L550.0 90.8" fill="none" stroke="#e4572e" stroke-width="5" stroke-linejoin="round"/><path class="key" d="M80.0 204.0 L89.4 180.5 L98.8 162.7 L108.2 149.6 L117.6 140.0 L127.0 133.3 L136.4 128.8 L145.8 126.1 L155.2 124.7 L164.6 124.3 L174.0 124.7 L183.4 125.8 L192.8 127.2 L202.2 129.1 L211.6 131.1 L221.0 133.3 L230.4 135.7 L239.8 138.0 L249.2 140.5 L258.6 142.9 L268.0 145.3 L277.4 147.6 L286.8 149.9 L296.2 152.2 L305.6 154.4 L315.0 156.6 L324.4 158.6 L333.8 160.6 L343.2 162.6 L352.6 164.5 L362.0 166.3 L371.4 168.1 L380.8 169.8 L390.2 171.4 L399.6 173.0 L409.0 174.6 L418.4 176.1 L427.8 177.5 L437.2 178.9 L446.6 180.2 L456.0 181.6 L465.4 182.8 L474.8 184.1 L484.2 185.2 L493.6 186.4 L503.0 187.5 L512.4 188.6 L521.8 189.7 L531.2 190.7 L540.6 191.7 L550.0 192.7" fill="none" stroke="#3b82f6" stroke-width="5" stroke-linejoin="round"/><text x="565" y="82" font-size="15" fill="#118a55" text-anchor="start">総生産量</text><text x="565" y="104" font-size="15" fill="#b93a16" text-anchor="start">呼吸量</text><text x="565" y="196" font-size="15" fill="#1d5fd0" text-anchor="start">純生産量</text></g></svg><div class="cap">純生産量＝総生産量−呼吸量。2本の線の間かくが純生産量</div></div><p>そのため、純生産量は <span class="mk">若い森</span> で大きく、極相に近い古い森では小さくなります。</p><h3>森林と海を比べる</h3><div style="overflow-x:auto"><table class="tb"><thead><tr><th>生態系</th><th>現存量（kg/m²）</th><th>1年の純生産量（kg/m²）</th><th>純生産量÷現存量</th></tr></thead><tbody><tr><td>熱帯多雨林</td><td>45</td><td>2.2</td><td>約0.05</td></tr><tr><td>外洋（植物プランクトン）</td><td>0.003</td><td>0.125</td><td><button class="bl" data-a="約42"></button></td></tr></tbody></table></div><p>植物プランクトンは体が小さく幹もないので、現存量はとてもわずかです。しかし、すぐにふえて、すぐに食べられます。1年間に約42回も入れかわる計算になります。</p><div class="note">このため海では、ある時点の生物量をはかると、植物プランクトンより動物プランクトンのほうが多く、<span class="mk">生物量ピラミッドが逆さ</span> になることがあります。1年間の生産量でくらべれば、逆さにはなりません。</div><div class="point"><b class="lbl">必須ポイント</b>古い森は<span class="mk">呼吸量が大きい</span>ので純生産量が小さい。海は現存量が小さいが<span class="mk">入れかわりが速い</span>。</div>
+ <div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="s5" data-sec="s5">
+ <div class="sec-head"><h2><span class="no">5</span>1つの種が変わると、全体はどうなる？</h2><div class="abc" data-k="s5">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+<p>食う・食われるのつながりは、表の数字のならびから読みとれます。</p><div class="fig"><svg viewBox="0 0 760 215" role="img" aria-label="ラッコがいるとウニがへりケルプがしげる。ラッコがいなくなるとウニがふえケルプがなくなる"><g font-weight="700"><text x="85" y="68" font-size="16" style="fill:var(--ink)" text-anchor="middle">ラッコがいる</text><ellipse cx="250" cy="62" rx="33.0" ry="22" fill="#c98b5a" stroke="#5b4530" stroke-width="3"/><text x="250" y="108" font-size="15" style="fill:var(--ink)" text-anchor="middle">ラッコ</text><ellipse cx="430" cy="62" rx="15.0" ry="10" fill="#b79be8" stroke="#5b4530" stroke-width="3"/><text x="430" y="108" font-size="15" style="fill:var(--ink)" text-anchor="middle">ウニ</text><ellipse class="key" cx="620" cy="62" rx="45.0" ry="30" fill="#8fd65a" stroke="#5b4530" stroke-width="3"/><text x="620" y="108" font-size="15" style="fill:var(--ink)" text-anchor="middle">ケルプ</text><line x1="300" y1="62" x2="369.0" y2="62.0" stroke="#e4572e" stroke-width="4"/><path d="M380 62 L369.0 68.6 L369.0 55.4z" fill="#e4572e"/><line x1="485" y1="62" x2="549.0" y2="62.0" stroke="#e4572e" stroke-width="4"/><path d="M560 62 L549.0 68.6 L549.0 55.4z" fill="#e4572e"/><text x="340" y="52" font-size="13" style="fill:var(--ink)" text-anchor="middle">食べる</text><text x="522" y="52" font-size="13" style="fill:var(--ink)" text-anchor="middle">食べる</text><text x="85" y="164" font-size="16" style="fill:var(--ink)" text-anchor="middle">ラッコがへる</text><ellipse cx="250" cy="158" rx="12.0" ry="8" fill="#c98b5a" stroke="#5b4530" stroke-width="3"/><text x="250" y="204" font-size="15" style="fill:var(--ink)" text-anchor="middle">ラッコ</text><ellipse cx="430" cy="158" rx="39.0" ry="26" fill="#b79be8" stroke="#5b4530" stroke-width="3"/><text x="430" y="204" font-size="15" style="fill:var(--ink)" text-anchor="middle">ウニ</text><ellipse cx="620" cy="158" rx="10.5" ry="7" fill="#8fd65a" stroke="#5b4530" stroke-width="3"/><text x="620" y="204" font-size="15" style="fill:var(--ink)" text-anchor="middle">ケルプ</text><line x1="300" y1="158" x2="369.0" y2="158.0" stroke="#e4572e" stroke-width="4"/><path d="M380 158 L369.0 164.6 L369.0 151.4z" fill="#e4572e"/><line x1="485" y1="158" x2="549.0" y2="158.0" stroke="#e4572e" stroke-width="4"/><path d="M560 158 L549.0 164.6 L549.0 151.4z" fill="#e4572e"/><text x="340" y="148" font-size="13" style="fill:var(--ink)" text-anchor="middle">食べる</text><text x="522" y="148" font-size="13" style="fill:var(--ink)" text-anchor="middle">食べる</text></g></svg><div class="cap">円の大きさが生物の量。ラッコはケルプを食べないのに、ケルプの量を左右する（間接効果）</div></div><div style="overflow-x:auto"><table class="tb"><thead><tr><th></th><th>ラッコが多い海</th><th>ラッコがいない海</th></tr></thead><tbody><tr><td>ウニの量（g/m²）</td><td>40</td><td><button class="bl" data-a="ふえる"></button>（例：370）</td></tr><tr><td>ケルプにおおわれた割合</td><td>90％</td><td><button class="bl" data-a="へる"></button>（例：5％）</td></tr><tr><td>魚などの種類</td><td>多い</td><td>少ない</td></tr></tbody></table></div><div class="card"><h3>生物濃縮を計算する</h3><p>ある農薬の濃度が、海水 0.00005 ppm、プランクトン 0.04 ppm、小魚 0.5 ppm、鳥 25 ppm だったとします。</p><p>海水から鳥まで：25÷0.00005＝<button class="bl" data-a="50万倍"></button></p><p>プランクトンから鳥まで：25÷0.04＝625倍</p><p><span class="mk">分解されにくく</span>、<span class="mk">体の外へ出にくい</span> 物質ほど、上の段階で濃くなります。</p></div><div class="card"><h3>外来生物が入ると</h3><p>外来の植食者は、その土地の捕食者に食べられにくいことがあります。すると外来種がふえ、植物を食べつくし、同じ植物を食べる在来の植食者がへります。</p><p>さらに、在来の植食者を食べていた捕食者もへります。1種の侵入が、<button class="bl" data-a="直接食べ合わない種"></button> にも広がっていきます。</p></div><div class="point"><b class="lbl">必須ポイント</b>ある種をなくしたときは、<span class="mk">1つ先はふえ、2つ先はへる</span>と考えると予想しやすい。</div>
+ <div class="tool"><button class="btn" data-all="s5">この節の答えをぜんぶ見る</button></div>
+</section>
+
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 第8章 生物群集と生態系 ／ 7. 生態系の計算と実験を読みとく</footer>
+
+<script>
+{
+const Q=[
+ {q:"生産構造図で、葉が上のほうに集まり、下は急に暗くなっていた。どの型？",c:["広葉型", "幼若型", "イネ科型"],a:0,s:"s1"},
+ {q:"土地3 m²の上の葉の合計が15 m²。葉面積指数は？",c:["5", "0.2", "45"],a:0,s:"s1"},
+ {q:"はじめ9.0、明びん11.0、暗びん7.5（mg/L）。総生産量は？",c:["3.5", "2.0", "1.5"],a:0,s:"s2"},
+ {q:"補償深度では、何と何が等しい？",c:["水温と気温", "光合成の量と呼吸の量", "明びんと暗びんの酸素"],a:1,s:"s2"},
+ {q:"一次消費者の同化量が400、二次消費者の同化量が60。二次消費者のエネルギー効率は？",c:["60％", "15％", "6.7％"],a:1,s:"s3"},
+ {q:"一次消費者の摂食量は、生産者のどの量と等しい？",c:["被食量", "呼吸量", "枯死量"],a:0,s:"s3"},
+ {q:"極相に近い森林で、純生産量が小さくなるおもな理由は？",c:["光が強すぎるから", "葉がなくなるから", "幹や根がふえて呼吸量が大きいから"],a:2,s:"s4"},
+ {q:"海で、植物プランクトンの生物量が動物プランクトンより少ないことがあるのはなぜ？",c:["光合成をしないから", "ふえるのも食べられるのも速いから", "動物プランクトンが光合成をするから"],a:1,s:"s4"},
+ {q:"ラッコがいなくなった海で、ケルプはどうなる？",c:["変わらない", "ウニがへって、ふえる", "ウニがふえて、へる"],a:2,s:"s5"},
+ {q:"水0.0002 ppm、魚 4 ppm。何倍に濃縮された？",c:["2000倍", "8000倍", "2万倍"],a:2,s:"s5"}
+];
+const S=[
+ ["s1", "{層別刈取法}→生産構造図。葉が上に集中＝{広葉型}／下に多く光がとどく＝{イネ科型}"],
+ ["s1", "葉面積指数＝葉の面積の合計÷{土地の面積}"],
+ ["s2", "明びん−はじめ＝{純生産量}／はじめ−暗びん＝{呼吸量}／明びん−暗びん＝{総生産量}"],
+ ["s2", "光合成量＝呼吸量になる深さ＝{補償深度}。それより浅い所が{生産層}"],
+ ["s3", "下の段階の{被食量}＝上の段階の摂食量"],
+ ["s3", "エネルギー効率＝その段階の同化量÷1つ下の段階の{同化量（総生産量）}×100"],
+ ["s4", "古い森林：{呼吸量}が大きくなり、純生産量は{小さく}なる"],
+ ["s4", "外洋：現存量は小さいが{入れかわり}が速い→生物量ピラミッドが逆さになることがある"],
+ ["s5", "ラッコがへる→ウニが{ふえる}→ケルプが{へる}（間接効果）"],
+ ["s5", "生物濃縮の倍率＝上位の生物の濃度÷{もとの濃度}"]
+];
+const names={"s1": "生産構造図", "s2": "補償深度", "s3": "効率の計算", "s4": "森林と海", "s5": "つながりを読む"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-8-7-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+</body>
+</html>

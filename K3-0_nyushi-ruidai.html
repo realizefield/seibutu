@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>/* GAMBA体験版の見張り：体験版の入口を開いたブラウザだけで働きます */try{if(parseInt(localStorage.getItem("gamba_demo_start"),10)){var g=document.createElement("script");g.src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js";document.head.appendChild(g);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生物基礎 第3章 ヒトのからだの調節 入試問題（類題）｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="crumb"><a href="index.html" style="color:inherit">目次</a> ／ 生物基礎 ／ 第3章 ヒトのからだの調節</div>
+<h1>生物基礎 第3章 ヒトのからだの調節 入試問題（類題）</h1>
+<p>共通テストや入試によく出るテーマをもとに作った練習問題です。例題1題と問題9題があります。自分のからだの中で今起きていることを思いうかべながら解くと、覚えやすくなります。答えは最初から入っています。まず問題と答えを読んで解き方をつかみ、次に「はがす」で答えを隠して自分で解いてみよう。</p>
+</div></header>
+<nav class="tabs" aria-label="分野"><div class="wrap" id="chips"></div></nav>
+<main class="wrap">
+<style>
+.tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.tb th,.tb td{border:1px solid var(--line);padding:6px 8px;text-align:left}.tb thead th{background:var(--paper)}
+.pq{border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0;background:var(--bg)}
+.pqh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.pqh h2{font-size:clamp(19px,3.4vw,24px);margin:0;flex:1 1 260px}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}.tag.k{color:var(--sub)}
+.src{font-size:13px;color:var(--sub);width:100%}
+.pbody p{margin:8px 0}.pbody p.sq{font-weight:700;margin-top:12px}.pbody p.opt{padding-left:1.2em;color:var(--ink)}
+.ul{text-decoration:underline;font-size:.85em}
+.pf{margin:10px 0;text-align:center}.pf img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:6px}
+.pans{margin-top:14px;background:var(--paper);border-radius:12px;padding:12px 14px}
+.pah{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.btn.sm{min-height:40px;font-size:14px;padding:6px 12px}
+.al{margin:8px 0;padding-left:0;list-style:none}.al li{margin:6px 0;line-height:1.9}
+.al .bl{min-width:3em;text-align:left;white-space:normal}
+.pq .go{flex:0 1 auto;white-space:normal}
+.kai{font-size:15px}.links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chipb{cursor:pointer;background:var(--bg)}.chipb[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.pq[hidden]{display:none}
+.flow{background:var(--paper);border:2px dashed var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;line-height:2}
+.pf svg .key{filter:drop-shadow(0 0 4px #ffd93d)}
+</style>
+<div class="tool" style="margin-top:16px"><button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">答えの部分をタップすると、1つずつはがしたり、もどしたりできます。</span></div>
+<article class="pq" id="qe1" data-unit="血液と循環" data-kind="計算例題">
+<div class="pqh"><h2>例題1　酸素を運ぶ量の計算</h2><span class="tag">血液と循環</span><span class="tag k">計算例題</span></div>
+<div class="pbody"><p class="">ある人の血液で、酸素と結びついたヘモグロビンの割合を調べると、肺胞で96％、筋肉の組織で30％だった。血液100 mLのヘモグロビンがすべて酸素と結びつくと、20 mLの酸素を運べる。</p><p class="sq">(1) 肺胞の血液100 mLには、ヘモグロビンと結びついた酸素が何mLあるか。</p><p class="sq">(2) 血液100 mLが組織にわたす酸素は何mLか。</p><p class="sq">(3) 肺胞で酸素と結びついたヘモグロビンのうち、組織で酸素をはなしたものは何％か。小数第1位を四捨五入せよ。</p><p class="sq">(4) 運動をして二酸化炭素がふえると、組織にわたす酸素の量はどうなるか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qe1">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="19.2 mL"></button></li><li><b>(2)</b> <button class="bl" data-a="13.2 mL"></button></li><li><b>(3)</b> <button class="bl" data-a="69％"></button></li><li><b>(4)</b> <button class="bl" data-a="ふえる"></button></li></ul>
+<p class="kai"><b>解説</b>　(1) 20×0.96＝19.2。(2) 20×(0.96−0.30)＝13.2。(3) (96−30)÷96×100＝68.75。「肺胞で結びついたもののうち」とあれば、分母は100ではなく96にする。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K3-1_taieki-junkan.html#s4">K3-1 酸素の運搬 →</a><a class="go" href="K3-7_keisan-graph.html#s2">K3-7 酸素解離曲線の読み方 →</a></div></div>
+</article><article class="pq" id="qp1" data-unit="血液と循環" data-kind="知識・計算">
+<div class="pqh"><h2>問題1　体液と心臓</h2><span class="tag">血液と循環</span><span class="tag k">知識・計算</span></div>
+<div class="pbody"><p class="sq">(1) 体液は3つに分けられる。血液のほかの2つを答えよ。</p><p class="sq">(2) 血液の成分のうち、①酸素を運ぶ　②異物を取り除く　③血液を固める　はたらきをもつものを、それぞれ答えよ。</p><p class="sq">(3) 全身からもどった血液が、肺を通って全身に送り出されるまでに通る心臓の部屋を、順に答えよ。</p><p class="sq">(4) 肺動脈を流れるのは、動脈血と静脈血のどちらか。</p><p class="sq">(5) 1回の拍動で左心室から70 mLの血液が出て、1分間に75回拍動する。1分間に送り出される血液は何Lか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp1">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="組織液、リンパ液"></button></li><li><b>(2)</b> <button class="bl" data-a="① 赤血球　② 白血球　③ 血小板"></button></li><li><b>(3)</b> <button class="bl" data-a="右心房 → 右心室 →（肺）→ 左心房 → 左心室"></button></li><li><b>(4)</b> <button class="bl" data-a="静脈血"></button></li><li><b>(5)</b> <button class="bl" data-a="5.25 L"></button></li></ul>
+<p class="kai"><b>解説</b>　血管の名前は「心臓から出るか、もどるか」で決まり、血液の名前は「酸素が多いか、少ないか」で決まる。だから肺動脈には静脈血が流れる。70×75＝5250 mL。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K3-1_taieki-junkan.html#s1">K3-1 体液と体内環境 →</a><a class="go" href="K3-1_taieki-junkan.html#s2">K3-1 血液の成分 →</a><a class="go" href="K3-1_taieki-junkan.html#s3">K3-1 心臓と血液の循環 →</a><a class="go" href="K3-7_keisan-graph.html#s1">K3-7 心臓が送り出す血液の量 →</a></div></div>
+</article><article class="pq" id="qp2" data-unit="血液と循環" data-kind="実験考察">
+<div class="pqh"><h2>問題2　血が止まるしくみ</h2><span class="tag">血液と循環</span><span class="tag k">実験考察</span></div>
+<div class="pbody"><p class="">同じ人の血液を4本の試験管に入れ、固まるかどうかを調べた。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>試験管</th><th>条件</th><th>結果</th></tr></thead><tbody><tr><td>1</td><td>37℃に置く</td><td>固まった</td></tr><tr><td>2</td><td>氷水につける</td><td>固まりにくかった</td></tr><tr><td>3</td><td>クエン酸ナトリウムを加えて37℃に置く</td><td>固まらなかった</td></tr><tr><td>4</td><td>ガラス棒でかき混ぜながら37℃に置く</td><td>棒に糸のようなものがつき、残りは固まらなかった</td></tr></tbody></table></div><p class="sq">(1) 試験管1でできた、赤いかたまりとうすい黄色の液をそれぞれ何というか。</p><p class="sq">(2) 試験管4で棒についた、糸のようなタンパク質は何か。</p><p class="sq">(3) 試験管2で固まりにくかったのはなぜか。</p><p class="sq">(4) クエン酸ナトリウムは、血液凝固に必要な何をはたらかなくするか。</p><p class="sq">(5) 傷が治るころ、(2)のタンパク質が分解されて血のかたまりがとける。このはたらきを何というか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp2">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="血ぺい・血清"></button></li><li><b>(2)</b> <button class="bl" data-a="フィブリン"></button></li><li><b>(3)</b> <button class="bl" data-a="血液凝固には酵素がはたらいていて、低い温度では酵素のはたらきが弱くなるから"></button></li><li><b>(4)</b> <button class="bl" data-a="カルシウムイオン（Ca²⁺）"></button></li><li><b>(5)</b> <button class="bl" data-a="線溶（フィブリン溶解）"></button></li></ul>
+<p class="kai"><b>解説</b>　血しょうと血清はまちがえやすい。血清は、血しょうから血液凝固に使われた成分（フィブリンのもとなど）がなくなったもの。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K3-1_taieki-junkan.html#s5">K3-1 血液凝固 →</a></div></div>
+</article><article class="pq" id="qp3" data-unit="肝臓と腎臓" data-kind="計算">
+<div class="pqh"><h2>問題3　腎臓の計算</h2><span class="tag">肝臓と腎臓</span><span class="tag k">計算</span></div>
+<div class="pbody"><p class="">イヌリンは、すべてこし出され、まったく再吸収されない物質である。ある人の値は次のとおりで、尿は1分間に1.2 mLできた。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>成分</th><th>血しょう（mg/mL）</th><th>尿（mg/mL）</th></tr></thead><tbody><tr><td>イヌリン</td><td>0.1</td><td>12</td></tr><tr><td>尿素</td><td>0.3</td><td>20</td></tr><tr><td>グルコース</td><td>1</td><td>0</td></tr><tr><td>タンパク質</td><td>72</td><td>0</td></tr></tbody></table></div><p class="sq">(1) イヌリンの濃縮率を求めよ。</p><p class="sq">(2) 1分間にできる原尿は何mLか。</p><p class="sq">(3) 1分間に再吸収される液の量は何mLか。それは原尿の何％か。</p><p class="sq">(4) 1分間に再吸収される尿素は何mgか。</p><p class="sq">(5) グルコースとタンパク質は、どちらも尿に出ない。その理由のちがいを答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp3">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="120倍"></button></li><li><b>(2)</b> <button class="bl" data-a="144 mL"></button></li><li><b>(3)</b> <button class="bl" data-a="142.8 mL、約99％"></button></li><li><b>(4)</b> <button class="bl" data-a="19.2 mg"></button></li><li><b>(5)</b> <button class="bl" data-a="グルコースはこし出されたあとすべて再吸収されるが、タンパク質は大きいのでこし出されない"></button></li></ul>
+<p class="kai"><b>解説</b>　(2) 1.2×120＝144。(3) 144−1.2＝142.8、142.8÷144×100＝99.2。(4) こし出された量 0.3×144＝43.2 mg から、尿に出た量 20×1.2＝24 mg を引く。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K3-2_kanzou-jinzou.html#s3">K3-2 尿のでき方 →</a><a class="go" href="K3-7_keisan-graph.html#s3">K3-7 腎臓の計算（濃縮率・原尿量・再吸収量） →</a></div></div>
+</article><article class="pq" id="qp4" data-unit="肝臓と腎臓" data-kind="知識・考察">
+<div class="pqh"><h2>問題4　肝臓と体液の濃さ</h2><span class="tag">肝臓と腎臓</span><span class="tag k">知識・考察</span></div>
+<div class="pbody"><p class="sq">(1) 肝臓のはたらきとして正しいものを、次からすべて選べ。</p><p class="opt">ア アンモニアを尿素に変える　イ 胆汁をためる　ウ グルコースをグリコーゲンにしてたくわえる　エ インスリンを出す　オ アルコールなど有害な物質を分解する</p><p class="sq">(2) 小腸で吸収された栄養分を肝臓に運ぶ血管を何というか。</p><p class="sq">(3) 汗をたくさんかくと、体液の濃さはどうなるか。それを感じとるのは脳のどこか。</p><p class="sq">(4) (3)のとき、脳下垂体後葉から出るホルモンは何か。それは腎臓のどこに、どのようにはたらくか。</p><p class="sq">(5) その結果、尿の量と濃さはどうなるか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp4">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="ア、ウ、オ"></button></li><li><b>(2)</b> <button class="bl" data-a="肝門脈"></button></li><li><b>(3)</b> <button class="bl" data-a="濃くなる・間脳の視床下部"></button></li><li><b>(4)</b> <button class="bl" data-a="バソプレシン・集合管での水の再吸収をさかんにする"></button></li><li><b>(5)</b> <button class="bl" data-a="量がへり、濃くなる"></button></li></ul>
+<p class="kai"><b>解説</b>　胆汁は肝臓で「つくられ」、胆のうに「ためられる」。インスリンを出すのはすい臓。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K3-2_kanzou-jinzou.html#s1">K3-2 肝臓のはたらき →</a><a class="go" href="K3-2_kanzou-jinzou.html#s4">K3-2 体液の濃度の調節 →</a><a class="go" href="K3-7_keisan-graph.html#s5">K3-7 水を飲んだとき・食塩水を飲んだとき →</a></div></div>
+</article><article class="pq" id="qp5" data-unit="自律神経とホルモン" data-kind="表・考察">
+<div class="pqh"><h2>問題5　自律神経のはたらき</h2><span class="tag">自律神経とホルモン</span><span class="tag k">表・考察</span></div>
+<div class="pbody"><div style="overflow-x:auto"><table class="tb"><thead><tr><th></th><th>ひとみ</th><th>心臓の拍動</th><th>胃腸の運動</th><th>気管支</th></tr></thead><tbody><tr><td>神経A</td><td>［ ① ］</td><td>速くなる</td><td>［ ② ］</td><td>広がる</td></tr><tr><td>神経B</td><td>小さくなる</td><td>［ ③ ］</td><td>さかんになる</td><td>せまくなる</td></tr></tbody></table></div><p class="sq">(1) 神経A・神経Bの名前を答えよ。</p><p class="sq">(2) ①～③を答えよ。</p><p class="sq">(3) 食後にゆっくり休んでいるとき、強くはたらくのはどちらか。</p><p class="">2つのカエルの心臓を、体液に似た液でつないだ。心臓1につながる神経Bを刺激すると、心臓1の拍動がおそくなり、少しおくれて、神経のない心臓2の拍動もおそくなった。</p><p class="sq">(4) 心臓2の拍動もおそくなったのはなぜか。</p><p class="sq">(5) このとき神経Bの末端から出た物質は何か。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp5">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="A 交感神経、B 副交感神経"></button></li><li><b>(2)</b> <button class="bl" data-a="① 大きくなる　② おさえられる　③ おそくなる"></button></li><li><b>(3)</b> <button class="bl" data-a="神経B（副交感神経）"></button></li><li><b>(4)</b> <button class="bl" data-a="心臓1の神経の末端から出た物質が、液に混じって心臓2にとどいたから"></button></li><li><b>(5)</b> <button class="bl" data-a="アセチルコリン"></button></li></ul>
+<p class="kai"><b>解説</b>　交感神経は「たたかう・にげる」とき、副交感神経は「休む・食べる」とき、と考えると、表を丸ごと覚えなくてよい。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K3-3_jiritsu-shinkei.html#s3">K3-3 交感神経と副交感神経 →</a><a class="go" href="K3-3_jiritsu-shinkei.html#s4">K3-3 心臓の拍動の調節 →</a></div></div>
+</article><article class="pq" id="qp6" data-unit="自律神経とホルモン" data-kind="データ考察">
+<div class="pqh"><h2>問題6　チロキシンの調節</h2><span class="tag">自律神経とホルモン</span><span class="tag k">データ考察</span></div>
+<div class="pbody"><p class="">チロキシンは、視床下部→脳下垂体前葉→甲状腺という命令の流れで分泌される。血液中の2つのホルモンの量を、健康な人とくらべた。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>人</th><th>甲状腺刺激ホルモン</th><th>チロキシン</th></tr></thead><tbody><tr><td>患者ア</td><td>とても多い</td><td>少ない</td></tr><tr><td>患者イ</td><td>少ない</td><td>少ない</td></tr><tr><td>患者ウ</td><td>とても少ない</td><td>とても多い</td></tr></tbody></table></div><p class="sq">(1) チロキシンがふえると、視床下部や脳下垂体前葉のはたらきはどうなるか。このような調節を何というか。</p><p class="sq">(2) 患者アは、甲状腺と脳下垂体のどちらに原因があると考えられるか。理由も答えよ。</p><p class="sq">(3) 患者イに甲状腺刺激ホルモンを注射すると、チロキシンがふえた。原因はどこにあると考えられるか。</p><p class="sq">(4) 患者ウの体では、安静にしているときの酸素の消費量はどうなっていると考えられるか。</p><p class="sq">(5) チロキシンにはヨウ素がふくまれる。ヨウ素が長い間足りないと、甲状腺がはれて大きくなることがある。なぜか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp6">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="おさえられる・負のフィードバック調節"></button></li><li><b>(2)</b> <button class="bl" data-a="甲状腺。命令のホルモンが多いのに、チロキシンをつくれていないから"></button></li><li><b>(3)</b> <button class="bl" data-a="脳下垂体（または視床下部）"></button></li><li><b>(4)</b> <button class="bl" data-a="ふつうより多い"></button></li><li><b>(5)</b> <button class="bl" data-a="チロキシンがへって甲状腺刺激ホルモンがふえ続け、甲状腺が刺激され続けるから"></button></li></ul>
+<p class="kai"><b>解説</b>　「命令は多いのに、結果が少ない→受ける側に原因」「命令も結果も少ない→命令する側に原因」と整理しよう。チロキシンは代謝を高めるので、多すぎると酸素をたくさん使う。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K3-4_hormone.html#s4">K3-4 フィードバック調節 →</a><a class="go" href="K3-4_hormone.html#s3">K3-4 視床下部と脳下垂体 →</a><a class="go" href="K3-8_hormone-shikumi.html#s5">K3-8 グラフと表から病気の原因をさがす →</a></div></div>
+</article><article class="pq" id="qp7" data-unit="血糖と体温" data-kind="グラフ・考察">
+<div class="pqh"><h2>問題7　血糖値の調節</h2><span class="tag">血糖と体温</span><span class="tag k">グラフ・考察</span></div>
+<div class="pbody"><p class="">空腹の3人が、同じ量のグルコースを飲んだあとの、血糖値とインスリンの変化を調べた。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>人</th><th>血糖値（飲む前→1時間後→3時間後）</th><th>インスリン</th></tr></thead><tbody><tr><td>ア</td><td>90 → 140 → 90</td><td>すぐにふえ、その後もとにもどった</td></tr><tr><td>イ</td><td>180 → 330 → 280</td><td>ほとんどふえなかった</td></tr><tr><td>ウ</td><td>150 → 280 → 230</td><td>アと同じか、それ以上にふえた</td></tr></tbody></table></div><p class="">血糖値の単位は mg/100 mL である。</p><p class="sq">(1) インスリンを出すのは、すい臓の何という部分の、何という細胞か。</p><p class="sq">(2) インスリンは、肝臓と筋肉でそれぞれどのようにはたらくか。</p><p class="sq">(3) 健康な人はア～ウのだれか。</p><p class="sq">(4) イとウは、どちらも血糖値が高い。原因のちがいを答えよ。</p><p class="sq">(5) インスリンの注射で血糖値がよく下がるのは、イとウのどちらと考えられるか。</p><p class="sq">(6) 血糖値が下がりすぎたときに、血糖値を上げるホルモンを2つ答えよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp7">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="ランゲルハンス島・B細胞"></button></li><li><b>(2)</b> <button class="bl" data-a="肝臓：グルコースからグリコーゲンをつくるのをさかんにする／筋肉：グルコースの取りこみをさかんにする"></button></li><li><b>(3)</b> <button class="bl" data-a="ア"></button></li><li><b>(4)</b> <button class="bl" data-a="イはインスリンがほとんど出ない。ウはインスリンは出るが、細胞がこたえにくくなっている"></button></li><li><b>(5)</b> <button class="bl" data-a="イ"></button></li><li><b>(6)</b> <button class="bl" data-a="グルカゴン、アドレナリン（糖質コルチコイド、成長ホルモンなども可）"></button></li></ul>
+<p class="kai"><b>解説</b>　血糖値を上げるホルモンはいくつもあるが、下げるホルモンはインスリンだけ。糖尿病は、だれにでも起こりうる病気で、1型は生活習慣とは関係なく起こる。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K3-5_kettou-taion.html#s1">K3-5 血糖値 →</a><a class="go" href="K3-5_kettou-taion.html#s2">K3-5 血糖値が高いとき →</a><a class="go" href="K3-5_kettou-taion.html#s4">K3-5 糖尿病 →</a></div></div>
+</article><article class="pq" id="qp8" data-unit="血糖と体温" data-kind="知識・考察">
+<div class="pqh"><h2>問題8　体温の調節</h2><span class="tag">血糖と体温</span><span class="tag k">知識・考察</span></div>
+<div class="pbody"><p class="">寒い所に出たときの体の反応を考える。</p><p class="sq">(1) 体温の変化を感じとり、調節の中心となるのは脳のどこか。</p><p class="sq">(2) 次の部分では、交感神経のはたらきで何が起こるか。</p><p class="opt">① 皮膚の血管　② 立毛筋</p><p class="sq">(3) 肝臓や筋肉での発熱をふやすホルモンを2つ答えよ。</p><p class="sq">(4) 暑いときに汗をかくと、体温が下がるのはなぜか。</p><p class="sq">(5) 感染症で熱が上がり始めるとき、寒気がしてふるえることがある。視床下部の「設定温度」という言葉を使って説明せよ。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp8">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="間脳の視床下部"></button></li><li><b>(2)</b> <button class="bl" data-a="① 縮んで血液の量がへる　② 縮んで毛が立つ（鳥肌）"></button></li><li><b>(3)</b> <button class="bl" data-a="アドレナリン、チロキシン（糖質コルチコイドも可）"></button></li><li><b>(4)</b> <button class="bl" data-a="汗が蒸発するときに、体の熱をうばうから"></button></li><li><b>(5)</b> <button class="bl" data-a="設定温度が高くなり、今の体温が低いと感じられるので、ふるえなどで発熱をふやそうとするから"></button></li></ul>
+<p class="kai"><b>解説</b>　寒いとき：熱をにがさない（血管を縮める）＋熱をつくる（ふるえ・ホルモン）。暑いとき：熱をにがす（血管を広げる・汗）。汗腺にも交感神経がつながっている。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K3-5_kettou-taion.html#s5">K3-5 体温の調節 →</a></div></div>
+</article><article class="pq" id="qp9" data-unit="免疫" data-kind="実験考察">
+<div class="pqh"><h2>問題9　免疫のしくみと記憶</h2><span class="tag">免疫</span><span class="tag k">実験考察</span></div>
+<div class="pbody"><p class="">ネズミに抗原Xを注射し、40日後に抗原Xと抗原Yをいっしょに注射した。血液中の抗体の量の最大値（相対値）は次のとおりだった。</p><div style="overflow-x:auto"><table class="tb"><thead><tr><th>抗体</th><th>1回目の注射のあと</th><th>2回目の注射のあと</th></tr></thead><tbody><tr><td>抗原Xに対する抗体</td><td>10</td><td>［ ① ］</td></tr><tr><td>抗原Yに対する抗体</td><td>0</td><td>10</td></tr></tbody></table></div><p class="sq">(1) ①に入る値として最もよいものを、10、30、1000 から選べ。</p><p class="sq">(2) 抗原Yに対する抗体が10しかできなかったのはなぜか。</p><p class="sq">(3) 次の細胞の名前を答えよ。</p><p class="opt">① 異物を食べ、その情報をT細胞に伝える　② 情報を受けとり、B細胞などを助ける　③ 抗体をつくって出す　④ 感染した細胞を直接こわす</p><p class="sq">(4) ワクチンの予防接種と血清療法のちがいを、「抗体」という語を使って答えよ。</p><p class="sq">(5) 毒ヘビにかまれた人には、血清療法とワクチンのどちらがよいか。理由も答えよ。</p><p class="sq">(6) HIVは、上の②の細胞に感染してこわす。その結果、どのようなことが起こるか。</p></div>
+<div class="pans"><div class="pah"><b>解答</b><button class="btn sm" data-peel="qp9">この問題の答えをはがす</button></div><ul class="al"><li><b>(1)</b> <button class="bl" data-a="1000"></button></li><li><b>(2)</b> <button class="bl" data-a="抗原Yに出会うのは初めてで、記憶細胞がないから"></button></li><li><b>(3)</b> <button class="bl" data-a="① 樹状細胞　② ヘルパーT細胞　③ 形質細胞（抗体産生細胞）　④ キラーT細胞"></button></li><li><b>(4)</b> <button class="bl" data-a="ワクチンは抗原を入れて自分の体に抗体をつくる準備をさせ、血清療法はほかの動物などがつくった抗体を直接入れる"></button></li><li><b>(5)</b> <button class="bl" data-a="血清療法。すぐに抗体がはたらく必要があるから"></button></li><li><b>(6)</b> <button class="bl" data-a="獲得免疫のはたらきが弱まり、ふつうなら発病しない病原体でも発病する（日和見感染）"></button></li></ul>
+<p class="kai"><b>解説</b>　2回目に同じ抗原が入ると、記憶細胞がすぐにふえて、速く大量に抗体ができる（二次応答）。記憶は抗原ごとなので、Yには役に立たない。</p>
+<div class="links"><span class="note">わからないときは解説へ：</span><a class="go" href="K3-6_meneki.html#s3">K3-6 獲得免疫 →</a><a class="go" href="K3-6_meneki.html#s4">K3-6 免疫記憶とワクチン →</a><a class="go" href="K3-6_meneki.html#s5">K3-6 免疫と病気 →</a><a class="go" href="K3-9_meneki-jikken.html#s1">K3-9 皮膚移植の実験 →</a></div></div>
+</article>
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 生物基礎 第3章 ヒトのからだの調節 入試問題（類題）　※入試頻出テーマをもとに本教材で作成したオリジナルの類題です。</footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const U=["すべて", "血液と循環", "肝臓と腎臓", "自律神経とホルモン", "血糖と体温", "免疫"];
+$("#chips").innerHTML=U.map((u,i)=>`<button class="tab chipb" data-u="${i}" aria-pressed="${i===0}">${u}</button>`).join("");
+$$(".chipb").forEach(b=>b.addEventListener("click",()=>{$$(".chipb").forEach(x=>x.setAttribute("aria-pressed",x===b));const u=U[+b.dataset.u];$$(".pq").forEach(q=>q.hidden=!(u==="すべて"||q.dataset.unit===u))}));
+$$(".bl").forEach(b=>{b.textContent=b.dataset.a;b.classList.add("open");b.addEventListener("click",()=>{b.classList.toggle("open");sync()})});
+const lbl=(bs,s)=>bs.some(b=>b.classList.contains("open"))?s+"答えをはがす":s+"答えをもどす";
+function sync(){$$("[data-peel]").forEach(btn=>btn.textContent=lbl($$("#"+btn.dataset.peel+" .bl"),"この問題の"));$("#peelAll").textContent=lbl($$(".bl"),"ぜんぶの")+($$(".bl").some(b=>b.classList.contains("open"))?"（隠す）":"")}
+$$("[data-peel]").forEach(btn=>btn.addEventListener("click",()=>{const bs=$$("#"+btn.dataset.peel+" .bl");const hide=bs.some(b=>b.classList.contains("open"));bs.forEach(b=>b.classList.toggle("open",!hide));sync()}));
+$("#peelAll").addEventListener("click",()=>{const hide=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!hide));sync()});
+}
+</script>
+</body>
+</html>

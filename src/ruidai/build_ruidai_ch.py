@@ -5,8 +5,9 @@ import importlib
 CH=sys.argv[2]
 M=importlib.import_module('ruidai'+CH)
 R=M.R
+TITLE=getattr(M,'TITLE',f'{M.NAME} 入試問題（類題）')
 base=open('/home/user/seibutu/src/base.html',encoding='utf-8').read()
-head=re.sub(r'<title>.*?</title>',f'<title>{M.NAME} 入試問題（類題）｜高校生物プログラム</title>',base.split('<body>',1)[0])
+head=re.sub(r'<title>.*?</title>',f'<title>{TITLE}｜高校生物プログラム</title>',base.split('<body>',1)[0])
 def fmt(t):
     t=html.escape(t)
     t=re.sub(r'\^\(([^)]*)\)',r'<sup>\1</sup>',t)
@@ -31,7 +32,7 @@ for a in R:
 </article>''')
 body=f'''<header class="top"><div class="wrap">
 <div class="crumb"><a href="index.html" style="color:inherit">目次</a> ／ {M.CRUMB}</div>
-<h1>{M.NAME} 入試問題（類題）</h1>
+<h1>{TITLE}</h1>
 <p>{M.LEAD}</p>
 </div></header>
 <nav class="tabs" aria-label="分野"><div class="wrap" id="chips"></div></nav>
@@ -49,6 +50,7 @@ body=f'''<header class="top"><div class="wrap">
 .pah{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}}.btn.sm{{min-height:40px;font-size:14px;padding:6px 12px}}
 .al{{margin:8px 0;padding-left:0;list-style:none}}.al li{{margin:6px 0;line-height:1.9}}
 .al .bl{{min-width:3em;text-align:left;white-space:normal}}
+.pq .go{{flex:0 1 auto;white-space:normal}}
 .kai{{font-size:15px}}.links{{display:flex;flex-wrap:wrap;gap:8px;align-items:center}}
 .chipb{{cursor:pointer;background:var(--bg)}}.chipb[aria-pressed=true]{{background:var(--green);border-color:var(--green);color:var(--bg)}}
 .pq[hidden]{{display:none}}
@@ -58,7 +60,7 @@ body=f'''<header class="top"><div class="wrap">
 <div class="tool" style="margin-top:16px"><button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">答えの部分をタップすると、1つずつはがしたり、もどしたりできます。</span></div>
 {''.join(cards)}
 </main>
-<footer class="wrap">江原予備校 高校生物プログラム ／ {M.NAME} 入試問題（類題）　※入試頻出テーマをもとに本教材で作成したオリジナルの類題です。</footer>
+<footer class="wrap">江原予備校 高校生物プログラム ／ {TITLE}　※入試頻出テーマをもとに本教材で作成したオリジナルの類題です。</footer>
 <script>
 {{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];

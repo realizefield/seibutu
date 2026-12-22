@@ -10,3 +10,18 @@ def tb(head,rows):
 def maker(R):
     def q(id,title,unit,kind,body,ans,kai,links): R.append(dict(id=id,title=title,unit=unit,kind=kind,body=body,ans=ans,kai=kai,links=links))
     return q
+
+# 解説へのリンク。LK('K1-2#s3','8-6#s1') のように書くと、単元ページの見出しからリンク名を作る
+import glob, os, re
+_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+def LK(*refs):
+    out = []
+    for ref in refs:
+        unit, sec = ref.split('#')
+        path = [p for p in glob.glob(os.path.join(_ROOT, unit + '_*.html')) if '-0_akasheet' not in p and '-0_nyushi' not in p][0]
+        page = open(path, encoding='utf-8').read()
+        m = re.search(r'<section[^>]*id="%s"[^>]*>.*?<h2[^>]*>(.*?)</h2>' % sec, page, re.S)
+        title = re.sub(r'<rt>.*?</rt>', '', m.group(1))
+        title = re.sub(r'^\s*\d+\s*', '', re.sub(r'<[^>]+>', '', title)).strip()
+        out.append((os.path.basename(path) + '#' + sec, f'{unit} {title}'))
+    return out
