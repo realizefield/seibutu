@@ -10,3 +10,12 @@
 - 章ごとの復習：`*-0_akasheet-matome.html`（赤シートまとめ）/ `*-0_nyushi-ruidai.html`（入試問題の類題・オリジナル）
 - `11-0_sougou-mondai.html` … 章をまたぐ総合問題（オリジナル）
 - `src/` … 作成用の部品（本文・問題データと組み立てスクリプト）
+- `koe/` … 四国めたんのポップ解説（生物・生物基礎の全88単元）。音声：VOICEVOX 四国めたん
+
+## 四国めたんのポップ解説を直すとき
+
+1. 台本 `koe/tools/daihon/章番号.txt`（生物基礎は `K.txt`）を直す。書き方は `koe/tools/build_koe.py` のはじめの説明を見る。読みまちがいは `koe/tools/yomi.json` に「言葉: カタカナ」で足す。
+2. VOICEVOX（エンジン）を起動し、`python3 koe/tools/build_koe.py` を動かす。変わった場面の音声だけが作り直され、`koe/data/`・`koe/goku.js` も新しくなる。
+3. 新しい単元のときは `python3 koe/tools/ireru.py` でページに読みこみの行を入れる（`src/assemble.py` で組み立てたときは自動で入る）。
+
+音声は VOICEVOX の四国めたんで作っています。「音声：VOICEVOX 四国めたん」の表示は消さないでください。
