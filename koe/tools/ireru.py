@@ -5,6 +5,8 @@ import glob, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MARK = '<!-- 四国めたんのポップ解説 -->'
+# 「詳しく知る」（動く回路図）のボタン data-kairo があるページだけに足す
+KAIRO = '<link rel="stylesheet" href="koe/kairo/kairo.css">\n<script src="koe/kairo/kairo.js"></script>\n'
 
 def tags(unit):
     return (MARK + '\n<link rel="stylesheet" href="koe/koe.css">\n<script src="koe/goku.js"></script>\n'
@@ -15,7 +17,7 @@ def ireru(html, unit):
     html = re.sub(re.escape(MARK) + r'\n(?:<(?:link|script)[^\n]*\n)+', '', html)
     if not os.path.exists(os.path.join(ROOT, 'koe', 'data', unit + '.js')): return html
     i = html.rindex('</body>')
-    return html[:i] + tags(unit) + html[i:]
+    return html[:i] + tags(unit) + (KAIRO if ' data-kairo=' in html else '') + html[i:]
 
 if __name__ == '__main__':
     n = 0

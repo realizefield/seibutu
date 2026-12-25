@@ -18,4 +18,10 @@
 2. VOICEVOX（エンジン）を起動し、`python3 koe/tools/build_koe.py` を動かす。変わった場面の音声だけが作り直され、`koe/data/`・`koe/goku.js` も新しくなる。
 3. 新しい単元のときは `python3 koe/tools/ireru.py` でページに読みこみの行を入れる（`src/assemble.py` で組み立てたときは自動で入る）。
 
+## 「詳しく知る」（呼吸・光合成の動く回路図）を直すとき
+
+- ボタンは K1-4・2-2・2-4 のページにある（`data-kairo="kokyu"` または `"kougousei"`、`data-ch` は開く章の番号。0がはじめ）。
+- せりふと「どの言葉で図のどこを動かすか」は `koe/tools/kairo/*.txt`、図と画面は `koe/kairo/kairo.js`。
+- 台本を直したら、VOICEVOX を起動して `python3 koe/tools/build_kairo.py` を動かす。書き方はそのファイルのはじめの説明を見る。
+
 音声は VOICEVOX の四国めたんで作っています。「音声：VOICEVOX 四国めたん」の表示は消さないでください。

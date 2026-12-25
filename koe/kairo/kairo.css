@@ -1,0 +1,44 @@
+/* 「詳しく知る」動く回路図（koe.css の見た目に足すもの） */
+.krbox{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0;padding:10px 14px;border:2px solid #f5a3c7;border-radius:16px;background:linear-gradient(135deg,#fff0f6,#fff9db);color:#1e293b;color-scheme:light}
+.krbox p{flex:1 1 220px;margin:0;font-size:14.5px;line-height:1.6}
+.krbox p b{color:#a61e4d}
+.krpop{width:min(1120px,100%);height:96vh;height:96dvh}
+.krpop .khd .ktt small{display:block;font-size:12px;font-weight:400;color:#6b4a58}
+.krtabs{display:flex;gap:6px;overflow-x:auto;padding:7px 10px;border-bottom:1px solid #fcc2d7;flex:none}
+.krtabs button{flex:none;font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:4px 13px;border-radius:999px;border:1.5px solid #f5a3c7;background:#fff;color:#a61e4d;cursor:pointer}
+.krtabs button[aria-current=true]{background:#e64980;border-color:#e64980;color:#fff}
+.krtabs button:focus-visible,.kropt button:focus-visible,.krx button:focus-visible{outline:3px solid #1a56a0;outline-offset:2px}
+.krbody{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:8px;padding:8px 10px}
+.krstage{position:relative}
+.krstage{--mh:52vh}
+.krstage svg{display:block;width:min(100%,calc(var(--mh)*var(--ar)));height:auto;margin:0 auto;border-radius:14px;background:#f8fbff;border:2px solid #d0e2f5;font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif;font-weight:700;user-select:none;-webkit-user-select:none}
+.krside{min-width:0;min-height:auto}
+.krbody .kboard{min-height:auto;font-size:17px;padding:6px 8px}
+.krcount{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;font-size:13px;color:#1e293b}
+.krcount:empty{display:none}
+.krcount span{border-radius:999px;padding:2px 11px;background:#eef2f7;font-weight:700;line-height:1.7}
+.krcount span.up{background:#ffe066;animation:kpopin .45s cubic-bezier(.3,1.7,.6,1)}
+.krcount i{font-style:normal;font-size:12px;font-weight:400;align-self:center;color:#55606e}
+/* 図の部品 */
+.krstage .it{opacity:0;visibility:hidden;transform-box:fill-box;transform-origin:center}
+.krstage .it.on{opacity:1;visibility:visible}
+.krstage .it.on.new{animation:kpopin .5s cubic-bezier(.3,1.7,.6,1)}
+.krstage .hot{filter:drop-shadow(0 0 3px #ffb800) drop-shadow(0 0 7px #ffd93d)}
+.krstage .hot>.pulse,.krstage g.hot{animation:krhot 1.1s ease-in-out infinite alternate}
+@keyframes krhot{from{transform:none}to{transform:scale(1.05)}}
+.krstage .hot{transform-box:fill-box;transform-origin:center}
+.krstage [data-p]{cursor:pointer}
+.krstage [data-p]:focus-visible{outline:3px solid #1a56a0;outline-offset:2px;border-radius:6px}
+.krstage .lv{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.6s ease}
+.krtip{position:absolute;left:8px;right:8px;bottom:8px;background:#fff;color:#1e293b;border:3px solid #f5a3c7;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:8px 50px 8px 12px;font-size:14.5px;line-height:1.65;animation:kfade .2s}
+.krtip b{color:#c92a2a;font-size:16px;display:block}
+.krtip button.c{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;font-size:18px;color:#a61e4d;cursor:pointer}
+.kropt{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.kropt button,.krx button{font:inherit;font-weight:700;background:#fff;color:#1a56a0;border:2px solid #74c0fc;border-radius:12px;padding:6px 13px;min-height:44px;cursor:pointer}
+.kropt button.ng{background:#ffe3e3;border-color:#fa5252;color:#a51d1d}
+.krx{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.krx button[aria-pressed=true]{background:#1a56a0;border-color:#1a56a0;color:#fff}
+.krpop .ksub{min-height:3.5em;max-height:5.3em}
+@media (min-width:900px){.krbody{grid-template:"f b" auto "f s" 1fr / minmax(0,1.55fr) minmax(0,1fr);gap:10px 14px;padding:12px}.krbody .kboard{grid-area:b}.krstage{grid-area:f}.krside{grid-area:s}.krstage{--mh:calc(96vh - 312px)}.krbody .kboard{font-size:19px}.krpop .ksub{min-height:1.9em;font-size:17px}}
+@media (max-width:520px){.krpop .khd{padding:5px 8px}.krtabs{padding:5px 8px}.krbody{padding:6px}.krpop .kft{padding:6px 8px}.krpop .kterms{grid-template-columns:1fr}.krpop .khd .ktt small{display:none}.krstage{--mh:max(230px,calc(96vh - 352px));--mh:max(230px,calc(96dvh - 352px))}.krbody .kboard{font-size:15px;line-height:1.6;padding:4px 6px}.krpop .kft{position:relative}.krpop .kctl .kno{position:absolute;left:12px;bottom:7px;margin:0}.krpop .kft .kcredit{line-height:1.2}.krpop .ksub{line-height:1.6;min-height:3.2em;max-height:4.8em}}
+@media (prefers-reduced-motion:reduce){.krstage .it.on.new,.krstage .hot>.pulse,.krstage g.hot,.krcount span.up,.krtip{animation:none}.krstage .lv{transition:none}}
