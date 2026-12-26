@@ -9,6 +9,7 @@
 - 生物基礎：`K章番号-単元番号_*.html`
 - 章ごとの復習：`*-0_akasheet-matome.html`（赤シートまとめ）/ `*-0_nyushi-ruidai.html`（入試問題の類題・オリジナル）
 - `11-0_sougou-mondai.html` … 章をまたぐ総合問題（オリジナル）
+- `kakunin/` … 単元別 確認問題（A4裏表のPDF・全88単元）。`単元番号_mondai.pdf` が問題、`単元番号_kaitou.pdf` が解答
 - `src/` … 作成用の部品（本文・問題データと組み立てスクリプト）
 - `koe/` … 四国めたんのポップ解説（生物・生物基礎の全88単元）。音声：VOICEVOX 四国めたん
 
@@ -26,3 +27,9 @@
 - 台本を直したら、VOICEVOX を起動して `python3 koe/tools/build_kairo.py` を動かす。書き方はそのファイルのはじめの説明を見る。
 
 音声は VOICEVOX の四国めたんで作っています。「音声：VOICEVOX 四国めたん」の表示は消さないでください。
+
+## 単元別 確認問題（A4裏表PDF）を直すとき
+
+- 表の「要点の穴埋め」「選択問題」は、単元ページの赤シートまとめと練習問題から自動でつくる。裏の「図の問題」「考える問題」は `kakunin/tools/mondai_*.txt` に書く（書き方は `kakunin/tools/build_kakunin.js` のはじめの説明）。
+- `node kakunin/tools/build_kakunin.js 6-1` のように単元番号をつけると、その単元だけ作り直す。BIZ UDPゴシック（`r.ttf`＝Regular、`b.ttf`＝Bold）を置いたフォルダを `KAKUNIN_FONT` で指定する。
+- 新しい単元をふやしたら、`python3 kakunin/tools/ireru_index.py` で目次にボタンを入れる。
