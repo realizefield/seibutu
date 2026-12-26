@@ -20,6 +20,7 @@
 
 ## 「詳しく知る」（呼吸・光合成の動く回路図）を直すとき
 
+- 免疫（`meneki`、K3-6・1-6 のページ）と遺伝（`iden`、4-1〜4-4 のページ）の図は `koe/kairo/zu-meneki.js`・`zu-iden.js`。かけ合わせ・組換え価・合うB細胞さがしのように自分で動かす場面は、同じファイルの `PLAY` にある。
 - ボタンは K1-4・2-2・2-4 のページにある（`data-kairo="kokyu"` または `"kougousei"`、`data-ch` は開く章の番号。0がはじめ）。
 - せりふと「どの言葉で図のどこを動かすか」は `koe/tools/kairo/*.txt`、図と画面は `koe/kairo/kairo.js`。
 - 台本を直したら、VOICEVOX を起動して `python3 koe/tools/build_kairo.py` を動かす。書き方はそのファイルのはじめの説明を見る。

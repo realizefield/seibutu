@@ -1,16 +1,17 @@
-"""「詳しく知る」（呼吸・光合成の動く回路図）の音声とデータを作る。
+"""「詳しく知る」（呼吸・光合成・免疫・遺伝の動く図）の音声とデータを作る。
 使い方: python3 koe/tools/build_kairo.py [--no-audio] [--kana 出力ファイル]
  - kairo/*.txt（台本）を読み、koe/kairo/名前.js と koe/kairo/audio/*.mp3 を作る
  - 音声の設定・読みの辞書は build_koe.py と同じ（VOICEVOX 四国めたん）
 台本の書き方
-  = 図|題        新しい章。図は koe/kairo/kairo.js の FIG の名前
+  = 図|題        新しい章。図は koe/kairo/ の kairo.js・zu-*.js の FIG の名前
   - せりふ       新しい場面。[ ]の中は、その言葉を話しはじめる瞬間に図へ出す合図
-      +部品 出す  -部品 消す  !部品 光らせる（!だけなら光を消す）  >動き 1回動かす
+      +部品 出す  &部品 動きが終わってから出す  -部品 消す  !部品 光らせる（!だけなら光を消す）  >動き 1回動かす
       ~流れ くり返し動かす  ~-流れ 止める  #ATP+2 数を変える  %棒=50 棒グラフの高さ
   B 板書         *強調* は黄色
   T 語|説明;語|説明
   Q 問い|正解|ほか|ほか|ヒント
   X ボタン名     実験の場面。ボタンでえらんで見る
+  P 名前         自分で動かす場面。zu-*.js の PLAY の名前
   F 部品 部品    穴うめの場面。その部品が？になる
   G 図           この場面から図を変える
 """
@@ -45,6 +46,7 @@ def parse(path):
             a = v.split('|'); assert len(a) == 5, (path, n)
             s['q'] = {'ask': a[0], 'opts': a[1:4], 'hint': a[4]}
         elif k == 'X': s['x'] = v
+        elif k == 'P': s['w'] = v
         elif k == 'F': s['f'] = v.split()
         elif k == 'G': fig = s['fig'] = v
         else: raise SystemExit('%s:%d わからない行 %s' % (path, n, line))
