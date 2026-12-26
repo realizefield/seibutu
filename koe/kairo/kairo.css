@@ -42,3 +42,16 @@
 @media (min-width:900px){.krbody{grid-template:"f b" auto "f s" 1fr / minmax(0,1.55fr) minmax(0,1fr);gap:10px 14px;padding:12px}.krbody .kboard{grid-area:b}.krstage{grid-area:f}.krside{grid-area:s}.krstage{--mh:calc(96vh - 312px)}.krbody .kboard{font-size:19px}.krpop .ksub{min-height:1.9em;font-size:17px}}
 @media (max-width:520px){.krpop .khd{padding:5px 8px}.krtabs{padding:5px 8px}.krbody{padding:6px}.krpop .kft{padding:6px 8px}.krpop .kterms{grid-template-columns:1fr}.krpop .khd .ktt small{display:none}.krstage{--mh:max(230px,calc(96vh - 352px));--mh:max(230px,calc(96dvh - 352px))}.krbody .kboard{font-size:15px;line-height:1.6;padding:4px 6px}.krpop .kft{position:relative}.krpop .kctl .kno{position:absolute;left:12px;bottom:6px;margin:0;line-height:1}.krpop .kft .kcredit{margin-top:4px}.krpop .kft .kcredit{line-height:1.2}.krpop .ksub{line-height:1.6;min-height:3.2em;max-height:4.8em}}
 @media (prefers-reduced-motion:reduce){.krstage .it.on.new,.krstage .hot>.pulse,.krstage g.hot,.krcount span.up,.krtip{animation:none}.krstage .lv{transition:none}}
+/* 免疫・遺伝：線がのびるグラフ、自分で動かす場面 */
+.krstage .it.on.new.nd{animation:none}
+.krstage .dr{stroke-dasharray:1;stroke-dashoffset:0}
+.krstage .it.on.new .dr{animation:krdraw 3.2s linear both}
+@keyframes krdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.krstage .tap{cursor:pointer}
+.krstage .tap:focus-visible{outline:3px solid #1a56a0;outline-offset:2px;border-radius:8px}
+.krx .krrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;font-size:14.5px;font-weight:700;color:#1e293b}
+.krx .krrow>span{min-width:3.2em}
+.krx .krrow input[type=range]{flex:1 1 180px;height:44px;accent-color:#e64980}
+.krx .krsay{width:100%;margin:0;font-size:15px;line-height:1.7;color:#1e293b;background:#fff9db;border-radius:12px;padding:7px 12px}
+.krx .krsay b{color:#c92a2a}
+@media (prefers-reduced-motion:reduce){.krstage .it.on.new .dr{animation:none}}

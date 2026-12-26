@@ -1,12 +1,15 @@
-/* 「詳しく知る」：呼吸と光合成の回路図が、四国めたんの声に合わせて動く解説（音声：VOICEVOX 四国めたん）
+/* 「詳しく知る」：呼吸・光合成・免疫・遺伝の図が、四国めたんの声に合わせて動く解説（音声：VOICEVOX 四国めたん）
    - ページの <button data-kairo="kokyu" data-ch="章の番号"> で開く
-   - せりふと図の合図は kokyu.js・kougousei.js（koe/tools/kairo/ の台本から build_kairo.py が作る）
-   - 図は下の FIG。g(名前,…) で作った部品に、台本の合図（+ ! > ~ など）で動きをつける */
+   - せりふと図の合図は kokyu.js・kougousei.js・meneki.js・iden.js（koe/tools/kairo/ の台本から build_kairo.py が作る）
+   - 図は下の FIG（免疫は zu-meneki.js、遺伝は zu-iden.js。開くときに読みこむ）。g(名前,…) で作った部品に、台本の合図（+ ! > ~ など）で動きをつける */
 (function(){
 "use strict";
 var BASE=document.currentScript.src.replace(/[^\/]*$/,"");
 var RATES=[[1,"ふつう"],[0.8,"ゆっくり"],[1.25,"はやい"]],RKEY="kogen_seibutu_koe_rate";
-var TITLE={kokyu:"呼吸の回路図",kougousei:"光合成の回路図"},COUNT={kokyu:["ATP","NADH","FADH₂","CO₂"],kougousei:["O₂","ATP","NADPH","糖"]};
+var TITLE={kokyu:"呼吸の回路図",kougousei:"光合成の回路図",meneki:"免疫のしくみ",iden:"遺伝のしくみ"},COUNT={kokyu:["ATP","NADH","FADH₂","CO₂"],kougousei:["O₂","ATP","NADPH","糖"],meneki:[],iden:[]};
+var ZU={meneki:"zu-meneki.js",iden:"zu-iden.js"}; /* 図を別のファイルに分けたもの */
+var NEXT={kokyu:["kougousei","🌱 "],kougousei:["kokyu","🔥 "],meneki:["iden","🧬 "],iden:["meneki","🛡️ "]};
+var PLAY={}; /* 自分で動かす場面（台本の P）。PLAY[名前](道具) */
 var STILL=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 /* ---------- 部品の絵 ---------- */
@@ -173,6 +176,7 @@ p1:{thy:["チラコイド","ストロマ","クリステ"],cal:["カルビン・�
 p3:{rubp:["リブロースビスリン酸","クエン酸","ピルビン酸"],pga:["ホスホグリセリン酸","オキサロ酢酸","リブロースビスリン酸"],gap:["グリセルアルデヒドリン酸","リブロースビスリン酸","クロロフィル"],rbc:["ルビスコ","ATP合成酵素","カタラーゼ"],use1:["ATPとNADPH","O₂とH₂O","NADHとFADH₂"]}};
 /* 穴うめのときに出さない部品 */
 var FILLHIDE={k1:["bat"],k3:["two"],p1:["eq"],p3:[]};
+window.KAIRO_KIT={at:at,tx:tx,g:g,fixed:fixed,eyes:eyes,arrow:arrow,pill:pill,cross:cross,FIG:FIG,INFO:INFO,FILL:FILL,FILLHIDE:FILLHIDE,PLAY:PLAY};
 
 /* ---------- 画面 ---------- */
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
@@ -181,7 +185,11 @@ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(M
 var opened=false;
 function load(name,cb){
   if(window.KAIRO&&KAIRO[name]){cb();return;}
-  var s=document.createElement("script");s.src=BASE+name+".js";s.onload=cb;s.onerror=function(){opened=false;};document.head.appendChild(s);
+  var list=(ZU[name]?[ZU[name]]:[]).concat(name+".js");
+  (function next(){
+    if(!list.length){cb();return;}
+    var s=document.createElement("script");s.src=BASE+list.shift();s.onload=next;s.onerror=function(){opened=false;};document.head.appendChild(s);
+  })();
 }
 function open(name,ch){if(opened||!TITLE[name])return;opened=true;load(name,function(){show(name,ch);});}
 function show(name,ch){
@@ -197,7 +205,7 @@ function show(name,ch){
   function $(s){return P.querySelector(s);}
   var stage=$(".krstage"),body=$(".krbody"),bd=$(".kboard"),qa=$(".kqa"),tm=$(".kterms"),xs=$(".krx"),cnt=$(".krcount"),sub=$(".ksub"),bar=$(".kline b"),pb=$("[data-p]"),tabs=$(".krtabs");
   var au=new Audio(),cur=-1,playing=false,ended=false,waiting=false,solved={},token=0,timer=0,cueAt=0,noAudio=false,fakeT=0;
-  var fig=null,figName="",F=null,on={},flows={},moves=[],num={},clock=0,last=0,raf=0,alive=true;
+  var fig=null,figName="",F=null,flows={},moves=[],later=[],num={},clock=0,last=0,raf=0,alive=true;
   au.preload="auto";
 
   /* 図を用意する */
@@ -213,7 +221,7 @@ function show(name,ch){
     [].forEach.call(fig.querySelectorAll(".it"),function(e){e.classList.remove("on","new","hot");});
     [].forEach.call(fig.querySelectorAll(".hot"),function(e){e.classList.remove("hot");});
     [].forEach.call(fig.querySelectorAll(".qm"),function(e){e.remove();});
-    fig.querySelector(".fly").innerHTML="";flows={};moves=[];
+    fig.querySelector(".fly").innerHTML="";flows={};moves=[];later=[];
   }
   /* 動く玉や電池を、道（path）にそって動かす */
   function track(d){var p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);return {p:p,len:p.getTotalLength()};}
@@ -230,6 +238,9 @@ function show(name,ch){
     var m=F.move[n];if(!m||STILL)return;
     var t=track(m[1]);for(var i=0;i<(m[3]||1);i++)moves.push({e:sprite(m[0]),t:t,s:clock+i*260,ms:m[2]});
   }
+  /* 動きが終わってから部品を出す（合図 &） */
+  function showItem(n,live){var e=item(n);if(e){e.classList.add("on");e.classList.toggle("new",!!live);}}
+  function showLater(n){var t=clock;moves.forEach(function(m){t=Math.max(t,m.s+m.ms);});later.push({n:n,t:t});}
   function frame(now){
     if(!alive)return;raf=requestAnimationFrame(frame);
     var dt=Math.min(60,now-last);last=now;
@@ -239,6 +250,7 @@ function show(name,ch){
     if(!STILL)clock+=dt;
     Object.keys(flows).forEach(function(n){var f=flows[n];f.list.forEach(function(x){var k=(clock/f.ms+x.o)%1;put(x.e,x.t,k,Math.min(1,k*8,(1-k)*8).toFixed(2));});});
     moves=moves.filter(function(m){var k=(clock-m.s)/m.ms;if(k>=1){m.e.remove();return false;}if(k<0){m.e.setAttribute("opacity",0);return true;}k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;put(m.e,m.t,k,1);return true;});
+    later=later.filter(function(x){if(clock<x.t-60)return true;showItem(x.n,true);return false;});
     [].forEach.call(fig.querySelectorAll(".rot"),function(r){if(flows[r.getAttribute("data-rot")])r.setAttribute("transform","rotate("+(clock*.24%360).toFixed(0)+")");});
   }
   /* 合図を図に反映する。live＝いま話している（動きもつける） */
@@ -247,6 +259,7 @@ function show(name,ch){
     str.split(" ").forEach(function(c){
       var k=c.charAt(0),n=c.slice(1),e;
       if(k==="+"||k==="-"){e=item(n);if(!e)return;e.classList.toggle("on",k==="+");e.classList.toggle("new",k==="+"&&live);if(k==="-")e.classList.remove("hot");}
+      else if(k==="&"){if(live&&!STILL)showLater(n);else showItem(n,false);}
       else if(k==="!"){hot=hot||[];if(n)hot.push(n);}
       else if(k===">"){if(live)move(n);}
       else if(k==="~"){if(n.charAt(0)==="-")unflow(n.slice(1));else flow(n);}
@@ -261,7 +274,7 @@ function show(name,ch){
     return r;
   }
   function drawCount(){
-    var s=S[cur];if(s.x||s.f||s.fig==="px"){cnt.innerHTML="";num={};return;}
+    var s=S[cur];if(s.x||s.f||s.fig==="px"||!COUNT[name].length){cnt.innerHTML="";num={};return;}
     var r=counts(cur,cueAt);
     cnt.innerHTML="<i>"+(name==="kokyu"?"グルコース1個で":"糖（グルコース）1個分で")+"</i>"+COUNT[name].map(function(k){return '<span class="'+(num[k]!=null&&num[k]!==r[k]?"up":"")+'">'+k+" "+r[k]+"</span>";}).join("");
     num=r;
@@ -275,7 +288,7 @@ function show(name,ch){
     sub.innerHTML=esc(s.say.slice(0,n))+'<span class="rest">'+esc(s.say.slice(n))+"</span>";bar.style.width=Math.min(100,t/s.dur*100)+"%";
     if(noAudio&&t>=s.dur&&playing){done();}
   }
-  function flush(){var s=S[cur];while(cueAt<s.cues.length)cue(s.cues[cueAt++][2],false);sub.textContent=s.say;bar.style.width="100%";drawCount();}
+  function flush(){var s=S[cur];while(cueAt<s.cues.length)cue(s.cues[cueAt++][2],false);later.forEach(function(x){showItem(x.n,false);});later=[];sub.textContent=s.say;bar.style.width="100%";drawCount();}
   function setPlay(v){playing=v;P.classList.toggle("play",v);pb.textContent=v?"⏸ 一時停止":(ended?"↻ もう一度":"▶ 再生");}
   function stop(){token++;clearTimeout(timer);au.pause();if(window.speechSynthesis)speechSynthesis.cancel();}
   function draw(){
@@ -291,6 +304,7 @@ function show(name,ch){
     qa.innerHTML="";xs.innerHTML="";
     if(s.x)S.forEach(function(o,j){if(o.x&&o.ch===s.ch){var b=el("button","",esc(o.x));b.setAttribute("aria-pressed",j===cur);b.onclick=function(){go(j,true);xs.querySelector("[aria-pressed=true]").focus();};xs.appendChild(b);}});
     if(s.f)fill(s);
+    if(s.w)PLAY[s.w]({fig:fig,box:xs,el:el,cue:cue,item:item});
     [].forEach.call(tabs.children,function(b,j){b.setAttribute("aria-current",j===s.ch);if(j===s.ch){var d=b.offsetLeft-tabs.offsetLeft;tabs.scrollTo({left:d-40,behavior:STILL?"auto":"smooth"});}});
     $(".kno").textContent=(cur+1)+" / "+S.length;$("[data-b]").disabled=cur===0;$("[data-n]").disabled=cur===S.length-1;
     drawCount();body.scrollTop=0;
@@ -337,14 +351,14 @@ function show(name,ch){
     });
   }
   function fin(){
-    var o=name==="kokyu"?"kougousei":"kokyu",b=el("div","kend",'<button class="kbtn" data-o>'+(o==="kokyu"?"🔥 ":"🌱 ")+TITLE[o]+'も見る</button><button class="kbtn g" data-c>本文にもどる</button>');
+    var o=NEXT[name][0],b=el("div","kend",'<button class="kbtn" data-o>'+NEXT[name][1]+TITLE[o]+'も見る</button><button class="kbtn g" data-c>本文にもどる</button>');
     b.querySelector("[data-o]").onclick=function(){close();open(o,0);};b.querySelector("[data-c]").onclick=close;qa.appendChild(b);
   }
   function done(){
     ended=true;flush();var s=S[cur],t=token;
     if(s.q&&!solved[cur]){ask();return;}
-    /* 実験と穴うめは、自分でさわる時間なので先へ進まない */
-    if(s.x||s.f||cur===S.length-1){setPlay(false);return;}
+    /* 実験・自分で動かす場面・穴うめは、自分でさわる時間なので先へ進まない */
+    if(s.x||s.f||s.w||cur===S.length-1){setPlay(false);return;}
     timer=setTimeout(function(){if(t===token)go(cur+1,true);},700);
   }
   function src(i){return BASE+"audio/"+name+"_"+i+".mp3?v="+S[i].v;}
