@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>/* GAMBA体験版の見張り：体験版の入口を開いたブラウザだけで働きます */try{if(parseInt(localStorage.getItem("gamba_demo_start"),10)){var g=document.createElement("script");g.src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js";document.head.appendChild(g);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>共通テスト「生物」対策｜高校生物プログラム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしい先生の板書。短い文、ふりがな、一度にひとつのこと。
+IDEA: 赤シートを重ねて使う学習ノート。赤い字は隠せる、[ ]はタップで開く。
+PICTURE: ATPの分子模型（電池のように充電・放電する）と、同化・異化の坂道。
+COLOUR and TYPE: 白い紙、深い緑の見出し帯、赤シートの赤、黄色のマーカー。Zen Maru Gothic + BIZ UDPGothic。
+LAYOUT: 上に章タブ、解説→練習→赤シートまとめの一本道。スマホで縦一列。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="crumb"><a href="index.html" style="color:inherit">目次</a> ／ 共通テスト対策</div>
+<h1>共通テスト「生物」対策</h1>
+<p>共通テストは、覚えた量よりも「はじめて見る実験や図を、落ち着いて読めるか」を試すテストです。読み方には型があります。型を知って、類題で練習しよう。</p>
+</div></header>
+<style>
+.kai a.u{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid var(--green);border-radius:14px;padding:14px 16px;margin:12px 0}
+.kai a.u:hover,.kai a.u:focus-visible{outline:3px solid var(--green)}
+.kai .n{flex:none;display:grid;place-items:center;min-width:64px;height:44px;border-radius:10px;background:var(--green);color:var(--bg);font-weight:700}
+.kai b.t{font:700 20px "Zen Maru Gothic",sans-serif}
+.kata{padding-left:1.4em}.kata li{margin:10px 0}.kata b{font:700 19px "Zen Maru Gothic",sans-serif;color:var(--green);display:block}
+.us{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}.us .go{white-space:normal;min-height:44px;flex:0 1 auto}
+h3{margin:18px 0 2px;font-size:20px}
+</style>
+<main class="wrap">
+<section class="kai"><h2>類題で練習する</h2>
+<a class="u" href="T1_kyoutsu-ruidai.html"><span class="n">第1回</span><span><b class="t">類題 25問・100点</b><br><span class="note">島のトカゲの進化／ミトコンドリアと呼吸／神経と表皮をわけるしくみ／神経の伝わり方と花芽形成／湖の生き物のつながり</span></span></a>
+<p class="note">練習モード（1問ずつ答え合わせ・ヒントつき）と、本番モード（60分タイマー）があります。まちがえた問題から、もとの単元へもどれます。</p></section>
+<section><h2>どんなテスト？</h2>
+<div style="overflow-x:auto"><table class="tb"><thead><tr><th></th><th>2025年度</th><th>2026年度</th></tr></thead><tbody><tr><td>時間・満点</td><td>60分・100点</td><td>60分・100点</td></tr><tr><td>大問の数</td><td>5題</td><td>5題</td></tr><tr><td>答える数（マーク）</td><td>25</td><td>25</td></tr><tr><td>大問ごとの配点</td><td>18・20・20・18・24</td><td>5題とも20点</td></tr></tbody></table></div>
+<div class="point"><b class="lbl">最近の傾向</b>知識だけで答えられる問題は少なくなり、<span class="mk">図や表を見て、選択肢を1つずつ確かめる問題</span>が多くなっています。大問は5つの分野から広く出るので、苦手な分野を1つずつ減らすのが近道です。</div>
+<p class="note">大問の数や配点は、年によって変わることがあります。</p></section>
+<section><h2>読み方の5つの型</h2><ol class="kata"><li><b>問いを先に読む</b>長い文章を読む前に「何を聞かれているか」を見る。読むときに、さがす物が決まります。</li><li><b>ちがいが1つの実験をくらべる</b>表の中で、条件が1つだけちがう2つをさがす。結果のちがいは、その1つが原因です。</li><li><b>グラフは「たて・よこ・単位」から</b>線を見る前に、軸が何を表すかを声に出してみる。次に、傾きが変わる所を見ます。</li><li><b>選択肢を1つずつ消す</b>表や図と合わないものに×をつける。「必ず」「だけ」がある選択肢は、合わない例を1つさがします。</li><li><b>とまったら次へ</b>1つの大問は10分がめやす。まよったら印をつけて進み、最後の10分でもどります。</li></ol></section>
+<section><h2>5つの分野と、もどる単元</h2>
+<h3>生物の進化</h3><p class="note" style="margin:0">進化・遺伝子頻度・系統樹・減数分裂と遺伝</p><div class="us"><a class="go" href="4-2_gensuu-bunretsu.html">4-2 減数分裂</a><a class="go" href="4-3_idenshi-kumiawase.html">4-3 遺伝子の多様な組み合わせ</a><a class="go" href="9-1_seimei-kigen.html">9-1 生命の起源と初期の生物</a><a class="go" href="9-3_jinrui.html">9-3 人類の進化</a><a class="go" href="9-4_idenshi-hindo.html">9-4 進化のしくみ（遺伝子頻度）</a><a class="go" href="9-5_shinka-shikumi.html">9-5 自然選択と種分化</a><a class="go" href="9-6_shinka-jikken.html">9-6 進化の計算と実験を読みとく</a><a class="go" href="10-1_bunrui.html">10-1 生物の分類と系統樹</a><a class="go" href="10-5_doubutsu-keitou.html">10-5 動物の系統</a></div><h3>生命現象と物質</h3><p class="note" style="margin:0">細胞・タンパク質と酵素・呼吸・光合成</p><div class="us"><a class="go" href="1-1_saibou-kouzou.html">1-1 細胞の構造と働き</a><a class="go" href="1-4_maku-hataraki.html">1-4 細胞膜の働き</a><a class="go" href="1-5_tanpakushitsu.html">1-5 タンパク質</a><a class="go" href="1-7_kouso.html">1-7 酵素</a><a class="go" href="2-2_kokyu.html">2-2 呼吸</a><a class="go" href="2-4_kougousei.html">2-4 光合成</a><a class="go" href="2-6_taisha-jikken.html">2-6 代謝の計算と実験を読みとく</a></div><h3>遺伝情報の発現と発生</h3><p class="note" style="margin:0">複製・転写と翻訳・調節・発生・バイオテクノロジー</p><div class="us"><a class="go" href="3-1_dna-fukusei.html">3-1 DNAの構造と複製</a><a class="go" href="3-2_tensha-honyaku.html">3-2 転写と翻訳</a><a class="go" href="3-4_hatsugen-chousetsu.html">3-4 遺伝子の発現調節</a><a class="go" href="3-5_biotech.html">3-5 バイオテクノロジー</a><a class="go" href="5-3_yudou-keiseitai.html">5-3 誘導と形成体</a><a class="go" href="5-4_keitai-keisei.html">5-4 形態形成を調節する遺伝子</a><a class="go" href="5-6_hassei-jikken.html">5-6 発生の実験を読みとく</a></div><h3>生物の環境応答</h3><p class="note" style="margin:0">受容器・神経・筋肉・行動・植物ホルモン・花芽形成</p><div class="us"><a class="go" href="6-1_neuron.html">6-1 ニューロンとその興奮</a><a class="go" href="6-2_juyouki.html">6-2 刺激の受容（目と耳）</a><a class="go" href="6-4_kinniku.html">6-4 筋肉と効果器</a><a class="go" href="6-5_koudou.html">6-5 動物の行動</a><a class="go" href="6-6_shinkei-jikken.html">6-6 神経と感覚の実験・計算</a><a class="go" href="7-3_seichou.html">7-3 成長の調節（オーキシンなど）</a><a class="go" href="7-4_kaga-keisei.html">7-4 花芽形成の調節</a><a class="go" href="7-6_hormone-jikken.html">7-6 植物ホルモンのしくみと実験</a></div><h3>生態と環境</h3><p class="note" style="margin:0">個体群・種間関係・物質生産・物質の循環</p><div class="us"><a class="go" href="8-1_kotaigun.html">8-1 個体群とその構造</a><a class="go" href="8-3_seibutsu-gunshuu.html">8-3 異なる種の関係と生物群集</a><a class="go" href="8-4_busshitsu-seisan.html">8-4 物質生産とエネルギーの流れ</a><a class="go" href="8-5_tayousei-hozen.html">8-5 生物多様性と生態系の保全</a><a class="go" href="8-6_kotaigun-jikken.html">8-6 個体群と種間関係の計算・実験</a><a class="go" href="8-7_seitaikei-jikken.html">8-7 生態系の計算と実験を読みとく</a></div>
+<div class="us"><a class="go" href="11-0_sougou-mondai.html">章をまたぐ総合問題も解いてみる →</a></div></section>
+</main>
+<footer class="wrap">江原予備校 高校生物プログラム ／ 共通テスト「生物」対策　※類題は、出題傾向をもとに本教材で作成したオリジナルの問題です。</footer>
+</body>
+</html>
