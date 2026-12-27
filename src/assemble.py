@@ -11,4 +11,9 @@ html=head+'<body>\n'+open(body,encoding='utf-8').read()+'\n<script>\n{\n'+open(d
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','koe','tools'))
 from ireru import ireru
 html=ireru(html,prefix)
+# 印刷用テキストのボタン（text/ にPDFがある単元だけ）
+import importlib.util
+sp=importlib.util.spec_from_file_location('ireru_text',os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','text','tools','ireru.py'))
+tx=importlib.util.module_from_spec(sp);sp.loader.exec_module(tx)
+html=tx.ireru_text(html,prefix)
 open(out,'w',encoding='utf-8').write(html)

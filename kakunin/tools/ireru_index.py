@@ -13,7 +13,8 @@ def add(m):
         return m.group(0)
     n += 1
     t = f'確認問題 {i}'
-    text = (f'<a href="text/{i}_text.pdf" target="_blank" rel="noopener" aria-label="テキスト {i}（印刷用PDF）">📘 テキスト（印刷用）</a>'
+    text = (f'<a href="text/{i}_text.pdf" target="_blank" rel="noopener" aria-label="テキスト {i} を閲覧（PDF）">📘 テキスト閲覧</a>'
+            f'<a href="text/{i}_text.pdf" target="_blank" rel="noopener" data-insatsu="text/{i}_text.pdf" aria-label="テキスト {i} を印刷（A4のPDF）">🖨 テキスト印刷</a>'
             if (ROOT / 'text' / f'{i}_text.pdf').exists() else '')
     return (m.group(1) + f'<p class="kk">{text}<a href="kakunin/{i}_mondai.pdf" target="_blank" rel="noopener" aria-label="{t}（A4裏表のPDF）">📄 確認問題（A4裏表）</a>'
             f'<a class="ka" href="kakunin/{i}_kaitou.pdf" target="_blank" rel="noopener" aria-label="{t} の解答（PDF）">解答</a></p>')
@@ -24,5 +25,7 @@ if 'id="kk-note"' not in s:
     s = s.replace('<main>\n', '<main>\n<p id="kk-note" class="note" style="border:2px solid var(--line);border-radius:14px;padding:10px 16px;margin:0"><b>📄 単元別 確認問題（PDF）</b>　プログラムで練習したら、紙で力だめし。各単元の下のボタンで開き、そのまま印刷できます。A4用紙・<b>両面印刷（長い辺でとじる）</b>・倍率100％がおすすめです。</p>\n', 1)
 if 'id="tx-note"' not in s:
     s = s.replace('<p id="kk-note"', '<p id="tx-note" class="note" style="border:2px solid var(--line);border-radius:14px;padding:10px 16px;margin:0 0 10px"><b>📘 単元別 テキスト（PDF）</b>　解説・図・赤シートまとめを、紙で読めるようにしたものです。赤い字は、赤シートを重ねて覚えられます。A4用紙・カラー印刷がおすすめです。</p>\n<p id="kk-note"', 1)
+if 'text/insatsu.js' not in s:
+    s = s.replace('</body>', '<script src="text/insatsu.js"></script>\n</body>', 1)
 p.write_text(s, encoding='utf-8')
 print(n, '単元にリンクを入れました')

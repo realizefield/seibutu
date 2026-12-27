@@ -39,4 +39,4 @@
 
 - 文章・図・赤シートまとめは、すべて単元ページから自動でとる。直すときは単元ページを直してから、`node text/tools/build_text.js 6-1` のように単元番号をつけて作り直す（番号なしなら全単元）。
 - フォントの用意（`KAKUNIN_FONT`）と必要な npm の部品は、上の「単元別 確認問題」と同じ。
-- 新しい単元をふやしたら、`python3 kakunin/tools/ireru_index.py` で目次にボタンを入れる。
+- 新しい単元をふやしたら、`python3 text/tools/ireru.py` で単元ページに、`python3 kakunin/tools/ireru_index.py` で目次に、「閲覧」「印刷」ボタンを入れる（動きは `text/insatsu.js`）。
