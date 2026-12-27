@@ -10,6 +10,7 @@
 - 章ごとの復習：`*-0_akasheet-matome.html`（赤シートまとめ）/ `*-0_nyushi-ruidai.html`（入試問題の類題・オリジナル）
 - `11-0_sougou-mondai.html` … 章をまたぐ総合問題（オリジナル）
 - `kakunin/` … 単元別 確認問題（A4裏表のPDF・全88単元）。`単元番号_mondai.pdf` が問題、`単元番号_kaitou.pdf` が解答
+- `text/` … 単元別テキスト（印刷用A4のPDF・全88単元）。`単元番号_text.pdf`
 - `src/` … 作成用の部品（本文・問題データと組み立てスクリプト）
 - `koe/` … 四国めたんのポップ解説（生物・生物基礎の全88単元）。音声：VOICEVOX 四国めたん
 
@@ -32,4 +33,10 @@
 
 - 表の「要点の穴埋め」「選択問題」は、単元ページの赤シートまとめと練習問題から自動でつくる。裏の「図の問題」「考える問題」は `kakunin/tools/mondai_*.txt` に書く（書き方は `kakunin/tools/build_kakunin.js` のはじめの説明）。
 - `node kakunin/tools/build_kakunin.js 6-1` のように単元番号をつけると、その単元だけ作り直す。BIZ UDPゴシック（`r.ttf`＝Regular、`b.ttf`＝Bold）を置いたフォルダを `KAKUNIN_FONT` で指定する。
+- 新しい単元をふやしたら、`python3 kakunin/tools/ireru_index.py` で目次にボタンを入れる。
+
+## 単元別テキスト（印刷用PDF）を直すとき
+
+- 文章・図・赤シートまとめは、すべて単元ページから自動でとる。直すときは単元ページを直してから、`node text/tools/build_text.js 6-1` のように単元番号をつけて作り直す（番号なしなら全単元）。
+- フォントの用意（`KAKUNIN_FONT`）と必要な npm の部品は、上の「単元別 確認問題」と同じ。
 - 新しい単元をふやしたら、`python3 kakunin/tools/ireru_index.py` で目次にボタンを入れる。
