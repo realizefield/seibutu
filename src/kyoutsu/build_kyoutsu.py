@@ -1,11 +1,17 @@
-# 共通テスト対策編の「回」をつくる。使い方: python3 build_kyoutsu.py 1 （kai1.py を読み、T1_kyoutsu-ruidai.html を書く）
+# 共通テスト対策編の「回」をつくる。使い方: python3 build_kyoutsu.py 1 （生物。kai1.py を読み、T1_kyoutsu-ruidai.html を書く）
+#   生物基礎は python3 build_kyoutsu.py K1 （kaiK1.py を読む。題・ファイル名・時間・満点は kaiK1.py のはじめに書く）
 import html, importlib, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..')
 sys.path.insert(0, HERE)
 K = sys.argv[1]
 M = importlib.import_module('kai' + K)
-TITLE = f'共通テスト対策 第{K}回（類題）'
+TITLE = getattr(M, 'TITLE', f'共通テスト対策 第{K}回（類題）')
+OUT = getattr(M, 'OUT', f'T{K}_kyoutsu-ruidai.html')
+HUB = getattr(M, 'HUB', 'T0_kyoutsu-taisaku.html')
+MIN = getattr(M, 'MIN', 60)      # 時間（分）
+FULL = getattr(M, 'FULL', 100)   # 満点
+LEAD = getattr(M, 'LEAD', '5つの大問・25問・100点満点。はじめて見る実験でも、表や図をよく見れば手がかりがあります。1問ずつ、あわてずに進めよう。')
 base = open(os.path.join(ROOT, 'src', 'base.html'), encoding='utf-8').read()
 head = re.sub(r'<title>.*?</title>', f'<title>{TITLE}｜高校生物プログラム</title>', base.split('<body>', 1)[0])
 MARU = '①②③④⑤⑥⑦⑧'
@@ -13,12 +19,12 @@ KANJI = '一二三四五六七'
 
 qs, secs, no = [], [], 0
 for i, d in enumerate(M.D, 1):
-    h, toi = '', 0
+    h, toi, ten = '', 0, 0
     for kind, x in d['items']:
         if kind != 'q':
             h += f'<div class="bun">{x}</div>'
             continue
-        no += 1; toi += 1
+        no += 1; toi += 1; pt = x.get('pt', 4); ten += pt
         assert 1 <= x['a'] <= len(x['ch']), x['q']
         figonly = all(c in MARU for c in x['ch'])  # 図の番号をそのまま選ぶ問い
         ch = ''.join(f'<button type="button" role="radio" aria-checked="false" data-c="{k}"><b class="mn">{MARU[k-1]}</b>'
@@ -31,9 +37,9 @@ for i, d in enumerate(M.D, 1):
 <div class="mc" role="radiogroup" aria-label="解答番号{no}の選択肢">{ch}</div>
 <button type="button" class="btn ck" disabled>答え合わせ</button>
 <div class="mk2" hidden><p class="res" role="status"></p><p class="kai"><b>解説</b>　{x['kai']}</p><ol class="st">{steps}</ol><div class="links"><span class="note">単元にもどって確かめる：</span>{links}</div></div></article>'''
-        qs.append(dict(a=x['a'], d=i, p=x['power'], l=x['links']))
-    secs.append(f'<section id="d{i}"><p class="bunya">{d["bunya"]}</p><h2>第{i}問　{d["title"]}</h2><p class="note">{toi}問・{toi*4}点</p>{h}</section>')
-assert no == 25, no
+        qs.append(dict(a=x['a'], t=pt, d=i, p=x['power'], l=x['links']))
+    secs.append(f'<section id="d{i}"><p class="bunya">{d["bunya"]}</p><h2>第{i}問　{d["title"]}</h2><p class="note">{toi}問・{ten}点</p>{h}</section>')
+assert sum(q['t'] for q in qs) == FULL, sum(q['t'] for q in qs)
 tabs = ''.join(f'<a class="tab" href="#d{i}">第{i}問</a>' for i in range(1, len(M.D) + 1)) + '<a class="tab red" href="#kekka">結果</a>'
 
 css = '''<style>
@@ -41,6 +47,7 @@ css = '''<style>
 .bunya{display:inline-block;margin:0 0 6px;font-size:14px;font-weight:700;padding:2px 12px;border-radius:999px;background:var(--mark)}
 .cap2{margin:10px 0 0;font-weight:700;font-size:15px}.opt{padding-left:1em}
 .figs{overflow-x:auto}
+@media(max-width:560px){.fig .cap::after{content:"（図は指で横に動かすと、右側も見られます）";display:block;font-weight:700}}
 .mode{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin:18px 0}
 .mode button{text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer}
 .mode button b{display:block;font:700 20px "Zen Maru Gothic",sans-serif;color:var(--green)}
@@ -76,7 +83,7 @@ body:not([data-mode=honban]) .tm{display:none}
 
 js = r'''<script>
 {
-const Q=__Q__,KEY="kyoutsu_v2___K__",LIM=60*60*1000;
+const Q=__Q__,KEY="kyoutsu_v2___K__",LIM=__MIN__*60*1000;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],MARU="①②③④⑤⑥⑦⑧";
 let S={mode:"renshu",ans:{},seen:{},start:0,done:false,used:0};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
@@ -87,15 +94,16 @@ function paint(n){
   box.querySelectorAll(".mc button").forEach(b=>{const c=+b.dataset.c;b.setAttribute("aria-checked",c===a);b.disabled=!!open;b.classList.toggle("ok",!!open&&c===q.a);b.classList.toggle("ng",!!open&&c===a&&c!==q.a)});
   box.querySelector(".ck").disabled=!a||!!open;
   const k=box.querySelector(".mk2");k.hidden=!open;
-  if(open){const r=k.querySelector(".res"),ok=a===q.a;r.className="res "+(ok?"o":"x");r.textContent=ok?"○ 正解！　＋4点":(a?"× おしい。":"まだ答えていません。")+"正解は "+MARU[q.a-1]}
+  if(open){const r=k.querySelector(".res"),ok=a===q.a;r.className="res "+(ok?"o":"x");r.textContent=ok?`○ 正解！　＋${q.t}点`:(a?"× おしい。":"まだ答えていません。")+"正解は "+MARU[q.a-1]}
 }
 function bar(){const n=Object.keys(S.ans).length;$("#cnt").textContent=`答えた数 ${n}／${Q.length}`}
 function tick(){
   if(S.mode!=="honban"||S.done||!S.start)return;
   const r=S.start+LIM-Date.now(),s=Math.max(0,Math.ceil(r/1000));
-  $("#tm").textContent=r>0?`のこり ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`:"60分たちました。採点しよう";
+  $("#tm").textContent=r>0?`のこり ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`:"__MIN__分たちました。採点しよう";
 }
 function rate(ns){return ns.filter(n=>S.ans[n]===Q[n-1].a).length}
+const pts=ns=>ns.reduce((s,n)=>s+Q[n-1].t,0);
 function kekka(){
   const box=$("#kbody");
   const all=Q.map((_,i)=>i+1),seen=all.filter(n=>S.done||S.seen[n]);
@@ -106,8 +114,8 @@ function kekka(){
   const miss=seen.filter(n=>S.ans[n]!==Q[n-1].a);
   const m=new Map();miss.forEach(n=>Q[n-1].l.forEach(([u,t])=>{if(!m.has(u))m.set(u,{t,n:[]});m.get(u).n.push(n)}));
   const top=[...m].sort((a,b)=>b[1].n.length-a[1].n.length).slice(0,8);
-  box.innerHTML=`<p class="big">${rate(seen)*4}点<span style="font-size:20px"> ／ ${S.done?"100点":seen.length*4+"点（答え合わせした分）"}</span></p>`
-  +(S.done&&S.mode==="honban"?`<p>かかった時間：約${Math.max(1,Math.round(S.used/60000))}分（本番は60分）</p>`:"")
+  box.innerHTML=`<p class="big">${pts(seen.filter(n=>S.ans[n]===Q[n-1].a))}点<span style="font-size:20px"> ／ ${S.done?"__FULL__点":pts(seen)+"点（答え合わせした分）"}</span></p>`
+  +(S.done&&S.mode==="honban"?`<p>かかった時間：約${Math.max(1,Math.round(S.used/60000))}分（本番は__MIN__分__MEMO__）</p>`:"")
   +`<div style="overflow-x:auto"><table class="tb"><thead><tr><th>大問</th><th>正解</th><th></th></tr></thead><tbody>${ds.map(d=>row("第"+d+"問",by("d",d))).join("")}</tbody></table>
   <table class="tb"><thead><tr><th>問われた力</th><th>正解</th><th></th></tr></thead><tbody>${ps.map(p=>row(p,by("p",p))).join("")}</tbody></table></div>`
   +(top.length?`<h3>ここにもどると、次は取れます</h3><ul class="back">${top.map(([u,v])=>`<li><a class="go" href="${u}">${v.t} →</a><span class="note">解答番号 ${v.n.map(n=>`<a href="#m${n}">${n}</a>`).join("・")}</span></li>`).join("")}</ul>`
@@ -131,23 +139,23 @@ $("#grade").addEventListener("click",e=>grade(!!e.currentTarget.dataset.f));
 $("#again").addEventListener("click",()=>{reset(S.mode);scrollTo(0,0)});
 setInterval(tick,1000);draw();
 }
-</script>'''.replace('__Q__', json.dumps(qs, ensure_ascii=False)).replace('__K__', K)
+</script>'''.replace('__Q__', json.dumps(qs, ensure_ascii=False)).replace('__K__', K).replace('__MIN__', str(MIN)).replace('__FULL__', str(FULL)).replace('__MEMO__', '' if MIN == 60 else 'がめやす')
 
 body = f'''<header class="top"><div class="wrap">
-<div class="crumb"><a href="index.html" style="color:inherit">目次</a> ／ <a href="T0_kyoutsu-taisaku.html" style="color:inherit">共通テスト対策</a></div>
+<div class="crumb"><a href="index.html" style="color:inherit">目次</a> ／ <a href="{HUB}" style="color:inherit">共通テスト対策</a></div>
 <h1>{TITLE}</h1>
-<p>5つの大問・25問・100点満点。はじめて見る実験でも、表や図をよく見れば手がかりがあります。1問ずつ、あわてずに進めよう。</p>
+<p>{LEAD}</p>
 </div></header>
 <nav class="tabs" aria-label="大問"><div class="wrap">{tabs}</div></nav>
 {css}
 <main class="wrap">
 <div class="mode" role="group" aria-label="練習のしかた">
 <button type="button" data-m="renshu"><b>練習モード</b>1問ずつ答え合わせ。ヒントを見ながら、時間を気にせずとけます。まずはこちらから。</button>
-<button type="button" data-m="honban"><b>本番モード</b>60分のタイマーつき。ヒントなしでとき、最後にまとめて採点します。</button>
+<button type="button" data-m="honban"><b>本番モード</b>{MIN}分のタイマーつき。ヒントなしでとき、最後にまとめて採点します。</button>
 </div>
 <p class="note">答えはこの端末に残るので、途中でやめても続きからできます。モードをえらび直すと、はじめからになります。</p>
 {''.join(secs)}
-<section id="kekka"><h2>結果</h2><div id="kbody"></div><div class="tool"><button type="button" class="btn" id="again">はじめからやり直す</button><a class="go" style="min-height:44px" href="T0_kyoutsu-taisaku.html">解き方のコツを見る →</a></div></section>
+<section id="kekka"><h2>結果</h2><div id="kbody"></div><div class="tool"><button type="button" class="btn" id="again">はじめからやり直す</button><a class="go" style="min-height:44px" href="{HUB}">解き方のコツを見る →</a></div></section>
 </main>
 <div class="bar"><div class="wrap"><span class="tm" id="tm"></span><span id="cnt"></span><span id="warn" role="status"></span><button type="button" class="btn fill" id="grade">採点する</button></div></div>
 <footer class="wrap">江原予備校 高校生物プログラム ／ {TITLE}　※共通テストの出題傾向をもとに本教材で作成したオリジナルの類題です。実験の数値は、練習のためにつくったものです。</footer>
@@ -155,7 +163,7 @@ body = f'''<header class="top"><div class="wrap">
 </body>
 </html>
 '''
-out = os.path.join(ROOT, f'T{K}_kyoutsu-ruidai.html')
+out = os.path.join(ROOT, OUT)
 open(out, 'w', encoding='utf-8').write(head + '<body>\n' + body)
 from collections import Counter
 print(out, no, '問', Counter(q['a'] for q in qs), Counter(q['p'] for q in qs))

@@ -10,6 +10,7 @@
 - 章ごとの復習：`*-0_akasheet-matome.html`（赤シートまとめ）/ `*-0_nyushi-ruidai.html`（入試問題の類題・オリジナル）
 - `11-0_sougou-mondai.html` … 章をまたぐ総合問題（オリジナル）
 - `T0_kyoutsu-taisaku.html` … 共通テスト「生物」対策の入口 / `T1_kyoutsu-ruidai.html` … 第1回の類題（25問・オリジナル）。問題は `src/kyoutsu/kai1.py`、図は `zu.py`。直したら `python3 src/kyoutsu/build_kyoutsu.py 1` と `python3 src/kyoutsu/build_taisaku.py` を動かす
+- `KT0_kyoutsu-kiso-taisaku.html` … 共通テスト「生物基礎」対策の入口 / `KT1_kyoutsu-kiso-ruidai.html` … 第1回の類題（16問・50点・オリジナル）。問題は `src/kyoutsu/kaiK1.py`、図は `zuK.py`。直したら `python3 src/kyoutsu/build_kyoutsu.py K1` と `python3 src/kyoutsu/build_taisaku.py`
 - `kakunin/` … 単元別 確認問題（A4裏表のPDF・全88単元）。`単元番号_mondai.pdf` が問題、`単元番号_kaitou.pdf` が解答
 - `text/` … 単元別テキスト（印刷用A4のPDF・全88単元）。`単元番号_text.pdf`
 - `src/` … 作成用の部品（本文・問題データと組み立てスクリプト）
