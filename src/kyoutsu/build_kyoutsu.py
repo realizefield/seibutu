@@ -37,6 +37,7 @@ assert no == 25, no
 tabs = ''.join(f'<a class="tab" href="#d{i}">第{i}問</a>' for i in range(1, len(M.D) + 1)) + '<a class="tab red" href="#kekka">結果</a>'
 
 css = '''<style>
+.nai{color:var(--red);text-decoration:underline;text-underline-offset:4px;margin:0 2px}
 .bunya{display:inline-block;margin:0 0 6px;font-size:14px;font-weight:700;padding:2px 12px;border-radius:999px;background:var(--mark)}
 .cap2{margin:10px 0 0;font-weight:700;font-size:15px}.opt{padding-left:1em}
 .figs{overflow-x:auto}
@@ -75,7 +76,7 @@ body:not([data-mode=honban]) .tm{display:none}
 
 js = r'''<script>
 {
-const Q=__Q__,KEY="kyoutsu___K__",LIM=60*60*1000;
+const Q=__Q__,KEY="kyoutsu_v2___K__",LIM=60*60*1000;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],MARU="①②③④⑤⑥⑦⑧";
 let S={mode:"renshu",ans:{},seen:{},start:0,done:false,used:0};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
